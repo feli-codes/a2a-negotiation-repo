@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_071",
+  "seed": 2,
+  "policy_hash": "c0e697b5dcaa1e807678ae8e37302ff4c404cb8042c3fce7b74fb264c85aea66",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_071",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 18809.9,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 221.1
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [reference] for £18,809.90, which is now 20 days overdue against our agreed 14-day terms. The goods/services have been delivered in full and the amount is not in dispute.\n\nI'd like to resolve this promptly and work together to find a solution. Can you help me understand what is driving the delay on your end? Is this a cash-flow matter, a processing issue, or something else? Once I understand the position, I'd like to propose a concrete payment date that works for you.\n\nThe outstanding principal of £18,809.90 remains due, and I'd prefer we settle this directly rather than escalate the matter further. What can we agree on?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly on this matter.\n\nI appreciate the professional tone. You're right that the goods and services were delivered satisfactorily, and I acknowledge the invoice is now overdue against our agreed terms.\n\nI want to be transparent with you: we are currently managing a period of significant cash-flow pressure. We have a number of large invoices from our own clients that have extended payment cycles, and we're working hard to bring our own receivables in line. This is a temporary liquidity challenge, not a dispute over the quality or delivery of what you've provided.\n\nThat said, I'm keen to resolve this in a way that works for both of us. I recognise that payment delays create real difficulties for your business, and I'd like to propose a concrete solution: I'm prepared to settle the full amount of £18,809.90 within 75 days from today.\n\nI believe that timeline gives us sufficient certainty on our own cash position whilst honouring our obligation to you. Would that be workable? If not, I'm open to discussing where we might find common ground, provided the timeframe gives us meaningful flexibility.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that transparency, and I appreciate you acknowledging both the delivery and the overdue position. I understand that large corporates often face extended receivable cycles, and I recognise this is a temporary liquidity issue on your end rather than a dispute.\n\nHowever, I need to be equally frank: a 75-day timeline is not workable for a business of our size. We agreed 14 days, and we're already 20 days past that. Every additional day the debt remains outstanding, statutory interest accrues on the full amount at 11.75% per annum, alongside the fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998. Those statutory costs are accumulating and are entirely recoverable from you.\n\nFor a micro business, cash flow is survival. At this point, delay itself is a cost we cannot absorb.\n\nI'm willing to work with you on a realistic timeline, but it needs to be significantly tighter than 75 days. I would propose settlement within 30 days from today. That gives you meaningful breathing room on your own receivables whilst demonstrating good faith and bringing the matter to closure before the statutory burden grows further.\n\nCan you work to 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I understand the position—statutory interest under the 1998 Act is a real and growing burden, and for a micro business, that acceleration matters. I hear you.\n\nI want to be straight with you: 30 days is genuinely difficult for us right now. Our largest receivables don't close until late in the cycle, and committing to 30 days would force us into expensive short-term borrowing or compromise other critical obligations. That isn't a negotiating position; it's a real constraint.\n\nHowever, I recognise your position is equally real, and I don't want to see statutory interest continue to accumulate on either side of this. So let me propose a genuine middle ground:\n\nI'll commit to full payment within 60 days from today. That is a firm, documented commitment. In return, I'd ask that you consider waiving the statutory interest and fixed compensation—not because we dispute your legal right to them, but as a gesture of good faith that allows both of us to move forward without further friction and without those costs compounding the debt itself.\n\nSixty days gives you certainty within two months, eliminates the statutory overhang for you, and gives us the genuine liquidity window we need. That feels like fair give-and-take to me.\n\nCan we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 4: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S2",
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

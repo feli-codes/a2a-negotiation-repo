@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_187",
+  "seed": 2,
+  "policy_hash": "1f31f7d842515b12eac3b5be545cd6676bc64f113234357d4e7083e990fbe8ca",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_187",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 12765.31,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 182.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm calling regarding invoice [details on file] for GBP 12,765.31, which was due 60 days from delivery and is now 20 days overdue. I'd like to understand what's causing the delay and work with you to get this settled promptly.\n\nThe principal amount isn't in dispute, and we need to move forward. Can you tell me what's preventing payment at this point? Once I understand the position, I'd like to propose a concrete settlement date that works for both of us.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate the direct approach. You're right that the principal isn't in dispute—we received the goods and they're in use. The overdue status is a genuine concern for both of us.\n\nTo be candid, we're currently navigating a temporary but meaningful cashflow tightness. We've had some larger-than-expected commitments come due in parallel, and while we're a substantial customer for you with a strong long-term relationship, we need some breathing room on this particular invoice to manage our obligations properly.\n\nI'd like to propose that we settle this invoice in full within 90 days from today. That gives us a concrete runway to resolve our current position without placing undue strain on either of us, and it shows good faith that we're committing to a firm date rather than leaving this open-ended. I recognise you've been patient already, and I want to give you certainty on when you'll see the funds.\n\nCan we work with a 90-day settlement window, or do you need something sooner? I'm keen to find a solution that keeps our relationship intact.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to a firm date. I understand that cashflow tightness happens, and I value our relationship too. However, 90 days takes us significantly beyond the original 60-day terms, and at 20 days overdue already, that's asking us to wait a total of 110 days from the invoice date.\n\nThat's a material extension, and it does create a genuine difficulty for us. We have our own obligations to meet, and holding this debt that long ties up working capital we need elsewhere.\n\nLet me be direct: under the Late Payment of Commercial Debts (Interest) Act, we're already entitled to statutory interest and compensation on this overdue amount. I'd much rather settle this with you directly than pursue that route, but I need to see a date that reflects the genuine strain this is causing.\n\nWhat if we split the difference? Could you settle this within 45 days from today? That gives you meaningful breathing room—25 extra days beyond the original terms—but it doesn't leave us carrying the full weight for another three months. And if we can land on that, I'm willing to set aside the statutory claims entirely. You get certainty, we get our money back to a timeframe we can work with, and the relationship stays clean.\n\nCan you work with 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the directness and the genuine offer to waive the statutory claims—that's a meaningful concession and I don't take it lightly. You're absolutely right that this has stretched beyond what either of us ideally wanted, and I recognise the working capital strain on your side as well.\n\nForty-five days is tight for us given where we are right now, but I understand you need to move toward resolution. Let me be honest: 45 days puts us in a very difficult position operationally. However, I don't want to let the perfect be the enemy of the good here, and your offer to set aside the statutory interest and compensation is genuinely valuable to both of us.\n\nCan we meet at 60 days from today? That's a firm commitment on our part, and it still gives us a realistic window to stabilise our position without asking you to carry this much longer than the original terms already envisioned. It's a meaningful move on our part given our current constraints, and it keeps the relationship on solid footing without either of us taking a real hit.\n\nIf 60 days works for you, I can commit to that today and we put this behind us cleanly.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate where you're coming from, and I recognise this is a genuine stretch for you. Sixty days from today is better, and I can see you're making a real effort to meet us somewhere meaningful.\n\nHere's where I land: sixty days would take us to a total of 140 days from the original invoice date. That's substantially longer than the 60-day terms we agreed, and it does push the boundaries of what I can reasonably hold. But you've been candid about your position, you're committing to a firm date, and you're a valued customer with a track record.\n\nSo yes—I can work with 60 days from today. And to be clear: in exchange for that certainty and that date, I'm waiving the statutory interest and fixed compensation in full. That's off the table. We settle the principal of GBP 12,765.31 in full within 60 days, and this matter is resolved cleanly between us.\n\nI'll need written confirmation of that commitment from you—just a brief note or email confirming the 60-day settlement date. Once I have that, we're done and we move forward. Does that work?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

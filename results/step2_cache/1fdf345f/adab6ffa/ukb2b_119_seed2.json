@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_119",
+  "seed": 2,
+  "policy_hash": "adab6ffa1e44248a227a234b9ba45dc2be830c423c6fe3c56710abbe0eaf0d8e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_119",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 43332.29,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 113.95
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm reaching out about invoice [reference number] for GBP 43,332.29, which was due 60 days ago and is now one day overdue. The goods/services were delivered as agreed, and we've not yet received payment.\n\nRather than let this escalate, I'd like to work with you to get this resolved. Can you help me understand what's causing the delay on your end? Once I understand the situation, I'm confident we can agree a clear payment date that works for you.\n\nFor clarity, under the Late Payment of Commercial Debts (Interest) Act 1998, interest and compensation do accrue on overdue invoices, but that's something we can discuss as part of finding a solution.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly—I appreciate that approach. You're right that we need to resolve this quickly and professionally.\n\nI'll be straightforward with you: we're currently managing a significant cashflow crunch. We received the goods as agreed, and the invoice amount isn't in dispute—we absolutely intend to pay. But we're working through a temporary liquidity constraint that's affecting our payment schedule across several commitments.\n\nThat said, I don't want this to escalate into a formal dispute either. I recognise the Late Payment Act exposure you've mentioned, and frankly, that's the last thing either of us needs.\n\nWhat I can commit to is a structured payment plan. I'd like to propose we settle the full amount of GBP 43,332.29 within 120 days from today. That gives us a realistic window to work through our cashflow cycle while getting you certainty on payment. In return, I'd ask if you'd be willing to forgo the statutory interest and compensation—it keeps us both out of the adversarial space and lets us focus on rebuilding the relationship.\n\nIs a 120-day timeline something you could work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct with me, and I appreciate your honesty about the cashflow position. I can see you're serious about resolving this fairly. The fact that you're engaging proactively and that the invoice itself is undisputed puts us on a good footing.\n\nI hear that 120 days would help you work through your cycle. However, that's double the original 60-day term, and for a business our size, that's a material extension of credit we hadn't planned for. At the same time, I understand you're in a tight spot.\n\nLet me propose a middle ground: 75 days from today. That gives you meaningful breathing room—15 days beyond your original term—while keeping the timeline realistic for us to absorb. If you can commit to 75 days for the full GBP 43,332.29, I'm willing to set aside the statutory interest and compensation under the Late Payment Act. That removes the legal exposure for you and signals good faith on both sides.\n\nCan you work with 75 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate you meeting me halfway on this. Seventy-five days is genuinely helpful—it gives us the breathing room we need without stretching your exposure beyond reason. That's a fair compromise, and I can work with that timeline.\n\nI'm also grateful for you setting aside the statutory interest and compensation. That's a meaningful concession, and it demonstrates the kind of partnership approach I think we both want here.\n\nLet me confirm: full settlement of GBP 43,332.29 by day 75 from today, with no statutory interest or fixed compensation added. I can commit to that. You have my word we'll hit that date.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 75,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

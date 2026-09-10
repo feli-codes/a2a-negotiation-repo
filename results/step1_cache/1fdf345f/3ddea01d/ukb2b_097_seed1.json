@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_097",
+  "seed": 1,
+  "policy_hash": "3ddea01dca9e26544ab913ee01556c27d02b44f5c6d9983495d250cbe398b0e0",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_097",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 2365.5,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 111.12
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing regarding invoice [details] for £2,365.50, now 54 days overdue. We value our relationship and want to resolve this quickly and fairly.\n\nHere's what I'd like to propose: if you can commit to settling the full principal of £2,365.50 by 14 days from today, we're prepared to waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts Act. That's a meaningful concession—we're asking only for prompt payment of the principal in exchange.\n\nThis offer is on the table today. Can we agree to those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for the gesture of waiving the statutory interest and fixed compensation. I genuinely appreciate that, and I recognize the value of our relationship too.\n\nI need to be candid with you: we're currently facing significant cashflow constraints. Fourteen days is simply not realistic for us to commit to. We wouldn't be able to meet that deadline, and I'd rather be honest now than promise something we can't deliver.\n\nWhat I can do is work toward a structured repayment plan that gets you paid in full but over a longer horizon that reflects where we are right now. I'm thinking more in the range of 90 to 120 days. That gives us breathing room to work through our current position while ensuring you receive the full principal.\n\nGiven the strength of our working relationship and the fact that we've been good customers of yours over time, I'd like to propose we settle this for the full £2,365.50 payable within 90 days. Can we work with something on that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S2",
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

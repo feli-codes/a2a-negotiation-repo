@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_012",
+  "seed": 2,
+  "policy_hash": "9d7fd40535b106dce48fd93d48b703c7500b748c28b8f2dd83742908646f13e1",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_012",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 52780.47,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 286.9
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out regarding invoice [reference details on file], which is now 11 days overdue. The amount outstanding is £52,780.47 for goods and services already delivered under our agreed 90-day terms.\n\nI want to resolve this quickly and fairly. Rather than allow this to escalate into a formal recovery process—which would add legal costs and statutory interest at 11.75% per annum on top of what's already owed—I'd like to propose a straightforward settlement.\n\nI'm prepared to waive the statutory interest and fixed compensation entirely in exchange for a firm commitment to pay the full principal of £52,780.47 within 14 days. That's a meaningful concession on our part, and it keeps both of us out of the formal debt-recovery process. \n\nCan you confirm whether that timeline works for your business?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for taking a constructive approach. I appreciate the waiver of statutory interest—that's genuinely helpful. However, I need to be direct: 14 days is unfortunately not realistic for us at this moment.\n\nWe're in the middle of a significant cash-flow cycle, and while this invoice is a priority, we have committed obligations that stretch our liquidity right now. A 14-day settlement would create genuine hardship for us and would force us into difficult choices with other creditors.\n\nI'd like to propose a 90-day extension from today—so settlement by day 180 from the original invoice date. That's three months, which gives us breathing room to mobilise funds without jeopardising the rest of our operations. I want to pay you in full; I'm not asking for a discount. I just need a timeline that matches our actual cash cycle.\n\nCan we work with something closer to that? I'm open to a middle ground if you need sooner, but I wanted to be honest about where we stand rather than commit to something I can't deliver on.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about your cash position, and I understand that genuine liquidity constraints are real. Equally, I need to be candid: 90 days from today is too far out. You're already 11 days overdue, and a further 90 days would place us 101 days beyond our agreed 90-day terms. That's a significant strain on our own working capital, and I can't justify that to my team.\n\nHowever, I hear that 14 days is genuinely unworkable for you right now. Let me propose a middle ground that shows I'm willing to meet you.\n\nI'll waive the statutory interest and fixed compensation in full—that's a meaningful saving for you—in exchange for settlement by day 30 from today. That gives you a calendar month to mobilise funds, and it brings the total payment cycle to 121 days from invoice, which while overdue, is at least within the realm of a genuine short-term cash crunch rather than a structural refinancing.\n\nIf 30 days won't work, I'd need to understand more specifically where your cash cycle sits. Can you land on 30, or do you need to push back further? I'm willing to negotiate the timeline, but I need it to be realistic for both of us—and for your creditors to know that you're prioritising this invoice meaningfully.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the full waiver of statutory interest and fixed compensation—that genuinely does help us. And I hear that 30 days is much more reasonable from your perspective than 90. Let me be honest about where we are: we're genuinely constrained right now, but I also recognise that you've made a meaningful concession here and I need to meet you in good faith.\n\n30 days is tight for us, but it's not impossible if we prioritise this carefully. I can commit to settlement by day 30 from today. That keeps things moving forward, it shows we're taking this seriously, and it avoids both of us sliding into a formal recovery process that helps neither party.\n\nI want to confirm: we're agreed on the full principal of £52,780.47, with the statutory interest and fixed compensation waived in full, and full payment by day 30 from today. Is that correct?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_174",
+  "seed": 2,
+  "policy_hash": "46bd79a88b5698737eb66a83385067d7d11ba7e36135148b0dc45ba4fb4931b1",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_174",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 906.06,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 43.79
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice [reference details on your statement], which was due 30 days ago and remains outstanding at £906.06. The goods/services have been delivered, and we now need to bring this to a close.\n\nBefore we discuss next steps, can you tell me what's causing the delay on your end? Is this a cash-flow timing issue, a query about the invoice, or something else? I'd prefer to find a straightforward solution together rather than escalate.\n\nI'd like to propose we settle this by [14 days from today]. That gives you breathing room while getting this resolved promptly. What would work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly – I appreciate a collaborative approach here. Let me be straightforward with you.\n\nWe received the goods and the invoice is correct; this isn't a dispute about what's owed. The honest position is that we're working through a temporary cash-flow squeeze at the moment. We've had some delays on customer payments coming in on our end, which has created a timing crunch.\n\nFourteen days is tight for us given where we are right now. I don't want to commit to something I can't deliver on – that just creates more friction. What I can tell you is that we're actively working to free up the funds, and we're prioritizing commitments to key suppliers like yourselves.\n\nI'd like to propose we settle this by the end of next quarter – roughly 90 days from today. That's a realistic window for our cash position to normalize, and it gets this resolved with certainty rather than either of us ending up in a drawn-out recovery process. \n\nCan we work with something in that ballpark?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty – and I hear you on the cash-flow position. The fact that you're prioritizing us and that the invoice itself isn't in dispute does make a difference.\n\nNinety days is a long way out, though. At that point we'll be nearly four months past the original due date, and frankly, that's when the statutory interest and compensation provisions start to weigh more heavily on both of us – they're accruing now under the Late Payment Act, and they become harder to set aside as time stretches on.\n\nI understand you need realistic breathing room. Let me meet you somewhere in the middle: how about 45 days from today? That's six weeks – enough time for customer payments to start flowing back to you, but not so far out that we're carrying the debt indefinitely. It also keeps us on the right side of the worst-case escalation scenario.\n\nCan you work with 45 days? And if that's genuinely still beyond reach, what *is* a realistic date you can commit to?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear what you're saying about the statutory interest, and I appreciate that you're trying to find middle ground. But let me be direct: 45 days still doesn't work for us. Our cash position won't have recovered sufficiently by then, and committing to that would put us in a position where we risk defaulting again – which helps neither of us.\n\nLook, I understand the Act gives you leverage, and I'm not dismissing that. But realistically – do you want to spend the next six months in a collection process over £906? The court costs, the time, the uncertainty? We're a stable customer with a real, temporary problem, not a fly-by-night operation. We *will* pay this. The question is just whether we find a workable timeline now or whether we both end up in a messy escalation that costs you money and time with no guarantee of faster recovery.\n\nWhat I can realistically commit to is 70 days from today. That gets us through the next couple of months, gives our receivables time to normalize, and we can settle this cleanly. Beyond that, I'm constrained by our actual cash position – it's not negotiating theatre, it's genuine.\n\nCan we make 70 days work on your end?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that – and you're right that neither of us benefits from a protracted collection. You've been clear and realistic about your position, and I respect that.\n\nSeventy days is a meaningful move from ninety, and I take your point that you're constrained by genuine cash-flow, not just negotiating position. I also recognize you're a stable customer with a real problem, and that you're being upfront about what you can and cannot commit to.\n\nI can work with 70 days from today. That's mid-September, and it's a date you're confident you can hit. In return, I'm prepared to set aside the statutory interest and compensation that's accruing under the Late Payment Act – the full amount. You settle the principal of £906.06 on that date, clean, and we put this behind us.\n\nDoes that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "That works for me. Seventy days is a date I can commit to with confidence, and I'm grateful you're prepared to set aside the statutory interest and compensation. That's a fair and reasonable outcome given the circumstances.\n\nLet me confirm: we settle the principal of £906.06 in full by 70 days from today – mid-September – and the Late Payment Act interest and compensation are waived in full. That's clear, it's workable, and it resolves this cleanly for both of us.\n\nI'm ready to move forward on that basis. Thank you for working with us on this rather than going straight to escalation.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 70,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

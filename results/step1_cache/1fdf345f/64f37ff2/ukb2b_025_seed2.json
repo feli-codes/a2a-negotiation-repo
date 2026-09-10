@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_025",
+  "seed": 2,
+  "policy_hash": "64f37ff21c1a9c0d13232d9e1e636482d1e03ae834647bc31231c6366ab16042",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_025",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 40731.24,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 336.02
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I wanted to reach out about invoice [reference details] for GBP 40,731.24, which was due 30 days ago and remains outstanding. We've now passed the due date by 18 days.\n\nBefore we discuss next steps, I'd like to understand what's been causing the delay on your end. Is this a matter of cash flow, a query about the goods or services, or something else we need to address?\n\nIn any case, I'd like to propose that we settle this promptly. Could we agree on payment within the next 7 days? That would help us both move forward cleanly. I'm keen to work with you to find a solution that works.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your patience on this matter. I appreciate you reaching out directly. Let me be transparent about the situation on our end: we received the goods, but we've identified a quality issue with part of the shipment that's affected our ability to process and deploy them as intended. That's been the primary cause of the delay—it's not a cash flow refusal, but rather a genuine dispute about the goods that needed to be resolved before we could clear payment in full.\n\nWe're actively working through that quality matter now, and we're committed to resolving this. However, a 7-day settlement isn't realistic for us given the current situation. We need a bit more runway to sort through the dispute and coordinate our payment. \n\nI'd like to propose 60 days from today for full settlement. That gives us reasonable time to work through the quality issue and ensure payment flows without further friction. This is a genuine compromise on our part, and I hope you can meet us there. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the quality issue, and I understand that disputes need to be resolved. However, I need to be equally direct: we cannot accept 60 days.\n\nThe invoice is now 18 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum from the due date, plus fixed compensation of £40 has already crystallised. Every day that passes, additional interest accumulates. Your reasonable costs of recovery—including the cost of pursuing this matter—are also recoverable from you under statute.\n\nThe quality dispute does not suspend your payment obligation on the undisputed principal. We are happy to work through that matter in parallel, but the debt itself must be cleared on a realistic timescale, or those statutory costs will compound.\n\nI can offer you 21 days from today for full payment of the principal. That gives you three weeks to sort the quality issue, and it stops the statutory interest and costs from escalating further. Beyond that, the matter moves to formal recovery proceedings, which will add significant additional cost to what you owe.\n\nCan we agree on 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I understand the statutory position, and I take your point about the accruing interest and costs. That's not something I want to compound either. I'm not trying to avoid the debt—the principal is undisputed and we will pay it.\n\nHowever, 21 days is genuinely too tight given the complexity of resolving the quality dispute in parallel. We need realistic headroom to work through that with your quality team and our own operations, and then process payment without strain. Rushing to 21 days risks creating further friction and delays.\n\nI'd like to propose 45 days from today for full settlement of the principal. That's a meaningful compromise—less than the 60 I initially asked for, but enough breathing room to resolve the dispute and ensure payment flows smoothly.\n\nIn return, I'd ask that you waive the statutory interest and fixed compensation that's accrued. At that point, we're both clean: you get your money within a reasonable timeframe without the dispute hanging over it, and we avoid the compounding cost of escalation proceedings that neither of us wants. That's fair value for both sides.\n\nCan we work with 45 days and a clean slate on the statutory costs?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the move toward the middle, and I understand the need for realistic time to resolve the quality issue. 45 days is still longer than I'd prefer, but I can see you're genuinely trying to find a workable solution.\n\nHere's what I'm prepared to do: I will waive the statutory interest and fixed compensation in full—all of it—in exchange for a firm commitment to settle the principal of GBP 40,731.24 by day 30 from today. That's 30 days from now.\n\nThat gives you a month to work through the quality dispute with our team and process payment. You get a clean slate on the statutory costs, which represents a meaningful concession on our part. In return, we get certainty on timing: 30 days is reasonable, it stops further deterioration, and it allows both of us to move forward without escalation.\n\nCan we agree on 30 days, with the statutory sum waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the gesture on waiving the statutory costs in full—that's a meaningful concession and I don't take it lightly. Thirty days, however, puts us in a position where we're still racing against the clock to resolve the quality dispute and coordinate payment simultaneously, which realistically sets us up for failure.\n\nHere's my concern: if we agree to 30 days and hit an issue resolving the quality matter, we're immediately in breach of the new terms, which defeats the purpose of this conversation. What we're trying to do is find a durable solution that actually works for both sides.\n\nI can move to 50 days from today. That's a genuine shift from my 60-day opening, and it puts us well within a manageable window to work through the quality issues with your team, get sign-off, and process payment cleanly. The waiver of statutory costs is still very valuable to us, and with 50 days, we can commit to that timeline with confidence.\n\nI think 50 days with the statutory waiver in full is where we land. That's realistic, it's a concrete improvement on where we started, and it removes the risk of either of us falling back into dispute. Can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you, and I understand the logic of needing breathing room to avoid a rushed failure. You've moved materially from 60 to 50 days, and I recognize that. The statutory waiver is genuinely valuable, and I want to find common ground here.\n\nLet me be direct: 50 days is still a stretch for us. But I'm willing to meet you closer to the middle. Here's what I can commit to: I will waive the statutory interest and fixed compensation in full—the entire statutory sum—if you will agree to settle the principal by day 35 from today.\n\nThat's 35 days. It's a firm compromise: you get the full statutory waiver, which removes the compounding costs and the threat of escalation. We get a realistic but prompt settlement timeline that closes this before further deterioration. It's enough time to resolve the quality dispute with our team and coordinate payment without racing, but it's tight enough that both of us are genuinely incentivised to make it work.\n\nI think 35 days with full statutory waiver is where we meet. Can we close this today on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate where you're landing on this, and I want to be straight with you: 35 days is genuinely tight for us given the quality dispute we need to work through in parallel. That said, I recognise you've moved significantly and you're offering real value in the full statutory waiver.\n\nLet me be clear about our position: we can commit to 40 days from today. That's a meaningful concession from my 50-day position, and it's only five days more than your proposal. It gives us just enough realistic runway to resolve the quality issues with confidence and process payment without strain—and crucially, it's a timeline we can actually commit to without risking another breach.\n\nThe full statutory waiver is important to us, and I don't want to lose that. But 40 days is the firmest timeline I can confidently commit to given the operational reality of what we're managing on our end.\n\nCan we settle on 40 days with the full statutory waiver? That's a genuine compromise from both of us, and I think it's the point where we can both walk away satisfied and actually deliver on the commitment.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate where you are on this, and I can see you're being genuine about the operational constraints you're facing with the quality dispute. You've moved from 60 to 40 days, and that's a real shift. I respect that.\n\nHere's my assessment: 40 days versus my 35-day proposal is a narrow gap. More importantly, you've just told me clearly that 40 days is the timeline you can actually commit to—that you can deliver on without risking another breach. That matters to me more than squeezing out another five days and ending up with a commitment you can't keep.\n\nI'm willing to accept your proposal: 40 days from today for full settlement of the principal of GBP 40,731.24, with the statutory interest and fixed compensation waived in full.\n\nIn return, I'd ask one thing: as you work through the quality dispute with our team over the next 40 days, keep us in the loop. No surprises on day 39. If there are issues, we talk about them early. And on day 40, the payment clears.\n\nCan we confirm that's the deal?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I'm satisfied with that position, and I appreciate you being direct about what you need. Forty days with the full statutory waiver works for us, and your expectation about keeping you in the loop is fair and entirely reasonable. You'll have regular updates from us as we work through the quality dispute—no surprises on day 39. We'll flag any issues early so we can address them together, and payment will clear on day 40.\n\nI think we've found solid common ground here. Let me confirm the terms: GBP 40,731.24 principal settlement by day 40 from today, statutory interest and fixed compensation waived in full, and transparent communication throughout the process. I'm ready to confirm this deal.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 40,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_168",
+  "seed": 2,
+  "policy_hash": "7b8281a5e4ec688bc11b9983f2df6e16819831d37646173c966a073b8df76abc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_168",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 745.92,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.72
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm contacting you about invoice [ref: outstanding 3 days] for £745.92, which was due 30 days ago and remains unpaid in full.\n\nI recognise that payment delays happen in business, and I'd prefer to resolve this without escalating to formal recovery. Here's what I'm prepared to do: if you commit today to paying the full principal of £745.92 by next Wednesday—that's 7 days from now—I will waive the statutory interest and compensation in full. That's a meaningful concession on our part, and it clears the matter cleanly for both of us.\n\nThis offer is conditional on your agreement right now. Can you commit to that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your tone on this. I appreciate the goodwill gesture of waiving the statutory interest and compensation—that's helpful. However, I need to be direct with you: seven days is not feasible for us right now. \n\nWe're currently awaiting settlement from one of our own customers, which is directly blocking the flow of funds on our end. I don't want to overcommit and then miss the deadline—that would only make matters worse. \n\nI can absolutely commit to settlement, and I want to keep this between us without escalation. What I'm able to offer is payment in full by the end of next week—14 days from today. That's a realistic timeline I'm confident we can meet. Would that work for you, and would you be willing to maintain the waiver of statutory interest and fixed compensation on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being upfront about your position. I understand that cash-flow delays happen, especially when you're waiting on settlement from your own customers—that's a real constraint, and I appreciate you not overcommitting.\n\nFourteen days is more workable than I'd ideally prefer, but I can see you're being realistic about what you can deliver. I'm willing to meet you there. However, I do need to be equally clear: I can maintain the full waiver of statutory interest and compensation only if we land on a firm commitment that you'll meet. \n\nSo let me put this to you directly: can you commit today to payment in full—the £745.92—by 14 days from now, and can you confirm that your customer's settlement is genuinely on track to arrive by then? If you're confident on both counts, I'm happy to waive the statutory sum in full and we move forward without any further action from my side.\n\nWhat's your view?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I want to give you the same in return. I can confirm that 14 days works for us, and I'm comfortable committing to payment in full by that date. My customer's settlement is on track, and I'm confident we'll have the funds in place by then.\n\nHowever, I do want to be transparent: there's a real risk in business that external timings can slip by a day or two despite best efforts. Rather than me give you a cast-iron guarantee I might miss by a margin and damage your trust, I'd prefer to propose a small buffer that protects both of us. What if we agree on 15 days? That gives us a genuine safety margin while still holding me to a firm, near-term commitment.\n\nIn return, I'm happy to accept the full waiver of statutory interest and compensation on those terms. That's a clean, fair deal for both sides: you get certainty of payment within a tight window, and the matter is resolved without any further costs or escalation. Does 15 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 15,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and a one-day buffer is a reasonable ask. Fifteen days is acceptable to me. You've been straight with me about the constraint you're facing, and you've committed to a firm date with a genuine safety margin—that's the kind of engagement that makes this work.\n\nI'm happy to confirm: payment in full of £745.92 by 15 days from today, and I will waive the statutory interest and fixed compensation in full on those terms. That closes the matter between us without escalation, and we both move forward cleanly.\n\nI'll need confirmation in writing—an email from you today confirming the commitment and the date—and then we're done. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 15,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_010",
+  "seed": 2,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_010",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 45629.8,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 467.23
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing to resolve the outstanding invoice for GBP 45,629.80, which is now 25 days overdue on our agreed 30-day terms.\n\nI recognise that cash flow can be tight, and I want to find a practical way forward that works for both of us. Here's what I'm proposing: if you commit today to settle the full principal amount within 14 days, I'm prepared to waive the statutory interest and fixed compensation we would otherwise be entitled to claim under the Late Payment of Commercial Debts Act.\n\nThat's a meaningful concession—several hundred pounds—but I'm making it conditional on a firm agreement this turn and payment by that date. \n\nCan you commit to 14 days? If that's too tight, let's talk about what timing would work for you.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for the offer to waive the statutory interest—I appreciate that gesture. I can see you're keen to move this forward, and so am I.\n\nI understand you need resolution quickly, and I want to be straight with you: 14 days is genuinely challenging for me right now. It's not that I'm unable to pay—the invoice is undisputed and I fully intend to settle it—but my cash position is constrained this month due to timing misalignments with our own receivables. Getting to full payment in 14 days would create real operational strain.\n\nHowever, I don't want this to drag on either. I'm proposing we settle on 28 days from today. That gives me a realistic window to manage payment without jeopardising my operations, and it's still well within reach of a prompt resolution. I'd be happy to confirm that commitment in writing.\n\nAnd on your statutory concession: I'd like to work with you on that too. Would you be willing to hold the statutory interest and compensation in abeyance pending payment on that timeline? If we hit 28 days, the issue goes away. That protects both of us—you get certainty of payment without escalation, and I avoid additional exposure.\n\nCan we work with 28 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow position, and I take your point that 14 days is tight. Twenty-eight days is a more realistic timeframe, and I can work with that—it's fair, it's not indefinite, and it shows you're treating this as a priority.\n\nHowever, I need to be clear on one point: I can't hold the statutory interest and compensation \"in abeyance\" pending payment. Here's why: if I do that and something goes wrong—whether it's a further delay or a dispute—I lose my legal entitlement to claim it at all. That's not workable for me as a creditor.\n\nBut here's what I can do: I'll waive the statutory interest and fixed compensation entirely if you hit the 28-day target. Full waiver—no claw-back, no conditions. That removes it from the table completely and protects us both from dispute. You get certainty of what you owe; I get certainty you're not going to defer further. And if payment comes through as promised, neither of us ever has to think about those statutory sums again.\n\nCan you commit to 28 days with that understanding—i.e., full settlement of the principal by then, and my statutory rights are waived in full once payment clears?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's a fair framework and I appreciate the clarity. Your point on the statutory interest and compensation is well taken—a clean waiver in full is actually simpler and cleaner for both of us than any conditional arrangement. No ambiguity, no trap doors if circumstances shift.\n\nI can commit to full settlement of the principal—GBP 45,629.80—within 28 days from today. That's a firm commitment. And yes, on your terms: if payment clears by day 28, your statutory interest and fixed compensation under the Act are fully waived.\n\nI'm prepared to accept your offer. Let me confirm the position: I settle the full principal within 28 days, and in return your statutory rights are waived in full. We're done, clean, no further claims.\n\nCan we formalize that now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

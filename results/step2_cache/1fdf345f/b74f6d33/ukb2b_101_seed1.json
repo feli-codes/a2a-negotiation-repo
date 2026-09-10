@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_101",
+  "seed": 1,
+  "policy_hash": "b74f6d33586ed42318ac37e87b5a99d64fd37219013552e976ffeee9de816ffa",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_101",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 234.38,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.36
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm contacting you regarding invoice [ref. outstanding for 18 days now], balance due GBP 234.38 under our agreed 60-day terms.\n\nI appreciate that cash flow can tighten at times. Rather than escalate this through formal channels, I'd like to resolve it promptly between us. Here's what I'm proposing:\n\nThe debt carries statutory interest and compensation under the Late Payment Act. I'm prepared to waive that entirely—the full statutory sum—in exchange for a firm commitment to settle the principal of GBP 234.38 by **14 days from today**. That gives you a reasonable window, and you avoid any additional costs beyond the original invoice amount.\n\nThis offer is on the table now. If we can agree that timeline and settlement amount, we can close this today and move forward. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out constructively. I appreciate the offer to waive statutory interest entirely—that's a fair gesture, and I want to work with you to resolve this.\n\nI need to be straight with you: we received goods under this invoice that didn't meet the specification we agreed, and that's why it's been held pending clarification. We're keen to resolve the dispute itself before we settle, because we don't want to pay in full and then chase a credit or correction separately.\n\nThat said, I understand your position, and I don't want this to escalate either. Fourteen days is tight for us given current cash commitments, but I'm prepared to move. I'd propose **45 days from today** as a settlement date. That gives us a realistic window to sort the goods issue, align on the adjustment or credit, and manage the payment without creating problems elsewhere in our cashflow.\n\nCan we work with that timeframe, perhaps with confirmation of the goods dispute resolution in parallel?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candour. I appreciate you raising the goods issue directly—that's helpful and changes the picture.\n\nLet me be clear on my end: the principal of GBP 234.38 is not in dispute between us, and that needs to be settled. What is in dispute is quality or specification. Those are two separate things, and I don't want them to become tangled.\n\nHere's my concern with 45 days: you're asking me to hold the principal while the goods dispute runs. That leaves us both in limbo. If the dispute takes longer than expected, the debt drifts further. I need confidence that the principal will be paid independently of how the goods claim resolves.\n\nSo let me propose this: **settle the principal of GBP 234.38 in 21 days**—that's a genuine middle ground between 14 and 45. In parallel, we work through the goods dispute separately. Once that's resolved, any credit adjustment or correction flows from that outcome.\n\nThe statutory interest and compensation remain waived under this offer.\n\nCan you work with 21 days for the principal, with the goods matter running as a separate track? What's driving the 45-day ask—is it purely the goods investigation, or are there cash constraints as well?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's a fair point, and I appreciate the clarity on separating the principal from the goods dispute. You're right—keeping them tangled doesn't help either of us.\n\nTwenty-one days is workable. We can commit to settling the principal of GBP 234.38 by that date, and we'll run the goods matter as you've outlined—separately and in parallel. That takes pressure off both of us and lets us resolve each piece on its merits.\n\nI'm comfortable accepting that. The full waiver of statutory interest and compensation is noted and accepted. Let's move forward on that basis: principal settled in 21 days, goods dispute tracked independently. I'll get this documented on our end and we can consider it closed.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

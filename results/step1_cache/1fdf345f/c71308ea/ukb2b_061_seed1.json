@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_061",
+  "seed": 1,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_061",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 33912.75,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 383.85
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [details] for GBP 33,912.75, which is now 26 days overdue under the agreed 90-day terms.\n\nWe value our relationship with your firm and want to resolve this efficiently. Here's what I'm proposing: if you commit to paying the full principal of GBP 33,912.75 by 14 days from today, we will waive the statutory interest and compensation that have accrued under the Late Payment of Commercial Debts (Interest) Act 1998. That's a meaningful gesture on our part—effectively writing off several hundred pounds—in exchange for a prompt, certain resolution.\n\nThis is a one-time offer and conditional on your agreement this turn. It gets us both to closure without the overhead and friction of further escalation.\n\nWhat are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for approaching this constructively, and I appreciate the offer to waive the statutory interest and compensation. That's noted.\n\nHowever, 14 days presents a genuine constraint for us. We're currently awaiting settlement from our own key customers, which determines our immediate liquidity position. I can't in good conscience commit to a date I'm uncertain we can meet—that would only create further friction and potential breach.\n\nWhat I can do is this: we can commit to full payment within 60 days from today. That gives us the runway we need to realize the funds from our customer receipts while still demonstrating serious intent to settle. The principal is not in dispute, and we've every incentive to resolve this cleanly given our ongoing business relationship.\n\nWould 60 days work for you, with the statutory interest and fixed compensation waived as you've proposed?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the cash-flow constraint—that's helpful context, and I understand the pressure you're under waiting for your own customer receipts. That's a real operational issue, not a brush-off, and I take that seriously.\n\nSixty days is materially longer than I'd hoped, but I can see the logic. Before I commit, let me ask a straightforward question: is there any visibility on when those key customer payments are likely to land? If settlement is genuinely expected in, say, 35–45 days, then a 60-day commitment gives you a comfortable buffer and keeps your credibility intact. But if the customer receipts are more uncertain or further out, then a longer promise might itself become a problem for both of us.\n\nHere's what I'm minded to do: I'll meet you at 45 days from today for full payment of the principal. That's a meaningful concession from our position, it gives you time to draw on your customer receipts, and it keeps us both moving. In return, I'll continue to waive the statutory interest and compensation—the same waiver I offered at 14 days.\n\nCan you work with 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the question and the willingness to move toward the middle. That's a professional approach.\n\nTo be transparent: our key customer payment is tracked for early-to-mid next month—realistically within 35 to 40 days. So 45 days gives us a genuine buffer and keeps us comfortably on track. I can commit to that.\n\nHowever, I do want to flag one concern: 45 days is firm for us, but I'd rather not paint myself into a corner if there's any slip in that customer's timing. What I'm proposing is this—I commit to 45 days as our target and our expectation. But given that we're both professional operators here, if we hit day 45 and circumstances have genuinely shifted, we'd have a brief conversation rather than default straight to escalation. Fair?\n\nOn the statutory interest and compensation waiver—yes, that works for us. That's a real saving and reflects good faith on both sides.\n\nSo: GBP 33,912.75 in full, 45 days from today, principal only, with the statutory interest and fixed compensation waived. Can we close on that?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_184",
+  "seed": 2,
+  "policy_hash": "6fe82178a52130535edabbbbe4934b8574b9fd91f1a06230d26b7d5e8a5a0d8f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_184",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 446.85,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.3
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [reference not specified in my records] for GBP 446.85, which is now 16 days overdue on agreed 14-day terms.\n\nWe need to resolve this promptly. Here's what I'm prepared to do: if you commit today to pay the full principal of GBP 446.85 by close of business on Friday of next week—that's 7 days from now—I will waive the statutory interest and compensation due under the Late Payment of Commercial Debts Act entirely.\n\nThis is a fair middle ground. You get time to arrange payment; we get certainty of settlement without having to pursue formal recovery. But I need your confirmation today that you'll meet that date.\n\nWhat do you say?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for the offer to waive the statutory compensation. I appreciate your willingness to find a pragmatic resolution.\n\nI want to be direct with you: the 16-day delay was entirely due to an administrative error on our end, not a cash-flow issue. We absolutely have the funds available and this invoice is a priority. However, seven days is genuinely tight given our payment processing cycles and current commitments. We have a number of critical supplier payments scheduled this week that we cannot defer without disrupting operations.\n\nI'd like to propose we settle this by Friday of the following week—that's 14 days from today. That gives us a clear, achievable window and demonstrates good faith on both our parts. We're a large corporate client with a track record of reliable payment once matters are processed, and I'd value maintaining that relationship without the friction of formal recovery procedures, which benefit neither of us.\n\nCan we work with a 14-day settlement date? I can commit to that in writing right now.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for the candid explanation and the commitment. I appreciate your acknowledgement that this was an administrative slip rather than a solvency issue, and I take your point about payment processing cycles—that's helpful context.\n\nFourteen days is a material difference from seven, but I can see you're being genuine about the operational constraints. You're right that a working relationship is worth more than the cost of formal recovery, and I value that you've offered to commit in writing.\n\nI'm prepared to accept 14 days from today for full settlement of the GBP 446.85 principal. Given that you're stepping up to a firmer commitment and demonstrating good faith, I'm happy to waive the statutory interest and compensation in full in exchange for that clear date.\n\nLet me be clear on what we're settling: full principal of GBP 446.85 by close of business 14 days from today, all statutory rights waived on my side. Can you confirm that date works and that you'll provide written confirmation of that commitment?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 14,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

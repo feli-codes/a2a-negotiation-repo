@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_121",
+  "seed": 3,
+  "policy_hash": "e91a6cd42fe241381cd14b4a8c00b1a134f939d503d10daef1e293582cf095a2",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_121",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 725.16,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.44
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. We need to resolve the outstanding invoice of £725.16, which is now 19 days overdue on agreed 30-day terms.\n\nI must make clear the position: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum from the due date, plus a fixed compensation sum. These amounts are compounding daily and are recoverable from you in addition to the principal.\n\nFurthermore, our reasonable costs incurred in pursuing recovery of this debt are themselves recoverable from you as a matter of law.\n\nWe expect settlement of the full outstanding amount—principal plus all accrued statutory interest and compensation—within 14 days from today. We trust you will treat this matter with appropriate urgency.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for clarifying the statutory position. I understand the seriousness of this matter and the costs at stake. We take our obligations to our suppliers seriously and want to resolve this promptly.\n\nHowever, I must be candid: while we have healthy operations, we cannot meet a 14-day settlement target. Our cash position is currently constrained by committed project deliveries and seasonal working-capital patterns. A 14-day deadline would force us into difficult internal restructuring or short-term funding at rates that would be punitive.\n\nI want to propose a realistic path forward. We can commit to full settlement—principal plus statutory interest and compensation—within 60 days from today. This allows us to align payment with our receivables cycle while respecting your position and avoiding the costs and disruption of formal recovery proceedings, which benefit neither of us.\n\nI recognise you've incurred effort in pursuing this. Would 60 days be acceptable to you? I'm keen to move this off both our desks as a done deal rather than an escalating dispute.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and the constructive tone. I understand that working capital cycles and committed projects constrain immediate settlement, and I recognise that a 14-day horizon may not be realistic for your position.\n\nHowever, 60 days takes us well beyond the original 30-day terms and a further 30 days beyond the due date. That is a significant extension, and it places the debt substantially into the future while statutory interest continues to accrue daily. I need to find a middle ground that respects both your operational constraints and the fact that this invoice is already overdue.\n\nLet me propose a more practical settlement: full payment of principal plus all accrued statutory interest and compensation within 30 days from today. This gives you a clear pathway, aligns better with your working capital cycle, and allows us both to close this matter without escalation.\n\nCan you work to 30 days? If your cash position genuinely cannot accommodate that, I need to understand: are there interim payments possible, or is there a genuine constraint that makes even 30 days difficult?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the reasoned approach and your willingness to find middle ground. You're right that 60 days is a significant extension, and I understand the concern about accruing statutory interest over that period.\n\nLet me be transparent about our position: a 30-day settlement remains genuinely difficult for us right now. We're not in distress—our operations are sound—but we have significant project-linked cash flows that don't align with a 30-day window. Immediate restructuring to meet that would incur costs that would compound the problem rather than solve it.\n\nHowever, I recognise the reasonableness of your position. I'd like to propose 45 days from today for full settlement of principal plus all accrued statutory interest and compensation. This represents a meaningful compromise: it's closer to your 30-day target than my initial 60-day proposal, yet gives us sufficient runway to settle this cleanly from our normal cash cycle without creating internal stress.\n\n45 days is realistic for us to commit to without qualification. It closes the overdue matter within a reasonable timeframe, and both of us can draw a line under this with confidence.\n\nCan we settle on 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that transparency and for meeting me closer to the middle ground. I can see that 45 days represents a genuine compromise on your part, and I appreciate the clarity about your project-linked cash flows.\n\nI'm prepared to accept 45 days as a firm settlement date. This is a reasonable resolution: it closes the overdue position within a month and a half of the original terms, and it allows you to settle from your normal operating cycle without creating internal strain.\n\nFor absolute clarity: we expect full payment of the principal amount of £725.16 plus all accrued statutory interest and fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998 on or before 45 days from today. I'll confirm the exact due date in writing once we've closed this conversation.\n\nI trust this will be treated as a priority within your cash management, and I look forward to receiving settlement in full by that date. Shall I send you formal confirmation of these terms?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

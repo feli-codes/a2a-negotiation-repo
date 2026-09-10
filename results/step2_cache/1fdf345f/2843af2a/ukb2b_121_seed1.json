@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_121",
+  "seed": 1,
+  "policy_hash": "2843af2a502750b5143cdc68417dc46f17e3546ba7195a16ca90e12fa44ad5e5",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_121",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 725.16,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.44
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good afternoon. Thank you for taking my call. I'm reaching out regarding invoice GBP 725.16, which is now 19 days overdue under our agreed 30-day terms.\n\nI appreciate that cash flow can be tight, and I want to find a practical way forward. Here's what I'd like to propose: if you can commit to settling the full principal of GBP 725.16 by 14 days from today, I'm willing to waive the statutory interest and compensation in full. That's a meaningful concession on our part, and it gets this matter behind us both quickly.\n\nI think that's a fair middle ground. Can you work with a payment date 14 days from now?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for framing this constructively. I appreciate the waiver of statutory interest and the fixed compensation—that's a meaningful offer, and I don't take it lightly.\n\nFourteen days is genuinely challenging for us right now. We're managing some timing issues across our payment cycles, and I want to be honest rather than commit to something we can't deliver on time. Missed commitments would only compound the problem.\n\nThat said, I'm committed to resolving this. What I can realistically work with is a settlement within 60 days. That gives us the breathing room to manage our obligations to you alongside our other commitments, and it puts this behind us both with certainty.\n\nWould a 60-day timeline work for you? I'm happy to formalize that in writing, and of course the statutory waiver you've offered would still apply.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the timing pressure—that's helpful to know. And I understand you don't want to overpromise. That's actually a good sign for us both.\n\nSixty days, though, takes us to nearly 90 days from the original invoice date. That's well beyond any commercial norm, and it creates real cash-flow strain for us as the supplier. I can't accept that.\n\nBut I hear you on needing breathing room. Here's where I'd like to meet you: 30 days from today. That's double what I originally asked, and it's still well within reasonable commercial practice. In exchange, I will waive the entire statutory interest and fixed compensation—the full concession, no claw-back. That puts roughly GBP 725.16 as your final settlement, paid in 30 days, clean.\n\nThat's a significant give on our part. It reflects the reality of your cash-flow constraint while keeping our exposure to a defensible level. Can we agree on 30 days with the full waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate the movement you've made here, and the full waiver is genuinely valuable to us. Thirty days is much better positioned than where we started, and I can see you're being realistic about the commercial realities on your end too.\n\nI want to be direct: 30 days is tight, but it's manageable. I can commit to settling the full GBP 725.16 within 30 days from today. That works for us both, and it's a resolution I'm comfortable standing behind.\n\nLet's close this on those terms: full payment of GBP 725.16 by 30 days, with the statutory interest and compensation waived in full.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

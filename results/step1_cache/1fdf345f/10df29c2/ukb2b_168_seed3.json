@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_168",
+  "seed": 3,
+  "policy_hash": "10df29c26184c3700d2a27c93c4d7c4b84113e7f3044dd75d6e17c8dc1991394",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_168",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 745.92,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.72
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [ref to be confirmed], amount £745.92, now three days overdue on our agreed 30-day terms.\n\nWe value our relationship and would prefer to resolve this quickly and fairly without escalating the matter. I'd like to propose a straightforward way forward.\n\nWe're entitled to statutory interest and compensation under the Late Payment Act, but I'm prepared to waive those entirely—the full statutory sum—in exchange for your commitment to settle the principal of £745.92 in full by a fixed date. \n\nGiven that the invoice is already overdue, I'd suggest payment within 10 days from today. That's a fair middle ground: it gives you reasonable breathing room while allowing us to close this and move on.\n\nIf you can confirm you'll pay by that date, the statutory interest and compensation are off the table entirely. This is a genuine offer made this turn in good faith. Shall we have agreement on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your constructive approach. I appreciate the gesture to waive statutory interest and compensation—that's genuinely helpful.\n\nHowever, I need to be direct with you: settling this within 10 days creates a real problem for us. We're currently awaiting settlement from one of our own significant customers, and that funding is earmarked for this and other supplier obligations. I can't commit to a date I'm not confident we can meet, as that would only create friction.\n\nThat said, I absolutely want to resolve this and honour our relationship. I'd like to propose 35 days from today as our settlement date. This gives us a reasonable window to collect from our customer whilst keeping the timeline tight enough to be fair to you. We've built a solid working relationship, and I'm keen to keep it that way.\n\nCan we work with 35 days? In exchange, I'm happy to confirm that we'll settle in full on that date—no quibbling, no further delays. And I'd ask that we maintain the statutory waiver you've offered. What do you think?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty and your commitment to honouring the relationship. Waiting for a customer settlement is a familiar cash-flow reality, and I respect that you won't commit to a date you can't meet.\n\n35 days is significantly longer than our original terms, but I understand the timing constraint you're facing. That's workable, and I'm satisfied with your proposal on two conditions:\n\nFirst, I need clarity on what happens if that customer settlement doesn't arrive on schedule. Are there any contingency steps we should plan, or can you give me confidence that 35 days is genuinely the outside edge of when you'll have funds in hand?\n\nSecond, I'm happy to maintain the statutory waiver on the understanding that it applies *only* if settlement is made in full by day 35. If payment slips beyond that date, the statutory interest and compensation entitlements reactivate from day 30 onwards. That's fair to both of us: you get breathing room and cost relief if you keep to the date; we get certainty that delay beyond that point has a real cost.\n\nIf those terms work for you, I can confirm agreement on 35 days with the statutory sum fully waived, provided settlement is made in full by that date. Can you accept that?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that structured approach—I appreciate the clarity and the fairness of framing the terms that way.\n\nTo answer your first question directly: 35 days is genuinely the realistic window. Our customer payment is committed and scheduled, and we've built contingency into that timeline. I'm confident in that date. Of course, business can always throw surprises, but I'm not operating on optimism here—this is based on real visibility into our customer's cash cycle.\n\nOn your second condition—the reactivation of statutory interest and compensation if we slip beyond day 35—I understand the logic entirely, and it's actually fair. It aligns both our incentives: we're motivated to meet the date because the cost of delay becomes real for us; you're protected if something does go wrong.\n\nI can accept that. Let me confirm: full payment of £745.92 by day 35 from today, in full, statutory interest and fixed compensation waived entirely provided payment is made by that date. If payment slips beyond day 35, your statutory entitlements under the Late Payment of Commercial Debts (Interest) Act 1998 reactivate from day 30 onwards.\n\nThat works for us. I'll ensure this is flagged internally with our finance team so there's no slip-up on our end. Shall I take this as agreed?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

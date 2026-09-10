@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_123",
+  "seed": 2,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_123",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 642.92,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 57.18
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking the call. I'm reaching out because invoice GBP 642.92, which was due on [30-day terms], remains outstanding at 83 days overdue. We value our working relationship and want to resolve this quickly. Before we discuss next steps, could you help me understand what's causing the delay on your end? Once I understand the position, I'd like to propose a concrete payment date so we can get this settled. The principal amount itself isn't in dispute—we simply need to establish when it will be paid.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate your measured approach to this. You're right that the principal isn't in dispute—we received the goods and they met our requirements. \n\nThe delay has been frustrating on our end as well, and I want to be straightforward with you. We've had a cash-flow timing issue due to delays on one of our own major customer invoices. I know that's not your problem, but it's the reality we've been managing. However, our situation is improving, and we're in a position now to put a firm commitment on the table.\n\nGiven our cash position and the timing of incoming funds from our customers, I can commit to full payment by **21 April** (that's 28 days from today). That's a date I'm confident we can meet without strain. \n\nI also recognise that you're entitled to statutory interest and fixed compensation under the Late Payment of Commercial Debts Act. I'd like to propose that we settle the principal of £642.92 plus the statutory sum in full by that date, and we move past this without further friction. That works for both of us, and it gets you paid reasonably soon.\n\nCan you work with a 28-day commitment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity and for being direct about your cash-flow position. I appreciate the honesty, and I'm glad to hear things are improving on your side. A 28-day commitment is workable, and I'm pleased you're willing to settle both principal and statutory sum in full by 21 April.\n\nI can accept that proposal. It's a reasonable timeframe given your incoming customer funds, and it gets this resolved without further escalation. I'll log 21 April as our agreed settlement date for the full amount of £642.92 plus the statutory interest and fixed compensation due under the Late Payment of Commercial Debts Act.\n\nTo confirm: you'll remit the complete sum by 21 April, and we consider this matter closed. Does that align with your understanding?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

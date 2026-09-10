@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_134",
+  "seed": 1,
+  "policy_hash": "e057d185408722757eb55cb4c1d0cb58ba6c75d8fcba8ae9cf0e29b8aeb1f1f7",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_134",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 50904.95,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 181.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out regarding invoice [details: GBP 50,904.95, now 5 days overdue on agreed 30-day terms].\n\nWe value our relationship with your company and want to resolve this quickly and fairly. I'd like to propose a straightforward settlement: if you can commit today to paying the full principal of £50,904.95 within 14 days, we're prepared to waive the statutory interest and fixed compensation that has accrued under the Late Payment of Commercial Debts Act.\n\nThis is a genuine gesture of goodwill. We get certainty of payment on a firm date; you avoid the additional costs. But I need to be clear: this offer is conditional on your agreement to those terms today. If we can't reach that agreement now, we'll have no choice but to pursue our statutory rights in full and consider further action.\n\nCan we work with a 14-day payment date on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for the goodwill gesture. I appreciate the clarity and the offer to waive the statutory costs. I want to be equally straightforward with you.\n\nWe absolutely intend to settle this invoice in full – there's no dispute about the principal, and we value our partnership with you. However, I need to be candid: 14 days presents a genuine constraint for us. Our cash position is under pressure at the moment due to a significant client settlement that's still working through our accounts. \n\nI don't want to commit to a date we can't reliably meet. That would only create more friction. Instead, let me propose something realistic: 45 days from today. That gives us a firm, achievable window to mobilise the full amount without overextending ourselves, and you still get statutory interest and compensation waived – which is a material concession on both sides.\n\nCan we work with 45 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about cash flow – that's useful context. However, I need to be equally frank in return.\n\nThe invoice is now 5 days overdue on 30-day terms. Under the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to statutory interest at 8% plus the Bank of England base rate – currently 11.75% a year – accruing daily on the outstanding balance. We are also entitled to fixed compensation of £70 under statute. These are not discretionary; they accrue whether or not we choose to press them.\n\nAt 45 days from today, the statutory interest alone will have accrued to approximately £473 on this debt, before we even consider our reasonable costs of recovery – which are themselves recoverable from you as a matter of law.\n\nI understand your cash position is tight, but extending this to 45 days substantially increases your liability. My original offer – 14 days in exchange for waiving the statutory sum entirely – was designed to shield you from that accruing cost. That offer remains open, but only on that tighter timeline.\n\nIf we cannot agree on 14 days, I need a materially shorter window than 45. What is the earliest date you can reliably commit to – and are you prepared to settle the statutory interest and compensation as well, or shall we let those accrue as the law entitles us?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear the arithmetic clearly, and you're right – the statutory interest does mount quickly. I respect that you're entitled to it as a matter of law. That's precisely why I want to find a settlement that works for both of us rather than let this drift.\n\nLet me be direct: I can't commit to 14 days without risking a promise I can't keep, and that would be worse for both sides. But I also take your point about the accruing costs – that's not in my interest either.\n\nI can commit to 30 days. That's the original agreed term, plus five days' grace. It's realistic for us, it's materially better than 45, and it substantially limits the statutory interest buildup compared to extending further. \n\nOn the statutory sum: if we can both move here – you accepting 30 days as a firm commitment, and me acknowledging the statutory interest and compensation as a legitimate cost – I'd propose we split the difference. We settle the £100 fixed compensation in full, and you waive the accruing interest. That's a material gesture from me, it limits your downside, and we both get certainty.\n\nCan we land on 30 days with the fixed compensation payable and interest waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the move, and I can see you're being genuine about both the constraint and the willingness to settle. 30 days is a step in the right direction, and your offer to cover the fixed compensation shows you understand the legitimate cost here.\n\nLet me meet you further. I can accept 30 days as a firm payment date. On the statutory sum, I'll waive the accruing interest entirely – which is substantial – but I'll need to hold the fixed £70 compensation. That's a material concession on my side: we're talking roughly £400 of statutory interest waived by day 30, and all of it accrues further if this stretches beyond that.\n\nSo here's my firm offer: full principal of £50,904.95 plus the £70 fixed compensation under the Late Payment Act, settled in full by day 30 from today. The accruing daily interest – the real cost – is waived entirely. That protects you from the compounding element, gives us certainty of payment on a reasonable timeline, and acknowledges both the legitimacy of the statutory compensation and your genuine cash-flow constraint.\n\nCan we close on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the movement on the interest – that's a genuine concession and I recognise it. You're right that the daily accrual is the real cost, and waiving it is material.\n\nBut I need to level with you: 30 days is still tight for us. I understand the statutory compensation is legitimate – I'm not disputing that. But I'm being candid about my position: committing to 30 days creates real execution risk for us, and if I can't deliver on a firm date, we're back in the same place but worse.\n\nI can get there by day 45. I can commit to that as a hard deadline. At that point, we're still talking modest additional interest – perhaps £200 or so on top of what accrues by day 30 – but we're in solid territory: the principal is paid, you have the compensation, and the accrual is capped.\n\nWhat I'm hearing from you is that you need certainty and you need the accruing cost managed. I get that. But I also need headroom to execute without putting ourselves in breach.\n\nCan we land on 45 days with the £70 compensation, the interest waived in full, and a firm commitment I can actually meet? That still protects you materially – you're getting the compensation, the interest waived entirely, and a date that's achievable for us both.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I understand your position, and I can see you're being straight with me about what's achievable. You're right that a commitment you can't keep is worse than no commitment at all – that helps neither of us.\n\nLet me ask a direct question before I respond to 45 days: what is driving the delay beyond the original 30-day term? You mentioned a client settlement working through your accounts. Is that a timing issue – i.e., cash arrives on a specific date – or is there genuine uncertainty about when you can mobilise this amount? That matters to how I think about a realistic date.\n\nIf it's a specific client payment you're waiting for, that's one thing. If the cash position is more fluid, I need to understand that too. I'm not asking to pry; I'm asking because it affects whether 45 days is a floor or a genuine buffer.\n\nThat said: I can see the merit in meeting you part way. I'm prepared to move to 35 days from today. That's five days short of your 45, but it substantially limits further interest accrual – we're talking perhaps £80–100 of additional statutory interest beyond day 30, not £200. It's still achievable for you if the cash constraint is time-bound, and it keeps the cost manageable for both of us.\n\nI'll hold the £70 fixed compensation and waive the accruing interest in full. Can we land on 35 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "That's a fair question, and I appreciate you asking it directly. Let me be honest: it's a mix of both. We have a significant client settlement coming through – that's real and time-bound – but the timing isn't pinned down to the day. Our finance team is confident it lands within 45 days, with good probability by day 40. There is genuine uncertainty in the client's execution, and I won't commit to a date I can't reliably stand behind.\n\nYour move to 35 days is a genuine concession, and I see the logic on the interest arithmetic. I do. But if I commit to 35 and that client payment doesn't land until day 42, I'm in breach, and we're both worse off. That's the risk I'm asking you to share by moving to 45.\n\nHere's where I land: I can commit to 40 days. That's a meaningful move from 45 toward your 35. It's where I'm confident we can execute without overextending. At 40 days, the additional statutory interest beyond day 30 is modest – somewhere in the £120–150 range by your arithmetic. You get the £70 fixed compensation, the accruing interest waived entirely, and a date I can genuinely lock in.\n\nIf your client payment lands earlier – which it may well – you could have the money sooner. But 40 days is the firm floor I can commit to.\n\nCan we close on 40 days with the £70 compensation held and the accruing interest waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate the honesty about the client settlement and the genuine uncertainty around timing. That's useful and I respect you not overcommitting. And I hear you on 40 days – it's a genuine move toward us, and the logic is sound if that's where your finance team is confident.\n\nI can work with 40 days. That's a reasonable middle ground and it shows good faith on both sides. Here's what I'm prepared to do: I'll waive the accruing statutory interest entirely – which, as you note, is the real ongoing cost. I'll hold the £70 fixed compensation. And I'll give you a firm commitment: if you settle the principal of £50,904.95 plus the £70 compensation by day 40 from today, we're done. No escalation, no further action.\n\nThat means you get breathing room to execute on the client settlement timing, and we get certainty of payment on a realistic date with the major cost element – the daily interest – off the table. The £70 is reasonable given the time overrun and the statute, and it's material lower than where we'd be if this extends further.\n\nCan we close on 40 days, principal plus £70 fixed compensation, accruing interest waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "Thank you. I'm genuinely grateful for the movement here, and I can see this is a fair landing place. You've made meaningful concessions – waiving the accruing interest is substantial – and you're right that 40 days gives us a realistic window to execute on the client settlement with good confidence.\n\nI'm prepared to accept this offer: £50,904.95 principal plus £70 fixed compensation, settled in full by day 40 from today, with the accruing statutory interest waived in full. That's a deal I can commit to, and it reflects good faith from both sides.\n\nLet me just confirm the terms for absolute clarity: payment of £50,904.95 plus £70 (total £50,974.95) by day 40, no further action or escalation after that. I take it you'll send me the revised invoice reflecting the waived interest, and we're done?\n\nI'm ready to close on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 40,
+    "conceded_fraction": 0.5,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 4,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

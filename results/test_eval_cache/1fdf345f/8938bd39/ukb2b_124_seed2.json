@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_124",
+  "seed": 2,
+  "policy_hash": "8938bd39e5f1064fb855355a31e50dc4893290c4d61e0ba22ece26f721a66b10",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_124",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1762.24,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 86.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm reaching out regarding invoice [reference as per our records] for £1,762.24, which was due 29 days ago under our agreed 30-day payment terms. The invoice remains outstanding in full.\n\nBefore we discuss next steps, I'd like to understand what's happening on your end. Is there a specific issue with the invoice itself, or are there cash-flow constraints affecting payment? I want to work with you to find a solution that works, but I do need to get this settled quickly.\n\nI'd like to propose we arrange payment in full by the end of next week—that's 7 days from today. Can you confirm whether that's realistic for you, or if you need a different timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your collaborative approach. Let me be direct with you: the delay wasn't due to any issue with the invoice itself—it was purely an administrative oversight on our end. That's on us, and I apologize for that.\n\nThe good news is that the invoice is absolutely valid and the goods/services were received as expected. The challenge right now is that 7 days is genuinely tight for us given our current cash-flow cycle and accounting processes. While we're not in serious financial difficulty, we do have committed payment schedules running through the month, and pulling this forward that sharply would create real strain.\n\nI'd like to propose we settle this by day 21 from today. That gives us just over two weeks to process this through our system properly, and it still gets you paid well ahead of any escalation. It's a fair middle ground that reflects both the urgency here and the realistic constraints on our side. Does that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I'm glad there's no dispute on the goods or services. I understand cash-flow pressures are real, and I'm willing to work with that.\n\nHere's what I'll do: I'll waive the statutory interest and fixed compensation entirely—the full statutory sum—in exchange for a firm commitment to pay the £1,762.24 principal in full by day 14 from today. That's two weeks, which is close to your ask but gives us both a clear, prompt resolution and takes the administrative overhead off both our desks.\n\nThis is conditional on us reaching agreement now, on this call. If we can confirm day 14, we're done, and you owe us the principal only—no added interest, no statutory costs.\n\nCan you commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate that concession—waiving the statutory interest and fixed compensation entirely is significant, and it doesn't go unnoticed. That's a genuine gesture of goodwill, and it makes a real difference to us.\n\nI can commit firmly to payment, and I want to close this today as well. Day 14 is closer than I'd ideally want, but given the full waiver you're offering, I can meet you at day 18. That's three weeks out, gives us the breathing room we need to ensure the payment clears without issue, and it still gets you paid promptly—well ahead of any statutory escalation timeline.\n\nI'll lock that in right now if you can confirm day 18 works. No further negotiation after this round; we close on those terms: £1,762.24 principal only, day 18, statutory sum waived in full.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that, and I'm glad the waiver makes a real difference. Day 18 is closer than I'd have liked to go, but you've been straightforward with me, you've committed to payment, and you've shown genuine intent to close this today. That matters.\n\nI'll meet you at day 16. That's just over two weeks—it's a genuine middle ground between where we both started, and it reflects the goodwill we're building here. In exchange, I'm confirming: full waiver of all statutory interest and fixed compensation. You pay us £1,762.24 in full by day 16 from today, and we're done. Clean slate, no further action, no escalation.\n\nThat's my final position on timing. Can we close on those terms right now?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 16,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the good faith you've shown throughout this conversation, and you're right—day 16 is a genuine middle ground that reflects what we've both been willing to give. You've made real concessions with the full statutory waiver, and you've been straightforward about what you need. I can work with day 16.\n\nLet me confirm the final terms clearly: £1,762.24 in full, paid by day 16 from today, with the statutory interest and fixed compensation waived in full. No escalation, clean resolution, and we move forward. That works for us.\n\nI'm ready to close on those terms right now.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 16,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

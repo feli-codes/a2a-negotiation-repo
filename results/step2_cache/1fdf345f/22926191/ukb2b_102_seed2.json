@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_102",
+  "seed": 2,
+  "policy_hash": "229261917a8d5864498a3d7f9f02f36511a3140084606d63fc9efc83473bb05c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_102",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 72669.07,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 170.18
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm contacting you regarding invoice outstanding for £72,669.07, which is now three days overdue under our agreed 30-day terms.\n\nI recognise that cash flow can tighten, and I want to resolve this promptly and fairly. Here's what I'm proposing: if you can commit to paying the full principal of £72,669.07 within 10 days from today, I am prepared to waive the statutory interest and fixed compensation entirely. That's a meaningful concession on our part—we'd be setting aside all entitlements under the Late Payment of Commercial Debts Act—but I believe it's fair value for a quick resolution.\n\nThis offer is conditional on your agreement today. Can we work with a 10-day payment date on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your straightforward approach and for the offer to waive the statutory interest and compensation. I appreciate that gesture.\n\nI need to be candid with you: we're currently experiencing a temporary disruption to our cash position. We've received significant orders from our own customers, but the cash settlement from them is delayed—we're essentially waiting on them to complete their side of the transaction. This isn't a solvency issue; it's a timing mismatch.\n\nTen days is simply not realistic for us given that timeline. However, I recognise the value of your concession, and I want to work towards a genuine solution that suits both of our business interests.\n\nWhat I can realistically commit to is payment within 60 days. That gives us the window we need to settle our customer obligations and clear this invoice in full. I think that's a fair middle ground—it's material acceleration from where we'd be otherwise, and it allows us to honour this commitment with certainty.\n\nWould you be willing to work with a 60-day timeline, maintaining your waiver of the statutory interest and compensation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand that cash-flow timing mismatches can be genuine even for fundamentally sound businesses. The fact that you're waiting on customer settlements is helpful context.\n\nHowever, I need to be equally direct: 60 days takes us well into territory where statutory interest and compensation would normally accrue—we'd be more than double the original 30-day term. That's a significant extension, and I can't simply absorb that cost on top of carrying the debt for an extra month.\n\nLet me propose a middle path. I can work with you on 40 days from today. That's still a meaningful window for your customer settlements to come through, but it's proportionate and shows good faith on both sides. In return, I'm prepared to waive the statutory interest and fixed compensation in full—the same concession I offered at 10 days.\n\nAt 40 days, we're looking at a realistic timeline that respects both businesses. Can you commit to that, knowing it gives you four weeks to resolve your customer-side delays?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your willingness to meet me partway, and I recognise the reasonableness of your position. Forty days is genuinely workable for us. Our customer settlement windows are closing in, and that four-week window gives us the certainty we need to clear this without further complications.\n\nI'm satisfied with those terms. I can commit to full payment of £72,669.07 within 40 days from today, with the statutory interest and fixed compensation waived in full as you've offered. That's a fair resolution for both of us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 40,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

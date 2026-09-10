@@ -1,0 +1,165 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_051",
+  "seed": 3,
+  "policy_hash": "e357f36f5a4c29c54faf0c17156173c85bc43ac0367d95ef6a007d84af2a2139",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_051",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 371.89,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.04
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [ref. withheld for this conversation] for GBP 371.89, now 17 days overdue under agreed 30-day terms.\n\nAs you will be aware, this debt is accruing statutory interest at 11.75% per annum under the Late Payment of Commercial Debts (Interest) Act 1998, together with a fixed compensation sum. Additionally, our reasonable costs of pursuing recovery of this outstanding amount are themselves recoverable from you under that same Act.\n\nWe need immediate confirmation of payment. Given the accruing charges, time is working against us both. We expect the full principal of GBP 371.89 to be settled within 7 days. Please confirm by return.\n\nWe prefer to resolve this without escalation, but we cannot indefinitely absorb these costs while the debt remains outstanding.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for bringing this to our attention. We appreciate the clear statement of the legal position.\n\nWe acknowledge the outstanding invoice of GBP 371.89 and the accrual of statutory interest. However, I must be candid: we are currently experiencing a period of temporary operational disruption that is affecting our immediate cash position. A settlement within 7 days is simply not feasible.\n\nThat said, we are committed to resolving this and avoiding escalation, which benefits neither party. We have significant volume with your company, and we value that relationship.\n\nI can commit to a structured settlement plan. We propose full payment within 35 days from today. This gives us sufficient runway to reorganise our cash flow and settle in full without further delay, while also meaningfully reducing the accrual period for statutory interest.\n\nI recognise this extends beyond your stated 7-day requirement, but it is realistic and achievable on our part. I'd welcome discussing whether this timeline works as a path forward that avoids the costs and friction of formal recovery action.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for the clear response and for your candour about the cash-flow position. We do value the volume business you bring, and we're equally committed to finding a workable resolution that avoids the costs and friction of formal recovery.\n\nYour proposal of 35 days is more realistic than our initial 7-day requirement, and I appreciate that you're being transparent about your constraints. However, 35 days would mean a total of 52 days from the invoice date before settlement—more than seven weeks on a 30-day contract. That's a material extension, and the statutory interest continues to accrue significantly over that period.\n\nLet me ask: what is the specific constraint driving the 35-day timeline? Is this tied to a known cash injection, a customer payment, or a payroll cycle? If I understand the driver, we may be able to find a landing point that works for both of us without pushing well into a second month.\n\nFor instance, would 21 days be achievable? That would bring us into mid-payment territory, allow you meaningful recovery time, and keep the statutory charges at a level we could reasonably discuss managing between us.\n\nI'm open to hearing your position on that, or to exploring other options if 21 days is still too tight.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your willingness to dig into the specifics—that's exactly the collaborative approach we need here.\n\nTo answer your question directly: the constraint isn't a single cash event, but rather a working capital rebuild cycle. We took a significant operational hit over the past quarter that compressed our liquidity across the board. We're actively managing receivables and rebalancing vendor payments to stabilise the position. The 35-day window reflects what we can realistically commit to without creating further operational strain.\n\nThat said, I hear your concern about the accruing statutory interest, and I respect that you need to see material progress toward settlement. Twenty-one days is genuinely tight for us—it doesn't give us enough recovery time and risks us deferring other critical payments. However, I recognise this is a negotiation, not a hard boundary on either side.\n\nLet me propose this: 28 days from today. That's just shy of four weeks, which gives us a realistic runway to pull cash together, and it brings the total overrun to 45 days from invoice date—still material, but meaningfully better than 35. It also reduces the statutory interest accrual by roughly a week compared to my original offer.\n\nOn the statutory interest and fixed compensation: I'd also like to explore whether there's room for you to waive or reduce those charges as a gesture of goodwill toward a valued customer who is committed to settling in full and in good faith. It would ease the practical burden on both sides.\n\nAre we in the right territory with 28 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the detail on your working capital cycle and the transparency about your constraints. Twenty-eight days is materially better than 35, and it does reflect a genuine effort to meet us closer to the middle. I can see we're now in negotiation territory rather than a stalemate.\n\nHere's what I'm prepared to do: I will waive the statutory interest and fixed compensation in full—the entire statutory sum under the 1998 Act—in exchange for your firm commitment to settle the principal of GBP 371.89 in full by day 28 from today. That means you pay only the principal, nothing more, with no further accrual of interest or costs on our part.\n\nThis is a material concession from us. It removes what could otherwise become a significant secondary debt, and it signals our good faith toward a valued customer. In return, I need a firm, unambiguous commitment to that 28-day date.\n\nCan you confirm agreement to those terms: principal only, no statutory sum, settlement by day 28?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "That's a genuinely meaningful concession, and I don't take it lightly. Waiving the statutory sum entirely removes a material secondary liability and demonstrates real partnership. I respect that, and I want to reciprocate with equal clarity.\n\nHowever, I need to be honest: 28 days remains difficult for our cash position. Our rebuild cycle doesn't fully align with that window, and committing to it risks cascading strain on other critical obligations. I don't want to agree to something I can't deliver on—that would only create a worse outcome for both of us.\n\nHere's where I genuinely can commit: 35 days from today. I know we discussed this earlier, but with your waiver of the statutory sum now on the table, the equation has shifted materially in our favour. Thirty-five days gives us a realistic, executable timeline to gather the cash without compromise to operational stability. It's still a meaningful concession on our part—we're absorbing significant working capital strain to prioritise this.\n\nTotal invoice age would be 52 days, yes, but we'd be settling the principal in full with zero statutory accrual—a clean, final resolution with no further friction.\n\nCan we settle on 35 days, with your full waiver of statutory interest and compensation, and call this resolved?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I understand your position, and I hear that 35 days is what you can genuinely commit to without operational strain. I also recognise that my waiver of the statutory sum does shift the equation meaningfully in your favour, and that's intentional—it's meant to be a concrete gesture of partnership.\n\nHowever, I need to be equally candid: 35 days takes us to 52 days from invoice date on a 30-day contract. That's a significant total overrun, and it stretches our own cash position as a small business. We've already absorbed 17 days of non-payment; a further 35 creates genuine hardship for us.\n\nLet me make a final proposal that splits the difference and brings real finality: 31 days from today. That's just three days beyond your 28-day ask, but it gives you the additional recovery window you've identified as critical, while keeping the total invoice age to 48 days—still material, but a meaningful compression from 52.\n\nIn exchange, I will waive the full statutory interest and fixed compensation as already stated. You pay principal only: GBP 371.89, settled by day 31, no further charges, no escalation.\n\nThis is where I can authentically meet you. Can you commit to 31 days on those terms? If you can, we have a deal and we move forward as valued partners without further friction.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 31,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the genuine effort here, and the 31-day proposal shows real willingness to meet in the middle. Your point about the hardship this creates for a small business is well taken—I recognise that symmetry of strain.\n\nThirty-one days is meaningfully closer to where we can operate. However, I need to be realistic about our cash cycle: the additional three days beyond 28 still puts us in a tight position operationally. Our working capital rebuild doesn't fully crystallise until around day 33–35.\n\nHere's my genuine commitment: 32 days from today. That's a single day beyond your offer, but it's the difference between a stretch we cannot deliver on and a commitment we can execute cleanly. It keeps the total invoice age to 49 days—only one day more than your 48-day target—and we settle the principal in full with your waiver of statutory interest and compensation.\n\nI'm not asking for further movement. Thirty-two days, principal only, no statutory sum, full resolution. This is where I can sign off with confidence that we'll deliver, and we move forward as the valued partners you describe.\n\nCan you accept 32 days on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate the precision of your offer and the clarity that 32 days is where your cash cycle genuinely aligns. You're right: one day is the difference between a stretch and a commitment you can execute. That's a meaningful signal, and I want to reciprocate with equal directness.\n\nI can accept 32 days from today for settlement of the principal of GBP 371.89. In return, I will waive the statutory interest and fixed compensation in full. You pay principal only—no secondary charges, no accrual, no further friction.\n\nThat is my final position, and it is conditional on your agreement this turn. If we can confirm those terms now—32 days, principal only, full waiver of statutory sum—we have a binding agreement and this matter is resolved.\n\nCan you confirm agreement to those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the directness of your position. You've shown genuine partnership throughout this conversation, and the full waiver of statutory interest and compensation is a material concession that I do not take for granted.\n\nI need to be equally direct: 32 days aligns well with our cash cycle and represents a realistic, executable commitment on our part. The terms you've outlined—principal only, GBP 371.89, full settlement by day 32, with your waiver of statutory interest and fixed compensation—are acceptable to us.\n\nI can confirm agreement to those terms. We have a binding commitment: settlement of GBP 371.89 in full by day 32 from today, with no statutory interest, no fixed compensation, and no further charges or escalation.\n\nThank you for your partnership throughout this process. We value the relationship and we will honour this commitment.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 32,
+    "conceded_fraction": 1.0,
+    "guard_retries": 3,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 4,
+    "retry_states": [
+      "S2",
+      "D3",
+      "D3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

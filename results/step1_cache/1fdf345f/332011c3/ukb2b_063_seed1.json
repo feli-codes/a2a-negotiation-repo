@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_063",
+  "seed": 1,
+  "policy_hash": "332011c32b64cb9a7006f2d24bc5ce6d98b54275f2d7a14ceec0afad25c9136c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_063",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 652.45,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.47
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing regarding invoice [Reference: outstanding amount of £652.45], which was due 7 days ago under our agreed 7-day terms.\n\nI appreciate that cash flow can be tight, and I want to find a practical way forward that works for both of us. Here's what I'm proposing: if you can commit to paying the full £652.45 by next Friday – that's 8 days from today – I'm prepared to waive the statutory interest and fixed compensation that we're entitled to under the Late Payment Act. That's a real concession on our part, but it gets this resolved cleanly.\n\nThe alternative, I'm sure you understand, is that we'd have to consider formal recovery steps, which would only add cost and complexity for you. So I'd rather work this out between us now.\n\nCan you confirm you can meet that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 8,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for your offer – I genuinely appreciate the willingness to waive the statutory interest and costs. That matters to us.\n\nI need to be direct: we're currently managing a temporary cash flow disruption that makes 8 days tight. We received the goods, there's no dispute on the invoice, and we absolutely intend to settle this. But I can't commit to next Friday with confidence.\n\nWhat I can do is this: I can commit to full settlement within 30 days from today. That gives us a clear window to work through our current position and ensures you're paid in full without the uncertainty of a tight timeline that we might struggle to meet.\n\nI recognise the pressure this puts you under, and I want to acknowledge that. Your willingness to drop the statutory interest is a genuine help to us. Would 30 days be something you could work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct with me – I appreciate that, and I recognise you're managing a real constraint. The fact that you're confirming there's no dispute and full intent to pay is encouraging.\n\nI understand 8 days is too tight, and I don't want to set a deadline you can't meet. Thirty days, though, is quite a long runway from where we are now. We're already 7 days overdue, so we'd be looking at 37 days total from the original due date.\n\nLet me ask this plainly: what's driving the 30-day window? Is this a specific cash event you're waiting for, or is it the general state of your position right now? If I understood the timeline better, I might be able to find a middle ground that doesn't leave us in limbo for that long.\n\nWhat about 15 days from today? That's still meaningful breathing room – well beyond 8 days – and it gets the debt cleared within a reasonable commercial timeframe. If there's a specific reason you need 30, I'm listening, but I'd like to propose 15 as a counter-offer. And I'd still be prepared to waive the statutory interest and fixed compensation if you can hit that date with confidence.\n\nCan you work with 15 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 15,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you pushing on this – it's a fair question, and I want to be transparent within what I can be. The 30-day window isn't tied to a single event; it's more that we're managing a broader working capital strain right now. We have committed customer receipts coming in, but they're staggered across the next four weeks. Hitting 15 days with confidence would mean pulling cash from operations we've already committed elsewhere, which creates real risk for us.\n\nThat said, I hear your concern about limbo, and I don't want to leave you hanging either. You've already made a real concession on the statutory interest – that matters. Let me meet you somewhere that gives you certainty and us a workable timeline.\n\nWhat about 22 days from today? That's less than three weeks, well within a normal commercial payment cycle, and it gives us enough breathing room to bring forward some of our receivables without compromising other commitments. We'd still be at just under 30 days total from the original due date, which is not unreasonable.\n\nIn return, I can confirm we'll pay the full £652.45 on that date – and I'm happy to lock that in writing if that helps you. You keep the waiver of statutory interest and costs. Does 22 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 22,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that transparency – that helps me understand where you are. Staggered receivables and committed cash flow are real constraints, and I respect that you're not just buying time. Twenty-two days is a genuine movement toward us, and I hear the logic in it.\n\nI can work with 22 days. That's fair enough, and it's a reasonable commercial timeframe. You've been straightforward with me, and I want to match that.\n\nHere's what I'll confirm: you pay the full £652.45 in full by 22 days from today, and I'll waive the statutory interest and fixed compensation in full. That's off the table – it's yours. We settle this cleanly, no further costs, no escalation.\n\nI'd welcome a written confirmation from you – even a simple email confirming the date and amount – just so we're both locked in. But on those terms, we have a deal. Can I take that as agreed?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 22,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

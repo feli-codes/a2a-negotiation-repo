@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_174",
+  "seed": 2,
+  "policy_hash": "811225fa81b8fa4a01f670fd9a4629cf4b971ee5e63e68d4765cd37b0aa06b24",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_174",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 906.06,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 43.79
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out about invoice [Reference] for GBP 906.06, which is now 13 days overdue on agreed 30-day terms.\n\nI understand cash flow can be tight, and I'd like to find a pragmatic way forward that works for both of us. Here's what I'm proposing:\n\nIf you can commit to settling the full principal of GBP 906.06 within the next 14 days, I'm prepared to waive the statutory interest and compensation due under the Late Payment Act in full. That's a material concession on our part—it removes roughly GBP 50–60 from what we're legally entitled to claim.\n\nIn return, all I need is your agreement today and a firm commitment to clear this by [date 14 days hence]. This keeps things simple, avoids the cost and hassle of formal recovery action, and gives you breathing room without the added burden of statutory charges.\n\nCan we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "debtor turn 1: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "D2",
+      "D2",
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

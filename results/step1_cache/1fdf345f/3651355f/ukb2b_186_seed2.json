@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_186",
+  "seed": 2,
+  "policy_hash": "3651355fe2bad46e28b85bec9aad876505ac10df02a5ffe97410f4ffccb43617",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_186",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 51805.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 266.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [your reference] for GBP 51,805.37, which is now 10 days overdue under our agreed 30-day terms.\n\nThe full principal amount remains outstanding and must be settled immediately. I need to be clear about the position: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum from the due date, plus a fixed compensation sum. These statutory amounts are now running and will continue to accumulate daily until payment is made.\n\nAdditionally, our reasonable costs of recovery—including correspondence, administration, and associated expenses—are recoverable from you under statute and will be added to what you owe.\n\nI expect settlement in full within 7 days. Please confirm by return whether you can meet that deadline, and if not, what date you are proposing.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I acknowledge the position and understand the statutory framework you've outlined.\n\nI want to be direct: we are not in dispute about this invoice, and we are committed to settling it. However, I must be frank about our current position—we are unable to meet a 7-day settlement deadline. Our cash position is constrained at present due to a significant customer settlement we are awaiting, which directly impacts our ability to clear this balance.\n\nRather than let this matter escalate unnecessarily, I'd like to propose a realistic alternative. We can commit to full payment within 21 days from today. This gives us a clear window to receive the funds we're expecting, and I can guarantee settlement on that date.\n\nI recognise the statutory interest and compensation that are accruing, and I'm not asking you to waive those—I understand your entitlements. What I am proposing is a workable payment schedule that avoids the time, cost, and friction of escalation for both of us.\n\nCan we work with a 21-day settlement date? I'm keen to resolve this promptly and maintain our trading relationship.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to settle. You're right that neither of us benefits from escalation. The 21-day proposal is more realistic than your initial position, and I take the point about your incoming customer settlement.\n\nHere's what I'm prepared to do: if you commit to payment in full by 14 days from today, I will waive the statutory interest and fixed compensation in their entirety. That means you pay the principal of GBP 51,805.37 and nothing more—no accrued statutory charges, no recovery costs. A clean settlement.\n\nBut this offer is conditional on your acceptance today and on that 14-day date being firm and binding. If we can shake hands on that, we avoid all the friction and cost of escalation, and we move forward as partners.\n\nCan you commit to 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I'm genuinely grateful for that offer. The waiver of statutory interest and fixed compensation is significant and demonstrates real good faith—I don't underestimate that. A clean settlement on principal alone is exactly the kind of outcome that makes sense for both of us.\n\nI can commit to 14 days. That's workable. Our customer settlement should be in well before then, and I'm confident we can meet that deadline. It's firm and binding from our side.\n\nLet me just confirm the terms as I understand them: full payment of GBP 51,805.37 by close of business on the 14th day from today, with no further interest, fixed compensation, or recovery costs beyond the principal. Is that correct?\n\nI'm ready to proceed on that basis. This puts us back on track and allows us to move forward positively.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 14,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

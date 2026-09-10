@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_046",
+  "seed": 2,
+  "policy_hash": "2b2c3f8e43b5bfec5fea312d95284830f584c73675633d461726b8f36e03b285",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_046",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3838.42,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 89.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice [our reference] for GBP 3,838.42, which was due 30 days ago and remains outstanding. We've now passed the agreed payment term by 16 days. \n\nRather than let this drift further, I'd like to understand what's happening on your end and work toward a swift resolution. Is there an issue with the invoice itself, or is this a cash-flow timing matter that we can help resolve? \n\nI'd like to propose we settle the full amount within 10 days. That gives you a clear deadline while keeping things moving. Can you commit to that, or do you need a different timescale?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate the straightforward approach. Let me be equally transparent with you.\n\nThe invoice itself is not in dispute—we received the goods and the amount is correct. The delay reflects a cash-flow timing issue on our end, not a quality or contractual problem. We value our relationship with you and want to resolve this properly rather than let it fester.\n\nI need to be candid: settling within 10 days would create genuine hardship for us. We're currently navigating a tight working-capital period, and a 10-day call doesn't align with our payment cycle. However, I recognize we're already 16 days over, and you shouldn't bear that burden indefinitely.\n\nI'd like to propose we settle in full within 60 days from today. That gives us a realistic window to consolidate our position while remaining within a reasonable commercial timeframe. In return, we commit to a firm deadline with no further slippage, and we avoid the cost and disruption of escalation on either side.\n\nCan we work with 60 days? I'm keen to lock in a date that both sides can rely on.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency and I'm glad the invoice itself is sound. I understand you're facing a genuine cash-flow squeeze, and I take your point that a 10-day window adds pressure. The fact that you value the relationship and want to avoid escalation—that matters to us as well.\n\nHowever, 60 days is a long stretch from where we are now. You're already 16 days over agreed terms, and asking us to extend a further 60 days means you're essentially asking for a 90-day payment window on a 30-day invoice. That's a substantial shift in our working capital.\n\nLet me ask directly: what's actually driving the 60-day timeline? Is it a specific cash event—a customer payment, a payroll cycle—or a broader liquidity rebuild? If I understand the real constraint, we may find a middle ground that works for both of us without putting undue strain on either side.\n\nI'd be willing to consider 35 days from today. That gives you a realistic but measured extension—five weeks to consolidate your position—while keeping us both moving forward. Would that be feasible, or do you genuinely need the full 60?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you asking the direct question, and I want to give you a straight answer. The 60-day ask reflects our broader liquidity position—it's not a single cash event, but a working capital rebuild across several customer collections and internal restructuring. I recognise that puts the onus on you, and you're right to push back on that.\n\nYour 35-day proposal is genuinely workable for us. It's tighter than I'd ideally like, but you've listened to our situation and offered a measured extension that acknowledges our constraint without loading all the risk back on you. That's fair, and I want to reciprocate that fairness.\n\nI can commit to full settlement of the GBP 3,838.42 within 35 days from today. Let's lock that in and move forward. I'll ensure our finance team flags this as a priority so there's no slippage on our end.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

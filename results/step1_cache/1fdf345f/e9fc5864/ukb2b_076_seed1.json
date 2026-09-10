@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_076",
+  "seed": 1,
+  "policy_hash": "e9fc58642569c15f861f14bfa1a5c838e9b9dc351aa25f942b47e706d74dd61f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_076",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3282.9,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 96.42
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good afternoon. Thank you for taking my call. I'm writing regarding the outstanding invoice of £3,282.90, which is now 25 days overdue on agreed 30-day terms.\n\nI recognise that cash flow can be tight, and I'd prefer to resolve this promptly without escalating to formal recovery procedures. Here's what I'm willing to do: if you can commit to paying the full principal of £3,282.90 by 14 days from today, I will waive the statutory interest and fixed compensation due under the Late Payment of Commercial Debts Act entirely. That's a meaningful concession—worth several hundred pounds—but I'm prepared to make it in exchange for a firm, prompt settlement.\n\nCan you commit to that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call, and I appreciate the constructive tone and the offer to waive the statutory interest and compensation. I recognise the value in that concession.\n\nHowever, I need to be frank with you: 14 days is simply not achievable for us right now. We're working through some significant cash flow challenges at present—supplier payments, operational adjustments—and I don't want to commit to a date I can't reliably meet. That wouldn't help either of us.\n\nWhat I can do is propose a realistic alternative. I'd like to settle this, and I want to do so while honouring the relationship we have. I'm suggesting 90 days from today for full payment in a single settlement. In exchange, I'd ask that you waive the statutory interest and compensation as you've offered—which keeps this commercial and manageable for both sides. \n\nThat gives us a clear runway, lets me plan properly, and ensures you get paid without the uncertainty and cost of escalation procedures. Can we work with that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S3",
+      "S3",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

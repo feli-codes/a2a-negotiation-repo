@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_190",
+  "seed": 3,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_190",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 2049.74,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 86.5
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm contacting you about invoice [reference] for £2,049.74, which is now 25 days overdue under our agreed 120-day payment terms.\n\nAs you'll be aware, this puts the debt into the statutory interest regime under the Late Payment of Commercial Debts Act, and the amount owed now includes both the principal and accrued statutory compensation.\n\nHowever, I'd prefer to resolve this quickly and without further cost to either of us. I'm prepared to make a meaningful concession: **if you commit today to paying the full principal of £2,049.74 within 14 days, I will waive the statutory interest and fixed compensation in full.** \n\nThat means you pay only the invoice amount—nothing more—and we both move forward cleanly. But this offer is on the table only if we can agree to it right now.\n\nWhat do you say? Can you commit to payment within a fortnight?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for presenting that offer. I appreciate the goodwill gesture on the statutory compensation—that's helpful context.\n\nHowever, I need to be candid with you: fourteen days is genuinely tight for us at the moment. We're currently awaiting settlement from one of our own major customers, and that timing hasn't yet crystallised. A fortnight doesn't give us the certainty we need to commit with confidence.\n\nThat said, I absolutely want to resolve this and avoid escalation costs that benefit neither of us. Your invoice is important to us, and I recognise the pressure on your cash flow.\n\nI'd like to propose a more realistic timeline: **30 days from today**. That gives us a clear window to receive our own incoming payment and settle your invoice in full with certainty. I can commit to that date confidently.\n\nI also think there's merit in your offer to waive the statutory compensation. If we can land on a 30-day settlement, would you be willing to stand by that waiver? That way we both avoid the added costs and formality of the statutory regime, and we preserve a clean commercial relationship.\n\nCan we work with 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand the cash-flow reality you're describing. Waiting for settlement from your own customer is a familiar bind—we face it too. Thirty days is materially more realistic than fourteen, and I respect that you're being direct about what you can actually deliver on.\n\nI'm prepared to meet you at 30 days. That gives you the window you need, and it's a reasonable timeframe for both of us.\n\nOn the statutory waiver: yes, I'm willing to confirm that if we settle this on a 30-day basis, I will waive the statutory interest and fixed compensation in full. You'll pay the principal amount only—£2,049.74—by day 30, and we're done. Clean finish.\n\nOne thing I do need: a formal commitment from you in writing—even a brief email confirming the 30-day settlement date and your undertaking to pay in full by that date. That protects us both and creates a clear record. Can you do that today?\n\nIf yes, we have a deal.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's excellent. I'm genuinely pleased we've found common ground here, and I respect the clarity on both sides.\n\nThirty days works for us, and the full statutory waiver is fair and appreciated. I'm entirely comfortable with that arrangement.\n\nOn the written confirmation—absolutely, that makes perfect sense. I'll have my finance team send you a formal email today confirming our commitment to pay the full principal of £2,049.74 by day 30 from today, with acknowledgment that the statutory interest and fixed compensation have been waived in full. That creates the clear record you need, and it shows our commitment is genuine.\n\nI'll make sure that goes to you by end of business today. You'll have it in writing, and we can both rely on it.\n\nI think we've reached a solid resolution here. Thank you for working with us on this—I know you had legitimate pressure to push for the fourteen days, but you've been pragmatic and fair. That's the kind of commercial relationship we value, and I'll make sure we honour it on our side.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

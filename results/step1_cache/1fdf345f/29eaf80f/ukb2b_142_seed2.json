@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_142",
+  "seed": 2,
+  "policy_hash": "29eaf80fc526f859bdc033cdc7a8992c752a43c6b3d2779495fe95671f882e50",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_142",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 484.87,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 43.28
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing regarding invoice amount GBP 484.87, which is now 21 days overdue under the agreed 90-day payment terms.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus the Bank of England base rate—currently 11.75% per annum—plus a fixed compensation sum of GBP 40 for the debt recovery process itself. These charges are accumulating daily, and my reasonable costs of pursuing this recovery are themselves recoverable from you as a matter of law.\n\nThe principal amount is not in dispute and remains outstanding in full. I require payment of GBP 484.87 plus the accrued statutory interest and fixed compensation within 14 days. This will keep your total liability proportionate and allow us to resolve this matter without further action.\n\nI trust this focuses your attention on the urgency here.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I appreciate you setting out the legal position clearly. Let me be direct about where we stand.\n\nWe received the goods/services in question and do not dispute the principal amount of GBP 484.87. However, I must be transparent: we are currently experiencing a period of temporary cash flow disruption, and a 14-day settlement is simply not achievable for us without creating serious operational difficulties elsewhere.\n\nWe are a significant customer to your business, and we value the supply relationship. Rather than allow this to escalate into a formal recovery process that benefits neither of us, I would like to propose we find a realistic middle ground.\n\nI can commit to settling the full principal amount plus accrued statutory interest within 60 days. This gives us time to work through our current liquidity constraints while demonstrating our genuine commitment to discharge this debt in good faith. A 60-day timeline is manageable for us and avoids the costs and delay that would flow from formal proceedings on either side.\n\nCan we move toward that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid assessment. I appreciate your transparency about the cash flow position and your acknowledgement of the debt. The relationship is important to us too, and I have no wish to escalate this if a practical solution is within reach.\n\nHowever, 60 days takes us to approximately day 150 from the original invoice date—well beyond the agreed 90-day terms and a further 30 days of exposure for us. That creates real hardship for a micro business with limited working capital.\n\nLet me ask directly: what is driving the 60-day window? Is this a timing issue tied to a specific incoming payment or customer settlement on your end, or is the constraint more structural? Understanding that will help me see whether we can find a point that works for both of us.\n\nI can be flexible on the statutory interest and compensation—I am not wedded to pressing those claims if we reach a realistic settlement date for the principal. But I do need to see the debt cleared within a timeframe that does not leave my business indefinitely out of pocket.\n\nCould you work toward 30 days? That gives you breathing room while keeping the matter within a reasonable recovery horizon for us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your willingness to set aside the statutory claims—that's a genuine concession and it doesn't go unnoticed. Let me be equally candid about the constraints on our side.\n\nThe 60-day window reflects a combination of factors: we have committed cash reserves tied up in other priority obligations this month, and we're expecting settlement of a significant customer invoice around the 50-60 day mark that will free up funds. It's not structural insolvency, but genuine timing misalignment.\n\nHowever, I hear your point about your working capital position. You're right that a micro business can't absorb indefinite delays. I don't want to leave you in limbo either.\n\nLet me propose 45 days. That's a meaningful move toward your position—it gets us to approximately day 135 from the original invoice, well within sight of the original 90-day terms plus a realistic grace period. It reflects the cash position we're likely to have access to without creating unmanageable strain, and it's a genuine commitment, not a stalling tactic.\n\nIn return, we accept your offer to waive the statutory interest and fixed compensation claim entirely. Principal only, cleared within 45 days. That keeps this between us, preserves the relationship, and we both walk away without escalation.\n\nCan we land on 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "That's a compelling proposal and I can see the genuine effort in your movement. Forty-five days is substantially closer to where we need to be, and your explanation about the customer settlement timing gives me confidence this is a real commitment rather than indefinite delay.\n\nI accept your proposal. Principal of GBP 484.87 in full within 45 days, and I will waive all statutory interest and fixed compensation claims in exchange. That's a clean resolution: you get the breathing room you need, I get certainty and closure without escalation costs, and we both preserve a working relationship that has value to both sides.\n\nLet's close this today on those terms. I'll send you written confirmation of the settlement agreement within the hour.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

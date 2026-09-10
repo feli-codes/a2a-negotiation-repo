@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_147",
+  "seed": 1,
+  "policy_hash": "91577c86c2972095ea3833a8310a5070e4c0c80e57f95b0249db6daf402c6d87",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_147",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 974.51,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 47.22
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm reaching out regarding invoice [amount GBP 974.51], which was due 60 days ago and is now 23 days overdue. We value our relationship with you and would like to resolve this promptly.\n\nCan you help me understand what's behind the delay? Is this a processing issue, a cash-flow concern, or something else we should know about? Once I understand the situation, I'd like to propose a concrete payment date so we can move forward together.\n\nFor clarity: under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and a fixed compensation sum on this debt, but I'd prefer to work this out directly with you rather than escalate matters. What would work for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good day. Thank you for reaching out in a constructive spirit – I appreciate that. Let me be straightforward with you.\n\nThe delay on this invoice stems from an administration oversight on our end rather than any cash-flow difficulty. We have healthy operations and full intention to settle this obligation. It's simply a matter of getting it through the right approval queue, which we're now prioritising.\n\nI recognise the Late Payment of Commercial Debts Act considerations you've mentioned, and I'd genuinely prefer to resolve this directly with you as well. You've been a valued supplier, and I want to find a timeline that works for both of us.\n\nGiven our internal processes, I'd propose we settle this invoice in full within 40 days from today. That gives us sufficient runway to clear the administrative blockage while demonstrating good faith on our part. I believe that's a reasonable middle ground that reflects both our commitment to resolve this and the genuine constraint we're working within.\n\nWhat are your thoughts on that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I genuinely appreciate your frankness and your good-faith approach. An administration oversight rather than a solvency issue is encouraging, and I can see you're serious about resolving this.\n\nForty days takes us to well over 100 days from the original due date – that's a material delay, and you'll understand the statutory interest and compensation that accrues on top of the principal is significant. However, I don't want to be unreasonable, and your demonstration of commitment does matter to me.\n\nHere's what I'm prepared to do: I will waive the statutory interest and fixed compensation in full – the entire statutory sum – in exchange for full payment of the principal by 28 days from today. That's a genuine concession worth real money, and it reflects my confidence in your word and my preference to keep this relationship intact.\n\nTwenty-eight days is tight but achievable for a firm with healthy operations and a genuine administrative backlog. It shows us both that this is being treated as a priority. Can you commit to that timeline? If you can, we close this today, and the matter is settled clean – no escalation, no further costs, just the principal paid and the relationship preserved.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that concession genuinely – waiving the statutory sum in full is a meaningful gesture, and it reflects the relationship value you place on this too. I can see you're being realistic about the cost to you, and I don't take that lightly.\n\nTwenty-eight days is tight, but I hear what you're saying about demonstrating priority commitment. Let me be candid: our internal approval cycle typically runs closer to 30–32 days for a payment of this size, but given the good faith you're showing and the fact that this is flagged as urgent, I believe we can compress that to 28 days. It will require pushing through some standard processes, but it's doable.\n\nI'm prepared to accept your offer: full payment of GBP 974.51 by day 28, with the statutory interest and fixed compensation waived in full. That closes this cleanly, we move forward, and we both walk away knowing we've handled this professionally.\n\nLet's get this settled.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

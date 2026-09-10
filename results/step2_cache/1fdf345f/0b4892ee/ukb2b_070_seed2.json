@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_070",
+  "seed": 2,
+  "policy_hash": "0b4892eec47751962b2789df7ada11cc749309a9c6df0973e7e8215a88baae05",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_070",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 876.54,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm contacting you about invoice GBP 876.54, which was due 30 days from delivery and is now 21 days overdue. We value our relationship with your company and would like to resolve this promptly. \n\nBefore we discuss payment arrangements, could you help me understand what's caused the delay? Once I know the position, I'd like to propose a clear settlement date that works for both of us.\n\nFor clarity, I should mention that under the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to statutory interest and fixed compensation on overdue commercial debts. However, our preference is to work this out amicably without escalating the matter.\n\nWhat's the situation at your end, and when can we expect payment?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate the professional approach. I want to be straightforward with you.\n\nWe have received your invoice for GBP 876.54 and have no dispute with it. The delay in payment stems from a timing issue on our side—we're currently awaiting settlement of a significant receivable from one of our major customers, which has taken longer than anticipated. This is not a matter of inability to pay, but rather a cash flow alignment issue.\n\nI understand your position regarding statutory interest and the Act 1998, and I respect that. Rather than let this escalate, I'd genuinely like to work out a solution that acknowledges both our circumstances.\n\nGiven where we are, I'd like to propose we settle this invoice in full within 120 days from today. This gives us the time to clear the customer payment we're waiting on, while demonstrating good faith on our part. We value your supply relationship and want to keep things on a positive footing.\n\nI'm prepared to discuss this further and explore what works for you. What are your thoughts on that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation. I appreciate your transparency about the cash flow position, and I understand that timing misalignments happen in business relationships—particularly with larger customers where settlement cycles can stretch.\n\nHowever, I must be direct: 120 days is a considerable extension beyond our original 30-day terms. At that point, the invoice will be nearly four months overdue, and that creates real difficulty for us as a small business. We have our own obligations to meet, and extended payment cycles directly impact our ability to operate and invest.\n\nI recognise your good-faith intent, and I'm keen to find a middle ground that respects both positions. Could you help me understand the visibility you have on when your customer payment will clear? Is there a more specific date you're working towards?\n\nI'd like to propose we settle this within 60 days from today. That gives you meaningful breathing room to resolve your receivable, while keeping the timeline within a boundary that's sustainable for us. It also avoids the need to pursue the statutory remedies available to us under the Late Payment Act.\n\nCan you work with 60 days, or is there a different date within that ballpark that aligns with your expected customer settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your understanding of the broader cash flow context, and I can hear the genuine constraint that extended payment cycles place on a small business operation—that's something I take seriously.\n\nLet me be honest about where we stand. Our customer settlement visibility is genuinely uncertain at this point—that's the uncomfortable truth. I don't have a hard date I can commit to with confidence, and I wouldn't want to promise something I might not be able to deliver.\n\nThat said, your 60-day proposal is significantly more workable than our initial ask. You're right that we need to find genuine middle ground here, and I think you're being reasonable about it.\n\nI can commit to 60 days. That timeline aligns much better with our operational reality, and it demonstrates the commitment we both want to this relationship. I'd rather lock in a date we can actually meet than stretch further and risk letting you down.\n\nLet me propose we settle in full within 60 days from today, and I'll treat this as a firm commitment from my end. Can we move forward on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

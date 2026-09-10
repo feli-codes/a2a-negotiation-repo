@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_190",
+  "seed": 2,
+  "policy_hash": "4f074d82b46903269ffdff7593f55a726bd54b981cfc4b8d28cc30fbcf2769b8",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_190",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 2049.74,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 86.5
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice reference [invoice details] for GBP 2,049.74, which was due on [agreed date] under the agreed 120-day terms. The invoice is now 25 days overdue, and as you'll appreciate, this is causing cash-flow strain for our business.\n\nI want to resolve this promptly and fairly. I'm prepared to make a commercial gesture: if you can commit to paying the full principal of GBP 2,049.74 within 14 days, I will waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts (Interest) Act 1998. This is a one-time offer conditional on your agreement today.\n\nCan we close this on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for reaching out and for offering to waive the statutory interest and compensation—that's appreciated and reflects the collaborative spirit we value in this relationship.\n\nI understand the cash-flow pressure this creates, and I want to resolve this responsibly. However, I need to be direct: committing to 14 days is not realistic given our current position. We have a significant receivable outstanding from one of our own key customers that directly funds this payment, and that cash is expected to arrive within the next 6 to 8 weeks. \n\nI'm not in dispute about the debt—the invoice is valid and the amount is correct. What I'm asking for is a realistic extension that reflects the timing of our inbound cash. I'd propose settling this in full within 60 days. That gives us adequate runway to close our customer position while demonstrating genuine commitment to paying you in full without further delay.\n\nI recognize the statutory charges have accrued, and I understand that's your position to enforce. But if we can work together on a timeline that both of us can actually meet, that benefits us both and avoids the cost and friction of escalation.\n\nCan we explore a settlement on a 60-day basis?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid response—it's helpful to understand the real constraint. I appreciate your commitment to settling in full and your transparency about the receivable timing.\n\nSixty days takes us to mid-December, which is considerably longer than I'd hoped, but I recognise your position is driven by genuine cash dependency, not dispute. That's a material difference.\n\nBefore I respond with a counter-proposal, let me ask: is the 6 to 8 week receivable timing firm? And do you have any flexibility to accelerate settlement if that inbound cash lands earlier than expected? I ask because if there's any movement in that timeline, or any possibility of a milestone payment in between, that would help bridge the gap.\n\nOn our side, while I'm willing to work collaboratively, sixty days would take us well beyond four months from invoice date. I'll need to move toward you on that, but I do need a commitment that reflects urgency. Let me propose 45 days as a middle ground. That still gives you adequate runway but shortens the exposure for both of us. And I'll continue to waive the statutory sum in full—no statutory interest or compensation—to seal the deal on that basis.\n\nCan we settle on 45 days from today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that thoughtful counter and for the offer to waive the statutory sum in full—that's a significant commercial gesture and I recognise the value in it.\n\nLet me be equally transparent: the 6-to-8-week window is our working estimate based on our customer's stated delivery schedule, but you're right that there may be flexibility. I can't guarantee acceleration, but I'm open to a milestone approach if that would help you.\n\nHere's where I'm thinking: 45 days is tighter than I was hoping for, but it's genuinely closer to what we can commit to if we're disciplined about accelerating collections internally. I can offer you this: I'll commit to full settlement within 50 days from today, and if our inbound cash arrives earlier—say within 45 days—I'll pay you immediately rather than holding to day 50. That gives you the benefit of upside movement while I retain a realistic runway.\n\nIn return, I'd want to confirm that the statutory interest and fixed compensation remain fully waived, and that we're treating this as closed once that commitment is in place.\n\nDoes 50 days with early-payment optionality and full statutory waiver work for you as a resolution?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the milestone offer and the genuine effort to meet us in the middle. You've been transparent about your constraints, and I respect that. Fifty days with early-payment optionality is materially better than sixty, and it signals real commitment.\n\nI'm going to close this. I'll accept full settlement of the principal—GBP 2,049.74—within 50 days from today, with the benefit of any early payment if your inbound cash arrives sooner. In return, the statutory interest and fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998 are waived in full. Once you've made that payment, this matter is treated as resolved between us.\n\nThat works for me. Let's get this documented: full principal by day 50, statutory sum fully waived, and we move forward as partners.\n\nCan I have your confirmation that we're agreed on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

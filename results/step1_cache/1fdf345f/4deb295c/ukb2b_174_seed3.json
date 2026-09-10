@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_174",
+  "seed": 3,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_174",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 906.06,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 43.79
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking the time to discuss this. I'm writing regarding invoice [principal amount GBP 906.06], which was due 30 days ago and is now 13 days overdue. \n\nThe goods/services have been delivered in full, and I appreciate there may be circumstances affecting payment. Rather than move straight to formal recovery, I'd like to understand what's caused the delay and work out a solution that suits both of us.\n\nCan you tell me what's holding things up on your end? Once I understand the position, I'd like to propose a concrete payment date we can both commit to. Of course, under the Late Payment of Commercial Debts Act, this debt does carry statutory interest and compensation, but I'd prefer to settle this between us without having to invoke that.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for approaching this constructively. I appreciate that. You're right that the invoice is overdue, and I want to be straightforward with you.\n\nWe're currently experiencing a significant cashflow squeeze – a major client delayed payment to us, which has created a temporary but real cash constraint. The goods and services you provided were exactly what we needed, and we value that relationship. This isn't a dispute about the invoice itself; it's purely a timing issue on our end.\n\nI want to commit to a clear payment date rather than leave this hanging. Given where we are with our cash position, I need a meaningful extension to get through this cycle. I'm looking at a timeline of around 120 days from today. That would give us visibility on incoming payments and allow us to settle this in full without further delay.\n\nI recognise you have statutory rights under the Late Payment Act, and I'm keen to find a solution that avoids formal recovery altogether. A fixed commitment to 120 days would help us both – you get certainty and full payment, and we get the breathing room we need right now.\n\nDoes that timeframe work for discussion?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity and for being direct about the cashflow position. I understand that major client delays can create real pressure, and I appreciate you not treating this as a dispute. The relationship does matter to us too.\n\nHowever, 120 days is quite an extension from the original 30-day terms – that would mean the debt sits for nearly four months after it fell due. I need to be candid: that creates genuine difficulty for us as a small business. We've already absorbed a 13-day delay, and our own costs and cash position don't stretch easily to carrying your debt that far out.\n\nLet me ask you directly: when do you have concrete visibility on the incoming payment from your client? Is there a nearer date by which you'd have sufficient cash to settle, even if not immediately? I'm thinking somewhere in the 45–60 day range – say by early April – rather than mid-May. \n\nIf you can give me a firm date earlier than 120 days, backed by your incoming payment timeline, I'd be willing to work with that and set aside the statutory interest and compensation entirely, provided we have a clear commitment. But I do need to see movement toward a realistic near-term resolution.\n\nWhat does your client payment pipeline actually look like?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you being direct too, and I hear the pressure you're under. You're right that 120 days is a significant ask, and I don't want to push an unrealistic timeline on you if there's genuine hardship on your side.\n\nLet me be honest about our position: our client payment visibility is patchy – we're not looking at a single near-term injection that suddenly solves this. It's more a gradual unwinding of the cashflow constraint over the next couple of months. That said, I understand you need something more concrete than vagueness.\n\nI can commit to 60 days from today. That gets us into mid-April, as you've suggested, and by that point we should have sufficient visibility and incoming cash to settle in full. It's tight for us, but it's achievable, and it represents a genuine move toward your position.\n\nI can't stretch to 45 days – that's still too soon given where we are – but 60 days is a firm commitment I'm confident we can honour. And I'm grateful for the willingness to set aside the statutory interest and compensation. That gesture helps us, and I want you to know I don't take that lightly.\n\nCan we agree on 60 days with full payment, and call this settled?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for moving to 60 days and for being straight about the cashflow reality. I can work with that timeline – it's a material move, and I respect the firm commitment you're making. Mid-April gives us both a clear target.\n\nI'm prepared to accept 60 days and waive the statutory interest and compensation in full, as I offered. That clears the path for a clean settlement without the formal recovery machinery, and it recognises the good faith you've shown in this conversation.\n\nLet me confirm the terms: full payment of GBP 906.06 in 60 days from today, statutory rights set aside entirely. Can we shake on that?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

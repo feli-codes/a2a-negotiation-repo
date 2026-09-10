@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_064",
+  "seed": 1,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_064",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 272.49,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.67
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing regarding our outstanding invoice for £272.49, which is now 19 days overdue on agreed 60-day terms.\n\nWe value our relationship with your company and want to resolve this promptly and fairly. Rather than escalate the matter through formal channels, I'd like to propose a practical solution: we are prepared to waive the statutory interest and compensation due under the Late Payment of Commercial Debts Act in full, provided you commit to settling the principal amount of £272.49 in full within 14 days.\n\nThis is a genuine offer made this turn only. It represents a meaningful concession on our part—the statutory sum would otherwise be due to us—and we hope it signals our willingness to work with you in good faith. We would need your agreement today to make it binding.\n\nCan we move forward on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for the offer of waiving the statutory interest and compensation. I appreciate the constructive tone and your willingness to work with us.\n\nHowever, I must be candid: settling within 14 days presents a genuine cash flow challenge for us at present. We are currently awaiting settlement of a significant customer receivable that we had counted on to clear payables on this timeline. I cannot responsibly commit to 14 days knowing there's a material risk we'd breach that undertaking.\n\nThat said, I recognise the invoice is overdue and that you are entitled to resolution. I'd like to propose we meet in the middle: payment in full within 35 days from today. This gives us the window we genuinely need to receive our own funding, while bringing this matter to a close well ahead of any formal escalation.\n\nIs that a workable position for you? I'm keen to find a path that honours both our situations.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash flow position, and I understand that unforeseen timing pressures on receivables can create real constraints. That honesty is helpful, and it tells me you're taking this seriously.\n\n35 days would take us to day 54 from the original due date—already well past the agreed 60-day terms and a further 35 days from today. I recognise you need breathing room, but that timeline stretches considerably further than I can comfortably accept without at least some movement from your side.\n\nHere's what I can offer: payment in full of £272.49 within 21 days from today. That's materially closer to where we need to be, gives you a genuine window to receive your customer funding, and keeps this matter contained and between us.\n\nIn return, I'm prepared to waive the statutory interest and fixed compensation in full—meaning you'll owe only the principal, nothing more.\n\nIf we can't close on that basis, I'll need to begin formal recovery proceedings, which will add cost, delay, and a judgment to your record. I don't want to go there, and I don't think you do either.\n\nCan you work with 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the movement, and I take your position seriously. 21 days is closer, and the waiver of statutory interest is meaningful—I don't want to understate that.\n\nBut I need to be equally frank: 21 days is still tight for us given where our customer payment sits. However, I recognise we're in a negotiation and you've made a genuine concession.\n\nLet me propose this: 28 days from today for full payment of the principal. That's a week further than your offer, but it meaningfully reduces the risk of default on our side, and it still brings closure to this matter well before any formal process would begin. You avoid the costs and uncertainty of recovery proceedings, and we commit to pay in full with no further negotiation.\n\nI'm also prepared to accept the full waiver of statutory interest and compensation you've offered, provided we can land on a timeline I can reliably meet.\n\nCan we close at 28 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that genuine give-and-take, and I can see you're serious about finding a landing zone that works. 28 days is closer, and I recognise the risk-management point you're making about your own receivables.\n\nLet me be direct: I can accept 28 days. That's a fair compromise. In exchange, I'm prepared to waive the statutory interest and fixed compensation in full—you'll pay only the principal of £272.49, nothing more, provided payment clears by day 28 from today.\n\nThis closes the matter cleanly. No escalation, no costs, no judgment record. Just a straightforward settlement of the debt we both acknowledge is owed.\n\nCan we shake hands on that?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

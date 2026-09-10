@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_012",
+  "seed": 2,
+  "policy_hash": "ec7c6bb7757adbdb0722d20aa71fdc2483357f3e9f96d7cbb34a2fa40328a9d2",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_012",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 52780.47,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 286.9
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [reference] for £52,780.47, which was due 90 days from issue and is now 11 days overdue. The goods/services have been delivered in full and the amount is not in dispute.\n\nI appreciate that larger organisations sometimes face cash-flow timing challenges, and I want to find a practical resolution that works for both of us. Rather than pursue the statutory rights available under the Late Payment Act, I'm prepared to waive the statutory interest and fixed compensation entirely—but only if we can agree today on a firm date for payment of the full principal.\n\nI'm proposing we settle this by close of business on the 14th day from today. In return, I will confirm in writing that all statutory claims are waived. This gives your finance team a clear, manageable deadline while allowing me to close this matter without further escalation.\n\nCan we agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your straightforward approach and for the offer to waive statutory claims—I recognise that as a gesture of goodwill, and I appreciate it.\n\nI want to be direct with you as well. We are currently managing a significant cash-flow constraint. The 14-day window, while reasonable on its face, falls during a period where we simply cannot mobilise £52.78k without material difficulty. A number of large invoices from our own supply chain are due around that same window, and we don't have sufficient liquidity to clear everything simultaneously.\n\nI do not want this to escalate any more than you do. A County Court claim would damage both of us—it would add costs and delay to a debt that is not in dispute, and it would strain a supplier relationship we'd both prefer to preserve.\n\nWhat I can realistically commit to is payment in full by day 45 from today. That gives us the breathing room we need to sequence our payables, and it means you still recover the principal well within a reasonable timeframe, without the legal process eating into months of both our time and resources.\n\nWould you be willing to move on that basis, with the statutory waiver still in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I understand the cash-flow pressures you're facing, and I appreciate your candour. However, I need to be equally direct with you.\n\nThis debt is now 11 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest is accruing on the outstanding principal at 8% plus the Bank of England base rate—currently 11.75% annually. On top of that, we are entitled to claim fixed compensation of £70 as a matter of right under statute.\n\nThe longer this remains unpaid, the larger the total sum you will owe. Every day that passes, the interest clock runs. And my reasonable costs of pursuing recovery—correspondence, administration, the time my business has spent on this—are themselves recoverable from you as a matter of law.\n\nDay 45 is a considerable extension beyond the original 90-day term you agreed to. At that point, the statutory interest alone will have added several hundred pounds to what you owe. I cannot simply waive those sums and extend payment indefinitely without proper recognition of what is actually accruing.\n\nI am willing to continue working with you to avoid formal process. But I need a more credible timeline. I can stretch to day 30 from today—that is a material concession from my opening position. On that basis, and only on that basis, I will confirm in writing that all statutory interest and fixed compensation are waived in full, and you will owe me the principal amount only.\n\nCan you meet day 30?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the clarity on the statutory position. You're right that the interest accrues daily, and I understand that extending to day 45 without recognition of that cost isn't fair to you. That logic is sound.\n\nDay 30 is tight for us, but I recognise this needs to be resolved and I understand the pressure you're under as well. The full waiver of statutory interest and compensation is a meaningful concession on your part, and it does reduce the total burden we're carrying forward.\n\nI can commit to payment in full by day 30 from today. Let's close this on that basis. I'll need a written confirmation from you of the statutory waiver as you've described, and I'll ensure our finance team prioritises this payment to hit that deadline without slippage.\n\nCan you send me that confirmation so we can move forward?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

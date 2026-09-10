@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_163",
+  "seed": 2,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_163",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 35258.82,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 270.26
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing to resolve the outstanding invoice for £35,258.82, which is now 15 days overdue.\n\nI know cash flow can be tight, so I want to find a practical way forward. Here's what I'm proposing: if you commit to paying the full principal of £35,258.82 within 14 days, I'll waive the statutory interest and fixed compensation in full. That removes the extra costs that would otherwise accrue and gives you a clean settlement.\n\nThis is a genuine offer and it's conditional on your agreement today. I'd rather have certainty of payment than chase further costs through the courts. What do you say – can we lock in 14 days and clear this?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your proposal and for being open to working this out pragmatically. I appreciate you're willing to waive the statutory costs—that does help.\n\nI want to be straightforward with you: the delay on this invoice was due to an internal admin error on our end rather than a cash position issue, which we've now identified and corrected. That said, honouring our payment obligations promptly remains a priority for us.\n\n14 days is quite tight for us to coordinate the payment given the way our cash cycles work. We're a growing business and our payment processes are scheduled around our own inflows. I'd like to propose 25 days from today instead. That gives us a realistic window to settle in full while also allowing me to flag this internally and ensure it's prioritized properly.\n\nI recognise you've made a genuine concession on the statutory costs, and we're keen to avoid court action just as much as you are. Can we meet at 25 days with the same waiver of interest and compensation intact?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 25,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that explanation and for your openness about the admin error. I appreciate you've identified the root cause and that you're treating this as a priority. That changes the picture for me—it sounds like a solid business rather than a cash-flow crisis, which is reassuring.\n\nI hear you on the cash-cycle point. 25 days is a fair ask, and I'm willing to work with that. However, I want to be clear on one thing: in my last offer, I proposed to waive the statutory interest and compensation if you paid within 14 days. That was the trade—a concession in exchange for speed.\n\nIf we move to 25 days, that's a longer timeline for me to carry the debt and the interest accrual becomes significant. So here's what I can do: I'll agree to 25 days, but I'll need to keep the statutory costs in play unless you can find a way to accelerate closer to 18–20 days. Alternatively, we could split the difference: payment in 20 days, and I'll waive the statutory sum in full.\n\nWhat feels most workable for your cash cycle—can you hit 20 days, or do we need the full 25?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the logic of that, and 20 days is genuinely helpful. I can commit to that timeline—it sits within what our cash cycle allows and demonstrates good faith on both sides.\n\nLet me be clear on where I'm landing: I can absolutely commit to full payment of £35,258.82 within 20 days from today. That's firm and I'll flag it internally to ensure it's tracked and prioritized. In return, I'd like to lock in the full waiver of statutory interest and compensation you've offered.\n\nI think that's a fair trade. You get certainty of payment within a realistic timeframe with no further delays, and we both avoid the uncertainty and cost of escalation. The admin error is behind us now, and this puts it to bed cleanly.\n\nCan we confirm 20 days with the statutory costs fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Perfect. I'm satisfied with that. You've been straightforward throughout this, you've identified the root cause, you're committing to a realistic and firm date, and you're keen to resolve this cleanly. That's the kind of engagement I value.\n\nI'm happy to lock in full payment of £35,258.82 within 20 days from today, and I'll waive the statutory interest and fixed compensation in full. That's our deal.\n\nI'll send you a brief written confirmation of this settlement today so we're both covered. Please treat this as priority internally—I'm relying on that 20-day commitment. As soon as the payment clears, we're done.\n\nThank you for being straight with me. Let's move on from here.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 20,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

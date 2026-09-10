@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_077",
+  "seed": 2,
+  "policy_hash": "c44c1b62cee56588f4a24c9222b91c6d24f07133e93f2ed9790a4f43e7b3390d",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_077",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 253.03,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.08
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [amount GBP 253.03], which is now due. Under our agreed 60-day terms, payment should have been received by now.\n\nI understand that cash flow can be tight, so I'm prepared to make this straightforward. If you can commit to paying the full principal of £253.03 within 14 days, I'm willing to waive the statutory interest and compensation that we're entitled to claim under the Late Payment of Commercial Debts Act.\n\nThat's a genuine concession—we'd normally pursue those costs—and it's conditional on a firm agreement today. This keeps things simple for both of us and avoids escalation.\n\nCan you commit to payment within 14 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate your offer and the fact that you're willing to waive the statutory costs—that's constructive.\n\nI need to be honest with you: we've had an administrative processing error on our end that delayed payment past the agreed terms, and I apologize for that. However, I'm not in a position to commit to 14 days. Our current cash position and committed obligations mean I need a slightly longer runway to settle this cleanly without further strain.\n\nI'd like to propose 30 days from today for full payment of the £253.03. That gives us a realistic window to process this properly and ensure the funds clear without issue. In return, I'd be happy to confirm that in writing, and we can still resolve this without the statutory interest and compensation—keeping things simple between us as you've suggested.\n\nWould 30 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honest explanation—administrative errors happen, and I appreciate you being upfront about the cash position. Thirty days is a more reasonable timeframe, and I can work with that.\n\nTo be clear: if you can confirm payment of the full £253.03 in 30 days, I'm prepared to waive the statutory interest and fixed compensation we're entitled to under the Late Payment Act. I'll need that in writing from you as well—a simple email confirmation of the settlement date is sufficient—but that gives us both certainty and keeps this straightforward.\n\nCan you confirm 30 days and provide that written commitment today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—I'm glad we're on the same page. Yes, I can confirm payment of the full £253.03 within 30 days from today. That works for us, and I appreciate you waiving the statutory interest and compensation. I'll send you a written confirmation by email today confirming the settlement date and our agreement. This resolves the matter cleanly, and I'm grateful for your willingness to work with us on the timeline. You can expect that email confirmation within the hour.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

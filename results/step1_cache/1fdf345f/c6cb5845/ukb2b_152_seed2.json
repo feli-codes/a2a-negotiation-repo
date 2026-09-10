@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_152",
+  "seed": 2,
+  "policy_hash": "c6cb58459604a7bd37040d97ffccd5e8a14ca6b45904828befc04d57ed259ab5",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_152",
+    "creditor_sme_size": "medium",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 31085.43,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 2511.68
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I want to work through this with you straightforwardly. We've got an outstanding invoice of £31,085.43 that was due 60 days ago and is now 241 days overdue. The goods and services have been delivered and the amount isn't in dispute. Rather than let this drift further, I'd like to understand what's been holding up payment and agree a clear date to settle it. What's the situation at your end?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly—I appreciate that approach. Let me be straightforward with you.\n\nWe've faced a significant cashflow squeeze over the past months. Several of our major customers extended their payment cycles, which created a ripple effect through our business. The invoice in question hasn't been disputed because we absolutely recognise the debt and value our relationship with you as a supplier.\n\nThat said, we're not in a position to settle the full amount immediately. We need a realistic payment timeline that lets us manage our cash position while honouring our obligations to you.\n\nWhat we can do is commit to a structured payment plan. I'd like to propose that we settle this within 120 days from today. That gives us the runway we need to bring in expected receipts and clear this properly, rather than scrambling and failing to meet a nearer deadline.\n\nI recognise you've been patient already, and I want to move this forward in good faith. Are you able to work with a 120-day settlement, or is there a tighter window you absolutely need to see?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cashflow position, and I recognise that you value the relationship—that does matter. But 120 days takes us to day 361 from invoice date. That's simply too far out. By then we'll have carried this debt for over a year, and frankly, at that point I'd be forced to escalate this formally.\n\nHere's what I'm willing to do to find middle ground: I'll waive the statutory interest and fixed compensation in full—that's a material concession that reflects our willingness to work with you. But I need a firm commitment to clear the principal within 60 days from today. That's still a long runway from where we stand, but it's realistic, it's firm, and it draws a line.\n\nSixty days gets us to a point where we can manage this without legal costs or a county court claim hanging over both of us. And in exchange for that waiver of the statutory sum, I need your agreement to that date *today*. This isn't a negotiation I can keep running indefinitely.\n\nCan you commit to 60 days with full waiver of the statutory interest and compensation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the gesture on the statutory interest and fixed compensation—that's a meaningful concession and I don't take it lightly. It tells me you want to find a path forward too.\n\nBut I need to be honest: sixty days is genuinely tight for us given where we are right now. Committing to that firm date would put us at serious risk of missing it, which would undermine everything we're both trying to build here.\n\nLet me propose a genuine middle ground: ninety days from today, with your waiver of the statutory interest and compensation fully in place. That's still well within your pain threshold—it gets you to day 331 from invoice date, which is much tighter than my initial ask. But it gives us the breathing room we need to execute without the high risk of default.\n\nThat's a real commitment from me: a fixed date, a firm deadline, and your statutory sum waived in full. In exchange, I'm meeting you significantly closer to where you need to be.\n\nCan we land on ninety days with the full statutory waiver intact?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I value the honesty about the risk. You're proposing 90 days with full waiver of statutory interest and compensation. That's a fair reflection of the middle ground you're looking for.\n\nHere's where I land: 90 days is workable. It's not ideal for us—we've already carried this far too long—but I can see you're genuinely committed to meeting us halfway and you're being realistic about what you can execute without defaulting again.\n\nI'll accept 90 days from today with the full statutory waiver. That's my commitment: principal of £31,085.43 paid in full by day 90, and in exchange we waive all statutory interest and fixed compensation under the Late Payment Act.\n\nLet me just confirm the terms: full settlement of £31,085.43 by 90 days from today, statutory interest and compensation fully waived, and this closes the matter. Can we shake hands on that?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 90,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

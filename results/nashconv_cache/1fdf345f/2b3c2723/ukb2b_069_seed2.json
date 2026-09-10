@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_069",
+  "seed": 2,
+  "policy_hash": "2b3c2723f06b32771c1c209c1e56f7f50ec621798c36b7a739fa075de85cc77a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_069",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 28118.08,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 498.28
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out because we still have an outstanding invoice for £28,118.08, which is now significantly overdue—44 days past the agreed 60-day payment terms.\n\nI want to resolve this promptly and fairly. Here's what I'm proposing: if you can commit to paying the full principal of £28,118.08 by the 21st of next month—that's 21 days from today—we will waive all statutory interest and compensation entitlements under the Late Payment of Commercial Debts Act. \n\nThis is a genuine gesture of goodwill. It removes the accruing statutory costs from your liability and gives us certainty on cash flow. But I need a firm commitment from you today for this to work. Can you agree to that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for putting that proposal on the table. I appreciate the gesture on the statutory interest and compensation—that's genuinely helpful context.\n\nI want to be straight with you: we're currently facing a significant cashflow constraint, and 21 days puts us in a very difficult position. Our ability to settle this in that timeframe would require us to draw on resources we simply don't have available right now without creating serious operational problems for the business.\n\nHowever, I recognise the seriousness of this situation and your need for certainty. Let me propose a realistic pathway: we can commit to paying the full £28,118.08 in full by 60 days from today. That gives us the breathing room we genuinely need while still resolving this matter decisively and well ahead of any escalation.\n\nI'd like to work with you on this. If you can accept a 60-day settlement date, I'm prepared to confirm that in writing immediately. Can we find that middle ground?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cashflow position, and I understand the pressure you're under. But I need to be equally straight with you: 60 days from today would take us to 104 days overdue from the original due date. That's a material extension beyond our terms, and frankly beyond what I can accept without some meaningful gesture in return.\n\nHere's where I stand: I came to you offering a clean waiver of all statutory interest and compensation—that's worth real money to you—in exchange for 21 days. I understand that's tight. But 60 days asks me to absorb a significant cost of money and to defer recovery considerably.\n\nLet me propose we meet somewhere in the middle: can you commit to 40 days from today? That's still 30 days beyond our original terms, but it's a fair compromise that shows good faith from both sides. In exchange, I'm willing to waive the full statutory sum—interest and compensation—just as I offered before.\n\nThat takes you to mid-December. Is that genuinely achievable for you, or does the cashflow constraint run even deeper than that? I want to work this out, but I need a date that both of us can actually commit to.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I respect the position you're in—you're right that 60 days is asking a lot, and I appreciate you being clear about the cost that carries for you. The waiver of statutory interest and compensation is genuinely valuable, and I don't want to dismiss that.\n\nBut let me be direct: 40 days still leaves us exposed. Our cashflow recovery—the timing of when actual cash comes back into the business—doesn't align with a mid-December payment. We'd be forced to take on external financing or cut essential operations, either of which would create real damage.\n\nI recognise I need to move closer to your position, so let me propose this: 90 days from today. That's material—yes, well beyond the original 60-day terms—but it's where our genuine business cycle allows us to settle this without jeopardising the company. In exchange, I'd agree to accept the full statutory waiver you're offering. That removes your accrued interest and compensation entirely, and you get certainty on a fixed, definite date.\n\nI understand this is a significant ask. But I think you also understand that if I commit to something I can't actually deliver on, neither of us wins. I want to honour this commitment, and 90 days is where I can credibly do that. Can we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 3,
+    "protocol_violation_reason": "creditor turn 4: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2",
+      "S2",
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

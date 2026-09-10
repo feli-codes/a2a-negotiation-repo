@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_133",
+  "seed": 1,
+  "policy_hash": "e9fc58642569c15f861f14bfa1a5c838e9b9dc351aa25f942b47e706d74dd61f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_133",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 614.5,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.57
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing regarding invoice for GBP 614.50, which is now 13 days overdue under agreed 30-day terms. \n\nThe principal amount remains outstanding and is not in dispute. However, I must bring to your attention that under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% above the Bank of England base rate—currently 11.75% per annum—plus a fixed compensation sum. In addition, our reasonable costs of recovery incurred in pursuing this matter are themselves recoverable from you as a debt.\n\nThe clock is running on all of these. I require full settlement of the principal of GBP 614.50 within 10 days. We need to resolve this promptly to avoid further cost accumulation.\n\nCan you confirm your commitment to payment within that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I understand the urgency and appreciate you setting out the statutory position clearly. The principal amount of GBP 614.50 is not in dispute, and we are committed to resolving this.\n\nHowever, I must be candid with you: we are currently experiencing significant cashflow constraints. A 10-day settlement is genuinely not achievable for us in our current circumstances. This is not a dispute over the debt itself, but a matter of timing and our ability to mobilise funds.\n\nI recognise your position entirely—the statutory interest and recovery costs are legitimate concerns, and neither of us benefits from prolonging this. That said, an accelerated payment schedule would force us into a position where we cannot meet this obligation at all, which helps neither party.\n\nI would like to propose a realistic path forward: a structured payment over 60 days, in two equal tranches. This gives us the breathing room we need to meet our obligation while demonstrating good faith commitment to you. We value this trading relationship and our history as customers, and I'd prefer to resolve this through negotiation rather than let it escalate.\n\nCan we discuss a timeline in the 60-day range? I believe that represents a fair balance between your position and our genuine operational constraints.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S3",
+      "S3",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

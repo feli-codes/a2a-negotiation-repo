@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_160",
+  "seed": 2,
+  "policy_hash": "4364946335f582a6f1938104406b8b73e571e576c37b422e17d07dfec3e3b70c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_160",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3625.86,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 433.01
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice GBP 3,625.86, which was due 30 days after delivery and is now significantly overdue at 311 days. I need to understand what's driving the delay so we can resolve this promptly and keep our working relationship on track.\n\nThe full principal amount remains outstanding and undisputed. I'd like to propose that we settle this by the end of next month—that gives you 30 days to arrange payment. Can you let me know what's preventing settlement at the moment, and whether that timeline works for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly. I appreciate your willingness to work through this constructively.\n\nYou're right that the invoice is significantly overdue, and I want to be transparent about where we stand. We've experienced a prolonged cashflow challenge over the past several months—a combination of delayed customer receipts and unexpected operational pressures—which has affected our ability to settle outstanding liabilities on their original terms.\n\nHowever, this is a temporary situation. We value our relationship with you and recognise our obligation to clear this debt. I can't commit to 30 days, as that timeline would create serious liquidity strain for us right now. But I am committed to a genuine settlement plan.\n\nI'd like to propose that we settle the full outstanding amount of GBP 3,625.86 within 90 days. That gives us time to work through our current cashflow constraints while ensuring you have certainty and a clear date for full payment. This reflects both the reality of our position and our genuine commitment to honouring the debt.\n\nCan we work with a 90-day settlement date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cashflow position and your commitment to clearing this debt. That transparency is helpful. However, 90 days takes us to over 400 days from the original invoice date, which puts significant strain on our own business given the age of this debt.\n\nLet me propose a middle ground that reflects genuine give-and-take. I'm willing to settle for payment within 60 days, and in exchange I'll waive the statutory interest and fixed compensation in full. That clears the slate—you pay the principal only, GBP 3,625.86, by that date, and we move forward.\n\nThis gives you meaningful breathing room beyond your current constraints, avoids the cost of the statutory sum accumulating further, and gives me the certainty I need. Can you commit to 60 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the offer—waiving the statutory sum in full is significant, and that gesture demonstrates good faith. And 60 days is materially better than 30.\n\nBut I need to be candid: 60 days is still tight for us given our current constraints. We're not yet at a point where we can reliably commit to that without risking a breach, and neither of us benefits if we agree to something we can't deliver on.\n\nWhat I can commit to with confidence is 90 days from today. That's 359 days from the original invoice date—still well within the realm of commercial reasonableness for a dispute-free debt, and it gives us the certainty we need to pay reliably.\n\nLet me propose a middle ground: I'll commit to payment within 75 days, and I'll accept your offer to waive the statutory interest and fixed compensation in full. That's a genuine compromise—you get paid 15 days sooner than my initial ask, I get the breathing room our cashflow genuinely needs, and we both avoid the escalation that benefits neither of us.\n\nCan we agree on 75 days with the statutory sum waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate where you're coming from, and I can see you're genuinely trying to find a workable path. The 75-day proposal is closer to what I can work with, and I respect that you're being honest about what you can reliably deliver on.\n\nHere's where I land: I'll accept 75 days and waive the statutory interest and fixed compensation in full—the same concession I offered before, now applied to your revised timeline. That means you pay GBP 3,625.86 in full by day 75, with nothing more added. \n\nThat's a real gesture on my part: I'm setting aside rights I'm legally entitled to in exchange for a firm commitment and a date I can rely on. I need that commitment to be firm, though. Can we shake hands on 75 days, principal only, and call this resolved?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 75,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

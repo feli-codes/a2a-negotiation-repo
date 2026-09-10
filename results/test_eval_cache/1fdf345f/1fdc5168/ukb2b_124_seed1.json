@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_124",
+  "seed": 1,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_124",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1762.24,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 86.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [ref] for £1,762.24, now 29 days overdue. The principal amount remains outstanding and undisputed.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to claim statutory interest and a fixed compensation fee on top of this amount. However, I'd prefer to resolve this quickly and fairly without escalating the matter.\n\nI'm prepared to make a commercial concession: if you commit today to paying the full £1,762.24 within 14 days, we will waive the statutory interest and compensation in full. That keeps this straightforward and saves both of us time and cost.\n\nCan you commit to payment within that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate the offer to waive the statutory charges. You're right that resolving this quickly and fairly is in both our interests.\n\nI want to be transparent with you: this invoice fell through a gap in our internal process—an administrative oversight on our end, nothing more. The funds are available, but I need a little more runway than 14 days to process the payment through our approval workflow. We've already flagged this as a priority, but I can't compress that cycle further without creating other problems.\n\nI can commit to full payment within 28 days from today. That's still well within any statutory framework and demonstrates good faith. Would that timeline work for you, and would the waiver of statutory interest and compensation still apply at that payment date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that explanation—an administrative gap is understandable, and I appreciate your transparency. It's also helpful to hear that the funds are available and this is genuinely a process issue rather than a cash-flow problem.\n\nI understand your approval cycle takes time, and 28 days is a reasonable timeline. I'm willing to work with that. To confirm: you're offering full payment of £1,762.24 within 28 days from today, and you're asking whether I'll waive the statutory interest and compensation at that date.\n\nI can accept 28 days for payment of the principal. On the statutory sum, let me be direct: 29 days have already passed. A further 28 days takes us to 57 days overdue, which is material. I'm prepared to show good faith by waiving the statutory interest in full—but I'd need to retain the fixed compensation element (£40 under the Act) as a modest acknowledgment of the cost and inconvenience this delay has created on our end.\n\nDoes payment of £1,762.24 plus £40 statutory compensation within 28 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that good-faith approach, and I understand the position on the statutory compensation—29 days is indeed material, and a fixed fee of £40 is a modest ask given the inconvenience.\n\nI can accept that. Payment of £1,762.24 plus £40 statutory compensation within 28 days works for us. That's firm and deliverable on our end, and it feels like a fair resolution that acknowledges both the delay and the commercial reality of our admin error.\n\nLet me confirm the terms clearly: full payment of £1,802.24 within 28 days from today, statutory interest waived in full, and fixed compensation of £40 retained. Is that correct?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 0.5,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

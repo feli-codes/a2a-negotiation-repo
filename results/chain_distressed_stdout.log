@@ -1,0 +1,51 @@
+=== 2026-08-04 20:11:47 chain D: gate open (run 2 report present) ===
+=== 2026-08-04 20:11:47 starting: BO distressed rng=20260814 sobol=201 ===
+========================================================================
+STEP 1 CONDITION  [REAL]  tag=step1_distressed_20260814_real
+========================================================================
+  debtor type        : distressed
+  CRN rng_seed       : 20260814  (fresh schedule per run)
+  negotiator model   : claude-haiku-4-5-20251001
+  round cap          : 8   debtor: fixed-debtor-v2
+  screen tier        : 10 scenarios x 2 seeds = 20 cells
+  confirm tier       : 25 scenarios x 3 seeds = 75 cells
+  optimiser          : E=30 (12 Sobol + prior), q=4, 3 finalists
+  negotiation budget : 600 screen + 165 confirm top-up = 765
+  forecast cost      : 20.20 USD at 0.0264 USD/negotiation (batch-adjusted)
+  run cap            : 30.00 USD
+  Phase A cap        : 500.00 USD (spent so far 111.67)
+  weights            : preregistered-2026-07-30 (preregistered)
+  cache              : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_cache
+  checkpoint         : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260814_real_bo_state.json  (resume=False)
+========================================================================
+Traceback (most recent call last):
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_step1_condition.py", line 681, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_step1_condition.py", line 550, in main
+    result = bo_run(
+        evaluator=screen_evaluator,
+    ...<4 lines>...
+        batch_prefetch=lambda thetas: prefetch(thetas, "screen"),
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/bo_loop.py", line 575, in bo_run
+    batch_prefetch(
+    ~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<2 lines>...
+        ]
+        ^
+    )
+    ^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_step1_condition.py", line 556, in <lambda>
+    batch_prefetch=lambda thetas: prefetch(thetas, "screen"),
+                                  ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_step1_condition.py", line 540, in prefetch
+    batched(thetas[i : i + chunk], tier)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_step1_condition.py", line 524, in batched
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: run-level protocol-violation alarm: 2 of 80 cells (2.5%) exceed the 2 percent threshold; halting the run for investigation

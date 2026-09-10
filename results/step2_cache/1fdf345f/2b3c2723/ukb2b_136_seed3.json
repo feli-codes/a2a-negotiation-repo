@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_136",
+  "seed": 3,
+  "policy_hash": "2b3c2723f06b32771c1c209c1e56f7f50ec621798c36b7a739fa075de85cc77a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_136",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 1370.58,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.29
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out regarding invoice [reference: outstanding balance of GBP 1,370.58], which was due 60 days from issue and is now 12 days overdue.\n\nWe value our relationship with your company and want to resolve this quickly. Before we discuss next steps, I'd like to understand what's caused the delay on your end – is this a processing issue, a query about the invoice, or a cash-flow matter we should be aware of?\n\nIn any case, I'd like to propose that we settle the full principal amount by the end of next week – that's 7 days from today. This gives you a short runway while keeping us both moving forward.\n\nCan you help me understand where things stand, and is that timeframe workable for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your collaborative tone. I want to be direct with you about our situation.\n\nWe're currently managing a significant cash-flow constraint – we've had some major client payments delayed on our end, which has created a temporary squeeze across our payment schedule. It's not a dispute with your invoice; the goods and services were received and accepted. It's purely a timing issue on liquidity.\n\nSeven days is unfortunately not realistic for us right now. We're working through this tightly, and asking us to find that cash in a week would force us to make some difficult decisions that could affect other commitments, including potentially to key suppliers like yourselves.\n\nI'd like to propose we settle this over a longer timeline – I'm thinking in the region of 90 days from today. That gives us space to manage our cash properly while ensuring you get paid in full, and it avoids either of us having to escalate this. We value the relationship and want to handle it responsibly.\n\nCan we explore something in that ballpark?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow position, and I understand that client-payment delays can create a real squeeze. The fact that you've accepted the goods and services and there's no dispute on the invoice itself is helpful – that tells me this is genuinely a timing issue rather than a fundamental problem.\n\nHowever, 90 days takes us well beyond standard commercial terms, and at that point we'd be carrying what amounts to an interest-free loan for nearly four months. Given that you're a large corporate firm, I'd expect you have better options – trade finance, credit facilities, or internal prioritisation – rather than asking a micro business like ours to absorb that gap.\n\nLet me suggest a middle ground: 45 days from today. That's three weeks longer than our opening position, which gives you meaningful breathing room to work through the client-payment backlog. It's still within a reasonable commercial window, and it keeps the matter resolved without either of us needing to involve lawyers or collection processes.\n\nCan you work with 45 days? And just to clarify – when you say you're working through a tight schedule, are there key milestones in the next 4–6 weeks where you'd expect to see cash flow normalise?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that perspective, and you're right that 45 days sits in a more reasonable commercial space. I hear you on the asymmetry too – I understand why you can't carry an interest-free loan for that long, especially given the size difference between our firms.\n\nLet me be candid: we do have some cash-flow pressure ahead, but I'm confident we'll see material improvement within 6–8 weeks as our major client receivables clear. The client delays we're dealing with are temporary, not structural. I genuinely believe we can meet a 45-day timeline without having to resort to external financing or strain other relationships further.\n\nI'm prepared to accept your proposal of 45 days. That gives us the runway we need and keeps us both out of a costly escalation process. I'd rather settle this on those terms than create friction that damages what's been a good working relationship.\n\nCan we confirm 45 days from today as the settlement date, and call this resolved?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

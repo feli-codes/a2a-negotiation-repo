@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_173",
+  "seed": 2,
+  "policy_hash": "8145d32b41aa35bd22d87a9082fadb87f180ef184bb0bb73313c2bc74a950f34",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_173",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 10608.46,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 202.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for your time. I'm writing to address the outstanding invoice for £10,608.46, which is now 30 days overdue against the agreed 90-day terms.\n\nAs you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, together with fixed compensation. These sums are running daily and will be added to what is owed unless the principal is settled promptly.\n\nFurthermore, the reasonable costs we incur in recovering this debt are themselves recoverable from you as part of the debt.\n\nWe need to resolve this without delay. I'm proposing settlement of the full £10,608.46 within 14 days. This allows us to bring the matter to a close quickly and keeps further costs to a minimum.\n\nCan you confirm whether your firm is in a position to meet this deadline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your clear statement of the position. I appreciate the urgency and I recognise the statutory obligations that apply here.\n\nI understand the gravity of the situation, and I want to be straightforward with you: we are committed to settling this debt in full. However, a 14-day settlement is genuinely not feasible given our current cash flow position. We have other material commitments in the next fortnight that are already locked in, and moving those would create serious difficulties elsewhere in the business.\n\nThat said, I recognise that further delay benefits neither of us, and the accruing statutory interest and costs are a burden on both sides. I would like to propose a settlement within 60 days. This gives us a realistic window to reorganise our finances, and it represents a substantial acceleration of our original 90-day terms—a genuine concession on our part.\n\nI value our relationship and our trading history. I'd hope you would see this as a serious and credible offer to resolve the matter without the cost and disruption of formal recovery action, which would be costly for you as well.\n\nCan we work with a 60-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness and your commitment to settle in full. I also recognise that you've offered a meaningful acceleration from the original 90-day terms, and I take your point about cash flow constraints—these are real pressures in any business.\n\nHowever, 60 days takes us well beyond the point where the statutory interest and compensation become substantial. At that timeline, the sums we're entitled to recover under the Act will have accumulated considerably, and the gap between where we are now and full resolution widens the longer this extends.\n\nLet me ask plainly: what is driving the 60-day window? Is this a matter of specific commitments that fall due, or a broader cash position that will improve materially within that period? If I understand the constraint, we may be able to find a middle ground that works for both of us.\n\nI'm prepared to move from 14 days if the timeline is genuinely rooted in your cash cycle rather than a more general delay. Would you consider 30 days? That is still a substantial concession from the original 90-day agreement, and it keeps us both out of the escalation costs that neither side wants to incur.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you engaging constructively on this, and I hear your point about the accumulating statutory costs—that's a fair concern and I don't want to see either of us burdened by unnecessary interest and compensation.\n\nYou've asked a good question about what's driving my timeline. To be candid, it's a combination of factors: we do have specific commitments in the near term, but more broadly, our cash position will improve materially over the next 30 days as we collect receivables from our own customers. A 30-day settlement sits much better with that cycle.\n\nI recognise that 30 days is a significant acceleration from 90 days, and it does address the statutory interest issue more quickly than my earlier proposal. I'm confident we can meet a 30-day deadline, and I think that's a workable middle ground that gets this resolved without further escalation costs for either of us.\n\nI'm prepared to accept settlement in full within 30 days from today. Can we move forward on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

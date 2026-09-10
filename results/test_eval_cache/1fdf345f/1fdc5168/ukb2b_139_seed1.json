@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_139",
+  "seed": 1,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_139",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 12507.34,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 180.53
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning,\n\nThank you for taking my call. I'm writing regarding invoice [reference pending] for £12,507.34, which was due on [90 days from issue date] under our agreed 90-day terms. As you'll be aware, this invoice is now 20 days overdue.\n\nI appreciate that cash flow can be tight, and I'd like to resolve this promptly and fairly. Rather than escalate the matter formally, I'd prefer to reach a practical agreement with you today.\n\nHere's what I'm proposing: we are entitled under the Late Payment of Commercial Debts (Interest) Act 1998 to claim statutory interest and fixed compensation on top of the principal. However, I'm willing to waive a substantial portion—or indeed all—of that statutory sum if you commit to paying the full principal of £12,507.34 within the next 14 days.\n\nThat's a meaningful concession on our part, and it reflects our preference for a swift resolution and continued business relationship over formal recovery action.\n\nCan we agree to that? If 14 days is too tight, I'm open to discussing 21 days, but I need a firm date and your commitment this turn.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your pragmatic approach and for being willing to discuss this constructively. I genuinely value our business relationship and want to resolve this without formal escalation.\n\nI appreciate the offer to waive the statutory interest and compensation—that's a meaningful gesture. However, I need to be candid about our position. While we received the goods in full and there's no dispute on the principal, we've hit a genuine approval bottleneck internally that's delayed processing of this invoice. That's on us, and I take responsibility for it.\n\nThe reality is that 14 days is too tight for us to commit to with confidence, and I won't promise what I can't deliver. However, I can see a clear path to settlement if we can extend the timeline slightly. I'd like to propose 44 days from today for full payment of the principal. That gives us time to clear the internal approvals and get this paid without risk of me breaking a commitment to you.\n\nIn exchange, I'd be comfortable with you retaining your right to any statutory interest and compensation, given that we're still in breach. That feels like a fair trade: you get certainty of payment on a realistic date, and you preserve your legal position on the statutory sum.\n\nCan we work with 44 days on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 44,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honest explanation and for taking responsibility for the delay. I appreciate the candour—an internal approval bottleneck is a real constraint, and I respect you not overpromising on a date you can't meet. That's exactly the kind of clarity that helps us find workable ground.\n\n44 days is a reasonable extension from where we are now, and I can see why that timeline gives you the confidence to commit. That takes us to mid-[specific date], which is still well within reach and manages the risk on both sides.\n\nI'm prepared to accept 44 days for payment of the full principal of £12,507.34. On the statutory interest and compensation: yes, I'm content to leave that in place. We both understand that it sits there as a matter of law, and if payment lands on time, it's immaterial. If for any reason payment slips beyond the 44 days, those rights remain available to us. That's a fair balance.\n\nSo to confirm: full principal of £12,507.34 payable within 44 days from today, statutory sum retained by us but not pressed if you meet the date. Does that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 44,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—I'm genuinely pleased we're on the same page here. You've been fair and practical, and I want to confirm: I'm comfortable accepting 44 days from today for full payment of the principal of £12,507.34. Your proposal to retain the statutory interest and compensation but hold it in abeyance provided we meet the deadline is exactly the right balance. It's clean, it's enforceable, and it protects both of us.\n\nLet me be clear on what I'm committing to: you'll receive the full £12,507.34 within 44 days from today. That's a firm date, and I'll ensure our finance team has this flagged as a priority so there are no surprises. In return, we understand that the statutory sum remains in place as a matter of law, but it won't be pursued if payment lands on time.\n\nI'm ready to move forward on this basis. Should we confirm the payment date in writing and exchange contact details for our finance teams so there's no friction on execution?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 44,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

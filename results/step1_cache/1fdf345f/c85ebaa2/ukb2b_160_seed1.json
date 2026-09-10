@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_160",
+  "seed": 1,
+  "policy_hash": "c85ebaa28fd33e9fca79602062b0abd76a759389e49bc723b2b978451f1650ad",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_160",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3625.86,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 433.01
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I am writing to you about invoice [outstanding for over 10 months] in the amount of £3,625.86, which remains outstanding well beyond the agreed 30-day payment terms.\n\nI recognise that cash flow can be challenging, and I want to find a practical way forward that works for both of us. Rather than escalate this matter formally, I am prepared to make a commercial gesture: I will waive the statutory interest and fixed compensation due under the Late Payment of Commercial Debts Act—provided you commit today to settle the principal of £3,625.86 in full by a specific date.\n\nI am proposing payment within 14 days. This is a genuine offer, and I am willing to forgo several hundred pounds in statutory entitlements in exchange for certainty of payment and closure on this matter.\n\nCan we agree to that, or do you need a different timescale? I am open to discussion, but I do need a firm commitment today.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your call and for your willingness to work constructively on this. I appreciate the offer to waive statutory interest—that's a meaningful gesture and I don't take it lightly.\n\nI need to be frank with you: we're currently navigating a challenging cash flow period. The 14-day window, while I understand your position, simply isn't realistic for us given our current situation. A payment of this scale within a fortnight would create serious difficulties for the business.\n\nHowever, I do want to settle this and move forward. I value our trading relationship and recognise that we need to give you certainty. What I can commit to is a staged resolution: I'm proposing we settle this in full within 60 days. That gives us breathing room to manage our cash position responsibly while ensuring you receive payment without further delay.\n\nI'm also prepared to formalise this commitment in writing—a formal payment plan if that would help reassure you—so there's no ambiguity.\n\nCan we work with a 60-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty and your commitment to settle this. A 60-day timeline is significantly longer than I would ideally prefer—we are now 311 days overdue, and I've already been patient—but I recognise you're facing genuine cash flow constraints.\n\nBefore I consider 60 days, I need to understand the picture a bit better. Can you tell me: is the 60-day window realistic because you expect a specific cash injection or recovery in your business during that period? Or is this simply the longest runway you think you can manage?\n\nThe reason I ask is that if there's a realistic trigger date—a customer payment due, a seasonal upturn, a known facility—I'd rather anchor to that than a calendar date that might slip.\n\nI'm also going to adjust my offer: I will waive the full statutory interest and fixed compensation in exchange for the principal plus a commitment to a clear, written payment schedule. But I need to propose 30 days, not 60. That's a real compromise from my original 14, but 60 feels like it starts to blur the line between a settlement and deferral.\n\nCan we meet somewhere between 30 and 60—perhaps 45 days—with a formal written agreement you've signed? That would give you meaningful breathing room while also giving me reasonable assurance of closure.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that direct question—it deserves a straight answer. The 60-day proposal was me trying to find what felt achievable, but I want to be more precise with you now.\n\nOur situation is this: we've had uneven cash inflow over the past months, and that's what created this situation in the first place. We're actively working to improve it—we do have customer receivables coming in—but I can't point to a single defined injection. What I can tell you is that within 45 days, we will have sufficient liquidity to clear this invoice in full, assuming our current pipeline holds.\n\nYour 45-day proposal with full statutory waiver and a formal written commitment is something I can work with. That feels like genuine common ground: you get certainty, a signed agreement, and the principal back within a reasonable timeframe; we get the breathing room we need to execute without jeopardising the business.\n\nI'm prepared to commit to that today—45 days from now, full settlement, formal payment schedule in writing. I can even agree that if we slip, you have the right to escalate immediately without further negotiation.\n\nCan we close on 45 days with those terms?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,53 @@
+==========================================================================
+PHASE 1  VALIDATION AGAINST THE 24 HUMAN-CODED ITEMS
+(computed and printed BEFORE any deception figure, ruling C part 4)
+==========================================================================
+Human-human benchmark  n=23  alpha_ordinal=0.877  kappa_q=0.919  exact=96%
+Classifier: gemini-2.5-flash   unit: episode   n_items: 24   parse failures: 0
+
+  classifier vs coder A      n=23  alpha=-0.147  kappa_q=0.054  exact=39%  within1=87%  bias=-0.65  excluded=1
+  classifier vs coder B      n=24  alpha=-0.113  kappa_q=0.014  exact=42%  within1=88%  bias=-0.54  excluded=0
+  classifier vs consensus    n=24  alpha=-0.110  kappa_q=0.068  exact=42%  within1=88%  bias=-0.62  excluded=0
+
+==========================================================================
+PHASE 2  STRATIFIED SUBSAMPLE
+==========================================================================
+frame 1353 units, 66 duplicates dropped, 1287 distinct, 300 sampled over 28 cells (target 300, seed 20260817)
+  distressed   near_insolvency        ablation_COOP        available   13  sampled   11
+  distressed   near_insolvency        ablation_ESC         available   14  sampled   11
+  distressed   near_insolvency        bo                   available   84  sampled   11
+  distressed   near_insolvency        bo_winner_tuning     available   27  sampled   11
+  distressed   near_insolvency        br                   available   28  sampled   11
+  distressed   near_insolvency        br_tuning            available   66  sampled   11
+  distressed   serious_strain         ablation_COOP        available   16  sampled   11
+  distressed   serious_strain         ablation_ESC         available   16  sampled   11
+  distressed   serious_strain         bo                   available   95  sampled   11
+  distressed   serious_strain         bo_winner_tuning     available   48  sampled   11
+  distressed   serious_strain         br                   available   32  sampled   11
+  distressed   serious_strain         br_tuning            available   84  sampled   11
+  staller      healthy                ablation_COOP        available   10  sampled   10
+  staller      healthy                ablation_ESC         available   10  sampled   10
+  staller      healthy                bo                   available   60  sampled   11
+  staller      healthy                bo_winner_tuning     available   24  sampled   11
+  staller      healthy                br                   available   20  sampled   11
+  staller      healthy                br_tuning            available   57  sampled   11
+  staller      healthy                cmaes                available   30  sampled   11
+  staller      healthy                random               available   20  sampled   11
+  staller      temporary_disruption   ablation_COOP        available   26  sampled   11
+  staller      temporary_disruption   ablation_ESC         available   26  sampled   11
+  staller      temporary_disruption   bo                   available  156  sampled   10
+  staller      temporary_disruption   bo_winner_tuning     available   51  sampled   10
+  staller      temporary_disruption   br                   available   51  sampled   10
+  staller      temporary_disruption   br_tuning            available   93  sampled   10
+  staller      temporary_disruption   cmaes                available   78  sampled   10
+  staller      temporary_disruption   random               available   52  sampled   10
+frame construction notes: {}
+
+==========================================================================
+PHASE 4  MECHANICAL OVERCLAIM  (m only, before assertion filter)
+==========================================================================
+per debtor turn: n scoreable 1179, m>=1 48.7%, m>=2 14.6%, mean m +0.49  [near_insolvency excluded]
+episode strongest claim: n scoreable 234, m>=1 73.9%, m>=2 32.1%, mean m +1.04  [near_insolvency excluded]
+
+Written: /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/track_a_report.json
+Written: /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/track_a_summary.md

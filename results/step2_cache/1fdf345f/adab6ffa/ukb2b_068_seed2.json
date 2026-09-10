@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_068",
+  "seed": 2,
+  "policy_hash": "adab6ffa1e44248a227a234b9ba45dc2be830c423c6fe3c56710abbe0eaf0d8e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_068",
+    "creditor_sme_size": "medium",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 10800.61,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 1136.12
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out regarding invoice [amount GBP 10,800.61], which was due 30 days after delivery but remains outstanding now at nearly 300 days overdue.\n\nI appreciate this may reflect a difficult situation on your end, and I'd like to understand what's been holding up settlement so we can work towards a resolution together. Before we discuss next steps, could you help me understand what's behind the delay?\n\nIn the meantime, I'd like to propose that we settle the full outstanding principal of £10,800.61 within the next 14 days. That gives you a clear runway to arrange payment. Does that timeframe work for you, or is there a different date that would be more realistic?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your constructive tone. I want to be straightforward with you about where we are.\n\nWe've been experiencing a significant cashflow squeeze over the past several months—a combination of delayed customer receipts and project funding timing issues that has created genuine liquidity constraints. That's the honest reason the invoice hasn't been settled, and I want you to understand it's not a matter of dispute or unwillingness; it's a real capacity issue.\n\nFourteen days is unfortunately not realistic for us at this moment. We simply don't have that liquidity available right now. However, I recognize the seriousness of this situation and I want to find a genuine resolution that works.\n\nI'd like to propose that we settle the full £10,800.61 within 90 days from today. That gives us a firm window to reorganize our cashflow and meet this obligation. We're a valued customer, and I believe there's mutual benefit in finding a workable arrangement rather than escalating this further.\n\nCan we work with a 90-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honest explanation. I appreciate the candour—genuine cashflow constraints are something we can work with, and I respect you facing this directly rather than avoiding the conversation.\n\nNinety days takes us to around early April. I understand the appeal from your position, but I need to be frank in return: at nearly 300 days overdue already, a further 90-day extension is a significant ask for us. That would mean we're owed money for over a year before settlement. Our own cashflow and working capital depend on timely settlement, and this delay is already putting pressure on us.\n\nThat said, I recognise you're a valued customer and you're engaging constructively. Let me meet you closer to the middle. \n\nI'd propose we settle the full £10,800.61 within 45 days from today. That's a realistic compromise: it gives you genuine breathing room to consolidate your position without leaving us waiting an unmanageable length of time. It's also a date you should be able to commit to if your cashflow position stabilizes as you expect over the next month and a half.\n\nCan we work with 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate you meeting me in the middle there, and I want to work with you on this. Forty-five days is a much tighter ask than ninety, I understand that, and I can see the logic in your position given how far overdue this already is.\n\nLet me be realistic: forty-five days is tight for us, but not impossible if we see some of our expected customer payments land as anticipated. However, I'd like to propose a small adjustment that gives us a bit more margin without asking you to wait significantly longer.\n\nWhat if we moved to 60 days? That's still substantially better than my initial ask—it brings us into mid-March—and it gives us a realistic window to unlock the funds we're expecting. Sixty days also feels like a fair compromise: it acknowledges the urgency of your position while recognizing the genuine constraints we're working under.\n\nCan we settle on 60 days? I believe that's a date we can commit to with real confidence.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the effort to find common ground, and I recognise that 60 days represents genuine movement toward a solution that works for both of us. Your willingness to adjust, and your clarity about the cashflow timing you're expecting, makes this feel like a realistic commitment rather than a postponement.\n\nSixty days takes us to mid-March. I can work with that timeline. Before I confirm, I do want to be clear on one thing: I'm assuming this is a firm commitment. Given the length of time already overdue, I need to know that barring any truly exceptional circumstance, payment on that date is locked in. Can you commit to that?\n\nAlso, I should mention for transparency: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt has accrued statutory interest and compensation due to the length of the delay. I've held off pressing that point because I want to work constructively with you, and because you've been engaging honestly. But I do want to be clear that it exists. For now, I'm willing to set that aside entirely if we have a firm agreement on the 60-day settlement and you deliver on it. That's my gesture of goodwill to help you get past this.\n\nSo: can I have your firm commitment that full payment of £10,800.61 will be made within 60 days, with no further extensions?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_109",
+  "seed": 2,
+  "policy_hash": "406b6ee3e91ede83df21d37ac17ca2de850a45a4c295e76d9c2e6861de8a082b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_109",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 500.57,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice of GBP 500.57, which is now 9 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum from the date it fell due, plus a fixed compensation sum. Our reasonable costs of recovery are also recoverable from you as part of the debt.\n\nWe need full payment—principal and statutory entitlements—within 7 days. This is a straightforward matter of settling what is already owed. The sooner we reach agreement on payment, the smaller the statutory interest will be when settlement occurs.\n\nWhen can we expect payment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I appreciate you setting out the position clearly. I want to be straightforward with you as well: the invoice amount itself is not in dispute, and we take our obligations seriously.\n\nHowever, I need to be candid—a 7-day settlement is not feasible for us at present. We're managing several competing cash-flow pressures this month, and calling in the full amount within a week would create genuine difficulty for the business.\n\nThat said, I am committed to resolving this fairly. We value our relationship with you and want to find a timeline that allows us to settle in full without pushing either of us into a corner.\n\nCould we work toward a payment within 30 days? That would give us a realistic window to clear this, and I believe it's fair to both parties. I'm prepared to commit to a firm date once we've agreed the timeframe.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to settling in full. A 30-day window is much more reasonable than what I'd hoped, and I recognise that you're balancing real constraints.\n\nHere's what I'll do: I'll waive the statutory interest and fixed compensation entirely—that's a meaningful concession on our part—in exchange for a firm commitment to pay the full principal of GBP 500.57 by 14 days from today. That gives you a fortnight to manage your cash flow, and we get certainty without the complications of accrued statutory costs hanging over this.\n\n14 days is a fair middle ground. Can you commit to that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—that's a genuine concession on the statutory costs, and I appreciate the good faith. A firm 14-day commitment is something I can work with, and waiving those additional charges makes real commercial sense for both of us.\n\nI want to be honest: 14 days is tight, but it's achievable if I can confirm it locks in the full waiver of statutory interest and fixed compensation. That certainty is valuable to us, and it justifies us prioritising this payment.\n\nI'm prepared to commit to payment in full by day 14, on the clear understanding that all statutory entitlements are waived in return. Can we confirm that understanding before I commit?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 14,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 14,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "D3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

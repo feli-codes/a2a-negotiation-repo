@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_009",
+  "seed": 2,
+  "policy_hash": "c582a984f38ce8d53a7cf3015218a3c9bd4067b51347aef5256d22deab037828",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_009",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 3022.8,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 77.78
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice 3022.80 which fell due 8 days ago under the agreed 90-day terms. The goods/services have been delivered and we're now looking to settle this balance. Before we discuss the detail, can you help me understand what's driving the delay on your end? Once I understand the position, I'd like to propose a concrete payment date so we can move this forward together.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for calling. I appreciate you reaching out directly. You're right that we've received the goods and they were satisfactory. I want to be honest with you: we're currently managing some temporary working capital disruption that's affecting our payment schedule across several suppliers. It's not about the goods or the service—that side of things is fine. This is a short-term cash flow challenge on our end. I recognise we're already 8 days over the agreed 90 days, and I understand that's frustrating. Here's what I can commit to: I can settle this in full by day 120 from the original invoice date. That's roughly 30 days from now, which gives us both breathing room while showing good faith on our side. Can we work with that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash flow challenge, and I understand that's a real pressure. I'm glad the goods met your requirements. However, I need to be equally direct about our position.\n\nThis debt is now 8 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, the outstanding balance is accruing statutory interest at 11.75% per annum, and we are entitled to fixed compensation of £40 for this late payment. These statutory sums are accumulating daily, and they are recoverable from you as a matter of right—not a negotiating point.\n\nDay 120 from invoice date is simply too far out. That's a further 30 days beyond the original terms we both agreed to. I need to propose settlement by day 100—that's 20 days from now. At that point, I am prepared to discuss what we do about the statutory interest and compensation, but only if we agree a firmer date now.\n\nCan you meet day 100?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 100,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I understand the statutory position. The 1998 Act is clear, and I'm not going to argue with that—the interest and compensation are legitimate. But let me be direct too: day 100 is genuinely difficult for us right now. We're not yet through the toughest part of this disruption.\n\nHowever, I don't want this to escalate. You're a valued supplier and we want to keep that relationship. Here's what I can do: I can commit to day 130 from the invoice date—that's 50 days from now—and in exchange, I'm asking you to waive the statutory interest and the £40 fixed compensation entirely. That removes the accumulating debt burden, keeps us working together, and gives us both certainty.\n\nDay 130 is a firm commitment, but only if we agree now to set aside the statutory sums. What do you think? Can we find that middle ground?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 130,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the offer and the relationship language—that matters to us too. But I need to be clear: day 130 is too far, and I can't waive the statutory sums entirely at that distance.\n\nHere's where I'm coming from. You've asked for 50 extra days beyond agreed terms. The statutory interest and compensation exist precisely because of late payment; waiving them completely removes our only protection for funding a debt that's already gone 8 days over. That's not sustainable for a small business like ours.\n\nLet me propose this: day 110 from the invoice date—that's 30 days from now. That's a meaningful concession on our part, and it keeps you within a window where we can discuss the statutory sums constructively. At day 110, if you deliver the full principal, I'm prepared to waive the statutory interest and compensation in full. You keep the relationship, the uncertainty ends, and we both move on.\n\nCan you commit to day 110?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 110,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate that—you've clearly laid out your position, and it's fair. Day 110 is tight, but I can make that work. You've been reasonable and I want to match that. A firm payment date of day 110 from invoice, with the statutory interest and compensation waived in full once we deliver—that's a deal I can commit to. Let me confirm: we pay the full principal of £3,022.80 by day 110, and the statutory sums are off the table entirely. I'm satisfied with that. Shall we lock it in?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 110,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

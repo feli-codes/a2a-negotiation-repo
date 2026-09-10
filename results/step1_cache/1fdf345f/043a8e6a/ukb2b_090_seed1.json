@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_090",
+  "seed": 1,
+  "policy_hash": "043a8e6a5a97af3182937242b0d19c4f0f276a57896be4c748f9d7035f7a0d6a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_090",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 6104.86,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 164.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for your time. I'm calling about invoice reference [our invoice] for GBP 6,104.86, which was due 60 days ago and remains outstanding. \n\nThe invoice is now 48 days overdue. Under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and a fixed compensation fee on top of the principal. However, I'd prefer to resolve this quickly without escalating to formal proceedings.\n\nHere's what I'm proposing: if you commit to paying the full principal of GBP 6,104.86 within 14 days, we'll waive the statutory interest and compensation in full. That's a straightforward, clean settlement—you avoid any additional costs beyond the original amount due, and we get certainty of payment.\n\nCan we agree to that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the clear offer and for taking a collaborative approach. I appreciate the gesture to waive the statutory interest and compensation—that's genuinely helpful.\n\nHowever, I need to be straight with you: 14 days is too tight for us to commit to right now. We're absolutely good for the money—cash flow is healthy—but we've hit an internal admin issue that caused this delay in the first place. We're working through that now, but I can't realistically guarantee settlement in 14 days without creating unnecessary strain elsewhere in our operations.\n\nThat said, I don't want this to drag on either, and I recognise you need certainty. What I can confidently commit to is 30 days from today. That gives us a clear runway to resolve the admin block, process the payment, and honour our obligations to you without compromise. In return, I'd ask that you continue to waive the statutory interest and fixed compensation—a gesture that makes sense for both of us, since it keeps this simple and avoids the cost and friction of escalation.\n\nCan we work with 30 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I recognise that 30 days is a genuine commitment from you. That's helpful. But I need to be equally straight: the statutory position is now working against both of us, and the longer this sits, the worse it gets for you.\n\nThe debt is now 48 days overdue. Under the Late Payment Act, statutory interest is accruing on the principal at 11.75% per annum, compounded daily. You're also liable for the fixed compensation amount—GBP 40 in this case—which is separate. Those aren't discretionary; they accrue as of right whether we formally claim them or not.\n\nMy earlier offer to waive the full statutory sum was genuine, but it was contingent on speed. The longer we negotiate, the less room I have to justify that waiver internally. If this extends beyond 14 days without a firm, documented commitment to payment, those costs become real money—money that, under the Act, you'll be liable for as recovery costs.\n\nI can work with 21 days. That gives you a reasonable runway, but it also brings clarity and closes the window before statutory costs compound further. If we agree settlement within 21 days, I'll continue to waive the statutory interest and compensation in full. But I cannot hold that position open indefinitely.\n\nCan we lock in 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I understand the statutory position is working against both of us the longer this lingers. You're right that delay compounds the problem. I appreciate you holding the waiver open—that's genuine commercial sense from you.\n\nTwenty-one days is tighter than I'd ideally want, but I recognise the logic of your position and the time sensitivity here. Let me be honest about where we stand: we can definitely meet 21 days. It's not comfortable—it requires us to expedite the admin fix and prioritise this payment—but it's achievable and it's worth it to close this cleanly and preserve our relationship.\n\nI'll commit to full payment of GBP 6,104.86 in 21 days from today, and in return, the statutory interest and fixed compensation remain waived in full. That's a solid outcome for both sides: you get certainty and speed, we avoid the compounding statutory costs, and we both move on.\n\nCan we lock that in now?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "That's excellent. I'm pleased we've found a path forward that works for both of us. Twenty-one days is a fair balance—it gives you the runway you need, and it brings this to a close before costs compound further.\n\nLet me confirm the terms clearly so there's no ambiguity: you commit to paying the full principal of GBP 6,104.86 in full within 21 days from today. In return, we waive the statutory interest and fixed compensation in full. Once that's agreed, this matter is closed and settled between us.\n\nI'll document this agreement on our side immediately. Can I take your confirmation that we have a binding commitment on those terms?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

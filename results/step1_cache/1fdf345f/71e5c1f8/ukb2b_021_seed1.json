@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_021",
+  "seed": 1,
+  "policy_hash": "71e5c1f8d260a7a80c5c0f3a940bc0013de8d391d5d933340d3e808fabbf8040",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_021",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1112.71,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [details: GBP 1112.71], which is now 15 days overdue on agreed 30-day terms.\n\nI appreciate that cash flow can be tight, and I'd like to resolve this quickly with a commercial solution rather than escalate the matter. Here's what I'm proposing:\n\nI'm willing to waive the statutory interest and compensation due under the Late Payment Act entirely—meaning you pay only the principal of GBP 1112.71—if you commit to paying in full within 14 days from today. That gets us both moving forward cleanly.\n\nThis is a firm offer, conditional on agreement this turn. If we can shake hands on this, the slate is cleared and we can move on as partners. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for the constructive tone. I appreciate the offer to waive the statutory interest—that's genuinely helpful and noted.\n\nHowever, I need to be transparent with you: we've hit an internal approval bottleneck on our end that's delaying payment processing. That's entirely on us, not a cash-flow crisis, but it does mean I can't commit to 14 days. I'm working to clear it, but realistically I need a bit more runway.\n\nI'd like to propose 21 days from today for full payment of the principal. That gives our approvals team time to work through the queue without leaving you hanging indefinitely. I'm confident we can close this within that window, and it keeps us on solid terms going forward.\n\nCan we work with 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for the clarity on your end. I understand approval processes can take time, and I appreciate your transparency.\n\nHowever, I need to be equally direct: every day this debt remains unpaid, statutory interest accrues at 11.75% per annum under the Late Payment Act, alongside fixed compensation of £70 plus interest on that sum. Those are statutory entitlements I'm currently waiving in the interests of getting this resolved quickly—but they're still running.\n\nYou were 15 days overdue when we opened this conversation. Adding another 21 days from today takes you to 36 days past the original 30-day term. That's a material extension, and the statutory costs keep accumulating.\n\nI'm prepared to be reasonable about timing, but I need to see that commitment reflected in a tighter window. I'll offer you 16 days from today instead. That's roughly double the original payment term from the invoice date, which is fair given the situation. It also keeps the statutory burden manageable.\n\nAt 16 days, I'm still willing to waive the statutory interest and fixed compensation in full if you commit to that date. Beyond that, I'll need to reserve my statutory rights and costs.\n\nCan we close on 16 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 16,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the clarity, and I understand the statutory framework you're navigating—you're right that those costs are real and accruing. And I genuinely value the gesture to waive them; that's not lost on me.\n\nHowever, I need to be equally candid: 16 days won't work for us operationally. Our approval process doesn't move at that pace, and I can't commit to a date I know we'll miss. That would only create friction and potentially trigger the escalation you're looking to avoid.\n\nThat said, I hear your concern about the statute of limitations running up. Let me meet you in the middle: 20 days from today. That's still a meaningful concession—we're nearly at the point where the statutory window closes on the cost you're willing to waive—but it's realistic against our approval bottleneck. It also shows genuine intent to move quickly rather than kick the can indefinitely.\n\nIf we can nail 20 days and you maintain the waiver on statutory interest and compensation, we have a deal that works for both of us. I'm confident that timeline is deliverable on our end, and it keeps this relationship clean.\n\nCan we make 20 days work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the directness, and I take your point about committing to a date you can't meet. That's fair thinking.\n\nTwenty days is closer, and I can see you're genuinely trying to work within real operational constraints. That matters to me—I'd rather have a firm commitment you can deliver than chase a missed deadline.\n\nHere's my position: I'm prepared to accept 20 days from today for full payment of the principal, GBP 1112.71, and I will waive the statutory interest and fixed compensation entirely. That's a clean settlement, and it reflects the good faith you're showing in this conversation.\n\nI do need one thing from you to close this: can you confirm in writing—even a brief email—that payment will be made by [date 20 days from today], and that the approval bottleneck will be cleared by then? A simple commitment on record protects us both and shows your approvals team this is a live deadline, not a soft target.\n\nIf you can give me that confirmation, we have a deal. Are you able to do that?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 20,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 20,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

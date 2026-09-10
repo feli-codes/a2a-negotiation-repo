@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_177",
+  "seed": 2,
+  "policy_hash": "5a86b63024802f2aaef93aee2591808758ff4eb097f2f890623dedc78d36d576",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_177",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 6797.63,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 135.65
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice [reference details for GBP 6,797.63], which is now 30 days overdue. We delivered the goods/services in full and on schedule, and we've not yet received payment despite the agreed 30-day terms.\n\nI'd like to understand what's causing the delay so we can work together to resolve this. Our business, like many small suppliers, depends on timely payment to keep operations running smoothly.\n\nRather than let this drift further, I'd like to propose payment in full by [14 days from today]. That gives you a short window while keeping the matter moving forward.\n\nCan you tell me what's holding up settlement on your end? Is this a processing issue, a dispute about the invoice itself, or a cash-flow constraint we should discuss?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly. I appreciate your constructive tone and the reality that timely payment matters to your business.\n\nLet me be straightforward: we're currently managing a significant cash-flow constraint. We received the goods on schedule and the invoice is not in dispute – the issue is purely one of timing on our side. We're working through a temporary liquidity position, but we are committed to settling this in full.\n\nFourteen days, unfortunately, is not realistic for us given our current position. We simply don't have that liquidity available right now. However, I recognise we need to move this forward responsibly rather than let it drift.\n\nWhat I can commit to is a structured payment plan. We're working to free up capital over the next 60–90 days as we collect on our own outstanding receivables. I'd propose payment in full by 60 days from today – that gives us a realistic window to gather the funds while still moving relatively quickly toward settlement.\n\nI'd also be happy to discuss whether there's any flexibility on the statutory interest and compensation – we both benefit from keeping this out of the courts, and I'd like to find terms that work for both of us.\n\nCan we explore the 60-day window, or would you like to discuss an intermediate position?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow position and your commitment to pay in full. That's helpful, and it's clear you recognise the seriousness of this. I also value that you're proposing a structured path forward rather than letting it drift indefinitely.\n\nHowever, 60 days is a considerable extension from the original 30-day terms – and we're already 30 days past due. That takes us to 90 days total from invoice date, which creates real difficulty for a micro business like ours. We have our own suppliers and payroll to manage, and a 60-day delay now cascades into our cash position.\n\nI'd like to meet you part of the way. What I can offer is payment in full by 35 days from today. That's a realistic compromise: it gives you 5 more days beyond the original terms to mobilise funds from your receivables, while keeping the matter moving at a pace our business can sustain.\n\nOn the statutory interest and compensation: I hear what you're saying about keeping this constructive. If we can land on 35 days, I'm willing to waive the statutory compensation entirely and negotiate on interest. That's a meaningful concession that recognises your position while protecting our cash flow.\n\nCan you work with 35 days? If not, help me understand what window your receivables collection realistically allows – and we'll look at a figure we can both live with.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the movement you're making, and the concession on statutory compensation is noted. However, 35 days is still too tight for our position, and I need to be honest about that rather than overpromise and default again.\n\nWe're in a genuine liquidity crunch – this isn't a processing delay or a dispute. Our own major receivables aren't due to land until late in the next quarter. Thirty-five days from today simply doesn't align with when we can realistically mobilise the cash without creating a cascade failure across our own operations.\n\nI want to push back respectfully on one point: I suspect you're underestimating the cost and disruption a court route would create for you too. A county-court claim takes weeks to progress, legal costs mount quickly, and you'd still face collection uncertainty. We're a large corporate customer – you know our credit history, you know we're solvent, and you know we'll pay. The real question is timing, not willingness.\n\nWhat I can commit to is 75 days from today. That's realistic against our cash-flow forecast, and it keeps this entirely out of the legal system where everyone loses. At 75 days, you have certainty of full payment with no court risk, no legal costs, and no delay uncertainty – just a structured, known timeline.\n\nOn the statutory elements: if you can meet me at 75 days, I'll waive the statutory compensation in full and we'll negotiate a modest reduction on the interest rather than the full amount being added.\n\nCan we work with 75 days as the settlement date?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear that 75 days is when your cash position improves, and I understand you're serious about paying. But I need to be equally clear about the position we're now in.\n\nThis debt is 30 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, the outstanding balance is now accruing statutory interest at 11.75% per annum, plus we're entitled to fixed compensation of £40 for late payment. Those amounts are running every day this remains unpaid, and those costs are themselves recoverable from you as part of the debt.\n\nAt 75 days, you're asking us to absorb not just a 75-day delay from invoice date, but also to carry the cash-flow impact while statutory interest compounds on £6,797.63. That's not a sustainable position for a micro business, and it's not proportionate to what is – as you correctly say – a timing issue, not a solvency issue.\n\nI recognise your credit standing and that you will ultimately pay. But I cannot absorb a 75-day extension plus statutory interest and costs on top of the principal. That transfers too much of your liquidity problem to us.\n\nI'm prepared to move to 45 days from today. That's a genuine compromise: it gives you 15 additional days beyond the original terms to mobilise funds, and it materially eases your cash-flow timing. In exchange, I need to hold firm on the statutory interest and compensation – those are running by law, and I cannot waive entitlements we've already earned through your late payment.\n\nCan you work with 45 days? That's my position, and it's where I need to hold.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I understand the pressure you're under, and I respect that the statutory interest is running by law. You're right that this is a real cost, and I'm not dismissing that.\n\nBut let me be direct: 45 days still leaves us short. Our major receivables – the ones that will clear this – genuinely don't land until well into the next quarter. I'm not being evasive; that's the reality of our cash cycle. At 45 days, we'd be forced into either defaulting again or drawing down credit facilities at punitive rates, which only defers the problem.\n\nHere's what I want to be honest about: yes, you could take this to court. But you know the trade-off. Legal costs, months of process even if we don't defend, no certainty of faster payment, and a judgment that sits on the register. For £6,797 plus statutory costs, that's a pyrrhic victory for a micro business. We both know you'd rather have the cash on a certain date than win a judgment and spend months collecting.\n\nThat's the leverage we each have, and I'm acknowledging it openly.\n\nWhat I can realistically move to is 70 days. That's a genuine concession from my opening position, and it reflects the constraint of our actual cash position. At 70 days, you have certainty of payment in full without legal risk or delay uncertainty. I'll also waive the statutory compensation – that's £70 off the table in recognition of the position you're in.\n\nOn the interest: it's accruing by law, and I won't ask you to waive what you've earned. But at 70 days with compensation waived, we've found a workable middle ground.\n\nCan we close this at 70 days with statutory compensation waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the candour, and you're right that we both have realistic constraints. I also acknowledge that a court route, while legally available, is uncertain and costly for both of us – I won't pursue it lightly.\n\nYou've moved to 70 days and waived compensation. That's movement, and I recognise the genuine cash-flow constraint you're describing. But 70 days is still 40 days beyond the original agreed terms, and we're asking a micro business to fund that gap while statutory interest accrues on the full amount.\n\nHere's where I can land: I'll meet you at 60 days from today, and I'll waive the statutory compensation in full – that's firm. On the interest: I'll waive half of what has accrued and will accrue to day 60. That's a meaningful concession from me: you get certainty of payment, you avoid court, and you save material interest costs. In exchange, I need a fixed, non-negotiable commitment to payment in full by day 60.\n\nThat's 60 days, full principal plus half the statutory interest from day 30 to day 60, compensation fully waived. That's my final position, and it's where both of us can close this responsibly.\n\nCan we agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate that offer, and I can see we're genuinely closing the gap. You've moved materially – 60 days with compensation fully waived and a half-waiver on interest is a real concession, and I don't dismiss that.\n\nLet me be transparent about where we are: 60 days gets us very close to where our cash position genuinely improves, but it's still tight. The statutory interest waiver helps considerably, but I need to test one more position with you before I commit.\n\nWhat if we landed at 65 days – just five more days – with the same terms you've put on the table? Compensation fully waived, half the statutory interest waived, and a firm, non-negotiable commitment to payment in full by day 65.\n\nThose five additional days give us realistic certainty that we can mobilise the full amount without drawing down expensive credit or risking a second default. For you, it's a marginal difference – the interest accrual on those five days is minimal in the context of what you've already conceded – but for us, it materially increases our confidence in delivery.\n\nI'm trying to find that line where we both have something we can commit to firmly. Can we close at 65 days with those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the transparency. Five days is not a trivial amount of time or interest, but I can see we're at a point where further haggling over single-digit days isn't proportionate to either of our positions.\n\nYou've been honest about your cash cycle, and you're committing to a firm date. I'm satisfied that at 65 days you have realistic visibility of when your receivables land, and I'm confident in your commitment to settle in full on that date.\n\nI can work with 65 days. Compensation fully waived, half the statutory interest waived, principal in full. That's a workable resolution, and it allows both of us to move this off the table with certainty.\n\nLet's close at 65 days from today, payment in full, on those terms. I'll follow this up in writing to confirm the agreement.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 65,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

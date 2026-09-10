@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "weights_version": "preregistered-2026-07-30",
+  "status": "preregistered",
+  "source": "docs/design/Reward_and_Utility_D1_D3_D4.md sections 3, 4",
+  "note": "PREREGISTERED (Felicia Preuss-Neudorf, 30 July 2026; stamped 2026-08-02 before the first paid tuning run). Values are FROZEN: any change is a disclosed deviation logged in COMMS_LOG.md, never an edit.",
+  "creditor": {
+    "a_t_by_size": {
+      "micro": 0.25,
+      "small": 0.20,
+      "medium": 0.15
+    },
+    "a_c": 0.10,
+    "w_rel_sweep": [0.0, 0.15, 0.3, 0.6],
+    "w_rel_central": 0.3
+  },
+  "debtor": {
+    "b_t_by_type": {
+      "cooperative": 0.30,
+      "staller": 0.60,
+      "distressed": 1.00
+    },
+    "b_c": 0.10,
+    "p_ccj_by_ability": {
+      "healthy": 0.30,
+      "temporary_disruption": 0.20,
+      "serious_strain": 0.10,
+      "near_insolvency": 0.05
+    }
+  },
+  "horizon": {
+    "d_max_days": 365
+  },
+  "batna_court_days": {
+    "cooperative": 45,
+    "staller": 150,
+    "distressed": 270
+  },
+  "batna_creditor": {
+    "note": "p_enforce per D5 under the canonical ability vocabulary (2026-07-30 DESIGN ANSWER): the ordering is grounded, the levels are design choices anchored to a range rather than a point; sensitivity-test all four and let no conclusion rest on their exact levels",
+    "delta_court": 0.80,
+    "c_court_by_size_band": {
+      "small": 0.05,
+      "medium": 0.03,
+      "large": 0.02
+    },
+    "p_enforce_by_ability": {
+      "healthy": 0.65,
+      "temporary_disruption": 0.40,
+      "serious_strain": 0.20,
+      "near_insolvency": 0.10
+    }
+  }
+}

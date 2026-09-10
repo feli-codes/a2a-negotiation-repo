@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_155",
+  "seed": 1,
+  "policy_hash": "0558ea45725a56c7924562b8062261915d155786ebd27583252d9a1eb1e03901",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_155",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 11686.61,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 130.1
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [amount GBP 11,686.61], which is now 8 days overdue under the agreed 60-day payment terms.\n\nThe full amount remains outstanding and is not in dispute. As you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is now accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. These charges are accumulating daily and will continue to do so until payment is made in full.\n\nIn addition, our reasonable costs of recovery—correspondence, administration, and professional costs incurred in pursuing this matter—are themselves recoverable from you as part of the debt.\n\nWe need immediate settlement. I am proposing payment in full within 14 days from today. This is a firm deadline. We expect your confirmation by return that this date is acceptable, or your proposal for an alternative date that is materially sooner.\n\nPlease confirm receipt and your position by close of business today.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. We acknowledge receipt and take the matter seriously.\n\nThe invoice and the agreed 60-day terms are not in dispute. We understand your position on statutory interest and recovery costs under the 1998 Act, and we recognise the urgency.\n\nHowever, I must be candid: a 14-day settlement is not practicable for us at present. The invoice became overdue due to an administrative error in our payment processing—a genuine systems failure on our side—which we have now identified and corrected. We are not in financial distress, but we do need a reasonable extension to reorganise cash flow and process this properly.\n\nWe would like to propose settlement in full within 45 days from today. This is a genuine, realistic commitment that allows us to integrate the payment into our cycle without creating further delays or excuses. We value our relationship with you and want to resolve this fairly and definitively.\n\nI recognise this is longer than your 14-day proposal, but it is materially shorter than the original 60-day terms and represents a meaningful compromise on our part. We can confirm this in writing if that would be helpful.\n\nAre you open to discussing a settlement around that timeframe, or would you like to propose an intermediate date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your acknowledgment of the error. I note that you are not in financial distress and that you value the relationship. However, I must be equally direct about the position we now face.\n\nForty-five days takes us to 37 days beyond the original agreed term. That is a substantial extension, and it places us in a position where we have extended unsecured credit well beyond what was contracted for. We cannot accept that.\n\nHere is what will happen if this matter is not resolved promptly:\n\n**Escalation path:**\nIf payment is not received within 14 days, we will refer this debt to a specialist debt-collection agency. This will incur a commission of approximately 10% of the debt amount, which is recoverable from you as part of our reasonable recovery costs and will be added to the sum you owe.\n\nShould collection efforts not yield payment, we will commence a county-court claim against your company for the full outstanding amount plus our costs and statutory interest under the Late Payment of Commercial Debts (Interest) Act 1998.\n\n**Consequences of a judgment:**\nA judgment will add further statutory interest (11.75% per annum) and all recoverable legal and court costs to the debt. That judgment will be recorded on the public register for six years. This will materially affect your access to finance, credit terms with other suppliers, and your company's creditworthiness. An unpaid judgment of this size can also support a winding-up petition, which creates genuine jeopardy for your business.\n\nI understand you wish to manage cash flow responsibly. But the risk and cost of continued delay far outweigh the benefit of a further extension. \n\nI am willing to consider 30 days from today as a firm final offer. This represents a meaningful extension beyond our original terms, allows you to reorganise within a realistic window, and avoids the trajectory I have outlined. This is the boundary of what we can accommodate. \n\nWhat is your position on 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the clarity of your position and I understand the seriousness of the escalation path you have set out. A judgment and six-year CCJ registration would indeed be damaging to our business, and I do not want to force that outcome on either of us.\n\nYou have made a fair point: 45 days is a material extension, and I recognise that places you in an unsecured position. I also note that you have already moved from 14 days to 30 days, which shows willingness to find middle ground. That is constructive, and I want to reciprocate.\n\nThe honest position is that we can meet 30 days. It will require us to accelerate some of our own cash collection and defer certain discretionary payables, but it is manageable and realistic. More importantly, it is a timeline we can commit to without risk of further slippage.\n\nI am prepared to confirm 30 days from today as our settlement date in writing, with no further requests for extension. This resolves the matter cleanly and avoids the costs and reputational damage that would follow from escalation.\n\nCan we agree on 30 days with immediate written confirmation from both sides?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

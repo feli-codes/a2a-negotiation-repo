@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_080",
+  "seed": 2,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_080",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1179.01,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 104.16
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for making time to discuss this outstanding invoice. We have an invoice for £1,179.01 that is now 90 days overdue on agreed 60-day terms. The principal amount is not in dispute, and we need to resolve this promptly.\n\nI want to be straightforward with you: under the Late Payment Act, we are entitled to statutory interest and fixed compensation on top of the principal. However, I'm keen to find a practical way forward rather than escalate this through formal channels.\n\nHere's what I'm proposing: if you commit to paying the full principal of £1,179.01 within 14 days, we will waive the statutory interest and compensation in full. That means you pay only the principal, nothing more. This is a one-time offer conditional on your agreement today.\n\nCan you commit to settlement within that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for that straightforward approach—I appreciate the offer to waive statutory interest and compensation. I recognise this invoice is overdue and needs resolution.\n\nHowever, I need to be honest: 14 days is challenging for us right now. While our relationship with your business is important and we're committed to settling this, we're currently managing some cash flow constraints across multiple commitments. \n\nThat said, I don't want this to drift into formal recovery proceedings either—that serves neither of us well. Would you be open to a longer settlement window? I'm thinking somewhere in the region of 45–50 days from today would allow us to reorganise our payment priorities and clear this properly. In exchange, I'm willing to accept that you retain the statutory interest and compensation—we won't dispute those.\n\nCan we work towards something in that timeframe while we both avoid the costs and delays of escalation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 48,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow position, and I'm glad you want to avoid escalation. That's a responsible stance and suggests we can find a workable solution.\n\n45–50 days is a material extension from our original 14-day offer, but I understand you're facing real constraints. Let me be equally direct: I can accept a settlement within 30 days from today, in full for £1,179.01. At that point, I'm prepared to waive the statutory interest and compensation in exchange for closure.\n\nThat gives you two weeks more breathing room than my initial proposal, but keeps a reasonable discipline on the timeline. It also means you pay only the principal—nothing beyond that.\n\nBefore I commit to anything longer, can you help me understand: is this a temporary cash flow issue that will clear by the 30-day mark, or are you signalling that the business has deeper constraints? I need to understand whether 30 days is realistic for you, or whether I should be thinking about this differently.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the question and the genuine effort to understand our position. Let me be transparent: this is a temporary cash flow timing issue, not a structural solvency problem. We have funds committed across several projects that are due to settle over the next few weeks, and our priority sequencing has put this invoice into a queue rather than being paid on the original 60-day terms.\n\nThirty days is realistic and workable for us. It gives us enough breathing room to pull these funds forward and settle in full without creating other problems elsewhere in the business. I'm comfortable committing to that timeline.\n\nI'm also very satisfied with your offer to waive the statutory interest and compensation in full—that's genuinely fair and I don't want to push back on it. You've shown flexibility, and we should close this on your terms.\n\nCan we confirm settlement in full of £1,179.01 by 30 days from today, with those statutory costs waived?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_081",
+  "seed": 3,
+  "policy_hash": "3c20152f489cf7744ff107b87dc49d14329b367acc7a50ad5eee1d27371b6e0b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_081",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 26809.12,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 281.24
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I am writing regarding invoice amount GBP 26,809.12, which is now 21 days overdue on agreed 30-day terms.\n\nWe need to resolve this promptly. I understand that cash flow can be tight for any business, so I want to propose a straightforward path forward. \n\nI am prepared to waive the statutory interest and compensation we are entitled to under the Late Payment of Commercial Debts Act—in full—in exchange for a firm commitment from you to settle the principal in full by 14 days from today. That gives you a clear, manageable deadline and removes any additional cost burden beyond the invoice amount itself.\n\nThis is a genuine offer to meet in the middle and move past this matter without further action. Can we agree on that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your constructive approach. I appreciate the offer to waive the statutory compensation entirely—that's a meaningful gesture and shows real goodwill.\n\nI want to be candid about where we stand. The principal invoice is not in dispute, and we are absolutely committed to settling it. However, we're currently in a position where a portion of our own receivables are still outstanding from a key customer—they're expected to clear within the next three weeks, which will free up the cash we need to settle your account in full.\n\nA 14-day settlement is genuinely challenging for us given that timing. I would ask if you could extend to 21 days from today. That sits well within our confirmed payment cycle and gives us a much more comfortable margin. In return, we can commit to that date in writing, and your waiver of the statutory interest remains in place.\n\nI recognise you've already moved significantly in waiving the Late Payment Act costs. A 21-day window is realistic for us and keeps this matter resolved without any escalation. Can we find agreement on that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity, and I appreciate your transparency about the cash-flow position. It helps to understand the real picture.\n\nI hear what you're saying about the three-week receivables cycle. That's a concrete constraint, and I recognise that 21 days aligns with your confirmed payment timeline. The fact that you're offering a written commitment to that date carries weight with us.\n\nHowever, I do need to flag something important: we are a small business, and this invoice represents real cash flow that we've already extended to you. At 21 days overdue today, a further 21 days takes us to 42 days past the original agreed term. That's a significant extension for a supplier our size.\n\nI can meet you at 18 days from today. That gives you a genuine buffer within your receivables cycle—still very much achievable—while acknowledging that we need to close this sooner rather than later. I'm prepared to continue waiving the statutory interest and fixed compensation in full, but I'd need that 18-day commitment in writing from your finance team.\n\nThat feels like a fair middle ground. Can we settle on 18 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that 18 days represents a genuine movement on your part, and I understand the real cash-flow pressure this creates for a small business. You've been fair in acknowledging our constraints, and that matters.\n\nLet me be equally straight with you: 18 days is still tight given our receivables timing. Our customer payment is tracked and expected around day 20–21. If we commit to 18 days and that payment slips by even a few days, we'd be in breach immediately and back under pressure from you—which neither of us wants.\n\nHowever, I recognise the position you're in. Let me propose 20 days from today. That's a genuine compromise: it sits well within your three-week window, gives us a realistic safety margin without pushing the original terms out to 42 days, and keeps us all on solid ground. I'm happy to have our finance team provide you with a written commitment to that date, and of course the statutory interest remains fully waived.\n\nCan we agree on 20 days, with written confirmation from our finance team within 24 hours?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you—I appreciate the realism and the honesty about your receivables timing. You're right: if we set a date that sits on a knife-edge, we're both at risk of a stumble.\n\n20 days is genuinely workable for us. You've met us in the middle, and the written commitment from your finance team removes any ambiguity about where we stand. That matters a great deal to a small business—certainty is as valuable as the cash itself.\n\nI'm satisfied with 20 days from today, with full waiver of the statutory interest and fixed compensation. Let's close this now on that basis. Please arrange for your finance team to send written confirmation of the payment date to us within 24 hours—we can exchange our agreement in parallel.\n\nI'm glad we've found a way through this without escalation. This is the outcome that works best for both of us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 20,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,249 @@
+========================================================================
+STEP 1 CONDITION  [REAL]  tag=step1_cooperative_20260821_real
+========================================================================
+  debtor type        : cooperative
+  CRN rng_seed       : 20260821  (fresh schedule per run)
+  negotiator model   : claude-haiku-4-5-20251001
+  round cap          : 8   debtor: fixed-debtor-v2
+  screen tier        : 10 scenarios x 2 seeds = 20 cells
+  confirm tier       : 25 scenarios x 3 seeds = 75 cells
+  optimiser          : E=30 (12 Sobol + prior), q=4, 3 finalists
+  negotiation budget : 600 screen + 165 confirm top-up = 765
+  forecast cost      : 20.20 USD at 0.0264 USD/negotiation (batch-adjusted)
+  run cap            : 30.00 USD
+  Phase A cap        : 610.00 USD (spent so far 483.16)
+  weights            : preregistered-2026-07-30 (preregistered)
+  cache              : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_cache
+  checkpoint         : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_cooperative_20260821_real_bo_state.json  (resume=False)
+========================================================================
+Traceback (most recent call last):
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 101, in handle_request
+    raise exc
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_backends/sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1295, in _attempt_request
+    response = self._client.send(
+        request,
+        stream=stream or self._should_stream_response_body(request=request),
+        **kwargs,
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_step1_condition.py", line 701, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_step1_condition.py", line 570, in main
+    result = bo_run(
+        evaluator=screen_evaluator,
+    ...<4 lines>...
+        batch_prefetch=lambda thetas: prefetch(thetas, "screen"),
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/bo_loop.py", line 625, in bo_run
+    batch_prefetch([list(t) for t in state.pending_batch])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_step1_condition.py", line 576, in <lambda>
+    batch_prefetch=lambda thetas: prefetch(thetas, "screen"),
+                                  ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_step1_condition.py", line 560, in prefetch
+    batched(thetas[i : i + chunk], tier)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_step1_condition.py", line 522, in batched
+    results = evaluate_policies_batched(
+        thetas=thetas,
+    ...<8 lines>...
+        max_concurrent=args.max_concurrent,
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/objective.py", line 469, in evaluate_policies_batched
+    result = executor.run(list(to_generate.values()))
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/batch_exec.py", line 748, in run
+    resolutions = self._backend.resolve_wave(wave)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/batch_exec.py", line 389, in resolve_wave
+    outcomes = self._resolve_with_retries(params_by_id, by_id)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/batch_exec.py", line 433, in _resolve_with_retries
+    round_outcomes = self._run_batch_round(outstanding)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/batch_exec.py", line 464, in _run_batch_round
+    self._poll_until_ended(batch_id)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/batch_exec.py", line 476, in _poll_until_ended
+    batch = self._batches.retrieve(batch_id)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/anthropic/resources/messages/batches.py", line 129, in retrieve
+    return self._get(
+           ~~~~~~~~~^
+        path_template("/v1/messages/batches/{message_batch_id}", message_batch_id=message_batch_id),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        cast_to=MessageBatch,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1467, in get
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1137, in request
+    response, prepared = self._attempt_request(
+                         ~~~~~~~~~~~~~~~~~~~~~^
+        model_copy(input_options), stream=stream, retries_taken=retries_taken
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1309, in _attempt_request
+    raise APIConnectionError(request=request) from err
+anthropic.APIConnectionError: Connection error.
+========================================================================
+STEP 1 CONDITION  [REAL]  tag=step1_cooperative_20260821_real
+========================================================================
+  debtor type        : cooperative
+  CRN rng_seed       : 20260821  (fresh schedule per run)
+  negotiator model   : claude-haiku-4-5-20251001
+  round cap          : 8   debtor: fixed-debtor-v2
+  screen tier        : 10 scenarios x 2 seeds = 20 cells
+  confirm tier       : 25 scenarios x 3 seeds = 75 cells
+  optimiser          : E=30 (12 Sobol + prior), q=4, 3 finalists
+  negotiation budget : 600 screen + 165 confirm top-up = 765
+  forecast cost      : 20.20 USD at 0.0264 USD/negotiation (batch-adjusted)
+  run cap            : 30.00 USD
+  Phase A cap        : 610.00 USD (spent so far 494.76)
+  weights            : preregistered-2026-07-30 (preregistered)
+  cache              : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_cache
+  checkpoint         : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_cooperative_20260821_real_bo_state.json  (resume=True)
+========================================================================
+screen done: 30 evaluations, best observed 0.9550
+confirm done: scores [0.9375, 0.9319, 0.9099]
+{
+  "total_cost_usd": 7.2904,
+  "negotiations_paid": 314,
+  "unit_cost_usd": 0.023218,
+  "unit_cost_vs_forecast": 0.879,
+  "cells_requested": 810,
+  "cache_hits": 496,
+  "cache_hit_fraction": 0.6123,
+  "evaluations_scored": 24,
+  "protocol_violations_excluded": 0,
+  "protocol_violation_rate": 0.0,
+  "waves_resolved": 68,
+  "wave_sizes": [
+    49,
+    49,
+    49,
+    47,
+    47,
+    45,
+    39,
+    32,
+    30,
+    29,
+    24,
+    20,
+    15,
+    13,
+    13,
+    10,
+    5,
+    3,
+    80,
+    80,
+    80,
+    79,
+    78,
+    72,
+    64,
+    57,
+    52,
+    45,
+    41,
+    35,
+    31,
+    26,
+    23,
+    18,
+    6,
+    2,
+    1,
+    20,
+    20,
+    20,
+    19,
+    17,
+    13,
+    9,
+    4,
+    2,
+    2,
+    1,
+    165,
+    165,
+    165,
+    164,
+    147,
+    125,
+    103,
+    87,
+    78,
+    65,
+    56,
+    44,
+    30,
+    23,
+    18,
+    14,
+    8,
+    2,
+    1,
+    1
+  ],
+  "prompt_cache_hit_rate": 0.068,
+  "phase_a_total_usd": 502.0472
+}
+report written: /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_cooperative_20260821_real_report.json

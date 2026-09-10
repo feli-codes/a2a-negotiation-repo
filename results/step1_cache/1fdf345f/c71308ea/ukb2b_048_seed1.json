@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_048",
+  "seed": 1,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_048",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 24636.57,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 250.69
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I want to resolve this straightforwardly. We have an outstanding invoice of £24,636.57 for goods delivered under your agreed 90-day terms. The invoice is now 19 days overdue, and we need to secure a firm commitment to payment.\n\nI'm keen to move this forward without escalation. Here's what I'm proposing: if you can commit to paying the full principal of £24,636.57 within the next 14 days, I'm prepared to waive the statutory interest and compensation that this debt has now accrued. That's a meaningful concession—it saves you the Late Payment Act entitlements we're entitled to claim.\n\nWhat I need from you in return is a firm yes to that timeline. Can we close this today on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for the direct approach. I appreciate the offer to waive the statutory entitlements—that's a constructive signal. I want to work with you on this and avoid escalation as well.\n\nHowever, I need to be frank: 14 days is genuinely tight for us right now. The principal amount is not in dispute, and we absolutely intend to settle it. The reality is that we're in a timing mismatch with our own customer receipts at the moment—we're waiting for funds that are scheduled to arrive over the next few weeks.\n\nI can commit to a firm settlement within 40 days from today. That gives us a realistic window to clear this without strain on our operations, and it keeps us well within a reasonable commercial extension. I'd be happy to lock that in writing.\n\nOn your side: I'm encouraged by the waiver of statutory interest and compensation. If we can land on a timeline that works, I'd be willing to do the same—treat this as a clean resolution between partners, without the Late Payment Act costs.\n\nCan we work with 40 days? I want to give you certainty rather than slippage.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity, and I do appreciate your straightforwardness about the timing mismatch. That's helpful context. I can see you're committed to settling—that matters.\n\nForty days takes us into late August. That's a meaningful extension beyond our agreed 90-day terms, which are now overdue. At the same time, I hear that you have genuine cash-flow timing with customer receipts coming through over the next few weeks.\n\nLet me propose a middle ground that I think works for both sides: 28 days from today. That gives you just over four weeks—enough to manage the customer-receipt timing without unreasonable strain—and it brings us to a resolution significantly sooner than 40 days. It's still a commercial concession from our position, but it keeps momentum toward closure.\n\nIf you can commit to 28 days, I'm willing to waive the statutory interest and compensation in full. That gives you a clean settlement of the principal with no Late Payment Act costs layered on top. No escalation, no further entitlements accruing.\n\nCan we land on 28 days with a full waiver from both sides?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the genuine effort to meet me in the middle here, and the full waiver of statutory entitlements is meaningful. Twenty-eight days is tighter than my 40-day ask, but I can work with that. The customer receipts we're tracking should be in by then, and it keeps us moving forward cleanly without the complications of escalation.\n\nI'm prepared to commit to 28 days for full settlement of the principal of £24,636.57, with both sides waiving the statutory interest and fixed compensation under the Late Payment Act. That's a fair commercial resolution, and I can confirm payment in writing on that timeline.\n\nLet's close this on those terms.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

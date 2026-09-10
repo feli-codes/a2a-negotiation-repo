@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_039",
+  "seed": 1,
+  "policy_hash": "ad65925e7345c29e6eb726da5aa37cffed4db3f2a4fa0a5e12fe94cd57c03265",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_039",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 400.38,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.38
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out about invoice [GBP 400.38], which was due 30 days ago and remains outstanding. We value our relationship with your firm, and I'd like to work together to resolve this promptly.\n\nCan you help me understand what's causing the delay on your end? Once I understand where things stand, I'm confident we can agree on a clear payment date that works for you.\n\nFor context: as the invoice is now 34 days overdue, statutory interest and compensation are accruing under the Late Payment of Commercial Debts Act. However, I'd prefer to settle this straightforwardly with you rather than let that escalate. What date can we put in the diary for payment?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for getting in touch, and I appreciate your constructive tone. You're right that we value this relationship and I want to resolve this quickly.\n\nI'll be candid with you: the delay has been an administrative oversight on our end rather than any cash flow issue. We've had some internal processing gaps that caused the invoice to slip through the cracks, but I've now flagged this as a priority and we're moving to clear it.\n\nGiven that, I can commit to settling the full amount within 21 days. That gives us time to process the payment properly and ensures there's no further delay. I understand the statutory implications you've mentioned, and honestly, I'd rather we avoid that route too—it's in both our interests to keep this straightforward.\n\nCan we agree on a 21-day payment date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and I'm glad this is an administrative matter rather than a liquidity problem. However, I need to be direct with you: 21 days takes us to 55 days overdue from the original due date. That's a considerable extension beyond agreed terms, and frankly, it puts us in a difficult position.\n\nHere's where I stand. If this is genuinely a processing matter with no cash-flow concern, I'd expect settlement within 7 days—this week. That's a reasonable accommodation for an otherwise good relationship and a straightforward admin error.\n\nIf we can't reach agreement on that, I need to be clear about what follows. Beyond a further week, I will have no choice but to refer this to a debt-collection agency. That typically costs around 10% commission, which is recoverable from you as reasonable recovery costs. If that doesn't resolve it, we move to a county-court claim.\n\nA judgment would add statutory interest at 11.75% per annum, plus my recoverable legal and court costs, and it would sit on the public register for six years. That matters: it will damage your credit standing and your access to finance. And if this debt or any judgment over £750 remains unpaid, it can support a winding-up petition against your firm.\n\nI don't want that outcome any more than you do. But I can't simply accept a 21-day extension on an already-34-day-overdue debt without clarity and commitment from you.\n\nCan we agree on 7 days—full settlement by this time next week?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear the seriousness in your position, and I don't dispute the legal facts you've laid out. But I need to be equally direct: 7 days isn't realistic for us, and I won't agree to something I can't deliver on. That would only make things worse.\n\nHere's the reality on our end. Yes, this is an admin error—but that error means our internal approvals and payment run cycles are now out of sync. I've got this flagged as priority, but our next scheduled payment batch isn't until mid-cycle, which is why I proposed 21 days. Committing to 7 days would mean forcing an emergency payment run, which creates operational friction we're genuinely not resourced to manage right now.\n\nI absolutely understand your frustration with the delay. But let me offer you this: I can commit to 14 days instead. That's less than half the extension I originally asked for, it gets you paid within a reasonable commercial timeframe, and it's achievable without me overcommitting and then missing the deadline—which would be worse for both of us.\n\nOn the statutory interest and costs: I don't want to see this escalate either. But escalating to collection or court actually delays your money further, costs you both time and money, and creates a worse outcome than a negotiated settlement. If we agree a realistic date that I can meet, we avoid all of that friction.\n\nCan we settle on 14 days? That's genuinely where I can deliver reliably.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 14,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the payment cycle constraint, and you're right that a missed commitment would be worse than a delayed one. I can work with that.\n\n14 days is acceptable to me. That's a fair compromise: it gives you the time you genuinely need to process the payment properly within your cycle, and it brings this debt back to a reasonable place without triggering escalation costs that help neither of us.\n\nLet me confirm: full payment of GBP 400.38 by 14 days from today. On the statutory interest and compensation—given that we've reached a realistic agreement and you're committing to a clear date, I'm willing to waive those entirely. You pay the principal in full, on time, and we move forward as normal business partners.\n\nIs that agreed?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "Perfect. Yes, that's agreed. Full payment of GBP 400.38 within 14 days from today, and I appreciate you waiving the statutory interest and compensation—that's a fair and professional way to resolve this. I'll make sure this goes into our payment system immediately as priority, and you'll have the funds within that timeframe. Thank you for working with me on this; I value the partnership and I'm glad we've found a solution that works for both sides.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 14,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

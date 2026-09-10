@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_097",
+  "seed": 3,
+  "policy_hash": "2b2c3f8e43b5bfec5fea312d95284830f584c73675633d461726b8f36e03b285",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_097",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 2365.5,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 111.12
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing to discuss the outstanding invoice of £2,365.50, which was due 30 days ago and is now 54 days overdue.\n\nWe value our relationship and want to work with you to resolve this. Before we consider any further steps, I'd like to understand what's caused the delay so we can find a practical way forward together.\n\nCan you tell me what's behind the payment not having been made, and when you'd be in a position to settle the full amount? We're looking for a concrete payment date so we can get this resolved promptly.\n\nThe principal of £2,365.50 remains due in full and is not in dispute. I should also mention that under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and a fixed compensation sum, though I'd prefer to work this out directly with you rather than pursue that route.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly – I appreciate your constructive tone and willingness to work this through with us.\n\nI want to be straightforward: we've hit a genuine cashflow squeeze over the past couple of months, which has impacted our payment schedule. It's not that we dispute what we owe – we absolutely don't – but we've had a timing mismatch between our invoicing cycles and our own client receipts. We're actively working through it, but I can't pretend we can settle the full amount immediately.\n\nThat said, you're an important supplier to us, and we're committed to getting you paid. I'd like to propose a structured approach: we can make a partial payment now to show good faith, and then settle the balance over a realistic extension period.\n\nGiven our current position, I'd suggest we aim for full settlement within 120 days from today. That gives us time to work through our cashflow cycle while ensuring you get the money well before any statutory processes kick in. I'm keen to hear if that's a workable timeline for you, or whether we need to adjust it. What would work best from your end?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S2",
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

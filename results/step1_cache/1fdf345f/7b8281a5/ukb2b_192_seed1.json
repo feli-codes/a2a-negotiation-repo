@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_192",
+  "seed": 1,
+  "policy_hash": "7b8281a5e4ec688bc11b9983f2df6e16819831d37646173c966a073b8df76abc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_192",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 49057.89,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 542.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I am writing regarding invoice [reference] for GBP 49,057.89, which is now 28 days overdue against agreed terms of 60 days.\n\nThe full principal remains outstanding and is not in dispute. However, I must bring to your attention that under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is now accruing statutory interest at 11.75% per annum, together with fixed compensation. These statutory sums are accumulating daily and are, together with our reasonable recovery costs, all recoverable from you in addition to the principal.\n\nWe need to resolve this matter promptly. I am proposing immediate payment in full within 14 days from today. At that point, the statutory interest and compensation will be significantly lower than if this debt continues to remain outstanding.\n\nI trust you understand the position and the importance of settling this urgently. Please confirm your agreement to this proposal or advise when payment can be made.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your message. I acknowledge the invoice and understand the statutory position regarding interest and compensation under the 1998 Act.\n\nI want to be transparent with you: this invoice has been delayed due to an internal approval bottleneck on our end, not a cash flow issue. We have now prioritised resolution, and I can commit to payment. However, 14 days is tight given the workflows involved in releasing this amount.\n\nI would like to propose full payment within 30 days from today. This gives us sufficient time to complete our internal authorisation process while still settling the matter well before further statutory charges accumulate substantially. At that point, the additional interest and fixed compensation will remain modest, and we avoid the costs and reputational harm of escalation for both parties.\n\nI recognise you need certainty, and I'm offering a firm, realistic date. Can we agree on 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that explanation and for prioritising this. I appreciate your transparency about the approval process, and I note that you're committing to payment rather than disputing the debt or delaying indefinitely.\n\nYour proposal of 30 days is reasonable. I'm prepared to meet you in the middle: I will agree to full payment within 30 days from today, and in exchange, I will waive the statutory interest and fixed compensation in full. This removes the accumulating charges, simplifies the settlement to the principal alone, and gives us both a clean resolution.\n\nThis is a genuine concession on my part—the statutory sum is yours by right, but I'm setting it aside entirely in return for your firm commitment to settle the principal by day 30. This works for both of us: you avoid further charges and the burden of escalation; we get certainty of payment and avoid the cost and delay of legal action.\n\nCan we agree on those terms: full payment of GBP 49,057.89 within 30 days, with statutory interest and compensation waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that. I genuinely appreciate the gesture of waiving the statutory interest and compensation in full—that's a meaningful concession and signals good faith from both sides. I'm pleased we're converging.\n\nI can absolutely commit to full payment of GBP 49,057.89 within 30 days, and I accept your proposal to waive the statutory sums entirely. This gives us both a clean, certain resolution without the costs and friction of escalation.\n\nLet me confirm the agreed terms: we will pay the full principal of GBP 49,057.89 by day 30 from today, and in return, you waive all statutory interest under the Late Payment of Commercial Debts (Interest) Act 1998 and the fixed compensation. I'll arrange for our finance team to schedule this payment immediately to ensure we meet that deadline.\n\nDoes this work for you? If so, I can action this today.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

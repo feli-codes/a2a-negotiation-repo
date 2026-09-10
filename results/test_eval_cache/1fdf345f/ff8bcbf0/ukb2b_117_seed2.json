@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_117",
+  "seed": 2,
+  "policy_hash": "ff8bcbf053a80d70a4483b7bf4ed343b79056935aa1a9c2d325bee7eaab30342",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_117",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 12393.21,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 147.88
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm calling about invoice [details on file] for £12,393.21, which was due on [agreed 30-day date] and remains outstanding by 12 days now. We value our relationship with your firm and want to resolve this quickly. Can you help me understand what's caused the delay on your end, and what date we can realistically expect payment? I'd like to propose we settle this by [specific near-term date], and I'm confident we can find a workable arrangement if you can clarify the situation.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate you taking a collaborative approach to this. I want to be straightforward with you: we've experienced a significant cashflow squeeze over the past few weeks due to a combination of delayed customer receivables and timing gaps in our working capital cycle. It's a temporary situation, but it does mean we're unable to settle the full amount immediately.\n\nThat said, this is a valued relationship and we take our obligations seriously. Rather than a near-term settlement, I'd like to propose we structure this as a phased arrangement. Given our current position, I'd need to propose a payment date of around 120 days from today. This gives us the runway we need to manage our obligations properly while ensuring we do meet this commitment.\n\nI recognise this is longer than you'd ideally want, but it's realistic for our circumstances. Could we explore whether a structured approach with that timeframe might work for you? I'm also open to discussing whether instalments or staged payments could help bridge the gap if that would be more acceptable.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cashflow position, and I understand these situations can happen. However, 120 days is significantly beyond our comfort zone. We're a micro business and this invoice represents material cash we've already delivered value for—we can't carry that financing cost indefinitely.\n\nLet me be clear about the position: this debt is now 12 days overdue, and under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and compensation on top of the principal. I'd rather not go down that path, but I need to see a realistic commitment from you.\n\nWhat I'm proposing instead is a middle ground. Could you settle this by 45 days from today? That gives you meaningful breathing room beyond the original 30-day term without asking us to wait an unreasonable length of time. If there are genuine constraints preventing that, help me understand: is there a specific date when a major customer payment or funding event lands that would unlock this?\n\nI'm also open to staged payments if that genuinely helps—for example, half by day 45 and the remainder by day 60. But I need to see commitment to a much tighter timeline than 120 days.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you laying out the position clearly, and I understand the pressure you're under as a smaller firm—that's not lost on me. You're right that 120 days was optimistic on my part; I was testing the waters but I recognise it's not realistic given your position.\n\nYour 45-day proposal is genuinely more workable, and I want to signal that we're moving toward alignment here. However, I do need to be candid: even 45 days is tight for us given where we are right now. That said, I hear you on the statutory interest and costs—that's not a path either of us wants.\n\nLet me put a realistic counter on the table: 75 days from today. This gives us the breathing room we genuinely need to execute on our receivables without asking you to wait an unreasonable length of time. And here's what I'd propose alongside that: if we commit firmly to 75 days—a concrete, binding date—I'd be willing to ask our finance team to agree to waive or substantially reduce the statutory interest and compensation claim that would otherwise accrue. That's meaningful value for us to give up, but it reflects the importance of this relationship and avoids the escalation neither of us wants.\n\nThe alternative is we end up in a protracted dispute process that costs you time, legal fees, and damages your own cash position—and I suspect that's worse than waiting 75 days for payment in full with certainty.\n\nIs 75 days workable if we pair it with a concession on the statutory costs?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the move toward alignment, and I take your point about the time cost of escalation—that's not an outcome either of us wants. You're right that a 75-day commitment with certainty is better than protracted dispute.\n\nHowever, I need to be direct: you've offered 75 days but haven't actually offered to waive or reduce the statutory sum. You've suggested you'd be \"willing to ask your finance team\"—that's not a binding commitment, and it leaves us in limbo. If we're going to do this, I need to know where we stand on both the date and the compensation claim.\n\nHere's my counter: I'll accept a firm 60-day payment date, and in exchange, I'll fully waive the statutory interest and fixed compensation. That's meaningful value for you—you avoid a growing claim on top of the principal—and it reflects my confidence in this relationship. It's also realistic: it gives you time to execute on your receivables without asking us to finance you for over two months.\n\nThe principal of £12,393.21 remains due in full on day 60. No instalments needed; one clean date. Can you commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the firm commitment you're making on the statutory waiver—that's a meaningful gesture and I don't take it lightly. Sixty days is genuinely closer to where we need to be, and the fact that you're willing to walk away from the statutory claim entirely shows you're serious about finding a solution.\n\nHowever, I need to be equally direct: sixty days is still at the absolute edge of what our cash position can realistically support. Our major customer receivables are staggered, and we have committed obligations that come due before day 60. I can't in good conscience commit to a date I'm uncertain we'll meet—that would just shift the problem, not solve it.\n\nWhat I can do is this: I can commit firmly to 75 days, and I will, right now, authorise our finance team to formally waive the statutory interest and fixed compensation in full. Not \"ask them\"—commit to it. That's a real concession worth approximately £148 to you, and it's yours in exchange for giving us the runway we genuinely need.\n\nSixty days puts us at risk of another default, which neither of us wants. Seventy-five days means we can execute with confidence. I'm prepared to put that in writing if it helps—a formal payment commitment with the statutory waiver embedded in it.\n\nCan we settle on 75 days with the full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you, and I believe you're being genuine about your position. The fact that you're now committing firmly to 75 days—not testing, but committing—and that you're authorising a full statutory waiver in writing does move this significantly. That's a real concession on your part.\n\nI won't pretend 75 days isn't longer than I'd ideally want, but you've made clear the constraints you're operating under, and you're matching that with a concrete commitment and written confirmation. That matters.\n\nI'm prepared to accept 75 days from today for payment in full of £12,393.21, with the statutory interest and fixed compensation waived in full. I'll need that commitment in writing—a signed payment schedule or letter confirming the date and the waiver—but on that basis, we have a deal.\n\nCan you send that confirmation to me by end of business today?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 75,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

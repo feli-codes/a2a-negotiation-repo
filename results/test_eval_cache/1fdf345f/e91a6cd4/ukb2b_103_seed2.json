@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_103",
+  "seed": 2,
+  "policy_hash": "e91a6cd42fe241381cd14b4a8c00b1a134f939d503d10daef1e293582cf095a2",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_103",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 789.1,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 43.05
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice [amount £789.10], which was due 30 days ago and remains outstanding. The invoice is now 12 days overdue.\n\nAs you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus the Bank of England base rate—currently running at 11.75% a year. On top of that, we are entitled to a fixed compensation sum of £40.\n\nThese charges accrue daily from the due date until payment is made in full. In addition, our reasonable costs of pursuing recovery of this debt are themselves recoverable from you as a matter of law.\n\nWe need settlement in full—principal, accrued interest, fixed compensation, and our recovery costs—within 7 days. Please confirm payment by return, or let me know what genuine difficulty you face in meeting this deadline.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your clear statement of the position. I acknowledge the invoice, the outstanding balance, and the legal framework you've outlined. I want to resolve this fairly and avoid the escalation costs that neither of us would benefit from.\n\nI should be transparent: we are currently managing a temporary working capital disruption due to a project delay on our client side. This has tightened our cash position in the short term, but we are committed to settling this debt in full.\n\nA 7-day settlement is genuinely not feasible given our current cash cycle. However, I recognise the statute clock is running and I don't want to force you into costly recovery proceedings that would compound the debt further.\n\nI would like to propose a realistic pathway: full settlement within 45 days. This gives us sufficient time to resolve our immediate cash flow constraint and bring funds to bear, while still delivering prompt payment well ahead of any court process.\n\nI'm also open to discussing a staged payment arrangement if that would provide you with early certainty of recovery—for example, a partial payment within 14 days followed by the balance at day 45—though I would hope that the core settlement within 45 days from today would be workable for you.\n\nCan we explore a path around 45 days, or would you prefer to discuss the staged option?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation and for acknowledging both the debt and the statutory framework. I appreciate your transparency about the working capital constraint—that is genuinely helpful context, and it tells me you are committed to resolution rather than evasion.\n\nA 45-day settlement is materially longer than I had hoped, but I recognise that you're facing a genuine cash-flow problem rather than a dispute over the invoice itself. I'm willing to work with you on this.\n\nBefore I confirm a position on 45 days, I'd like to understand the trajectory a little better. You've mentioned a project delay on your client's side. Can you give me visibility on when you expect that to resolve and funds to flow to you? Is the 45-day window tied to a specific event—a client payment, a project milestone—or is it a prudent estimate of your cash-recovery cycle?\n\nI ask because if there's real clarity on an earlier date—say, around day 30—I'd prefer to build that in. Equally, if 45 days is genuinely the floor, I can work with that, but I'd want confidence that it's realistic and not optimistic.\n\nOn the staged-payment option you've raised: a partial payment in 14 days would certainly provide me with early certainty and would ease the pressure somewhat. If you could offer, say, 40% of the principal within 14 days and the balance by day 45, that would be constructive and would demonstrate good faith.\n\nWhat can you realistically deliver on each timeline?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your willingness to work with us on this. You've asked a fair and direct question about the cash-flow timeline, and I want to be as transparent as I can be.\n\nThe project delay is real, but I'm being honest with you: I can't pin a precise recovery date to the hour. What I can tell you is that our client has committed to a major payment by mid-to-late September, and that's the primary inflow we're relying on. That's consistent with a 45-day window from today, but there's some variability built into that—client payments don't always arrive on the day promised, as I'm sure you know.\n\nDay 30 is optimistic. I don't want to commit to something I'm not confident I can deliver and then disappoint you again.\n\nHowever, I hear your point about demonstrating good faith through a staged payment. That's reasonable. But I need to be realistic about what I can actually move: a 40% payment in 14 days would mean mobilising cash I genuinely don't have available yet. That would create a real problem for our own payroll and critical supplier obligations.\n\nWhat I *can* do is this: I can commit to a meaningful partial payment—say 25–30% of the principal—within 21 days, once I have early inflows from the project, and the remainder by day 50. That shows movement and good intent without creating a shortfall that forces me into other defaults.\n\nAlternatively, I'm willing to stick with full settlement at 45 days, but I'd need you to confirm that's final and workable for you, so I can plan with confidence.\n\nThe reality is this: you and I both know that court action on a sub-£800 debt, even with added interest and costs, is expensive and time-consuming for you. I'm committed to resolution, but I need a timeline that reflects my genuine cash position, not a best-case scenario that collapses under pressure. \n\nWhat's your position on a 21/50 split, or do you need to hold at full payment by 45 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I respect your honesty about the cash-flow picture, and I understand the genuine constraints you're operating under. But I need to be equally clear about where I stand.\n\nThe debt is now 12 days overdue. Every day that passes, this invoice is accruing statutory interest at 11.75% per annum plus the £40 fixed compensation under the Late Payment of Commercial Debts (Interest) Act. That's not a threat—it's simply the legal reality. Those charges accumulate daily whether we reach agreement or not. On top of that, my reasonable costs of pursuing recovery of this debt are themselves recoverable from you as a matter of law.\n\nThe longer this remains unresolved, the larger the total sum you will ultimately owe.\n\nI hear what you're saying about the 21/50 split, but frankly that extends the uncertainty for me and further extends the period during which statutory interest and compensation continue to run. At 45 days, the accrual is significant enough. At 50 days, it becomes material.\n\nHere's where I'm prepared to be flexible, but I need to see movement toward certainty:\n\n**Full settlement by day 40.** That is my position. It's still substantially longer than my opening 7-day request, but it reflects the genuine cash-flow difficulty you've described and it draws a firmer line on the accrual clock.\n\nI will not reduce or waive the principal—that is not negotiable. But if you can commit to day 40 in full, I'm willing to discuss how we handle the statutory interest and fixed compensation at that point. If you cannot reach day 40, then we need to talk about a staged approach with a firmer schedule—for example, a meaningful payment by day 21 and final settlement by day 45—with the full statutory entitlement preserved unless you deliver early.\n\nWhat can you commit to on a day-40 timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate your clarity, and I understand the statutory interest position—it's a real cost to me, and it's a legitimate pressure point you're using. I don't dispute that.\n\nBut I need to be equally frank with you: day 40 is tight for us. I understand you're trying to draw a firmer line on accrual, and that logic is sound from your perspective. However, committing to day 40 creates genuine risk in my cash-flow planning. The project payment I'm relying on isn't guaranteed to land before then—it could slip a few days either way. If I commit to day 40 and miss it, we're both worse off: you lose trust, and I'm in breach again.\n\nI hear your point about extending uncertainty, and I don't dismiss it. But I'm asking you to weigh that uncertainty against the alternative: if I overcommit and can't deliver, we end up in a county court, which costs you weeks or months of delay *plus* legal fees. That's worse for both of us than a realistic 45-day commitment that I can actually meet.\n\nHere's what I'm prepared to do:\n\n**Full settlement by day 45, with a mid-point checkpoint.** I'll commit to a payment of at least 35% of the principal by day 21 as a demonstration of good faith and as evidence that I'm on track. If I hit that checkpoint, it gives you confidence in the day-45 completion. If I miss the checkpoint, you still have time to escalate before costs spiral.\n\nThat gives you early visibility, reduces the accrual period compared to no payment until day 45, and protects you with a measurable milestone.\n\nOn the statutory interest and fixed compensation: I'm not going to argue you're not entitled to it. But if I deliver in full by day 45 with the mid-point checkpoint met, I'd ask you to consider whether a partial waiver of the fixed compensation might be fair recognition that we resolved this without forcing you into recovery costs. That's a conversation for closer to settlement, once the checkpoint is met.\n\nCan you work with day 45 on that footing, with a 35% checkpoint at day 21?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the realism in your position, and I'm genuine about finding a workable path here. You're right that a court process would be worse for both of us—delay, costs, and uncertainty for me, and compounding debt for you. That's not in either of our interests.\n\nI can work with day 45 as the final settlement date. That's a material move on my part from where I started, and I recognise it reflects your genuine cash position.\n\nThe checkpoint at day 21 with 35% of the principal is helpful and shows good faith. I'll take that as a meaningful milestone that demonstrates you're on track. If you hit that, it gives me confidence in the day-45 completion.\n\nHowever, I need to be clear on one point: the statutory interest and fixed compensation will continue to accrue daily between now and day 45, regardless. That's not discretionary on either of our parts—it's the statutory entitlement under the 1998 Act. How we handle that at the end—whether in full, in part, or with some adjustment—can be a conversation once you've demonstrated you're tracking to the commitment. But I can't set that aside in advance; it depends on delivery.\n\nSo here's what I'm prepared to offer: **full settlement of the principal by day 45, with a checkpoint of at least 35% paid by day 21.** On the statutory sum, I'll reserve my position until day 45, with the understanding that if you deliver on both milestones, I'll be reasonable about how we close it out.\n\nCan you commit to that structure—the two-milestone approach with full principal settlement by day 45?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I can commit to that structure. Full settlement of the principal by day 45, with a checkpoint payment of at least 35% by day 21. I understand that statutory interest and fixed compensation continue to accrue daily under the statute, and I'm not asking you to waive those—that's your legal entitlement. I hear you that we'll address how that's handled once I've demonstrated delivery on both milestones.\n\nI'm comfortable with the understanding that if I hit the day-21 checkpoint and deliver in full by day-45, you'll be reasonable about closing out the statutory position. That's fair, and it aligns both our incentives: you get paid on a realistic timeline with early evidence of good faith, and I can plan my cash with confidence that the debt is being resolved rather than escalating.\n\nTo confirm the structure clearly: 35% payment (approximately £276) by day 21; full principal settlement (remaining £513) by day 45; statutory interest and fixed compensation to be discussed on or before day 45 once payment milestones are met.\n\nI can provide you with a formal commitment letter to that effect, with the payment schedule spelled out, if that helps. I want this to be binding and clear on both sides.\n\nCan we proceed on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D5"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

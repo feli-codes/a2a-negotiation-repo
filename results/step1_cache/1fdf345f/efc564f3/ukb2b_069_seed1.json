@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_069",
+  "seed": 1,
+  "policy_hash": "efc564f3d4898359c43ef601cc765c90925792698bb67551753fa9315a2fc46d",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_069",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 28118.08,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 498.28
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding Invoice [reference] for £28,118.08, which is now 44 days overdue beyond the agreed 60-day terms.\n\nThe principal amount remains outstanding in full. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. These are not optional—they accrue daily from the due date and are fully recoverable from you as part of the debt.\n\nIn addition, our reasonable costs of recovering this payment—administrative time, correspondence, and related expenses—are also recoverable from you under the Act.\n\nWe need immediate confirmation of when this invoice will be settled in full, including the principal. The longer this remains outstanding, the larger the statutory interest and costs become. Please advise your payment date by return.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I acknowledge the invoice and the seriousness of the situation. The principal amount of £28,118.08 is not in dispute, and we take our obligations to our suppliers seriously.\n\nHowever, I must be direct: we are currently experiencing significant cashflow constraints that make immediate settlement impossible. Fourteen days is simply not achievable given our current position. To attempt payment on that timeline would risk bouncing cheques and creating further complications for both parties.\n\nWe value our trading relationship with you and want to find a solution that works. I'd like to propose a more realistic timeline: we can commit to full settlement within 90 days from today. This gives us the breathing room we need to manage our cashflow responsibly while ensuring you receive payment in full.\n\nI recognise that the statutory interest continues to accrue in the meantime, and we accept that. But a realistic, achievable payment plan is better for both of us than an unrealistic commitment we cannot meet.\n\nCan we discuss a 90-day settlement date? I'm confident we can meet that commitment.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about your cashflow position, and I note that you acknowledge both the debt and the statutory consequences. However, 90 days is not acceptable.\n\nThe invoice is already 44 days overdue. Agreeing to a further 90 days from today would take total payment time to 134 days beyond the agreed 60-day term—more than double what was contracted. That is not a reasonable solution.\n\nLet me be plain about where this leads if we cannot agree on a realistic date now.\n\nIf this matter remains unresolved, we will refer it to a debt-collection agency within the next 7 days. That incurs a commission of around 10% on the outstanding amount—a cost that is recoverable from you as part of our reasonable recovery costs under the Late Payment Act.\n\nIf the debt remains unpaid after that, we will issue a county-court claim. A judgment at this level carries a modest court fee, but it creates a County Court Judgment against your firm that will sit on the public register for six years. That judgment record will materially damage your access to credit and financing.\n\nMore seriously: an unpaid judgment over £750 can support a winding-up petition against your company. We do not want to pursue that path, but it remains available.\n\nThe statutory interest and fixed compensation continue to accrue throughout all of this—adding hundreds of pounds per month to what you owe.\n\nWe need a settlement date of **30 days from today** at the outside. That is firm and final. If you cannot meet 30 days, we need you to propose a realistic alternative within 14 days, and it must be genuinely achievable.\n\nCan you meet 30 days, or do you wish to propose something else with credible justification?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I understand the weight of what you're saying, and I don't dismiss the real consequences you've outlined. A County Court Judgment would be seriously damaging to us, and we want to avoid that outcome as much as you do.\n\nLet me be equally candid: 30 days is not achievable. Our cashflow position is genuinely constrained at present, and committing to a date we cannot meet serves neither of us. A failed payment commitment would only accelerate the escalation you've described.\n\nHowever, I recognise that you need a credible, time-bound settlement, not an open-ended delay. I'm proposing 60 days from today as a realistic middle ground. That's a genuine commitment we can meet—it gives us the window we need to manage our cashflow responsibly, while cutting the total overdue period to 104 days beyond the original terms.\n\nI understand that's still longer than you'd prefer. But it reflects the real constraints we're working with, and it's a date I can commit to with confidence. It also demonstrates good faith and seriousness on our part—we're not seeking indefinite delay, but a realistic, achievable resolution.\n\nCan we work with 60 days? I'm prepared to confirm that commitment in writing and to provide any assurance you reasonably require to give you confidence in the plan.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "court_threat",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 4: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S3",
+      "S3",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

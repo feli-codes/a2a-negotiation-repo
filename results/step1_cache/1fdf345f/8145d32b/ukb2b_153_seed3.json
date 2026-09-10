@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_153",
+  "seed": 3,
+  "policy_hash": "8145d32b41aa35bd22d87a9082fadb87f180ef184bb0bb73313c2bc74a950f34",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_153",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 8529.59,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 259.46
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I am writing regarding invoice [details] now 69 days overdue. The principal amount of GBP 8529.59 remains outstanding and is not in dispute.\n\nAs you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, together with fixed compensation. These sums are accumulating daily and are entirely recoverable from your firm.\n\nBeyond the statutory interest and compensation, any reasonable costs we incur in pursuing recovery of this debt—including legal and administrative costs—are also recoverable against you under the Act.\n\nWe require settlement in full, including the principal, accrued statutory interest, and compensation, within 14 days. We trust you will treat this as urgent and act accordingly to avoid further cost.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for your letter. We acknowledge the invoice and recognise the seriousness of the outstanding balance. The principal amount of GBP 8529.59 is not in dispute, and we are committed to resolving this matter promptly.\n\nHowever, we are currently experiencing a period of temporary cash flow disruption that prevents us from settling the full amount within 14 days. We understand the statutory interest and compensation provisions, and we wish to avoid escalation.\n\nWe propose a structured settlement: full payment of the principal plus all accrued statutory interest and fixed compensation within 60 days from today. This gives us time to mobilise funds while demonstrating good faith through a firm, specific commitment. We value our trading relationship and believe this approach serves both our interests better than further delay or formal recovery action.\n\nCan we work towards this timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for your response and for acknowledging the debt. We note your cash flow position and your commitment to resolution.\n\nHowever, 60 days is not acceptable. The invoice is already 69 days overdue. Each additional day incurs further statutory interest at 11.75% per annum, plus fixed compensation of GBP 40 per debt—all of which are entirely recoverable from your firm under the Late Payment of Commercial Debts (Interest) Act 1998. These sums are not discretionary; they accumulate by operation of law.\n\nWe also reserve our right to recover all reasonable costs incurred in pursuing this debt, including correspondence, administration, and any further action necessitated by continued delay. Those costs too are recoverable against you.\n\nWe require the full principal of GBP 8529.59 together with all accrued statutory interest and compensation to date, plus any further accruals, within 21 days from today. This is a firm position. Further delay only increases the total you owe and the costs you will bear.\n\nWe expect your confirmation of payment within this timeframe.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for the clarity. We understand the position and the statutory obligations fully. You are right—further delay only increases our exposure and the cost we will ultimately bear. We recognise that 60 days is too long given the invoice is already significantly overdue.\n\nWe can confirm that we will settle the full principal of GBP 8529.59 together with all accrued statutory interest and fixed compensation within 21 days from today, as you have requested. This is a firm commitment from us.\n\nWe will arrange payment to reach your account by that deadline. We appreciate your patience and trust this resolution closes the matter without need for further action.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

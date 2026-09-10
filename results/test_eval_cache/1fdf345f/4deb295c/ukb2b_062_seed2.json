@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_062",
+  "seed": 2,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_062",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 2546.91,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 76.56
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm contacting you about invoice reference [number] for GBP 2,546.91, which was due 30 days from delivery and is now 8 days overdue. The goods/services have been delivered in full and the invoice amount is not in dispute.\n\nI'd like to work this through with you. Can you tell me what's causing the delay on your end? Once I understand the position, I'm confident we can agree a realistic payment date that works for both of us.\n\nFor clarity: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt now carries an entitlement to statutory interest and fixed compensation. However, my first priority is to get this resolved quickly and fairly between us.\n\nWhat's the situation?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate the professional approach.\n\nYou're right that the invoice isn't in dispute—we received the goods and they met our requirements. The delay on our end is frankly about timing and cash flow constraints rather than any issue with you or the work. We've had some lumpy project milestones on a couple of key contracts, and that's created a tighter working capital position than we'd normally face.\n\nI want to be straight with you: we can't settle this in full immediately. But I don't want this to escalate either, and I value our trading relationship. \n\nHere's what I can realistically offer: I can commit to full payment within 60 days of today. That gives us enough breathing room to cycle some receivables through, and it's a concrete date you can rely on. In the meantime, I'd propose we park the statutory interest and fixed compensation—there's no value to either of us in racking up additional costs on top of the principal.\n\nDoes a 60-day settlement work for you? I'm genuinely keen to find something that satisfies both sides here.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straightforward. I appreciate your honesty about the cash flow position, and I genuinely want to keep this relationship working too. I understand project timing can create real constraints.\n\nI hear you on the 60-day proposal. That's a fair distance from our original terms, but given what you've told me about the cycle of your receivables, I can see the logic. However, let me test whether we can find something a bit tighter that still works for you.\n\nCould you settle in 45 days instead? That bridges the gap between where we are and where you need to be—it gives you meaningful breathing room without asking us to extend credit too far beyond the original 30-day agreement. Many of our other customers operate on similar cycles and have found 45 days workable in tight periods.\n\nIf 45 days genuinely won't work, I'm willing to hear more about the specific dates you'd need. But before we lock anything in, I'd also suggest we set aside the statutory interest and compensation in return for prompt settlement—it makes sense on both sides if we can close this cleanly.\n\nWhat's your read on 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate the flexibility you're showing, and 45 days is genuinely closer to workable. The logic behind it—bridging the gap—makes sense to me too.\n\nLet me be honest about where we are: 45 days is tight, but it's not impossible. The thing is, our receivables cycle peaks around mid-point in that window, so we'd have much more comfort if we could push that to around 75 days. That's where the cash actually lands reliably.\n\nThat said, I don't want to be unreasonable either. Here's what I can do: if you're willing to come to 60 days, I'll commit to that firmly in writing, and we set aside the statutory interest and compensation entirely. Clean slate, no additional costs accruing, just the principal on a fixed date. That's a real concession on both sides—you get certainty and no escalation, and I get a realistic payment window.\n\nCan we lock 60 days with the statutory sum waived in full? That feels like genuine middle ground to me.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the clarity about where your cash cycle actually lands. 75 days would give you real comfort, and I understand why—but that's a significant extension from our agreed 30-day terms, and frankly it puts us in an awkward position with our own working capital too.\n\nHere's where I land: 60 days is genuinely workable for us if we can close this today with certainty. You've offered that in writing with the statutory sum waived in full—and that's a fair trade. Clean, no escalation, no additional costs accruing, just the principal on a fixed date.\n\nI'm going to accept that. It keeps us moving forward as partners rather than adversaries, and it gives you the breathing room you genuinely need without either of us taking an unreasonable hit.\n\nLet's lock it: full payment of GBP 2,546.91 on day 60 from today, statutory interest and compensation waived in full. I'll send you the settlement agreement to confirm the date in writing. Does that work?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

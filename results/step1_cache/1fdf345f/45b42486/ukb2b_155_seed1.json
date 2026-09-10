@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_155",
+  "seed": 1,
+  "policy_hash": "45b424862e5eda690752c1b7305a8c2238852b2778b8d4a13734335d3d06ff1e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_155",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 11686.61,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 130.1
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing about invoice [amount due: GBP 11,686.61], which is now 8 days overdue under our agreed 60-day payment terms.\n\nWe value our relationship and would prefer to resolve this quickly without escalation. I'd like to propose a straightforward solution: if you can commit to paying the full principal amount of GBP 11,686.61 by 14 days from today, we are prepared to waive the statutory interest and fixed compensation in full. This gives you a reasonable timeframe while getting the matter settled and off both our desks.\n\nThis is a one-time offer conditional on your agreement today. What do you say?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the constructive approach—I genuinely appreciate the offer to waive interest and compensation. We value this relationship too, and I want to be transparent about where we stand.\n\nThe reason this invoice is outstanding is an administrative error on our end rather than a cash-flow problem. We identified it recently and have already begun the process to clear it. However, 14 days is tighter than our current payment cycle allows given the processing steps still needed internally.\n\nI'd like to propose 35 days from today as a realistic commitment we can meet reliably. This gives us the buffer we need to process the payment cleanly without risk of further delay, while still settling the matter well within reason. In return, we'd appreciate your waiver of the statutory charges as you've offered.\n\nCan we work with 35 days and the interest waiver as a mutually workable solution?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I appreciate you being transparent about this being an administrative error rather than a cash-flow issue—that's helpful context, and it's good to hear you've already identified the problem.\n\nI understand 14 days is tight given your internal processes. However, 35 days takes us significantly beyond our comfort zone. The invoice is already 8 days overdue, and you're now asking for a further 35 days—that's over 43 days total from the original due date, or roughly 70% beyond the agreed 60-day terms.\n\nLet me propose a middle ground: 21 days from today. That gives you just over three weeks to process the payment cleanly through your systems, while keeping the timeline reasonable for us. In exchange, I'm happy to confirm the waiver of statutory interest and compensation in full, as offered.\n\nCan you work within 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the middle-ground thinking, and 21 days is genuinely closer to workable. Let me be direct about the constraint: our payment cycle and the internal authorisation steps for a correction of this size do run on a roughly monthly cadence. I don't want to commit to 21 days and then miss it—that would damage trust far more than settling this transparently now with a realistic date.\n\nThat said, I hear your position. What if we split the difference further? I can commit to 28 days from today. That's just under four weeks, sits well within a standard payment cycle, and gives us genuine confidence we'll hit it without slip. Combined with your waiver of the statutory charges, that feels like a fair compromise for both of us.\n\nCan you work with 28 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You're right—I don't want a missed commitment either, and I hear that your monthly cycle is real. 28 days is genuinely closer to where we can both work comfortably.\n\nLet me be clear and direct: I can accept 28 days from today for full payment of the principal, and I will waive the statutory interest and fixed compensation in full. That's a firm offer, conditional on your agreement here and now. It treats this as resolved cleanly, removes the legal overhang, and means we both move forward without further escalation or complication.\n\n28 days, full waiver of statutory charges, principal only. Does that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "That's a fair and clear offer, and I appreciate the firmness of it. Let me be equally direct: 28 days works for us. Our internal process can accommodate that timeline reliably, and your waiver of the statutory interest and compensation removes the uncertainty that would otherwise hang over this. I'm satisfied that this resolves the matter cleanly without further escalation, which benefits us both.\n\nI'm ready to commit to full payment of GBP 11,686.61 by 28 days from today under these terms.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

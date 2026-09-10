@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_160",
+  "seed": 3,
+  "policy_hash": "a171877e197b70138baa4c6d7dc9d2ca64c32b454d93829c2ae3b22c519f908b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_160",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3625.86,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 433.01
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm reaching out about invoice [details] for £3,625.86, which was due 30 days after delivery but remains outstanding at over 300 days overdue. \n\nI want to resolve this fairly and promptly. Before we discuss next steps, I'd like to understand what's been causing the delay on your end. Is this a cash-flow issue, a dispute about the goods or services, or something else? \n\nOnce I understand where you stand, I'd like to propose a concrete payment date we can both work towards. The principal amount itself isn't in question—we need to get that settled. What can you tell me about your situation?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly on this. I appreciate the professional approach. Let me be straightforward with you.\n\nYou're right that the invoice amount itself isn't disputed—the goods were received and were satisfactory. The delay has been driven by genuine cash-flow constraints on our side. We've had a challenging period with client payments coming in later than anticipated, and we've had to carefully manage our own commitments accordingly.\n\nI want to settle this, and I recognise we've already caused you real difficulty. What I need from you is a realistic payment timeline that gives us breathing room to bring funds together without putting the business under further strain.\n\nI'd like to propose that we settle the full amount of £3,625.86 within 90 days from today. That gives us a defined target, allows you to plan around it, and is genuinely achievable for us given our current cash-flow cycle. I'm committing to a fixed date rather than vague promises.\n\nWhat are your thoughts on a 90-day settlement? And is there anything we should discuss about how we move forward to prevent this happening again?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and the commitment you're making. You're right that 90 days is more manageable than where we started, and I understand genuine cash-flow pressures are real.\n\nHowever, 90 days takes us to nearly a year overdue on a 30-day invoice, and that's a significant strain on a business my size. I can't absorb that cost indefinitely.\n\nHere's what I'm prepared to do to bridge this gap and close the matter today: I will waive the statutory interest and fixed compensation in full—that's a material concession—but in exchange I need two things. First, a commitment to full payment within 60 days from today, not 90. Second, a clear understanding that if payment slips beyond that date, I will have no choice but to refer this to a debt-collection agency and pursue formal recovery.\n\nSixty days is still generous given how far overdue this is, but it's a real compromise on my part, and it removes the legal overhead costs hanging over both of us. If your cash cycle genuinely delivers within that window, this closes cleanly with no further action.\n\nCan you commit to 60 days in exchange for me waiving the statutory sum entirely?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver of the statutory interest and fixed compensation—that's significant and I don't take that lightly. That removes a lot of the overhead that would otherwise compound this, and I'm grateful for that gesture of good faith.\n\nSixty days is closer to where we need to be, and I hear the firmness in your position. However, I need to be honest: a 60-day window is tight for us right now. Our cash-flow cycle, while improving, doesn't reliably consolidate within that timeframe given current client payment schedules.\n\nWhat I can realistically commit to is 80 days from today. That's a meaningful concession from my initial 90-day ask, it's only 20 days beyond your proposal, and it gives us a genuine buffer to ensure we don't slip again. At 80 days, I'm confident the payment clears—that's when cash from our major client commitments comes in.\n\nI'm also prepared to make this binding: we document the date in writing, and if payment hasn't cleared by day 80, you have my explicit permission to escalate to formal recovery immediately. No negotiation, no delay. That protects you and puts real teeth behind my commitment.\n\nCan we settle on 80 days with that understanding? I think that's a fair middle ground and genuinely reflective of what we can deliver.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 80,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the binding commitment you're offering. That's real accountability, and it carries weight.\n\nEighty days is closer than I'd prefer given how far overdue this already is, but I can see you're meeting me partway and putting genuine assurance behind it. The written documentation and your explicit permission for immediate escalation if payment doesn't land on day 80 does give me real recourse—that's not nothing.\n\nMore importantly, I can see this is where your cash-flow cycle genuinely lands. Pushing you further would likely just create strain that makes the situation worse, not better.\n\nI can accept 80 days from today on one clear condition: we document this in writing today—I'll send a short letter of understanding setting out the payment date of day 80, the full amount of £3,625.86, and your explicit agreement that if funds don't clear by close of business on that date, formal recovery action begins immediately with no further negotiation. You confirm receipt and sign off on it. That way we both have a paper trail and no ambiguity.\n\nDoes that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 80,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 80,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

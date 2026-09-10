@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_081",
+  "seed": 3,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_081",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 26809.12,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 281.24
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [amount GBP 26,809.12], which is now 21 days overdue under the agreed 30-day terms.\n\nThe principal sum itself is not in dispute, and I appreciate that sometimes cash flow timing requires adjustment. However, we do have a statutory entitlement to interest and compensation under the Late Payment of Commercial Debts Act, which continues to accrue.\n\nI'd like to propose a straightforward resolution: if you commit to settle the full principal of £26,809.12 within 14 days, I'm prepared to waive the statutory interest and fixed compensation entirely. That gives your team a clear, prompt deadline while allowing us both to draw a line under this matter.\n\nThis waiver is conditional on your agreement today and payment by that date. I think that represents fair give-and-take from both sides.\n\nCan we confirm payment within 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your proposal and for the courtesy of waiving the statutory compensation. I appreciate the commercial approach.\n\nI want to be direct: we value our relationship with you and recognise the legitimacy of your position. The outstanding amount is not in dispute. However, 14 days is genuinely tight for us given our current cash flow cycle. We're awaiting settlement of our own significant customer receivables, and that timeline doesn't align with when those funds are expected to clear.\n\nThat said, I'm committed to finding a resolution that works for both sides. I'd like to propose 28 days from today. This gives us a realistic window to bring in the funds we're expecting, while still representing a meaningful acceleration beyond the original 30-day terms—you'd effectively be 2 days ahead of contract, and the matter would be fully resolved without escalation.\n\nWould you be willing to work with a 28-day settlement alongside your waiver of the statutory interest and compensation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your openness and the candour about your position. You've clearly thought through the timeline, and I respect that you're not making excuses—you've put a specific constraint on the table: your own customer receivables.\n\nThat's genuinely useful to know. A 28-day settlement would indeed honour the original contract timeline, and I take your point that it's not an unreasonable ask given the circumstances.\n\nI'm prepared to move on this. However, I need to be clear on one point: I'm willing to waive the statutory interest and compensation—which is a material concession on my part—but only in exchange for certainty. If we commit to 28 days, I need confidence that this is a firm commitment and that you have visibility to those incoming receivables.\n\nCan you give me that assurance? And, separately: is there any possibility of settling sooner—say 21 days—if those customer funds come in ahead of schedule? Or do we need to lock this at 28?\n\nI'm not trying to squeeze you; I'm trying to understand whether 28 is your realistic outer limit or whether there's any upside potential.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate that directness, and I want to reciprocate it.\n\nYou're right to press for certainty—that's a legitimate safeguard for a material waiver. Let me be clear: I can commit to 28 days with high confidence. We have visibility to those receivables; they're not speculative. The 28-day window is firm.\n\nOn your second point—the possibility of settling sooner if funds come in early—I like that logic. Here's what I can offer: I'll commit to full settlement by 28 days, but if our customer payments clear ahead of schedule, we'll absolutely honour an earlier payment. I can't guarantee we'll hit 21 days, but if we do, you'll have it. The key is that you have certainty of payment by day 28, and upside if it comes sooner.\n\nWhat I'd suggest is this: we agree 28 days as the contractual deadline with your full waiver of statutory interest and compensation. I'll undertake to notify you immediately if we're in a position to pay earlier. That gives you the security you need, removes the statutory overhang, and we're both clear on where we stand.\n\nIs that a workable basis? Can we lock this at 28 days with those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You've been direct and fair, and I appreciate the clarity on your receivables and the certainty you're offering. The position is reasonable, and I'm genuinely inclined to accept it.\n\nHowever, I want to be clear on what I'm conceding: waiving the full statutory interest and compensation—which at this stage amounts to material money—is a significant gesture on my part. I'm doing that in exchange for your absolute commitment that the full principal of £26,809.12 will be paid by day 28, come what may. That's the security I need.\n\nYour offer of immediate notification if funds arrive early is helpful, and I take you at your word on that. But the contractual position must be: 28 days for full settlement, statutory interest and compensation fully waived, and that's locked in.\n\nI'm ready to agree on those terms right now. Shall we confirm it?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

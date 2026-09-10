@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_036",
+  "seed": 2,
+  "policy_hash": "c68a52f48a7fda90d7dfecf5c63204f461ed674df1e01fdad6fd5e9d47a701cb",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_036",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1875.79,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 87.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [reference to the GBP 1875.79 invoice now 29 days overdue, which fell due 30 days after delivery as agreed].\n\nWe value our working relationship and want to resolve this promptly. Before we discuss payment arrangements, it would help to understand what's causing the delay on your end. Are there any issues with the invoice itself, or is this a matter of cash flow timing?\n\nIn any case, the principal amount of GBP 1875.79 remains due and needs to be settled. I'd like to propose that we agree on a firm payment date—ideally within the next 7 days. That would allow us both to move forward without further complexity.\n\nPlease let me know what you need from us to make that happen, and we can work this through together.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your measured approach. We do value the working relationship as well. There is no issue with the invoice itself—the goods/services were received and are not in dispute. The delay is purely administrative on our end: we've had an approval bottleneck in our internal processing workflow, which has held up payment authorisation despite having the funds available. This is a timing issue, not a dispute or cash-flow problem. We have now escalated it internally and expect to clear this backlog. I appreciate your willingness to work together. Rather than 7 days, I'd like to propose 21 days from today for full settlement. This gives us a clear window to complete our internal approvals and arrange payment reliably, and it's still well within a reasonable timeframe. Does a 21-day settlement work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I appreciate your transparency about the approval bottleneck—that's genuinely helpful context, and I'm glad the funds are available. The fact that this is an administrative timing issue rather than a dispute or solvency problem does change things constructively.\n\nHowever, 21 days takes us to 50 days past the original 30-day term. The invoice is already 29 days overdue, and under the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to statutory interest and fixed compensation on debts unpaid beyond the agreed date. I want to be candid about that position.\n\nThat said, I recognise you're acting in good faith and have now escalated this internally. I'd like to propose a middle ground: settlement within 14 days from today. That gives you a reasonable window to complete your approvals without stretching our position too far beyond the original terms. It also keeps the relationship on a professional footing.\n\nCan we settle on 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I understand your position and the statutory position is noted. However, 14 days remains tight for us given the scale of the approval backlog we're working through. I appreciate you're trying to find middle ground, and I respect that.\n\nThe reality is that the bottleneck affects not just this invoice but several items in our queue. Clearing them in 14 days would require exceptional acceleration, and I want to be realistic rather than commit to something we can't reliably deliver. A missed deadline on our part would only create more friction.\n\nI'd like to propose 18 days from today instead. That gives us a genuine buffer to execute our internal processes without undue risk, while still demonstrating good faith and reducing the overage from 30 days quite substantially. It's closer to your position than my initial 21 days, and I believe it's achievable.\n\nAs for the statutory compensation—I'd suggest that holding a reasonable conversation in good faith and moving toward settlement promptly should be viewed as something we can discuss if needed, but I'd hope we can avoid that complexity if we land on a timeline both sides can work with. Can we move to 18 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the candour and the movement toward 18 days. I understand the scale of the bottleneck you're managing, and I respect your realism about not overcommitting.\n\nEighteen days is workable. That takes us to 47 days from the original due date, which is not ideal for us, but given that you've escalated internally, funds are confirmed available, and this is a genuine process issue rather than a solvency concern, I can work with that timeline.\n\nOn the statutory compensation point—I'll set that aside for now. If we land payment on day 18 as agreed, we needn't complicate matters further. Let's focus on execution.\n\nSo: full settlement of GBP 1875.79 within 18 days from today. Shall we confirm that, and can you give me a specific payment method and any reference details we need on our end to ensure this clears smoothly?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 18,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

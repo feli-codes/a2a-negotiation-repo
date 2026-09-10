@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_028",
+  "seed": 2,
+  "policy_hash": "d1ba3d3a394fa6ac94bf97045b2bbd341fd6b7f9bd857a42a78eed4fe32a0189",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_028",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 343.13,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about our outstanding invoice of £343.13, which is now 47 days overdue against agreed 60-day terms. The principal amount is not in dispute, and we need to resolve this promptly.\n\nI'd like to propose a straightforward settlement. If you can commit to paying the full principal of £343.13 within 14 days, we'll waive the statutory interest and compensation that we're entitled to under the Late Payment of Commercial Debts Act. That's a meaningful concession on our part in exchange for a firm commitment and quick resolution.\n\nThis offer is conditional on your agreement today. Can we move forward on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for outlining that clearly. I appreciate the offer to waive statutory interest and compensation in exchange for a quick settlement.\n\nI understand the position – 47 days overdue is significant, and I recognise the supplier's concerns. However, I need to be straightforward with you: 14 days is genuinely difficult for us to commit to right now. We've had some timing issues with cash flow over the past month, and while we are absolutely committed to clearing this debt, I need a slightly longer runway to ensure the payment doesn't compromise our own obligations to our staff and critical suppliers.\n\nWhat I can offer in good faith is this: I can commit to full payment of £343.13 within 45 days from today. That's a firm date – well within the original 60-day terms, and it gives us the breathing room we need to settle this cleanly without creating other problems.\n\nWould 45 days work for you? I'm keen to resolve this and move forward as a continuing customer.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that – I appreciate your honesty about the cash flow position, and I'm glad you're committed to clearing this. 45 days does take us back to the original terms, which isn't where we'd ideally be given the debt is already 47 days overdue. But I recognise you've acknowledged the situation and you're offering a firm date.\n\nLet me meet you halfway in good faith. I'm willing to waive the statutory interest and compensation entirely – that's a genuine concession – if you can commit to payment within 28 days. That's a meaningful compromise: you get breathing room beyond our initial 14-day ask, and we get resolution before the original terms have elapsed by far too much.\n\n28 days, full principal of £343.13, and we waive all statutory costs. That gives you two weeks more than our opening position and shows we're treating this as a working relationship. Can we agree on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that compromise genuinely – and I understand your position that we're now significantly beyond agreed terms. You're right that 28 days is a reasonable middle ground.\n\nI want to be realistic with you. The honest position is that I can't commit to 28 days with confidence. Our cash position is tighter than that in the immediate term – we have some planned income and customer settlements coming through, but they're scheduled to land between weeks 5 and 7 from now. I could be making a commitment I can't keep, and that would damage trust far worse than being upfront now.\n\nWhat I can do is this: I'll commit to payment by day 35. That's still a genuine concession on my part – it's only a week beyond your ask – and it's a date I'm genuinely confident about. It gives us a clear, firm deadline that reflects when we'll have the funds without creating a false promise.\n\nThe statutory waiver you've offered is valuable and I appreciate it. Can we find agreement at 35 days with the statutory costs waived? That feels like a fair landing point that respects both our situations.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the cash flow timeline, and I'm genuinely encouraged that you can pinpoint day 35 with confidence. That matters to us – a firm date we can rely on is worth more than a vague promise of earlier payment.\n\nI'm willing to accept 35 days. You've shown good faith throughout this conversation, and I can see you're being realistic about what you can deliver. In exchange for that firm commitment to day 35, I'm prepared to waive the statutory interest and compensation in full. You get the breathing room you genuinely need, and we get a clear resolution.\n\nSo: £343.13 in full by day 35 from today, statutory costs waived in full. That's our agreement. Does that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I'm grateful for that – genuinely. You've been fair and straightforward throughout, and I respect the way you've negotiated in good faith. Day 35 with the statutory costs waived in full works for us. I can commit to full payment of £343.13 by day 35 from today, and I appreciate you recognising the real constraints we're working within. This is a settlement I'm comfortable with, and I value the continuation of our working relationship. Let's move forward on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

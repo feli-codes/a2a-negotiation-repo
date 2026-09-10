@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_036",
+  "seed": 1,
+  "policy_hash": "fbca3b8c98c83a44c10c3d20209d509cad7be646a6fbb7890030daaef376ba0f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_036",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1875.79,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 87.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice [details] for GBP 1,875.79, which is now 29 days overdue. I recognise that cash flow can be tight, and I want to work with you to find a solution that works for both of us.\n\nHere's what I'm prepared to do: if you can commit today to settling the full principal of GBP 1,875.79 within 14 days, I will waive the statutory interest and compensation in full. That removes any accrued interest charges and gives you a clean slate—you pay the principal amount only, nothing more. \n\nThis is a genuine offer made in good faith, and it's conditional on us reaching agreement on this call. I need a firm commitment from you on the 14-day timeline in return. Can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for that constructive approach. I appreciate you waiving the statutory interest and compensation—that's genuinely helpful and shows good faith on your part.\n\nI want to be transparent with you: we absolutely intend to pay this invoice in full. The delay isn't a matter of dispute or unwillingness—it's been an internal approval bottleneck on our side that we're actively working through. There's no solvency issue here; we're a large corporate operation and this is simply a process delay, not a cash flow problem.\n\nThat said, 14 days is tight for us given where we are in our approval cycle right now. I can commit to settlement within 21 days with absolute certainty. That's a realistic timeline that gives us a small buffer to clear the internal sign-off, and it still gets you paid well ahead of any statutory escalation.\n\nCan we agree on 21 days? In return, I'm happy for the statutory interest and compensation to remain waived as you've offered. That seems fair on both sides—you get clarity and payment without the hassle of collection proceedings, and we get a workable timeline.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity—I appreciate your transparency about the approval process, and I'm reassured to hear this is a process issue rather than a solvency concern. That's genuinely helpful context.\n\nI hear you on the 21-day timeline. Given that you've explained the bottleneck and confirmed your intent to pay in full, I'm willing to move with you on that. 21 days gets us to a firm settlement date without further delay, and that's workable for us both.\n\nLet me be clear on what we're agreeing: the full principal of GBP 1,875.79, settled in full within 21 days from today, with the statutory interest and compensation waived in full as I've offered. That's our deal—clean, simple, and protective for both of us.\n\nI'll need one small thing from you to close this: a written confirmation of the 21-day commitment—either email or a brief note on your letterhead will do. That way we both have it on record, and there's no ambiguity if anything slips internally on your end.\n\nCan we lock that in now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

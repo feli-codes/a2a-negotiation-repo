@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_186",
+  "seed": 2,
+  "policy_hash": "135669c2e2125d295139c965c8b2c24abfed019539dcd4c097c90a4e651211d1",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_186",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 51805.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 266.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm writing regarding your outstanding invoice of GBP 51,805.37, which is now 10 days overdue under agreed 30-day terms.\n\nI need to be direct: as this debt remains unpaid, it is accruing statutory interest at 11.75% per annum under the Late Payment of Commercial Debts (Interest) Act 1998, plus a fixed compensation sum. The longer this remains outstanding, the greater both the interest burden and our reasonable recovery costs become—and these costs are themselves recoverable from you.\n\nI'm here to resolve this quickly. The principal amount is not negotiable. I need a firm commitment from you today on when we can expect payment in full. What is your position?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your directness—I appreciate that. Let me be equally straightforward with you.\n\nFirst, the principal amount of £51,805.37 is not in dispute; we fully acknowledge it and we are committed to settling it in full. That's not the issue here.\n\nThe reason for the delay is straightforward: we're currently awaiting payment from one of our own significant customers. It's a timing issue rather than a cash-flow crisis. However, I won't pretend we can settle this immediately—that wouldn't be realistic, and false promises help neither of us.\n\nHere's what I can do: I can commit to full payment within 45 days from today. That gives us a realistic window to resolve our own incoming position while ensuring you're made whole without undue delay.\n\nI'm also aware of the statutory interest and compensation provisions you've mentioned, and I understand the urgency. But I'd rather avoid escalation and legal costs that benefit no one. A committed 45-day timeline gets your money and keeps this professional and straightforward.\n\nCan we work with that framework?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I hear you, and I acknowledge your honesty about the position. The fact that this is a timing issue rather than insolvency matters—and I take you at your word on that. However, 45 days takes us to 55 days past the agreed term, and I need to be equally frank about what happens if we don't reach agreement today.\n\nIf this matter remains unresolved, our next step is referral to a debt-collection agency. They operate on a commission basis—typically around 10 per cent—and those costs are recoverable from you as reasonable recovery costs under the Act. That's an additional £5,180 on top of the principal.\n\nIf that doesn't resolve it, we proceed to a county-court claim. The court fee is modest, but a judgment brings statutory interest at 11.75% per annum and our full legal and recovery costs on top of the principal. More importantly, a judgment sits on the public register for six years. That record damages your credit standing and your ability to access finance when you need it. And if an unpaid judgment exceeds £750—which this plainly does—it can form the basis of a winding-up petition, which is an existential threat to your business.\n\nNone of that serves either of us. But I cannot simply wait indefinitely while interest accrues.\n\nI need payment within 30 days. That's a reasonable middle ground: it takes you beyond the statutory term but gives you a genuine window to resolve your own position. I'm willing to waive the statutory interest and fixed compensation entirely in exchange for that commitment and your word that it will be met.\n\nCan you commit to 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that candour, and I take your points about the escalation path seriously. You're right—none of that serves either of us, and I don't want to expose my business to that kind of risk either.\n\nThirty days is tight, but I can commit to it. Your willingness to waive the statutory interest and fixed compensation is a fair and reasonable gesture, and it actually makes the difference here. That shows good faith, and I can work with that.\n\nI give you my word: full payment of GBP 51,805.37 within 30 days from today. I'll treat this with the priority it deserves, and I'll keep you updated on progress if there are any issues—but I don't anticipate any.\n\nLet's close this and move forward on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

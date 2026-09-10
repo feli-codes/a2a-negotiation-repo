@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_135",
+  "seed": 1,
+  "policy_hash": "8ac20f922938ecf42a9eeb2ed1f73e7095db8d2b7c7b8844e2cf6c43df252a41",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_135",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 1358.61,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.69
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice [amount: GBP 1,358.61], which was due 60 days from delivery and is now 13 days overdue.\n\nI appreciate that cash flow can be tight, and I'd like to understand what's causing the delay so we can find a practical way forward. Rather than letting this drift further, I'd propose we settle the full outstanding amount within 14 days—by [date 14 days hence].\n\nThe invoice itself is not in dispute, and I'm confident we can resolve this quickly if we work together. Can you tell me what's held up payment on your side, and is a 14-day settlement realistic for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your direct approach. I appreciate the opportunity to resolve this constructively.\n\nI want to be transparent with you: there is a dispute over the quality of the goods supplied under this invoice. We've had ongoing quality issues that have prevented us from authorizing full payment in the usual timeframe. That said, we recognize the invoice amount itself and our obligation to settle it.\n\nA 14-day settlement isn't realistic for us given our current cash position—we're managing significant operational constraints at the moment. However, we're absolutely committed to paying you in full, and I'd like to find a timeline that works for both sides.\n\nWhat if we structured this as follows: we settle the outstanding amount, but over a more realistic timeframe for our business—I'm thinking somewhere in the region of 90 days. That gives us breathing room to manage our cashflow while ensuring you receive payment with certainty.\n\nCan we discuss a phased approach, or would a 90-day settlement from today be something you could work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I appreciate your transparency about the quality concerns, and I understand you're managing tight cash flow.\n\nHowever, I need to be straightforward: 90 days is significantly beyond our agreement and well outside what we can accept. You're now 13 days overdue on a 60-day term, and a 90-day settlement would mean waiting another 77 days from today—over five months from the original invoice date. That's simply not workable for a micro business like ours.\n\nBefore we move on timeline, I'd like to understand the quality issue better. You've mentioned ongoing quality concerns, but the invoice itself isn't in dispute. Can you clarify: are you saying the goods or services don't meet specification, or is this a different class of issue? And have you raised this formally with us before now?\n\nI'm keen to resolve both the payment and any underlying quality matters, but I can't extend credit indefinitely. I'd propose 30 days from today as a realistic middle ground—that's still generous given how overdue this already is. If there's a genuine quality defect we need to address in parallel, let's discuss that separately so we can move the payment forward on merit.\n\nCan we work with a 30-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you taking the time to understand our situation, and I recognize the pressure you're under as a micro business. You're right that 90 days was too ambitious on my part, and I want to work with you constructively.\n\nOn the quality issue: you're correct that the invoice amount itself isn't in dispute, and looking back, I realize I may have conflated two things. The goods met the technical specification, but we've identified some issues in how they've performed in our operations. That's ultimately on us to manage, not something that should hold up payment indefinitely.\n\nYour proposal of 30 days is reasonable, and frankly, it's much closer to what works for both of us. We can make that work. I can commit to settling the full amount of GBP 1,358.61 within 30 days from today.\n\nI'd also like to resolve the quality concerns separately—perhaps we could discuss what happened so we can prevent similar issues on future orders. But you're right: that shouldn't hold up payment on an invoice we've received goods against.\n\nCan we confirm 30 days as our settlement date?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

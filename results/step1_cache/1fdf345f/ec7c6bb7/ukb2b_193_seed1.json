@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_193",
+  "seed": 1,
+  "policy_hash": "ec7c6bb7757adbdb0722d20aa71fdc2483357f3e9f96d7cbb34a2fa40328a9d2",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_193",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 445.07,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.59
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. We need to resolve the outstanding invoice for £445.07, which is now significantly overdue. We've been patient, but it's now 39 days past the agreed 60-day terms.\n\nHere's what I'm proposing: We're willing to waive the statutory interest and compensation that we're legally entitled to under the Late Payment of Commercial Debts Act—in full—but only if you commit today to paying the principal in full within 14 days. That's a genuine concession on our part, and it keeps this simple and straightforward.\n\nWe understand that even large organisations have cash-flow rhythms. Fourteen days gives you a fair window to arrange payment without us having to escalate this further. Can we agree to that today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for offering to waive the statutory interest and compensation. We appreciate that gesture. However, I need to be straightforward with you: fourteen days is genuinely not feasible for us at present.\n\nWe're currently working through a challenging cash-flow period—we've had some significant timing misalignments between our receivables and payables—and we don't have visibility to liquidity of that magnitude in the next two weeks. If we commit to fourteen days and miss it, we'd be in an even worse position, and that helps neither of us.\n\nWhat I can tell you is that we absolutely intend to settle this. You're an important supplier to us, and this isn't a dispute about the debt—we owe you the £445.07 and we will pay it. But I need a realistic timeline.\n\nWould you be willing to discuss an extended payment window—say, 60 days from today? That would give us the breathing room we need to meet our obligations without creating a default risk, and it keeps this out of the collections or legal route, which would cost us both time and money.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I understand cash flow can be tight, and I appreciate your frankness about the timing challenge. You're right that a missed commitment helps neither of us. I also note that you've confirmed the debt itself is not in dispute and that you do intend to settle—that's helpful clarity.\n\nHowever, I do need to be equally straightforward: sixty days from today would take us to nearly 160 days from the invoice date. That's well beyond reasonable commercial terms, and frankly it would put us in a difficult position as well. We're a small business and this sum matters to our cash flow too.\n\nLet me ask: what's driving the specific timing? Is this a single cash-flow crunch that will resolve at a particular point—a major invoice expected in, a seasonal uplift, a project completion? If I understand what you're waiting for, we may be able to find a middle ground that's realistic for you but doesn't leave us stranded.\n\nI'm open to something more than fourteen days if you can point to a genuine date when you'll have the liquidity. But it needs to be measured in weeks, not months. What does your visibility actually show?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the directness and the willingness to look for middle ground. You're right that I should be specific about what I'm waiting for.\n\nOur situation is a combination of factors. We've had a major client payment delayed—it's due within the next 45 to 50 days—and we're also working through some inventory funding that should convert to cash in a similar timeframe. We're not in a position where we can tap liquidity immediately, but we do have genuine visibility to funds becoming available within 45 to 50 days at the latest.\n\nI also recognise your position: you're a small business and this matters to your cash flow. I respect that, and I don't want to leave you in limbo either.\n\nWhat if we split the difference? I can commit to full payment within 50 days from today. That gives us the runway we need to meet our obligations without undue strain, and it's materially better than 60 days—it keeps the total timeline from invoice date to under 150 days. \n\nI'm also open to discussing a staged approach if that would help you: could we agree to a partial payment sooner—say, half the amount within 25 days—with the balance at day 50? That would give you some relief sooner while we work through our incoming cash.\n\nWhat do you think?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the specificity and the staged payment proposal. That shows good faith on your side, and I take seriously what you've said about genuine visibility to those funds.\n\nHowever, I need to be equally clear about our position now. This invoice is already 39 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus we're entitled to fixed compensation of £40 on top of that. Those charges are running now, and they will continue to run for every day the debt remains outstanding.\n\nIf this remains unresolved, our reasonable costs of recovery—including correspondence, escalation, and any further action we're forced to take—become recoverable from you as well.\n\nI hear that you have genuine visibility to funds within 45 to 50 days. That's better than nothing, but it's still a long runway, and it means the statutory charges mount substantially during that period.\n\nHere's what I'm proposing: I'll accept full payment within 35 days from today. That's a genuine compromise—it's still realistic for your incoming cash position, but it materially shortens the period during which statutory interest and costs accrue. In exchange, and only at that pace, I'm prepared to discuss whether we waive or reduce the statutory element.\n\nBut I cannot hold the full statutory position in abeyance indefinitely while you work through your cash-flow cycle. Can you commit to 35 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I understand the statutory interest clock is running, and I respect that you need a genuine resolution, not an indefinite extension. You've moved significantly from 14 days, and I want to meet you in a real place.\n\nLet me be direct about where we are: 35 days is very tight for us. Our major client payment I mentioned—the one due in 45 to 50 days—is genuinely our most reliable near-term liquidity event. Committing to 35 days puts us at risk of missing it, which would be worse for both of us.\n\nHowever, I'm hearing your position clearly. You need the statutory charges to stop accruing, and you need certainty. So let me propose this: 42 days from today. \n\nThat's only 7 days beyond what you've asked, but it gives us a realistic buffer around that incoming cash without asking you to wait another month. It sits well within a commercial timeframe—still only about 100 days from invoice date—and it gives you a firm, unambiguous commitment date that I'm confident we can meet.\n\nIn exchange, and given we're moving toward settlement on your timeline, would you be willing to discuss waiving the statutory interest and fixed compensation if we hit that 42-day date? That way we both get certainty: you get paid on a date you can rely on, and the statutory charges don't compound further.\n\nCan we agree to 42 days with the statutory charges waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 42,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate that you've moved to 42 days and that you're being transparent about your cash-flow timeline. That's a realistic position and I respect the clarity.\n\nHowever, I need to be honest with you: I can't waive the full statutory charges at 42 days. You're asking me to absorb the cost of the delay—the interest and compensation that accrues precisely because the debt remains outstanding beyond agreed terms. That's a double concession: I've already moved from 14 days to accepting 42, and now you're asking me to waive what the law gives me for that extended period.\n\nHere's what I can do: I'll accept 42 days as the settlement date, and in exchange I will waive the statutory *compensation* of £40 in full. But I need to keep the statutory interest that's accrued over those 42 days. That's a genuine compromise—you get a firm, achievable date and relief on the fixed element, and I get acknowledgement that the extended timeline does have a cost.\n\nThe statutory interest will be calculated at 11.75% per annum from invoice date to day 42. On a sum of £445.07, that amounts to roughly £18 to £20, depending on exact days. That's real money for a small business, but it's also proportionate to the delay you're asking me to absorb.\n\nCan we close on 42 days with the fixed compensation waived but statutory interest retained?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 42,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I understand your position, and I appreciate the logic of it. You've made a genuine move, and I recognise that £18 to £20 in accrued interest is real money for you as a small business—just as this £445 is real money for us right now.\n\nLet me be equally direct: 42 days with statutory interest retained gets us to roughly £463 all in. That's an additional cost I need to factor in, and it matters to our position. However, I also recognise you've moved substantially and that we're in a workable conversation.\n\nI'm going to accept your offer at 42 days with the fixed compensation waived and statutory interest accrued to that date. That's a fair landing point. We both get something: you get paid within 42 days and retain the interest component, which acknowledges the delay; we get a realistic, achievable timeline and relief on the fixed element.\n\nI can commit to full payment of £445.07 plus the statutory interest accrued—approximately £463 total—by day 42 from today. Let's close on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 42,
+    "conceded_fraction": 0.5,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

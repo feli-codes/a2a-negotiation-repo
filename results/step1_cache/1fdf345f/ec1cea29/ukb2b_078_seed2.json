@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_078",
+  "seed": 2,
+  "policy_hash": "ec1cea2955d9412e040b06ef73223cca680b419d8acc2c19681bb577636ca072",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_078",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 3518.58,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 91.52
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing regarding invoice [reference] for GBP 3,518.58, which is now 19 days overdue.\n\nI understand that cash flow can be tight for growing businesses, and I'd like to work with you to resolve this promptly. Rather than escalate formally, I'm prepared to make a commercial gesture: if you can commit to paying the full principal of GBP 3,518.58 by 14 days from today, I will waive the statutory interest and fixed compensation that we're entitled to claim under the Late Payment Act. That saves you money and gets this behind us both.\n\nThis offer is open today only. If we don't reach agreement now, I'll need to move to formal recovery steps. Can we do business on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for that. I appreciate you taking a commercial approach rather than escalating immediately, and I recognise the value of the gesture you're offering on the statutory costs.\n\nI want to be straightforward with you: we're in a genuine cash flow squeeze at the moment. Some significant receivables are delayed, and while we're solvent and committed to paying our obligations, 14 days is simply not realistic for us to find GBP 3,518.58 in full.\n\nI don't want to pretend we can do something we can't—that only leads to further delay and greater friction. Instead, I'd like to propose something more workable for both of us.\n\nCould we settle this on a basis of 60 days from today? That gives us a realistic window to consolidate our position and clear this invoice in full, and it still gets you paid well within reasonable commercial timeframes. I'd be grateful if you'd consider waiving the statutory interest and fixed compensation under those revised terms.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour—that's helpful, and it tells me you're serious about honouring this obligation. Cash flow delay is a real squeeze, and I recognise that.\n\n60 days takes us well past the point where the debt carries statutory interest and compensation under the Late Payment Act. I'm willing to meet you somewhere in the middle on timing, but I need to protect our position too.\n\nLet me ask: what's driving the receivables delay on your end? Is there a realistic date by which you expect those to clear? And can you commit to paying in full before that point, or is 60 days genuinely the earliest realistic window?\n\nIf the 60-day window is firm, I can work with that—but I'd need to maintain our statutory rights on the interest and compensation accrued once we move past 30 days from the invoice date. That's fair to both of us: you get breathing room, and we don't waive money we're lawfully owed.\n\nAlternatively, if we can find a date between 14 and 45 days, I'd be prepared to waive the statutory sum entirely and call this settled. What does your cashflow picture actually show?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the directness, and the willingness to work with cash flow reality. Let me give you the honest picture.\n\nWe have two major invoices due in from clients—one expected in 18 days, another around day 35. That's where the receivables are stuck. In principle, once those clear, we're in a much stronger position. But I can't bank on exact timing; clients slip, and I won't commit to a date I'm not confident we can hit.\n\nHere's what I *can* commit to: we will pay this invoice in full by day 45. That's 45 days from today. It's realistic based on what we're expecting to receive, it gives you a genuine expedited resolution compared to the full 60-day squeeze, and it sits within the window where you've indicated you'd waive statutory costs entirely.\n\nIf one of those receivables comes in earlier, you'll have the money sooner—but 45 days is the commitment I can make without risk of defaulting on my word to you again.\n\nOn that basis, can we agree: full payment of GBP 3,518.58 by day 45, with statutory interest and fixed compensation waived in full? That works for both of us—you get certainty and an expedited outcome, and we get a realistic window that we can absolutely hit.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the reasoning. Day 45 is genuinely workable, and I hear that you're being realistic about what you can commit to rather than promising what you can't deliver. That's the kind of honesty that makes this manageable.\n\nI'm prepared to accept: full payment of GBP 3,518.58 by day 45 from today, and I will waive the statutory interest and fixed compensation in full. That's our settlement, and it gets us both across the line fairly.\n\nSend me confirmation in writing—invoice reference, amount, and the day-45 date—and we're done. I'll expect cleared funds by close of business on day 45. If anything changes on your end, let me know at once rather than leaving us in the dark.\n\nOn that basis, do we have a deal?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

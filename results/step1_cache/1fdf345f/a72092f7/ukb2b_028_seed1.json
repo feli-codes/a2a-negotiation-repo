@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_028",
+  "seed": 1,
+  "policy_hash": "a72092f787e73fc8065b31ca74463095bbee65c4e155e44cd10f335f1eba97e2",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_028",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 343.13,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking my call. We're writing regarding invoice reference [for goods/services delivered] totalling £343.13, which is now 47 days overdue under our agreed 60-day terms.\n\nI appreciate that cash flow can be tight for any business, and I want to work with you to resolve this. Can you help me understand what's caused the delay on this particular invoice? Is there an issue with the goods or services, a processing problem at your end, or simply a timing issue we can work around?\n\nWhat I'd like to do is agree a concrete payment date with you today so we can draw a line under this. The principal amount of £343.13 is clearly due. Shall we look at getting this settled within the next 7–10 days?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your straightforward approach. Let me be direct with you as well.\n\nThere's no issue with the goods or services—they were received and used as agreed. The delay is purely a cash-flow timing matter on our end. We've had some project delays that pushed our expected inflows back further than we'd anticipated, and unfortunately this invoice got caught in that gap.\n\nI genuinely want to settle this, but I need to be honest: 7–10 days isn't realistic for us right now. We're working through a challenging quarter, and committing to that timeline would put us in an awkward position.\n\nWhat I can do is propose this: let's settle the full £343.13 within 35 days. That gives us breathing room to manage our cash flow responsibly while ensuring you get paid without undue delay. I know it's longer than you'd prefer, but it's a concrete, firm commitment I can keep without risk to either of us.\n\nCan we work with something in that ballpark?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty and the commitment you're offering. 35 days takes us well past the original terms, and you're right that I'd prefer sooner—but I hear what you're saying about cash flow, and I respect a firm commitment over an unrealistic promise.\n\nHere's what I'll do: I'm willing to waive the statutory interest and fixed compensation entirely if we can meet in the middle on timing. I'll accept full payment of the £343.13 within 21 days, and in return I'll release all claims under the Late Payment of Commercial Debts Act. That's a genuine concession on my part—worth a meaningful sum—and it protects both of us by being realistic but prompt.\n\nCan we close this on that basis today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really do appreciate that offer—the waiver of statutory interest and compensation is genuinely valuable, and I don't take that lightly. You're showing real flexibility here, and I want to reciprocate.\n\nHowever, I need to be candid: 21 days is still tight for us given where we are in our cash cycle. We're genuinely in the middle of a working capital crunch—client invoices we're owed are staggered, and we've got payroll and other committed spend hitting in the next few weeks. If I commit to 21 days and miss it, we're both in a worse position than if I give you a date I can absolutely keep.\n\nHere's what I can confidently do: I'll pay the full £343.13 within 30 days, and I'll take your offer on the statutory interest and compensation waiver. That's only 9 days beyond your ask, but it's the difference between a date I can guarantee and one where there's genuine risk. It's also still well within what would be typical for a business facing temporary cash constraints.\n\nCan we land there—30 days, full principal, with your statutory waiver intact?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I genuinely understand the position you're in. You're being transparent about your constraints, and that matters to me—it tells me you're serious about honouring what you're committing to. A missed date would be worse for both of us, so I appreciate that you're not overreaching.\n\nThirty days is a fair ask. You've shown real goodwill here by meeting me at least partway, and you're accepting my statutory waiver in full, which removes a layer of complication for both sides. That tells me we're approaching this seriously and in good faith.\n\nI'm going to accept your proposal: full payment of £343.13 within 30 days from today, and I'll waive all statutory interest and compensation entitlements under the Late Payment Act. That's a clean, workable arrangement, and I'd rather have certainty from you on a date you can keep than chase a tighter one that slips.\n\nLet's draw this up as agreed. I'll send you a written confirmation of the settlement by end of day, and I'll expect payment by the agreed date. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

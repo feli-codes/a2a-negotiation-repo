@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_046",
+  "seed": 1,
+  "policy_hash": "7b53e93ed05e2fdf313634b6bed1b3b65ee2629544958ce23ab4e9f66089886e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_046",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3838.42,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 89.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing regarding invoice [reference: GBP 3,838.42], which is now 16 days overdue under our agreed 30-day terms. The goods/services have been delivered in full and the invoice is not in dispute. We obviously want to resolve this quickly and fairly. Can you help me understand what's causing the delay on your end, and when we can expect settlement? I'd like to propose payment within 10 days from today—that gives you a reasonable window. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly on this. I appreciate the straightforward approach. You're absolutely right that the invoice is not in dispute—we received the goods/services and they met requirements. I want to be candid with you: we're navigating some significant working capital constraints at present due to cash flow timing on several major projects. A 10-day settlement isn't feasible for us in the current window, and I don't want to promise what we can't deliver.\n\nHowever, I'm committed to finding a solution that works for both of us. You're a valued supplier and this matters to us. I'd like to propose a 60-day payment plan from today. This gives us the runway we need while getting you the certainty of a firm date. That's still well within a reasonable commercial timeframe, and it demonstrates good faith on both sides. Can we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your acknowledgment that the invoice is sound. I also recognise you're under cash pressure—that's a real constraint, and I respect you stating it plainly rather than avoiding the call.\n\nThat said, 60 days takes us to well over 90 days from invoice date, which is substantially longer than the 30 days we agreed. At that point, the invoice will be considerably overdue, and I'd be carrying costs that frankly affect our own cash position—we're a small business and this sum matters to us.\n\nLet me propose something that splits the difference and shows commitment from both sides: payment in 30 days from today. That's still a reasonable commercial window for you—time to manage your working capital—but it brings the total elapsed time to just 46 days from invoice date, which is more defensible on both sides.\n\nCan you work with 30 days? And help me understand: is 30 days genuinely beyond reach, or is there a number between 30 and 60 that would actually work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you working with me on this, and I hear the pressure you're under as well—cash flow matters just as much to a small business as it does to us, and I respect that you're being direct about it. You've made a fair point about the cumulative timeline.\n\nLet me be honest about where we are: 30 days is still tight, but I recognise your position and the value of reaching a deal that holds. The reality is that our cash position could improve significantly within that window given some pending receipts. Rather than drag this out further with counter-proposals, I'm prepared to commit to 30 days from today. You have my word on that date, and we'll make it happen.\n\nI think 30 days is workable. Let's close this on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

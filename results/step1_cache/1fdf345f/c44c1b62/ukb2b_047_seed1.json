@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_047",
+  "seed": 1,
+  "policy_hash": "c44c1b62cee56588f4a24c9222b91c6d24f07133e93f2ed9790a4f43e7b3390d",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_047",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 574.83,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking my call. I'm writing regarding invoice [amount] GBP 574.83, which was due 60 days from delivery and is now 2 days overdue.\n\nI want to resolve this quickly and fairly. Rather than let this escalate, I'd like to propose something straightforward: if you can commit to paying the full principal of GBP 574.83 by the 14th of next month, I'll waive all of the statutory interest and compensation due under the Late Payment of Commercial Debts Act. \n\nThat's a genuine concession on our part—we're entitled to claim that, but we'd rather have certainty and closure. A firm commitment from you today, and this is settled without any additional costs.\n\nCan we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for that offer. I appreciate the gesture on the statutory costs—that does help. I want to be straightforward with you: this invoice slipped through due to a processing error on our end, not a cash flow issue. We're solvent and we will pay in full.\n\nHowever, 14 days is tight for us right now. We're in the middle of a significant working capital cycle, and that timeline would create real strain. I'd like to propose 30 days from today instead. That gives us breathing room to process this without disruption, you get certainty of payment, and we avoid any escalation. \n\nCan we settle on 30 days with the statutory waiver you've offered?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand that working capital cycles can be tight. However, I need to be equally straightforward with you about where we stand.\n\nYou've confirmed the debt is not in dispute and that you're solvent. The invoice is now overdue, and at this point I do need to set out the path ahead clearly.\n\nIf we don't reach agreement today, this matter will escalate. My next step will be to refer this to a debt-collection agency. They typically recover around 10% on top of the principal—costs you would bear as part of what you owe us.\n\nIf that doesn't resolve it, we will pursue a county-court claim. The court fee is modest, but a judgment carries consequences: statutory interest accrues at 11.75% per annum on top of what you already owe, our legal and recovery costs become recoverable against you, and that judgment sits on the public register for six years. That register is reviewed by lenders, insurers, and financial institutions. It will materially affect your access to credit.\n\nI should also mention: a judgment debt over £750 can support a winding-up petition, which creates additional exposure.\n\nI don't want that outcome any more than you do. But I also can't simply extend payment indefinitely on a debt that's already overdue. \n\nHere's what I can do: I will hold firm on the 14-day timeline I've proposed, and I will continue to waive the statutory interest and compensation—the full statutory sum, no claw-back. But I need you to commit to that date. That's my position.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I take those consequences seriously. You're right that the debt is real and the invoice is overdue—I'm not disputing that. And I respect that you need a firm commitment with real consequences attached.\n\nLet me be direct: I understand the stakes. A CCJ would be genuinely damaging to us, and escalation helps neither of us. You've also made a fair point—I've had 62 days already, and asking for another 30 on top of that isn't reasonable.\n\nHere's where I land: I can commit to paying the full GBP 574.83 within 21 days from today. That's a real compression from the 30 I asked for, it respects that the clock has already run, and it still gives me enough runway to manage the working capital without creating a crisis on my end.\n\nIn return, I'm asking you to hold the statutory waiver you've offered. That's your full statutory interest and fixed compensation—off the table, in exchange for a firm date I can commit to operationally.\n\nCan we meet at 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that. I can see you've listened carefully and you're genuinely trying to find a path forward. That matters to me, and I want to be fair in return.\n\nTwenty-one days is a real compromise on your part, and it's closer to where we need to be. You've also shown good faith by acknowledging the overdue position and the seriousness of escalation.\n\nI'm prepared to accept your proposal: full payment of GBP 574.83 within 21 days from today, and I will waive all statutory interest and compensation due under the Late Payment of Commercial Debts Act—the full statutory sum, with no claw-back.\n\nThat's firm commitment on both sides. Payment in 21 days, statutory waiver stays in place. Once you confirm, this is closed—no further action from us.\n\nCan I have your confirmation that we have a deal on those terms?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

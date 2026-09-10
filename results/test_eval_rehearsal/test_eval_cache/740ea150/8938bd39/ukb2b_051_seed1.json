@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_051",
+  "seed": 1,
+  "policy_hash": "8938bd39e5f1064fb855355a31e50dc4893290c4d61e0ba22ece26f721a66b10",
+  "config_hash": "740ea15036d1aefe4344bb869616e49461c9b481cc841ce23f95d8b3314d66b0",
+  "scenario": {
+    "scenario_id": "ukb2b_051",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 371.89,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.04
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "[mock:creditor:S2] offer 65 days, concession none",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "[mock:debtor:D2] offer 85 days, concession n/a",
+      "action": {
+        "type": "offer",
+        "proposed_days": 85,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "[mock:creditor:S4] offer 45 days, concession full",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "[mock:debtor:D5] offer 94 days, concession n/a",
+      "action": {
+        "type": "offer",
+        "proposed_days": 94,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "[mock:creditor:S4] offer 55 days, concession full",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "[mock:debtor:D2] accept the standing offer",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 55,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": true,
+    "rubric_version": "examiner-mock-brief"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": true
+}

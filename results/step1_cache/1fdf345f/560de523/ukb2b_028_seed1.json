@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_028",
+  "seed": 1,
+  "policy_hash": "560de523fcbd861293ebd1122299c5c57b6f0df3669076ea7ec914659bad5d93",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_028",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 343.13,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm contacting you regarding invoice outstanding for 47 days beyond the agreed 60-day payment term. The principal amount of £343.13 remains unpaid.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is now accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. These are legal entitlements that apply automatically from the payment due date. Additionally, our reasonable costs of recovery—correspondence, administration, and related expenses—are themselves recoverable from you as part of the debt.\n\nThe longer this remains outstanding, the greater these charges become. I need your confirmation today of when you will settle the full principal amount of £343.13. I'm proposing payment within 10 days from today. Please confirm your position.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for bringing this to my attention. I appreciate the clarity on the statutory position and your firm approach.\n\nI want to be direct: I take this matter seriously and I'm committed to resolving it. However, 10 days presents a genuine challenge to my cash flow at present. We've faced some timing issues with client invoicing on our end that have created a temporary constraint.\n\nI can confirm the principal of £343.13 is not in dispute—we received the goods/services and the obligation is clear. What I need is a realistic payment window that allows me to manage my working capital properly while settling this with you fairly.\n\nI'd like to propose payment within 90 days from today. This gives us both a firm, achievable commitment. I understand you're entitled to statutory interest and fixed compensation under the Act, and I'm not seeking to avoid those—they will be included in full when we settle.\n\nCan we work towards a 90-day arrangement? That would represent a concrete timeline I can commit to with confidence.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness and your acknowledgment of the debt. I understand that cash flow timing is a real constraint for SMEs, and I'm willing to work with that.\n\nHowever, 90 days takes us well beyond a reasonable settlement window. At 47 days overdue already, adding another 90 days would mean this invoice sits outstanding for nearly six months from the original due date. That's not sustainable for a small business like ours.\n\nHere's what I'm prepared to do: I will waive the statutory interest and fixed compensation in full—which is a genuine commercial concession worth around £40–50 depending on calculation—if you commit to paying the full principal of £343.13 within 30 days from today.\n\nThat's a significant gesture on my part. It removes the legal entitlements that are accruing daily. In return, I need a firm, achievable date that brings this to a close within a month. That's a middle ground: realistic for your working capital, and time-bound enough to close the matter for us.\n\nCan you commit to 30 days with the statutory sum waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's a meaningful concession, and I don't take it lightly. Waiving the statutory sum entirely does show real willingness to work this through, and I want to reciprocate that good faith.\n\nLet me be candid: 30 days is still tight for us given the cash cycle we're working through. But I can see you need closure, and frankly, dragging this out benefits neither of us—the longer it sits, the more expensive it becomes for everyone.\n\nHere's where I land: I can commit to 60 days from today. That's a firm commitment—I will have the full £343.13 to you by then, with your statutory interest and fixed compensation waived as you've offered. That gives me the working capital breathing room I genuinely need to execute without strain, and it closes this for you within eight weeks rather than months.\n\n60 days is a real move toward you from my initial 90. It's a date I can absolutely stand behind. Can we settle on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the shift in your position—60 days is a meaningful move toward us, and I respect that you're making a genuine effort to balance our interests with your own constraints.\n\nYou're right that dragging this out helps neither party. I can see you're committed to settlement, and that matters.\n\nI'm prepared to accept your proposal: full waiver of statutory interest and fixed compensation in exchange for firm payment of the principal £343.13 within 60 days from today. That's a concrete, time-bound commitment and brings this to closure.\n\nI need that in writing—a simple email confirming the date and the amount—so both of us have a clear record. Once I have that confirmation from you, we're done and this escalates no further. Can you send that confirmation today?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_014",
+  "seed": 2,
+  "policy_hash": "efc564f3d4898359c43ef601cc765c90925792698bb67551753fa9315a2fc46d",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_014",
+    "creditor_sme_size": "medium",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 1150.31,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 93.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing regarding invoice [Reference] for £1,150.31, which is now 63 days overdue. The agreed payment terms were 30 days, and despite this substantial delay, the full amount remains outstanding and undisputed.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus the Bank of England base rate (currently 11.75% annual rate), together with fixed compensation of £40 for a debt of this value. These statutory entitlements continue to accrue daily, and our reasonable costs of recovery are themselves recoverable from you under statute.\n\nWe require immediate payment in full of the principal sum of £1,150.31. Please confirm by return when we can expect cleared funds. If you face any genuine difficulty meeting this obligation, we need to hear from you now so that we can discuss a realistic settlement date. Otherwise, we will have no option but to pursue recovery of the full amount owing, including all accrued statutory charges and our costs.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your correspondence. We acknowledge the overdue status of invoice [Reference] and take this matter seriously. The principal of £1,150.31 is not in dispute, and we recognise our obligation to settle it.\n\nI must be candid: we are currently managing significant cashflow pressures. An immediate payment within 7 days is not achievable given our current liquidity position. However, we are committed to resolving this and we value our relationship with you as a supplier.\n\nWe would like to propose a structured settlement: full payment of £1,150.31 within 60 days from today. This gives us a realistic window to mobilise funds whilst honouring our commitment to you. In recognition of the delay already incurred and the statutory entitlements you've referenced, we would be prepared to discuss a one-off contribution toward your costs as a gesture of good faith, separate from the principal.\n\nI believe a 60-day arrangement is both fair and achievable, and it avoids the costs and reputational damage to both sides that formal recovery action would entail. Can we work toward this timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cashflow position, and I note your commitment to settlement. However, I must be equally frank about the position we now face.\n\nSixty days would take us to day 123 from the original invoice date. At that point, the debt will have been outstanding for more than four months beyond agreed terms. That is not a sustainable position for us, and it materially worsens your own exposure.\n\nLet me be clear about what escalation entails. If we do not reach a settlement today, we will refer this matter to a debt-collection agency. Their costs—typically around 10% of the debt—are recoverable from you as reasonable recovery expenses under statute, taking the amount owed to £1,265.34 before any court involvement.\n\nIf those efforts do not yield payment, we will pursue a county-court claim. A judgment would add further statutory interest at 11.75% per annum and our recoverable legal costs on top of that. More significantly, a judgment sits on the public register for six years and materially damages your access to credit facilities and trade terms across the market. For a debt exceeding £750, an unpaid judgment can support a winding-up petition—a serious threat to any business.\n\nI understand you are under pressure, but 60 days simply asks us to bear too much of it. I need a settlement within 14 days. That is realistic, it is fair, and it avoids both of us incurring the costs and reputational damage of formal recovery action.\n\nCan you meet 14 days, or do we need to discuss a structured payment plan within a materially shorter overall timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear the weight of your position, and I understand the pressure escalation creates for both sides. However, I must be equally direct: 14 days is simply not achievable. We are not dodging the debt—the principal is acknowledged and undisputed—but we are managing a genuine liquidity crisis that has affected our cashflow across multiple obligations.\n\nI need to be candid with you about the commercial reality here. You and I both know that formal recovery action—collection agencies, county courts—is expensive, slow, and uncertain. On a debt of £1,150, by the time you've incurred agency fees, legal costs, and court charges, your net recovery drops significantly, and the process stretches across months, not weeks. Meanwhile, you have no certainty of payment at all if my business faces further stress.\n\nWe are a valued customer, and we have paid you reliably in the past. We are in a temporary position—not a permanent one. A 14-day ultimatum, frankly, pushes us toward the very escalation neither of us wants. If I cannot credibly meet that deadline, I will have failed and you will have forced us into the collection process anyway, but with your relationship with us permanently damaged and your recovery prospect no better.\n\nI am proposing 45 days. That is a genuine commitment I can honour. It reflects the seriousness with which we take this obligation, it demonstrates that we are not attempting to string you along indefinitely, and it gives both of us a clean outcome without the costs and time-sink of formal action.\n\nCan we work with 45 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I note that you characterise this as a temporary position rather than a structural insolvency. However, I need to be equally clear about the mathematics of delay.\n\nEvery day this debt remains outstanding, statutory interest accrues at 11.75% per annum on the principal of £1,150.31. That is £0.24 per day. You have already incurred £40 in fixed statutory compensation under the Late Payment Act. These are not negotiable figures—they are statutory entitlements that apply whether or not we choose to pursue them formally.\n\nAt 45 days, the accrued interest alone will have reached approximately £16. By the time you reach 90 days, you will owe us an additional £27 in statutory interest, plus the original £40 fixed sum. The debt does not simply stand still. It grows every day you delay payment.\n\nI understand your argument about the cost-inefficiency of formal recovery action, and I recognise your track record as a customer. That is precisely why I am engaging with you now and exploring a settlement timeline rather than escalating. But 45 days asks us to absorb a month and a half of additional delay on a debt already 63 days overdue, while the statutory costs mount against you.\n\nI need a realistic commitment that reflects genuine urgency. I can work with 30 days from today—that is a material concession on my opening position, and it remains achievable for a business in a genuine but temporary position. Beyond that, the mathematics of delay becomes untenable for both of us.\n\nCan you commit to 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear your point on the statutory interest accrual, and I don't dispute the mathematics. However, I need you to hear mine equally clearly.\n\nYou say 30 days is achievable for a business in genuine but temporary difficulty. I'm telling you directly: it is not. Not at this moment. We are not in denial about the debt or in breach of good faith—we are in a liquidity squeeze that affects our ability to mobilise this amount within 30 days without catastrophic consequences for our operations and our ability to continue trading and servicing other suppliers.\n\nThat matters to you. If you push us into a corner where we cannot meet your deadline, you don't recover faster—you simply accelerate our path into formal insolvency or administration, at which point your recovery becomes a queue with dozens of other creditors, and the statutory interest becomes academic because the debt is written down or restructured.\n\nLet me reframe this for you: you have two choices. The first is to work with us on a realistic timeline where we commit genuinely and deliver, preserving both the relationship and a certain recovery. The second is to pursue formal action, incur £1,000+ in agency and legal costs against a £1,150 debt, wait 3–6 months for a judgment you then have to enforce, and risk that enforcement against a weakened business.\n\nI am proposing 75 days from today. That is a serious commitment—it's halfway between where we started and where you've pushed us. It reflects genuine urgency without asking the impossible. It avoids escalation for both of us. And yes, statutory interest will accrue on a slower trajectory than if you dragged this through the courts anyway.\n\nCan we land on 75 days and close this matter?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I understand your position, and I take seriously what you're saying about the operational consequences of a 30-day deadline. But I need to be equally direct about what happens if we cannot reach agreement today.\n\nIf this matter is not resolved by negotiation, we will refer the debt to a collection agency. Their standard commission is around 10%, which means your total debt becomes £1,265.34—recoverable from you as reasonable recovery costs under statute. That process typically takes 8–12 weeks.\n\nIf the agency does not secure payment, we will pursue a county-court claim. The court fee for a claim of this value is modest, but a judgment brings material consequences beyond the money itself. A judgment sits on the public register for six years. It materially damages your access to trade credit, your borrowing capacity, and your ability to negotiate terms with other suppliers. For a debt exceeding £750, an unpaid judgment can support a winding-up petition—a formal insolvency process that threatens the viability of your business entirely.\n\nI hear what you're saying about the risk of pushing you into a corner. But I also have to tell you plainly: 75 days is not realistic for us either. That takes the debt to day 138 from invoice date—more than four and a half months—and the statutory interest continues to accrue on both the principal and against your position if this does escalate.\n\nI will move to 35 days. That is a material step toward your position, and it reflects genuine recognition of the temporary nature of your difficulty. It is also achievable for a business that is genuinely liquid in the short term, even under pressure. I cannot go further without asking my own organisation to absorb delay that becomes indistinguishable from non-payment.\n\nCan you commit to 35 days and close this matter today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I understand the weight of what you're saying, and I take the consequences you've outlined seriously. But I need you to understand the constraint I'm operating under with equal clarity.\n\nThirty-five days is simply not achievable. I'm not negotiating tactics with you—I'm telling you the operational reality. We cannot mobilise £1,150 within 35 days without creating a cascade of defaults across other obligations that would genuinely push us toward the insolvency scenario you're describing. If I commit to 35 days and then fail to deliver, we both lose. You get nothing, escalation becomes inevitable, and I'm worse off, not better.\n\nI hear your point about statutory interest accrual and the mathematics of delay. But the court process itself introduces delay too—weeks if we do nothing, months if matters escalate. You're offering me a choice between a guaranteed delay on a realistic timeline with a committed business partner, or an uncertain recovery process that stretches longer and costs more, against a weakened debtor.\n\nI respect that you've moved from 14 days to 35 days. That is genuine movement. But I need to move further to meet you. I can commit to 65 days. That is a significant commitment—it puts us at day 128 from invoice date, and it's a deadline I can actually resource and deliver against without the operational cascades that would trigger formal insolvency.\n\nSixty-five days preserves your recovery, preserves the relationship, and avoids the cost and delay of formal action for both of us. Beyond that, the pressure you're applying becomes counterproductive for your own recovery prospects.\n\nCan we settle on 65 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I hear what you're saying about the operational realities you face, and I recognise the genuineness of your position. However, I need to refocus us on what is actually at stake here.\n\nThis debt is accruing statutory interest at 11.75% per annum on the principal of £1,150.31. You've already incurred £40 in fixed statutory compensation under the Late Payment of Commercial Debts (Interest) Act 1998. These are not discretionary sums that we can negotiate away—they are statutory entitlements that accrue daily regardless of whether formal action is taken or not.\n\nAt 65 days, the statutory interest alone will have reached approximately £23.67. If this matter escalates to formal recovery action, our reasonable costs of recovery—including agency fees, legal costs, and court fees—are themselves recoverable from you under statute and would be added to what you already owe. You will not avoid these costs by delay; you will simply accumulate them.\n\nThe point I need you to understand is this: the clock is running, and the debt is growing, every single day. Sixty-five days does not stop that. It merely extends the timeline on which you accumulate additional liabilities.\n\nI respect that you've explained your constraints frankly. I have also moved substantially from my opening position to 35 days. But I cannot ask my organisation to absorb a commitment that takes payment to day 128 from invoice date. That is simply too far.\n\nI will hold at 35 days. That is a firm position, and it reflects the realistic boundary of what I can accommodate. If you cannot meet that, we need to discuss whether there is any timeline within the next two weeks that you can credibly commit to, because beyond that point, the matter will move to formal recovery processes.\n\nWhat can you realistically deliver within the next 14 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate the clarity you've offered, and I understand the statutory interest continues to accrue regardless. You've moved to 35 days and held firm. I hear that as a genuine boundary for you, and I respect it.\n\nLet me be equally direct about mine. I cannot credibly commit to 35 days—I've explained why, and I don't believe you think I'm being evasive; I'm being honest about operational reality. But I also hear that 65 days is too far for your organisation to absorb.\n\nHere is what I can do. I will commit to 50 days from today—full payment of £1,150.31. That is a genuine middle position between where we each stand. It reflects material urgency on my part while remaining operationally achievable without triggering the cascade I've described.\n\nMore importantly, I want to address the statutory interest and costs directly. If you will commit to waiving or crediting back the statutory interest and fixed compensation that has accrued to date—the £40 fixed sum plus the approximately £16-17 in interest that will have accrued by day 50—then you have my firm commitment to 50 days and we close this matter cleanly today.\n\nThat way, you recover the principal in full on a realistic timeline, the statutory charges don't become a further escalation point, and we both avoid the costs and delay of formal action. The interest waiver recognises the genuine operational difficulty I've explained; my firm commitment to 50 days recognises the urgency you've rightly pressed.\n\nCan we reach agreement on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I appreciate the offer of 50 days and the direct engagement on the statutory interest question. You've moved meaningfully toward my position, and I recognise that 50 days represents a genuine commitment on your part.\n\nHowever, I cannot waive the statutory interest and fixed compensation. Let me explain why, plainly.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, these sums are statutory entitlements—they are not discretionary charges that I impose at my discretion. They accrue automatically by operation of law, whether or not we reach agreement, whether or not formal action is taken. The £40 fixed sum and the accruing interest are not negotiable sums that I can waive as a gesture of good faith. They represent the law's recognition that unreasonable delay in payment causes genuine cost and loss to a supplier.\n\nIf this matter does not resolve by negotiation, the statutory sums will still accrue. But that will be the least of the escalation. If we cannot reach agreement today, we will refer this debt to a debt-collection agency. Their standard commission is approximately 10%—meaning your total debt becomes £1,265.34, recoverable from you as reasonable recovery costs under statute. That process typically takes 8–12 weeks.\n\nIf the agency does not secure payment, we will pursue a county-court claim. A judgment brings material consequences: it sits on the public register for six years, materially damaging your access to trade credit and your ability to negotiate terms with other suppliers. More critically, an unpaid judgment of this value can support a winding-up petition—a formal insolvency process that threatens your business viability.\n\nI will accept 50 days with the statutory interest and fixed compensation intact. That is a realistic settlement that preserves your recovery, preserves the relationship, and avoids the costs and delay of formal action. But I cannot waive statutory entitlements that exist by law regardless of our agreement.\n\nCan you confirm: will you commit to full payment of £1,150.31 plus the accrued statutory interest and fixed compensation within 50 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I understand your position on the statutory interest and fixed compensation. You've been clear that these are entitlements under law, not discretionary sums, and I accept that distinction. I won't waste time pressing you further on that point.\n\nHowever, I need to be equally clear about what I can commit to. You are now asking me to confirm full payment of £1,150.31 plus statutory interest and fixed compensation within 50 days. That totals approximately £1,207 by day 50. I can commit to the principal of £1,150.31 within that timeline. The statutory sums are a secondary matter—they accrue by law regardless, and if we reach settlement, you can recover them through that settlement. But I cannot commit to them as a binding obligation within 50 days because that effectively increases my payment target and makes the operational challenge harder.\n\nLet me propose this: I will commit to full payment of the principal sum of £1,150.31 within 50 days. This is a firm, resourced commitment. The statutory interest and fixed compensation that have accrued (currently approximately £56-57 in total) can be settled through a separate arrangement—either credited against my account with you, or settled within 60 days alongside the principal. This keeps the core debt and timeline clear while acknowledging the statutory sums without making them a blocker to settlement now.\n\nAlternatively, if you require the statutory sums to be part of the 50-day commitment, I need to move the timeline to 55 days to make that operationally realistic.\n\nWhich approach can you work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I understand your concern about the operational impact of including the statutory sums in the 50-day commitment, and I appreciate your willingness to settle the principal on that timeline. However, I need to be clear about what I can and cannot agree to.\n\nThe statutory interest and fixed compensation are not secondary matters that can be deferred or settled through a separate arrangement. They are accruing now, daily, under the Late Payment of Commercial Debts (Interest) Act 1998. The law entitles me to 11.75% per annum on the principal, plus the fixed compensation of £40. These sums are accumulating against you every single day this debt remains outstanding—not as a discretionary charge, but as a legal entitlement.\n\nBy day 50, the total statutory interest and compensation will have reached approximately £56–57. That is not a secondary administrative matter; it is money owed under statute that I am entitled to recover. If we settle this matter, those sums must be included in the settlement. I cannot agree to a separation where the principal is due within 50 days and the statutory sums are deferred to 55 days or settled separately. That would require me to accept delay on accrued legal entitlements, which is not sustainable.\n\nWhat I can do is this: I will accept your commitment to full payment of £1,150.31 plus the accrued statutory interest and fixed compensation within 50 days from today. That is a firm settlement on a realistic timeline that avoids formal recovery action for both of us.\n\nCan you commit to that: full settlement of principal plus statutory sums within 50 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I understand your position on the statutory sums, and I accept that they are legal entitlements that accrue by law. I will not continue to press you on deferring them—that is your clear boundary and I respect it.\n\nHowever, I need to be frank about the operational constraint this creates. Committing to £1,150.31 plus approximately £56–57 in statutory sums within 50 days means my total payment target is approximately £1,207 over that timeline. That is materially harder to resource than the principal alone, and it pushes me closer to the operational cascade I've described.\n\nI need to move the timeline slightly to make this realistic. I can commit to full settlement of £1,150.31 plus all accrued statutory interest and fixed compensation within 55 days from today. That is a firm, resourced commitment—not a negotiating position. It gives you settlement within two months, avoids escalation entirely, and ensures you recover both the principal and your statutory entitlements without the costs and delay of formal action.\n\nFifty-five days is the boundary of what I can credibly commit to. If you can accept that, we close this matter today and both avoid the costs and damage of escalation. If 55 days is not sustainable for you, then we are at an impasse and the matter will move to formal recovery—which, as we both know, serves neither of us well.\n\nCan you accept 55 days for full settlement including statutory sums?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "I appreciate the clarity of your position, and I recognise that 55 days represents the outer boundary of what you can realistically commit to. You have engaged in good faith throughout this conversation, and I take that seriously.\n\nHowever, I need to be equally frank about where we stand. Fifty-five days takes this debt to day 118 from the original invoice date—nearly four months of delay beyond agreed 30-day terms. That is a material concession on my part, and it requires me to ask my organisation to absorb delay that is genuinely difficult to justify to my own management.\n\nMore critically, I need to be clear about what happens if we cannot reach agreement today. If this matter does not resolve by negotiation, we will have no option but to refer the debt to a debt-collection agency. Their standard commission is approximately 10% of the debt, meaning your total obligation becomes £1,265.34 or more—recoverable from you as reasonable recovery costs under statute. That process typically takes 8–12 weeks, during which your debt continues to grow and your position deteriorates.\n\nIf the agency does not secure payment, we will pursue a county-court claim. A judgment brings consequences that extend far beyond the money itself. A judgment sits on the public register for six years. It materially damages your access to trade credit, your ability to secure financing, and your negotiating position with other suppliers. More seriously, for a debt exceeding £750, an unpaid judgment can support a formal winding-up petition—an insolvency process that threatens your business viability directly.\n\nThe point is this: delay does not protect you. It accumulates your liabilities and narrows your options.\n\nI can accept 55 days. That is a genuine movement on my part, and it reflects recognition of the operational difficulty you face. Full payment of £1,150.31 plus all accrued statutory interest and fixed compensation within 55 days from today. That is my firm position, and it is one I can defend to my organisation as a realistic settlement that avoids the costs and uncertainty of formal recovery action for both of us.\n\nCan I have your firm commitment to that timeline?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 55,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 4,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,237 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_101",
+  "seed": 2,
+  "policy_hash": "c429ed9ba1256e16361f53667e7fcf4612d7fbd1909e7a8e2a3d35574564219b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_101",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 234.38,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.36
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing about the invoice for GBP 234.38, which is now 18 days overdue under the agreed 60-day terms. The full amount remains outstanding.\n\nRather than escalate this formally, I'd prefer to resolve it quickly between us. I'm prepared to waive the statutory interest and compensation entitlements due on this debt—which would otherwise accrue under the Late Payment of Commercial Debts Act—in full, provided you commit to paying the principal in full within 14 days.\n\nThis is a concrete offer made in good faith: you settle the debt promptly, and I set aside our statutory rights. Can you confirm acceptance of this proposal today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for offering to waive statutory interest and compensation. I appreciate the constructive tone and the good-faith gesture. However, I need to be candid with you about our position.\n\nWe have a genuine dispute regarding the quality of the goods supplied under this invoice. This hasn't been about unwillingness to pay—it's about the fact that we received items that did not meet the specification we agreed. We've been working through this internally, but it has delayed our ability to process payment while we assess our options.\n\nI understand your preference to resolve this quickly, and I share that goal. However, 14 days is simply not realistic for us given the circumstances. We need more time both to resolve the underlying dispute and to arrange payment. \n\nI'd like to propose a more workable timeline: we commit to full payment of the principal within 90 days. This gives us breathing room to settle the quality dispute, and you have certainty on when the money will arrive. In exchange, I'm willing to acknowledge the debt in full and commit to that fixed date in writing.\n\nCan we work with a 90-day settlement?\"",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate you being straightforward about the quality concern. That's helpful to understand. However, I need to be direct as well: a 90-day extension from today takes us well beyond 150 days from the original invoice date, which is substantial.\n\nBefore I can move toward a revised timeline, I need clarity on the dispute itself. Can you tell me:\n\n1. What specific quality issues are you identifying, and have you raised these with us formally before now?\n2. What resolution are you seeking—a credit, a replacement, or a partial payment adjustment?\n3. Critically: does this dispute affect the *full* amount of GBP 234.38, or only part of it?\n\nI'm genuinely open to working with you on this, but I can't commit to a three-month extension without understanding what we're actually resolving. If the quality issue is genuine and well-founded, we should address it properly. But if it's partial, the undisputed portion should be settled immediately—that's standard practice.\n\nWhat would be a realistic timeline if we separate the undisputed core amount from any quality claim? I'm willing to move beyond my 14-day offer, but I need us to be clear-eyed about what's genuinely in dispute and what isn't.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "You're right to push back, and I appreciate you asking these direct questions. Let me be equally clear.\n\nThe quality issues relate to specification—some of the items didn't match what we ordered. We haven't raised this formally with you yet; I acknowledge that's something we should have done sooner, and that's on us. We're still assessing the scope of the problem internally, which is why we haven't sent you a formal complaint.\n\nTo your critical question: the dispute does affect the full amount, but not equally. There are items we can use despite the issues—perhaps a 70% credit adjustment would be fair. That would leave roughly GBP 164 as undisputed core payment.\n\nHowever, I want to be realistic: we're still gathering information on the quality claim, so I can't yet tell you with certainty which portion is truly undisputed versus which needs negotiation. That's the honest answer.\n\nGiven that, here's what I'd propose as a middle ground: we commit to paying the full GBP 234.38 within 60 days. That's less than the 90 I suggested, and it's substantially longer than your 14-day proposal, but it gives us time to finalize our quality assessment and arrange payment, while you get certainty on a firm date—not an open-ended dispute. In return, you waive the statutory interest and compensation in full.\n\nCan we work with 60 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty about where you are on the quality assessment, and I understand that internal work takes time. I also acknowledge that you haven't yet formalized a complaint with us, which means we have an opportunity to sort this constructively before it hardens into a formal dispute.\n\nHere's my concern with a 60-day proposal: it pushes settlement well beyond what the original terms contemplated, and it leaves the full principal amount outstanding while you're still gathering information on what you actually owe. That creates uncertainty for both of us.\n\nLet me propose something more realistic: pay me the undisputed GBP 164 within 14 days—the items you've confirmed you can use. That clears the immediate debt and shows good faith. Meanwhile, you complete your quality assessment on the remainder, and we discuss any legitimate credit adjustment on the disputed portion separately and promptly once you've finished your review—ideally within 30 days of today.\n\nThis way, you're not hanging the full amount in limbo, I get certainty on at least the undisputed core, and we both have incentive to resolve the quality question quickly rather than let it drift.\n\nIf that won't work, tell me what's preventing it. Is it purely cash flow, or is there something else driving the 60-day ask? That will help me understand what middle ground we can actually reach.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the logic of your proposal, and I understand why splitting the undisputed amount makes sense to you. The problem is that I can't commit to paying even GBP 164 in 14 days—that's simply not feasible given our current cash position. It's not a question of good faith; it's a genuine constraint on our liquidity right now.\n\nThe quality assessment itself is only part of the picture. We're also managing a tight working capital cycle, and extracting GBP 164 in two weeks would put us in a difficult position. A partial payment now, followed by another discussion later, also creates friction—I'd rather have one clear commitment that both sides can rely on.\n\nHere's the reality: I need substantially more time than 14 days, even for a portion. Our cash flow simply doesn't support it. The 60-day proposal I made reflects what's genuinely achievable for us without creating operational strain that could harm our ability to pay at all.\n\nI'm willing to move slightly on that—perhaps to 75 days—but I can't go below that without exposing us to real risk. And I'd want that full 75 days to cover both the quality assessment and the payment itself, not a partial payment now and then another scramble later.\n\nCan we work with 75 days for the full amount, with the quality discussion happening in parallel so we can agree the final terms before payment is due?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you on the cash flow constraint, and I appreciate you being candid about that. It's useful to know that 14 days would genuinely stretch your liquidity. That changes how I think about what's realistic here.\n\nSeventy-five days takes us to well over four months from the original invoice date. I can't commit to that without some reciprocal clarity and commitment from you.\n\nHere's where I'm willing to move: I'll accept payment in full within 45 days from today. That's more than triple my opening position, and it's substantially longer than the agreed terms. In return, I need two things:\n\nFirst: a written commitment to that date—not a proposal, but a formal acknowledgement that GBP 234.38 will be paid in full on day 45. That protects both of us.\n\nSecond: you agree that the quality discussion happens in parallel and in good faith, but it does not delay or condition the payment. If you identify a legitimate credit, we'll settle it separately after payment—either as a refund or credit against future orders. But the principal is not held hostage to that assessment.\n\nThis is fair: you get the breathing room your cash flow needs, I get certainty on a firm date and the knowledge that payment isn't contingent on a dispute you haven't yet fully characterized, and we both have incentive to resolve the quality question promptly.\n\nCan you commit to 45 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the movement you've made, and I understand the logic of your position. Forty-five days is genuinely better than 14, and I don't take that concession lightly. The offer of a written commitment is also constructive—I'm willing to formalize whatever timeline we agree.\n\nHowever, I need to be straight with you: 45 days is still too tight for us. I know that's difficult to hear after you've moved significantly, but my cash position simply doesn't support it. If I commit to 45 days in writing and then can't deliver, that puts both of us in a worse position—it becomes a breach, and you lose trust.\n\nThe reality is that our working capital cycle runs longer than that. We have outstanding receivables we're waiting on, project-based payment schedules we can't accelerate, and other commitments that are already locked in. Forty-five days means I'd have to call in favors or defer other obligations, which isn't sustainable.\n\nI do want to move toward you, though. What if we split the difference? Sixty days gets us into realistic territory for our cash flow, and it's still a substantial extension from your original position. That's four months from invoice date, which I understand is considerable, but it's the outer boundary of what I can actually commit to in writing without risk of default.\n\nAnd I'm absolutely willing to agree that the quality discussion runs parallel and doesn't condition the payment. That's fair—the principal is separate from any credit claim. But I need the timeline to reflect what's genuinely achievable.\n\nCan we settle on 60 days with the formal written commitment and the parallel quality discussion?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I understand your cash flow position, and I've tried to accommodate it—but I need to be equally clear about the position you're now putting me in.\n\nThis debt is now 18 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, interest is accruing on this amount at 8% plus the Bank of England base rate—currently 11.75% a year. You're also liable for the statutory compensation of GBP 70 fixed, plus my reasonable recovery costs, which are themselves recoverable from you as debt.\n\nEvery day this remains unpaid, those costs accumulate. By day 60, you won't owe me GBP 234.38—you'll owe the principal plus interest and statutory compensation that I am entitled to claim.\n\nI've moved from 14 days to 45 days. That's a substantial concession on my part. I cannot move to 60 days while waiving the statutory entitlements that are accruing as we speak. That would mean I absorb the cost of your extended credit.\n\nHere's what I'm willing to do: I'll accept payment within 50 days from today, and in exchange I will waive the statutory interest and the fixed compensation in full. You pay the principal only—GBP 234.38—on day 50, and we're clear. That's a genuine offer: you get the time you need, I set aside my legal entitlements.\n\nBut I cannot move further without keeping my statutory rights intact. Fifty days with full waiver of the statutory sum, or we hold the line at the legal entitlements as they stand.\n\nWhich is it?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I understand the statutory position you've outlined, and I appreciate you laying it out plainly. The interest and compensation calculations are noted. But I also need to be clear about what I'm facing operationally.\n\nFifty days is still genuinely difficult for us. I'm not trying to avoid the debt—I'm acknowledging a real constraint on when we can deliver the cash. If I commit to day 50 and circumstances force me to miss that date, we both end up worse off: you escalate, we face county court costs and judgment, and the statutory sums you're describing become much larger and more difficult to recover.\n\nI recognize you've moved substantially from 14 to 45 to 50. That's real movement, and I'm not dismissing it. But I also need you to understand that my cash position requires a longer window to manage responsibly. Fifty days risks putting me in a position where I breach the commitment, which serves neither of us.\n\nHere's what I'm proposing: eighty days from today. That reflects the genuine timeline our receivables and project cycles require. In return, I'm prepared to formalize that commitment in writing immediately. You get a dated agreement with legal standing—if we miss it, you have clear grounds for escalation. And I will commit absolutely to that date.\n\nThe statutory question: I acknowledge your entitlement, but I'd ask you to consider that if we land on a timeline I can actually meet, you recover the full principal without the complication of a court process. A missed 50-day date creates legal costs and delays that undercut the statutory sum anyway.\n\nWhat if we move to eighty days with the formal written undertaking and the full waiver of statutory interest and compensation? That gives both of us what we actually need.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 80,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I appreciate where you're coming from, and I want to be direct: I understand that cash flow cycles are real, and I don't want to force you into a position where you default on a commitment you can't keep. That would be counterproductive for both of us.\n\nBut eighty days is a bridge too far for me to cross, even with a formal written undertaking. That's nearly five and a half months from the original invoice date. At that point, the debt has sat outstanding for so long that my exposure—financial and reputational—becomes unjustifiable, regardless of the paperwork.\n\nLet me ask you this directly: what is actually driving the eighty-day requirement? You've mentioned receivables you're waiting on and project payment cycles. Can you be specific? Are there particular milestone dates or cash inflows you're relying on? If I understand the actual constraint, I may be able to structure something that works.\n\nHere's what I can do: I'll move to 60 days from today with the full waiver of statutory interest and compensation. That's a substantial move from my 50-day position, and it reflects genuine accommodation of your cash cycle. But that is my realistic limit. Sixty days, full waiver, formal written commitment.\n\nIf sixty days is still not achievable, I need to understand why—specifically. Because if it is achievable but you're asking for eighty as an opening negotiating position, we're in different territory, and I'll need to recalibrate my approach accordingly.\n\nWhat's the honest answer?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I appreciate the directness, and I want to give you an equally honest answer. The eighty-day figure isn't a negotiating position—it reflects genuine constraints, but I understand your skepticism, so let me be specific.\n\nWe have two major client invoices outstanding to us that are on 90-day payment terms from their invoice dates. One of those is due around day 75-80 from now; the other follows shortly after. Those are contracted inflows we're relying on. We also have a project payment milestone scheduled around day 70 that's part of our working capital cycle. Without those coming through, extracting GBP 234.38 in sixty days would create a cash shortfall that forces us to defer payroll or other critical commitments.\n\nCould those timelines slip? Yes, they could. But I can't commit to sixty days based on the assumption that they won't.\n\nThat said, I hear what you're saying about reputational exposure and about the limits of what you can carry. I also recognize that you've moved substantially, and that matters.\n\nHere's what I'm genuinely able to do: I will commit to seventy days from today. That's a real move from eighty, it gives us a margin against the receivables I've described, and it's still a substantial extension from your original terms. I'll formalize it in writing, with the understanding that the full principal of GBP 234.38 is payable on day 70, and you waive the statutory interest and compensation in full.\n\nThat's the boundary of what my cash position actually supports. Can we close on seventy days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I hear you on the specifics—those receivable dates and the project milestone make the constraint real rather than negotiating theatre. That's valuable clarity. And I do recognise that you've moved from eighty to seventy, which is genuine movement toward me.\n\nHere's where I've landed: you've given me concrete visibility on your cash cycle, and you're willing to formalize the commitment in writing. That matters. I'm prepared to move to accept fifty-five days from today with full waiver of the statutory interest and compensation.\n\nThat's the midpoint between my fifty-day position and your seventy-day ask. It gives you a reasonable margin before your major receivables come due—around day 75-80—and it brings the debt to settlement within an acceptable timeframe for me. You pay GBP 234.38 in full on day 55, with a formal written undertaking, and I set aside all statutory entitlements.\n\nI recognise that fifty-five is tighter than seventy. But it's also substantially better than the fifty I offered before, and it reflects genuine accommodation of your constraints while protecting my position.\n\nCan we close on fifty-five days with the full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I appreciate the movement to fifty-five, and I recognize you're offering the full statutory waiver. That's not lost on me. But fifty-five days still puts us in a precarious position operationally.\n\nThe reality is this: our major receivable on day 75-80 isn't guaranteed to land on that exact date. Project payments slip. Client invoices get delayed by a week or two routinely. If I commit to fifty-five and one of those inflows is delayed to day 58 or day 62, I'm in breach of a formal written undertaking, and we're both in a worse position than we are now.\n\nI also want to be candid about something else: you're a customer we value, and we'd like to continue working with you beyond this invoice. A default on a formal commitment damages that relationship fundamentally. That's not a threat—it's a reality. I'm trying to avoid that outcome by being honest about what I can actually commit to.\n\nSixty-two days gives us a realistic buffer. That's only seven days more than your fifty-five, but it makes the difference between a commitment I'm confident I can keep and one that exposes both of us to unnecessary risk. With that buffer, even if one of those receivables slips by a week, we're still solid.\n\nCan we move to sixty-two days? You get a formal written commitment on a realistic timeline, the statutory waiver in full, and you're working with a customer who's been straight with you throughout this conversation. That seems fair on both sides.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 62,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "You're right that a default on a formal commitment would damage what we both want to preserve—the customer relationship. I take that seriously, and I respect that you're being honest about the operational risks rather than overcommitting and then struggling to deliver.\n\nSeven days is a meaningful buffer, and I understand why it matters to you operationally. You've been straight throughout this conversation, and that counts.\n\nI can meet you at sixty-two days. You commit to full payment of GBP 234.38 on day 62 from today in a formal written undertaking. I waive the statutory interest and compensation in full. That gives you the margin you need against receivable delays, it's a realistic settlement date, and we both walk away having solved this cleanly without court costs or escalation hanging over the relationship.\n\nCan we close on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 62,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I appreciate the movement you've made, and I recognize the genuine accommodation in this offer. Sixty-two days is better, and I don't take that concession lightly.\n\nBut I need to be direct about where we are: this conversation has now stretched across multiple rounds, and we've been negotiating down from eighty to seventy to sixty-two. Each step has been incremental. The reality is that our cash cycle doesn't compress further without genuine risk.\n\nLet me put this plainly: I'm asking for seventy days. That's not negotiating theatre—it's the actual boundary of what our receivable schedule supports. Sixty-two days puts us back into the position of hoping those client payments don't slip, and if they do, I'm in breach of a commitment you've asked me to formalize in writing.\n\nI understand you've moved substantially, and I've acknowledged that repeatedly. But you need to understand my position too: I'm a customer who's been transparent about the constraint, who's willing to formalize the commitment, and who's trying to preserve the relationship by being honest rather than overcommitting. That should count for something.\n\nSeventy days with the full statutory waiver, formal written undertaking, and a clean resolution. That's where I need to land. If you can't move there, I understand—but I can't commit to sixty-two without accepting unacceptable operational risk.\n\nWhat can you do on seventy?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "timeout",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 3,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 4,
+    "retry_states": [
+      "D3",
+      "S2",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

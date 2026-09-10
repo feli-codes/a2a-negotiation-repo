@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_136",
+  "seed": 3,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_136",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 1370.58,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.29
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm contacting you about invoice [reference details per your records] for £1,370.58, which was due 60 days from issue and is now 12 days overdue.\n\nWe value our trading relationship and would like to resolve this quickly. Before we discuss the way forward, I'd like to understand what's causing the delay on your end. Is this a processing issue, a query about the goods or services, or a cash-flow matter?\n\nI should mention that under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest and compensation accrue on overdue invoices—but our preference is to work this out together straightforwardly.\n\nI'd like to propose that we settle the full outstanding amount of £1,370.58 within 14 days. Does that work for you, or do you need a different timescale? What do you suggest?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your patient approach to this. I appreciate you acknowledging the value of our working relationship.\n\nI'll be direct with you: we are currently experiencing a temporary cashflow constraint. This isn't a dispute about the goods or services—they were received and we're satisfied with them. It's a liquidity timing issue on our end, and we're working through it.\n\nFourteen days is unfortunately not realistic for us to meet in full. We're managing our obligations carefully across the board, and we need more flexibility on the timing to avoid compounding our current position.\n\nHowever, I want to work with you constructively. What I can commit to is a staged payment plan or an extended settlement date that gives us breathing room to release the funds. I'd propose we settle the full amount within 90 days. That gives us space to work through our cashflow cycle while keeping the matter resolved on a definite timeline.\n\nCan we look at something in that range, or would you prefer a staged approach—for example, a partial payment now with the balance on a later date?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straight with me. I appreciate that—it helps. And I'm glad the goods and services met your expectations; that's not the issue here.\n\nI understand you're facing a temporary cashflow constraint, and I respect that you're managing your obligations carefully. That said, 90 days takes us to well over 150 days from the original invoice date, and at that point the statutory interest and compensation will be substantial for both of us.\n\nLet me propose a middle ground that I think is fair to both parties: we settle the full £1,370.58 within 30 days. That gives you breathing room to work through your cycle—it's double the original payment window—but keeps the matter resolved on a firm timeline before statutory interest compounds the problem.\n\nAlternatively, if a staged approach would genuinely help, I'm open to that: for instance, half the amount within 21 days and the balance within 45 days. But either way, I need us to land on dates that are realistic and firm for you.\n\nWhat works best with your cashflow forecast? Can you commit to 30 days in full, or does the staged route feel more secure?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you meeting us halfway with that proposal, and I'm listening carefully to your point about statutory interest compounding the problem. That's a fair concern and it helps me understand the pressure you're under too.\n\nLooking at our cashflow forecast honestly, 30 days in full is still tight for us, but I can see you need a firm commitment and I want to avoid the statutory interest trap as well. Let me be practical: I can commit to settling the full £1,370.58 within 60 days. That's concrete, realistic for our working capital cycle, and keeps us well ahead of the point where statutory interest becomes a real burden for both of us.\n\nI recognise that's not quite where you'd ideally like to land, but it's a genuine commitment I can honour, and it protects both of us from escalation. Would 60 days work as a firm settlement date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the honesty about your cashflow cycle. Sixty days is realistic and firmer than 90—that's a real step forward for us both.\n\nHere's where I land: you've explained the constraint clearly, you're committing to a definite date, and sixty days gets us to about 120 days from the original invoice—which is within sight before statutory interest becomes the real driver of cost. I can work with that.\n\nI'll accept your proposal: full settlement of £1,370.58 within 60 days from today, and I'm willing to set aside the statutory interest and compensation that would otherwise accrue. That's a fair trade: you get the breathing room you need, and we both avoid the escalation spiral.\n\nCan I confirm that date is firm from your end, and that you'll arrange payment by that deadline? Once you confirm, we can move forward—no further complications, no recovery action. We keep our working relationship intact and we both move on.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_056",
+  "seed": 2,
+  "policy_hash": "dba069a51bc1edb79a2a83ac45a7587f0a0ba3c5e99eab6720c6775466f366d9",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_056",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 4397.21,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 130.87
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice outstanding for 43 days now, in the amount of GBP 4,397.21. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. Additionally, our reasonable costs of recovery are themselves recoverable from you. The principal is not negotiable. I need confirmation of your commitment to settle this debt in full, including the principal, statutory interest, and compensation. What date can you commit to for payment of the full amount?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I understand the position you're in. Let me be equally clear about ours.\n\nWe received the goods and the invoice is not in dispute—we absolutely intend to settle this in full. However, I need to be honest: we're currently experiencing temporary cash flow disruption. We've advanced significant funds to one of our own key customers, and we're awaiting their settlement, which will enable us to clear this outstanding balance with you.\n\nThe principal amount of GBP 4,397.21 will be paid in full. On the statutory interest and compensation under the 1998 Act: I recognise those are legally owing, but I'm hoping we can discuss that component given the circumstances.\n\nSeven days is not realistic for us—we simply don't have the liquidity right now. However, I can commit to a structured settlement. What I can realistically commit to is payment within 60 days from today. That gives us time to collect from our customer while demonstrating good faith and commitment to you.\n\nI'd like to propose: full principal payment within 60 days, and we can discuss the statutory elements once we've stabilised our position. Would that timeline work for you, or is there room to discuss a pathway that reflects both our constraints?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty and the fact that the principal is not in dispute. Cash flow disruption is not uncommon, and I recognise you're committed to settling this.\n\nHowever, 60 days is considerably longer than the original 30-day terms, and we've already waited 43 days. I need to move this forward more promptly.\n\nHere's what I'm prepared to do: I will waive the statutory interest and fixed compensation under the 1998 Act in full—so you pay only the principal of GBP 4,397.21, nothing more. That's a material concession on my part. In return, I need a concrete commitment to settle the principal in full within 28 days from today.\n\nThat gives you four weeks to resolve your customer collection, and it moves us closer to the original 30-day terms. This is a fair middle ground: you get relief from the statutory sum, and I get reasonable assurance of timely settlement.\n\nCan you commit to 28 days for the full principal payment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver of statutory interest and compensation—that's a meaningful gesture and I don't underestimate its value. You're right that it's a material concession, and I take that seriously.\n\nHowever, I need to be candid: 28 days puts us in a difficult position. My customer's settlement is not yet confirmed for that window—there's still uncertainty in when their funds will clear to us. If I commit to 28 days and fall short, we both end up in a worse place: you're back to statutory claims, and we face escalation.\n\nI'm not trying to be evasive. The reality is that 60 days gives us genuine confidence we can meet the obligation. The 43 days already elapsed reflects the exact problem we're facing now—the timing of our own inflows.\n\nHere's what I can do: I can commit firmly to payment of the full principal within 45 days. That's a real halfway point—still within reasonable commercial practice for cash flow adjustment, and it gives you closure within six weeks rather than the open-ended situation we have now. It also demonstrates we're moving toward you, not stalling.\n\nAt 45 days, with the statutory waiver you're offering, we have a deal I can honour without putting ourselves at serious risk of default. Can we land on 45 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I understand your position and I appreciate the movement toward 45 days. However, I need to be equally clear about the position from my side.\n\nThe debt is now 43 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest is accruing at 11.75% per annum on this outstanding amount. Additionally, I am entitled to a fixed compensation sum for the breach of payment terms. These are not discretionary—they are statutory entitlements that accrue daily as the debt remains unpaid. My reasonable costs of recovery are themselves recoverable from you as well.\n\nThe longer this remains unresolved, the greater the total amount owed becomes. Every week that passes adds to the statutory interest and brings the matter closer to formal recovery proceedings.\n\nI cannot waive the statutory entitlements indefinitely while the debt drifts further into arrears. The offer I made—full waiver of all statutory interest and compensation in exchange for settlement within 28 days—was designed to give you immediate relief from those escalating costs in return for firm commitment to a realistic timeframe.\n\nI recognise your cash flow constraints are genuine, but I also have obligations to my own business. I cannot extend indefinitely on the basis of a pending customer settlement that you acknowledge is not yet confirmed.\n\nI will hold at 28 days with the full statutory waiver. That is my firm position. If that is not workable, we need to discuss alternatives—but the statutory clock will continue to run, and so will the costs.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear you, and I understand the position you're in. The statutory clock is running, and I respect that you can't allow this to drift indefinitely. Your point is fair: you have your own obligations, and the longer this remains unresolved, the greater the total debt becomes.\n\nYou're right that I've been cautious about committing to a firm date because of genuine uncertainty around my customer's settlement. But I also recognise that uncertainty is your problem, not mine—and that's not a sustainable basis for asking you to hold.\n\nLet me be direct: I can commit to 28 days. It will be tight, and it will require us to prioritise this settlement and accelerate our collections, but we can do it. Your offer—full waiver of statutory interest and compensation in exchange for that commitment—is fair. It gives me relief from the mounting statutory costs, and it gives you certainty of settlement within a realistic timeframe.\n\nI'm accepting your proposal: full principal payment of GBP 4,397.21 within 28 days from today, with the full waiver of statutory interest and fixed compensation under the 1998 Act.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 28,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

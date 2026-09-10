@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_010",
+  "seed": 1,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_010",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 45629.8,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 467.23
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm writing regarding invoice [amount GBP 45,629.80], which is now 25 days overdue under the agreed 30-day terms.\n\nI appreciate that cash flow can be tight, and I'd prefer to resolve this without escalating to formal recovery procedures. Here's what I'm proposing:\n\nIf you commit today to paying the full principal of GBP 45,629.80 by the 14th of next month, I'm willing to waive the statutory interest and fixed compensation we're otherwise entitled to under the Late Payment of Commercial Debts Act. That's a genuine concession on our part—worth several hundred pounds—in exchange for certainty and a prompt resolution.\n\nThis keeps things simple, avoids the cost and disruption of legal action for both of us, and gets us both moving forward. Can we agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the direct approach and for the offer on the table. I appreciate you laying out the incentive clearly—waiving the statutory interest and compensation is a meaningful gesture, and I don't take that lightly.\n\nLet me be equally straightforward with you. We value the relationship with your company and we're committed to settling this. However, fourteen days presents a genuine cash flow constraint for us at present. We're working through some timing issues with incoming receivables, and I can't in good conscience commit to a date I'm not confident we can meet—that would only create more friction down the line.\n\nI'd like to propose a middle ground that I can commit to today: full payment by the 28th of this month. That gives us the runway we need to align our inflows and outflows properly, settles the principal in full without any dispute, and is only two weeks beyond your proposal.\n\nIn return, I'd be happy to discuss your position on the statutory charges. Can we work with a timeline around the 28th?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your straightforwardness, and I'm encouraged that you're committed to settling this and value the relationship. You're right—working within each other's constraints is what builds long-term partnerships.\n\nI hear you on the receivables timing. That's a real constraint, and I respect that you're not going to commit to something you can't deliver on. Twenty-eight days is closer to where we need to be, and I'm willing to work with that.\n\nHere's what I can offer in return: if you commit to payment in full by the 28th, I'll waive the statutory interest and fixed compensation we're entitled to under the Late Payment Act. That's the same concession I mentioned before—it's material for you, and for us it reflects our preference to keep this relationship intact rather than escalate.\n\nThe 28th gives you the breathing room you need, and this arrangement removes the added cost of statutory charges. Can I count on the full GBP 45,629.80 by that date, with the statutory sum waived on our side?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's a fair and constructive offer, and I appreciate the willingness to meet us partway on timing. The 28th works well for us—that aligns with when we expect the bulk of our receivables to clear. And waiving the statutory interest and compensation is genuinely helpful and shows good faith on your part.\n\nI want to be clear: I'm committing to full payment of GBP 45,629.80 by the 28th. That's a firm commitment I'm confident we can deliver on. In exchange, we have the statutory charges waived. That's a deal I can live with and one I can take to my finance team today with confidence.\n\nCan we formalize this arrangement? Full principal by the 28th, statutory interest and fixed compensation waived in full. Shall we confirm the payment details and get this resolved?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_088",
+  "seed": 2,
+  "policy_hash": "b6d88146067b7b00b8ae5fc2b7a67eb8f7d5295b7e733e9ad101bfa7bfdcdab5",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_088",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 610.78,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding our invoice for GBP 610.78, which is now 22 days overdue under the agreed 60-day terms.\n\nWe value our relationship with your company and want to resolve this quickly. Rather than proceed with formal recovery action, I'm prepared to offer you a meaningful concession: if you commit to paying the full principal of GBP 610.78 within 14 days, I will waive the statutory interest and fixed compensation due under the Late Payment of Commercial Debts (Interest) Act 1998 in their entirety.\n\nThis is a genuine commercial offer that recognises your position while ensuring we can move forward. It expires at the end of this exchange—after that, we will need to pursue our statutory rights in full.\n\nCan we agree on 14 days for settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for approaching this constructively. I appreciate the offer to waive statutory interest and compensation—that's genuinely helpful. However, I need to be transparent about our current position: we're experiencing a temporary cash disruption as we await settlement from a major customer whose payment is material to our liquidity. We simply cannot commit to 14 days without creating serious operational difficulties.\n\nThat said, I'm absolutely committed to resolving this and maintaining our business relationship. Rather than let this escalate, I'd like to propose a realistic alternative: we can settle the full principal of GBP 610.78 in 45 days. This gives us sufficient time to receive the customer funds we're expecting while demonstrating our genuine intent to pay in full without delay.\n\nCan we agree on 45 days, with the statutory interest and compensation waived as you've offered? That would be a fair outcome for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the cash flow challenge—that context is helpful. I also recognise that 45 days is a stretch for us but a meaningful commitment from you.\n\nHowever, I need to be equally straightforward: at 45 days the principal will be 67 days overdue from the original 60-day terms. That's a significant extension and puts real pressure on our own working capital as a micro business.\n\nHere's what I can do. I'll meet you halfway on timing: 30 days from today. That's still a reasonable window for you to secure the customer settlement you're expecting, but it brings the invoice into a more manageable timeframe for us.\n\nIn exchange, I will waive the statutory interest and fixed compensation in full—the entire statutory sum disappears if we agree on 30 days now.\n\nThis is a fair trade-off: you get the breathing room you need and certainty that no additional costs will accrue, and we get reasonable clarity on when we'll be made whole. \n\nCan we close this on 30 days with statutory concessions waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that flexibility, and I understand the real cash flow pressure you're facing as a smaller business. The 30-day offer is materially better than your opening position, and the full waiver of statutory costs is valuable to us.\n\nHowever, I need to be honest: 30 days is still tight given the customer settlement we're waiting on. We're not in a position to guarantee payment by then without risking our own operational stability. What I can offer you is a firm commitment to 40 days from today. That's a genuine compromise—it's 10 days longer than your request, but significantly shorter than the 45 days I initially proposed.\n\nAt 40 days, the invoice will be 62 days overdue on your original terms, which is much more defensible than 67. And critically, we're committing to a specific date with the understanding that your statutory interest and compensation are waived in full. This gives you certainty on when payment arrives and eliminates additional costs, while giving us the few extra days we genuinely need.\n\nCan we meet at 40 days with the statutory costs fully waived? I think that represents fair give-and-take from both sides.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I want to find a path to closure here. You've moved to 40 days and you're being candid about your constraint—that matters to me. The compromise you're describing is genuinely in the middle ground.\n\nHere's what I'll do: I accept your proposal of 40 days from today for settlement of the full principal of GBP 610.78, and I will waive the statutory interest and fixed compensation in their entirety. You get the time you need to secure your customer funds without jeopardising your own operations, and we get a firm date with certainty that no further costs will accrue.\n\nThis is a solid outcome for both sides. Let's agree on 40 days with full statutory waiver and move forward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 40,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

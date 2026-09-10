@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_019",
+  "seed": 3,
+  "policy_hash": "4f84e2c7ebbd4603c47c8bd9e0e0ae489389bd183cacb8e6769c7b40d448d134",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_019",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 19643.2,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 650.14
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm reaching out because invoice GBP 19,643.20 has now become 87 days overdue on agreed 90-day terms. We value our relationship with your company and would like to resolve this promptly.\n\nCan you help me understand what's causing the delay on your end? Once I know where things stand, I'd like to propose a concrete settlement date that works for both of us.\n\nFor clarity: under UK law, an overdue commercial debt does attract statutory interest and compensation, but I'm focused first on getting this principal paid and understanding what we're working with.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate your measured approach to this. You're right that we've valued the relationship and the work you've done for us.\n\nI'll be direct: we're currently navigating a period of temporary cash flow disruption. Some of our own receivables have been delayed, which has created a bottleneck on our side. It's a timing issue rather than a dispute with the invoice itself—the goods and services were solid, and we have no concerns about the amount.\n\nGiven where we stand operationally, I can't commit to settlement within the next 30 days. However, I'm confident we can resolve this. What I'd like to propose is a structured settlement at 60 days from today. That gives us a clear runway to unlock our own cash inflows and honour the debt in full without the pressure of an artificially tight deadline.\n\nI'm aware of the statutory interest and fixed compensation exposure—that's precisely why I want to find a path that works for both of us before those costs escalate further. A 60-day settlement avoids that friction entirely and gets the matter closed cleanly.\n\nCan we work with that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash flow position, and I understand that timing issues can arise even with solvent businesses. The fact that you have no dispute with the invoice itself and acknowledge the work quality is helpful—that tells me this is genuinely a liquidity matter, not a quality or commercial disagreement.\n\nA 60-day settlement is a substantial extension beyond the original 90-day terms, which means we're now looking at a total of around 150 days before payment. I recognise you've outlined the commercial reason, but I need to be frank: that's a material ask on our side, particularly for a small supplier carrying this debt.\n\nHere's my counter: I can work with 45 days from today. That's a meaningful compromise—it gives you five weeks to unlock your receivables without asking us to wait another two months. It closes the matter faster for both of us and keeps the relationship intact.\n\nOn the statutory interest and compensation: you've mentioned awareness of it. If we land on a 45-day settlement, I'm prepared to waive the statutory sum entirely in exchange for on-time payment to that date. That removes the friction you've flagged and keeps costs down on your side.\n\nCan you meet me at 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that counter, and the waiver of statutory interest is a meaningful gesture on your part—that does ease the pressure. You're right that 150 days from invoice date is a long runway, and I hear the point about your own working capital.\n\nLet me be candid in return: 45 days is tight given where we are operationally. Our inflows are staggered, and hitting a hard 45-day deadline risks forcing us into a position where we'd have to borrow at cost or delay other commitments. That defeats the purpose of finding a solution that works.\n\nHere's where I think we can meet: 55 days from today. That's a genuine halfway point—it's well short of my initial 60, it's only 10 days beyond your 45, and it gives us the buffer we need to capture the cash without resorting to expensive workarounds.\n\nI'm prepared to commit to that date firmly, and I'll accept your offer to waive the statutory interest and compensation if we hit 55 days on time. That's a clean, mutual give-and-take: you get certainty and avoidance of escalation, we get a realistic settlement window. \n\nCan we anchor on 55 days with the statutory concession waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the reasoning behind 55 days, and I recognise that you've moved meaningfully from your opening 60. You're right that it's a genuine halfway point, and I value the commitment to hit that date on time.\n\nHere's where I land: I can accept 55 days. It's not my preferred position—ideally we'd be closer to 45—but your candour about the staggered inflows and the real cost of forced borrowing tells me you're being realistic about your operational constraint. That's the kind of honesty that allows us to find a workable middle ground.\n\nOn the statutory interest and compensation: I'm prepared to waive those in full in exchange for your firm commitment to settle the full principal of GBP 19,643.20 by day 55 from today. That removes the compliance friction for both of us and closes this cleanly.\n\nWhat I'll need from you before we finalise this is a clear confirmation: payment in full by day 55, and I assume you'll arrange a bank transfer once cash inflows materialise. Do you want me to resend the invoice details and payment routing, or do you have that to hand?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 55,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 55,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

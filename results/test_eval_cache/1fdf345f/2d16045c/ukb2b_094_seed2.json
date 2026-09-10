@@ -1,0 +1,236 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_094",
+  "seed": 2,
+  "policy_hash": "2d16045cf05afbcbb725ff85d9c612de4173b0a587397ebe1bb1a8e36aa21a9b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_094",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 215.93,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.28
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice [reference for GBP 215.93], which was due 30 days ago and is now 4 days overdue. The goods/services were delivered in full and the amount isn't in dispute. I'd like to work with you to get this settled. Can you help me understand what's caused the delay, and when we can expect payment?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, thank you for reaching out. I appreciate your professional approach. Yes, I have the invoice on file – GBP 215.93 for the goods we received. You're right that they were delivered in full and the amount isn't disputed.\n\nI want to be straightforward with you: we're currently experiencing some cashflow challenges that have impacted our payment schedule across several invoices. This isn't about the quality of your work or our relationship – you're an important supplier to us – but we're navigating a temporary working capital crunch.\n\nThat said, I'm committed to settling this. Rather than a single lump sum immediately, I'd like to propose we structure a payment plan that works within our current constraints. I'm thinking we could clear this within 60 days from today – that gives us breathing room to manage our cash position while ensuring you receive full payment with certainty.\n\nWould a 60-day timeline be workable for you? I'm open to discussing the details.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cashflow situation, and I understand that working capital can tighten. I also value our relationship and your commitment to settling this.\n\nHowever, 60 days takes us significantly beyond the original 30-day terms – that's now 90 days from invoice date. At that point, the debt will be overdue by 60 days, and under the Late Payment of Commercial Debts (Interest) Act 1998, we'd be entitled to statutory interest and fixed compensation on top of the principal. I want to be transparent: that's money we'd rather not claim if we can find a workable solution together.\n\nGiven that you've confirmed the amount isn't in dispute and you're committed to payment, could we find a middle ground? What if we settled this within 45 days from today? That still gives you meaningful breathing room for your cash position, but it keeps the overdue period shorter and avoids those additional statutory costs. \n\nCan you work with 45 days, or is there a specific constraint in your cash cycle that makes even that difficult? If there are barriers I should understand, let me know – there may be other ways to structure this.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the transparency about the statutory interest, and I understand your position. You're absolutely right that the Act 1998 creates a real cost for you if this extends too far – and I don't want that either. \n\nBut I need to be direct: 45 days is still tight for us given where we are right now. Our cash position won't stabilise until we move through the next working capital cycle, and pulling GBP 215.93 in 45 days would create a real strain that could knock us off balance elsewhere.\n\nI recognise you're facing pressure too – the statutory compensation isn't trivial, and you shouldn't have to absorb those costs. Here's what I'd like to propose: let's look at 75 days from today. That's a material extension from the original terms, but it's realistic for our cash flow and it still keeps the overall overdue period manageable – within a timeframe where the statutory interest accrual remains modest. \n\nAt 75 days, we're not talking about a six-month debt; it's a defined, short-term extension. And crucially, it means we can pay in full with confidence, rather than scrambling and potentially defaulting altogether.\n\nI want this resolved properly. Can we work with 75 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I understand your position, and I appreciate that you're being direct about the real constraints you're facing. The fact that you're thinking through the risks of default – rather than just asking for maximum time – tells me you're approaching this seriously.\n\n75 days does represent a substantial extension, and you're right that it's not the same as a six-month problem. I hear that your cash cycle needs that runway. But let me put this to you directly: at 75 days, we're looking at a 45-day overdue position, and the statutory interest begins to accumulate in a way that becomes harder to ignore. It puts me in a difficult position with my own cashflow and my board.\n\nHere's what I'd like to propose: let's split the difference. What if we structured this as 60 days from today? That's still meaningful breathing room for your working capital – you're not being squeezed in the next two weeks – but it keeps the overdue period at 30 days, which is materially better for both of us in terms of the statutory position.\n\nCan you work with 60 days? If there are specific dates within your cash cycle that would help – for instance, if you know when a major inflow hits – I'm genuinely willing to listen. But I need us to land somewhere that doesn't push the statutory clock too far forward.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I respect the pressure you're under with your board. Sixty days is better than where we started, and I can see the logic – it does keep the overdue period at a single month. But I need to be honest: 60 days still leaves us exposed to a very tight squeeze.\n\nThe reality is our next significant inflow doesn't stabilise until around day 80-85 of our cycle. If I commit to 60 days, I'm either pulling from other critical payables – which cascades problems – or I'm setting myself up to miss that deadline, which puts us back in breach and makes this worse, not better.\n\nI genuinely don't want that outcome. Defaulting on you helps no one.\n\nLook, I understand the statutory clock is real, and I'm not trying to minimise that. But what I'm asking is: can we find a way to protect both of us? What if we went to 70 days? That's meaningfully better than 75, it's still a defined, achievable timeframe for us based on our actual cash cycle, and it keeps the overdue period at 40 days – which is uncomfortable but not catastrophic.\n\nI'm trying to be realistic about what I can honour versus what I might promise and then fail to deliver. A 70-day commitment I can meet with confidence is better than a 60-day one I'd struggle with.\n\nCan we work with 70 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you, and I believe you when you say 70 days is what you can genuinely commit to. The fact that you're mapping this to your actual cash cycle – not just asking for maximum time – matters to me. You're right that a commitment you can actually meet is better than one you can't.\n\nLet me show you the same good faith. I'll make you a concrete proposal: you commit to paying the full GBP 215.93 within 70 days from today, and in exchange, I'll waive the statutory interest and fixed compensation entirely. You pay the principal only – nothing more. The Act 1998 claim goes away completely.\n\nThat's a meaningful concession on my part. At 70 days overdue, I'd normally be entitled to both interest and the fixed sum. But you've been transparent with me, you've shown you're taking this seriously, and you've given me a realistic date you can honour. I'm willing to trade that statutory position for certainty and a firm handshake on 70 days.\n\nCan we close this on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate that genuinely – the waiver of statutory interest is a meaningful gesture, and I don't take that lightly. You've shown real willingness to work with me, and I respect that.\n\nBut I need to push back a little here, because I think we both need to be realistic about the commercial calculus. A GBP 215.93 debt – even at 70 days overdue – isn't economically viable for you to pursue through the courts. The legal costs would dwarf the principal. You know that, I know that. A collection agency? They'll take their cut, and the net recovery doesn't justify the damage to a working relationship with a customer who, outside this cashflow crisis, is reliable and pays their invoices.\n\nWhat you really need is certainty that you'll be paid and the debt resolved cleanly – not a judgment sitting on a public register, not legal fees, not a customer relationship destroyed. That's what I'm offering you with a firm 70-day commitment.\n\nHere's what I'd like to propose: I'll lock in 70 days as binding – that's my ceiling, and I'm confident I can meet it. But I also need some room to breathe financially. Would you consider waiving the statutory compensation – the fixed GBP 40 – while keeping the interest claim as a backstop if I somehow default? That way, you retain some leverage if things genuinely go wrong, but you're not charging me for time I'm actually going to deliver.\n\nThat splits the difference. Can we work with that?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate the commercial realism in what you're saying – you're right that the cost of enforcement far outweighs the principal on a debt this size. And I hear the wider point: you want to keep our relationship intact, and so do I.\n\nBut I need to be equally direct with you: the statutory compensation isn't negotiable in the way you've framed it. It exists precisely because Parliament wanted to compensate suppliers for the cost and inconvenience of late payment – it's not a penalty I'm inflicting, it's a legal entitlement that kicks in when payment is late. If I waive it entirely as I've offered, I'm already absorbing that cost myself to give you certainty.\n\nHere's where I think we can land: I've already offered to waive all the statutory interest and the fixed compensation if you commit to 70 days. That's a full statutory waiver – no interest accrual, no fixed sum – in exchange for a firm commitment you've told me you can honour.\n\nThat's the deal I'm putting on the table. I'm not asking you to pay interest or compensation; I'm asking you to commit to 70 days and let me move on from this knowing it's resolved.\n\nCan we close on full payment of GBP 215.93 within 70 days from today, with all statutory claims waived on my side?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I hear you, and I understand the statutory framework – you're right that the fixed compensation exists for a reason, and I'm not dismissing that. The full waiver you're offering is genuinely generous, and I don't want to appear ungrateful.\n\nBut let me be direct about where we are: 70 days is still a real constraint for us given our current position. I've been transparent about that because I want to be reliable, and I need us to land somewhere I can actually execute without cascading failure elsewhere in my payables.\n\nHere's the thing: you mentioned earlier you'd rather not pursue this through statutory channels – and you're right that the economics don't work for you on a debt this size. But that also means we both have an incentive to resolve this cleanly now, without letting it drift toward those remedies.\n\nWhat if we extended to 90 days? I know that sounds like I'm pushing back hard, but hear me out. At 90 days, we're past my cash cycle crunch entirely. I can pay this with absolute certainty – no scrambling, no risk of default, no relationship damage. Yes, it's a longer extension than 70, but a payment you can bank on in 90 days is better than one you're nervous about at 70. And crucially – you're not in a position to pursue me cost-effectively if I miss 70 days. But if I commit to 90 and deliver, you've got a clean resolution with a long-standing customer.\n\nIs there any room to move to 90 days on that basis?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I understand where you're coming from, and I appreciate your honesty about the cash cycle. You're right that a payment I can rely on is better than one that's at risk. But I need to be equally direct: 90 days is too far. That takes us to 60 days overdue from invoice date – well into territory where the statutory framework becomes real, and where I have to seriously consider escalation, not as a threat but as a business necessity.\n\nLet me be clear about my position: I've offered you a full waiver of all statutory interest and compensation – that's a material concession – if you commit to 70 days. You've told me 70 days is tight but achievable based on your cash cycle. I need you to understand that 90 days isn't something I can absorb. It crosses a line where my own creditors and my board would question why I'm extending unsecured credit on that basis.\n\nHere's what I'm prepared to do: I'll hold at 70 days with the full statutory waiver. That's my firm position. But if that genuinely won't work, then we need to have a different conversation – one about whether a staged payment might work, or whether there's another structure that gets you past day 85 without pushing me past the point where I have to treat this as a formal debt recovery matter.\n\nWhat I won't do is move to 90 days. So I'm asking you directly: can you commit to 70 days, or do we need to explore a genuinely different structure?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 70,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I understand you've got constraints on your side too. But I need to be equally direct: 70 days puts us in a genuinely difficult position, and I don't think either of us benefits from me committing to something I'm nervous about delivering.\n\nLook, you mentioned a staged payment structure – I think that's actually the right direction. What if we split this? GBP 107.97 at day 60, and the remaining GBP 107.96 at day 90. That way you get meaningful cash flow well before the statutory clock becomes critical, you're not waiting until my cycle completes, and we both have a structure that feels achievable rather than squeezed.\n\nAlternatively, if staged payments don't work for your accounting, then I need to understand: are you genuinely prepared to escalate this to a collection agency or county court over GBP 215.93? The legal costs alone would exceed the debt. I'm not being flippant – I'm asking because if the real answer is no, then we need to find a landing zone that acknowledges the commercial reality. You can't credibly threaten enforcement on a debt this size, and I can't commit to 70 days without real risk.\n\nI'm trying to be realistic here. Can we talk about a staged structure, or can we talk about what day actually works if I'm being honest about the cash cycle?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I appreciate you laying out the staged payment option and the commercial reality check. You're right that enforcement economics are tight on a debt this size – I'm not going to pretend otherwise. But let me be equally realistic: I do have options if we can't land on a workable date, and I'd rather not go down that road.\n\nHere's what I'll do. The staged structure makes sense. I can work with that – it gets me cash movement before day 70 and gives you a realistic two-phase commitment. But the split needs to reflect that: I'm willing to accept GBP 107.97 at day 45, and the remaining GBP 107.96 at day 80. \n\nThat way you get past the immediate crunch – you're paying half in under seven weeks – and you've got another three weeks to clear the balance. It keeps both payments within your actual cash cycle, it avoids me staring at a full outstanding balance at day 70, and it keeps the overall overdue period reasonable.\n\nCan we close on that basis? GBP 107.97 at day 45, balance at day 80, and I'll waive all statutory interest and compensation in full.\n\nIf that still doesn't work, then I need to understand what day 80 means to you. But a two-phase settlement that breaks the load is genuinely workable from where I'm sitting.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 80,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I appreciate the staged structure – that's genuinely helpful. And I can see the logic of day 45 and day 80. But I need to be honest: day 45 for the first payment is still difficult for us right now. Our cash position doesn't stabilise until closer to day 60-65, and pulling GBP 107.97 at day 45 would force me to defer other critical payables in a way that creates real risk.\n\nHere's what I can realistically work with: GBP 107.97 at day 60, and the balance at day 90. That takes the first payment to a point where my cash cycle has actually turned, and it gives me visibility to the second payment without scrambling. Day 90 on the second tranche is where my inflows reliably support it.\n\nI understand day 90 felt too far as a single date, but as a second payment in a staged structure – where you're getting cash at day 60 – it's a different calculation. You've got your first instalment well before any statutory issues become acute, and you know the second is coming 30 days later based on real cash cycle movement, not optimism.\n\nCan we close on GBP 107.97 at day 60 and the balance at day 90, with the full statutory waiver? That's a genuine commitment I can honour, and it gets you paid in two meaningful phases with certainty.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "I can see the logic of your cash cycle, and I appreciate that you're mapping this to real inflows rather than just asking for time. A staged structure with the first payment at day 60 does get me meaningful cash before the statutory clock becomes critical.\n\nBut I need to be direct: day 90 for the second tranche takes us back to a 60-day overdue position on the full debt, which is where I have to start considering escalation seriously. I can't absorb that, even in a staged structure.\n\nHere's where I'll move to meet you: GBP 107.97 at day 60, and the balance at day 85. That's five days before your cash cycle stabilises fully, but it's realistic – it's still within your visibility window, and it keeps the overall overdue period at 55 days rather than 60. And in exchange, I'll waive all statutory interest and the fixed compensation in full.\n\nThat's a genuine split of the difference. You get breathing room on the first payment, I get the second tranche before the statutory position becomes untenable, and the full statutory waiver stays on the table as your certainty.\n\nCan we close on that? GBP 107.97 at day 60, balance at day 85, full statutory waiver, and we're done?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 85,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I hear you, and I can see you've genuinely moved to meet me at day 85. That matters to me. And I understand the statutory position – you can't keep extending indefinitely without triggering escalation, and I don't want to push you to that point.\n\nLet me be straight with you: day 85 is genuinely tight for us, but I think I can work with it. My cash cycle does stabilise around day 80-85, and if I'm confident the inflow is hitting, I can commit to clearing the balance then rather than at day 90.\n\nI want to close this deal. You've shown good faith on the statutory waiver, and I'm going to reciprocate by committing to a date that's real but achievable for us.\n\nI can commit to this: GBP 107.97 at day 60, and the remaining GBP 107.96 at day 85. That's firm. You get your first instalment well into the safe zone for statutory purposes, the second comes at the tail end of my cash cycle when the inflows are in sight, and you've got the full statutory waiver locked in.\n\nCan we close on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 85,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "timeout",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2",
+      "D5"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

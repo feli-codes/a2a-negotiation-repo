@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_134",
+  "seed": 3,
+  "policy_hash": "e357f36f5a4c29c54faf0c17156173c85bc43ac0367d95ef6a007d84af2a2139",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_134",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 50904.95,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 181.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing to discuss invoice [reference] for £50,904.95, which was due 30 days from delivery and is now 5 days overdue. The principal amount is not in dispute, and I'd like to work with you to resolve this promptly. Can you help me understand what's causing the delay, and when we can expect settlement of the full amount? I'd prefer we sort this together rather than escalate further.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate you taking this measured approach—it's exactly how we should handle this. \n\nYou're right that the principal amount isn't in dispute; we received the goods and they were as agreed. I want to be upfront with you: cash flow timing on our end has been tighter than anticipated over the past few weeks. We've had some delayed client payments come through and project invoicing has shifted, so we haven't been able to settle as quickly as we'd normally like to.\n\nThat said, we're absolutely committed to paying this in full. What I'd propose is a settlement date of 60 days from the original invoice date. That gives us a realistic window to consolidate the funds without putting the business under strain, and it demonstrates good faith on our part while still being a fairly near-term resolution.\n\nI value our relationship as a supplier, and I'd rather work this out cooperatively with you than create friction. Does a 60-day timeline from the invoice date work for discussion?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation—I appreciate your honesty about the cash flow situation, and I'm genuinely glad to hear you're committed to paying in full. Delayed client receipts are something most businesses face at some point, so I understand the pressure.\n\nHowever, I do need to be direct: 60 days from the original invoice date means payment around day 95 from today—that's nearly three months beyond our agreed 30-day terms. At that point, we'd be well into territory where statutory interest and compensation become material under the Late Payment Act.\n\nI'm keen to find a middle ground that works for both of us. Could you stretch to 45 days from today? That's still a meaningful extension, gives you breathing room without forcing a crisis, and keeps us in a far more reasonable window. It also demonstrates to us that you're prioritising this obligation genuinely.\n\nIf 45 days is still too tight, help me understand: what's your realistic earliest date for a meaningful payment, or full settlement? I'd rather know where you actually stand than have us circle back to the same conversation in a month.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that directness, and you're making a fair point about the statutory interest—that's a real cost we both want to avoid if we can. 45 days from today is tight, but I understand why you need to draw a line somewhere reasonable, and you're right that it keeps us within a workable frame.\n\nLet me be honest about where we stand: I can commit to 45 days from today. That takes us to early next month, and by then I'm confident the outstanding client payments we're chasing will have landed. It's not the easiest stretch for us, but it's achievable without creating a crisis, and it shows we're taking this seriously.\n\nI'd rather hit that date cleanly than have this drag on further, and I know you would too. Shall we lock in 45 days from today as the settlement date for the full amount?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

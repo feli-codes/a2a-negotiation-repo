@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_019",
+  "seed": 1,
+  "policy_hash": "83bbb192eedbf5a1511192547be2fb72c1ed0ad4be530e2e1f277bb7b2a9b145",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_019",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 19643.2,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 650.14
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm calling regarding the outstanding invoice of £19,643.20, now 87 days overdue. We understand the goods/services were delivered and the debt is not in dispute. \n\nTo move this forward constructively, I'd like to understand what's driven the delay and when we can expect settlement. We agreed 90-day payment terms, so we do need to resolve this promptly.\n\nI'm proposing payment in full within 14 days. Can you work with that timeline, or is there a specific issue we need to address?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your direct approach. I appreciate you reaching out to resolve this constructively. \n\nYou're right that the debt is undisputed and the goods were received. I want to be honest about our position: we're currently navigating a temporary cash flow disruption that has affected our payment schedule across several obligations. This isn't a dispute about the quality of your work—it's a liquidity timing issue on our side.\n\nFourteen days is unfortunately not realistic for us at present. However, I recognise both the merit of your claim and the impact this delay is having on your business. What I can commit to is a structured settlement within 60 days from today. This gives us the runway we need to mobilise funds while ensuring you have certainty and a clear endpoint.\n\nI'd also suggest we waive any statutory interest and fixed compensation to keep this professional and focused on the core debt. That's a meaningful gesture on your side and demonstrates good faith on ours.\n\nCan we work with a 60-day timeline, with the statutory sum waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for your candour. I appreciate you setting out the cash flow position clearly—that helps me understand where you are.\n\nI recognise the liquidity pressure you're facing, and I'm willing to move toward a structured settlement. Sixty days takes us well beyond our original 90-day terms, but given the circumstances and your commitment to a clear endpoint, I can work with that timeline.\n\nHowever, on the statutory interest and compensation: I need to be straightforward. Under the Late Payment of Commercial Debts (Interest) Act 1998, we're entitled to both fixed compensation and interest on this debt given how far overdue it now is. That's a real cost to us—not just principle, but actual loss. I'm not dismissing your good-faith gesture, but waiving that sum outright would mean we absorb the full impact of the delay on top of the principal being late.\n\nWhat I'm prepared to do is this: I'll accept payment in full of the £19,643.20 principal within 60 days, and I'll waive *part* of the statutory sum as a gesture of good faith and to reflect your commitment to settle. That splits the burden fairly and keeps us both moving forward.\n\nCan we agree to 60 days with a partial waiver of the statutory interest and compensation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your candour in return, and I recognise the real burden that statutory interest and compensation represents for you. A partial waiver is a fair compromise, and I'm genuinely grateful for that flexibility.\n\nSixty days works well for us, and I'm comfortable committing to that timeline with payment in full of the principal—£19,643.20—plus the statutory interest and compensation you've calculated. The partial waiver of the statutory sum is meaningful, and I don't want to push further on that point.\n\nI do want to lock this in firmly: I'm proposing we agree to full settlement of the principal plus the statutory costs (with your partial waiver applied) within 60 days from today. In return, I'll commit to a formal payment schedule and ensure this becomes a priority in our cash management cycle. \n\nCan we confirm 60 days with the partial statutory waiver as our agreed settlement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.5,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

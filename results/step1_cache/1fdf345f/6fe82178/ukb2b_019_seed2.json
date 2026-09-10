@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_019",
+  "seed": 2,
+  "policy_hash": "6fe82178a52130535edabbbbe4934b8574b9fd91f1a06230d26b7d5e8a5a0d8f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_019",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 19643.2,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 650.14
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [amount] outstanding for 87 days beyond our agreed 90-day terms. The principal sum of £19,643.20 remains unpaid and is not in dispute. \n\nWe've been patient, but we now need to resolve this promptly. Rather than proceed down the formal route of statutory interest and compensation claims—which would add considerably to what you owe—I'm prepared to waive the statutory sum in full if you commit today to paying the principal in full within 14 days. That's a firm offer that clears the slate and lets us both move on.\n\nCan you confirm payment by that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your patience and for laying out the position clearly. I appreciate the gesture to waive the statutory sum—that's a serious concession and I don't take it lightly. \n\nI want to be equally direct: 14 days is genuinely not possible for us at this moment. We're in the middle of a temporary cash disruption—working through a reconciliation with a major client that's delayed some inbound receipts. I'm not in dispute about the debt, and I'm absolutely committed to settling it, but I need a realistic window.\n\nI can commit to 45 days from today. That gives us enough runway to work through our current position and honour the debt in full without creating a crisis on my side that could put the whole arrangement at risk. In exchange, I'd be very keen to accept your offer to waive the statutory interest and compensation—that's fair value for both sides if we can land on a payment date that I can actually meet.\n\nCan we work with 45 days on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash-flow situation, and I understand that genuine disruptions do occur. A 45-day window is significantly longer than what I had in mind, but I hear that you're committed to settling and that you need realistic headroom.\n\nLet me meet you in the middle. I'll offer 30 days from today for full payment of the principal—that's half-way between where we started and where you've asked. In exchange, I'll waive the entire statutory interest and fixed compensation. You get breathing room to resolve your client reconciliation, and we both avoid the cost and friction of formal recovery proceedings.\n\nThat's a genuine concession on my side and reflects good faith. Can you commit to full payment within 30 days on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that genuine middle ground, and I recognise the value of your waiver of the statutory sum. Thirty days is closer to workable territory, but I need to be honest: even that timeline creates real pressure on us right now.\n\nOur client reconciliation—which represents a material portion of our working capital—won't resolve until mid-cycle in the next 6–8 weeks. I've looked hard at what we can accelerate, and I can realistically commit to 60 days from today. That's a meaningful gesture from our side too: we're pulling forward cash we don't yet have in hand, on the strength of that incoming reconciliation.\n\nAt 60 days, with your statutory interest fully waived, we have a deal that I can actually deliver on without jeopardising our operations. That's where I need to anchor this. Can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I understand the client reconciliation is the real constraint here. Sixty days takes us well beyond where I'm comfortable, and it's not a position I can hold internally—we have our own cash commitments built on the assumption that agreed terms would be honoured.\n\nHere's what I can do: I'll meet you at 45 days from today. That's a firm offer and genuine movement on my part. At that point your client reconciliation should be substantially resolved, and you'll have the inbound cash you're counting on. In exchange, I'll waive the statutory interest and fixed compensation in full.\n\nForty-five days is as far as I can go. It respects the genuine constraint you've outlined without asking my business to carry the weight of your client's delay. Can we land there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the movement, and 45 days is genuinely workable territory for us. You're right that our client reconciliation should be substantially through by that point, and I can commit to full payment within that window with confidence.\n\nYour waiver of the statutory interest and fixed compensation is a fair outcome for both sides—it clears the air and lets us both move forward without the cost and friction of escalation. That's a reasonable trade-off: you get certainty of payment on a realistic timeline, and we avoid the compounding effect of statutory interest and formal proceedings.\n\nI can commit to 45 days from today for full payment of the principal. Let's close this on those terms.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

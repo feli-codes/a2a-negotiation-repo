@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_021",
+  "seed": 1,
+  "policy_hash": "4c4d98eca7fd5537bceff9c723187d5998c98b9527440b64afae14beb16bf157",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_021",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1112.71,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm reaching out regarding invoice GBP 1112.71, which was due 30 days ago and remains outstanding. As you know, we delivered the goods/services in good faith and the principal amount is not in dispute.\n\nI'd like to work this through constructively with you. Before we discuss next steps, can you help me understand what's caused the delay? Are there any issues with the invoice itself, or is this a cash-flow matter that we can help resolve?\n\nI'd like to propose that we settle the full outstanding amount within 10 days. That gives you a short window but shows us you're committed to clearing this. Would that be workable for you, or do you need more time?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your understanding tone. I appreciate you working through this constructively.\n\nTo be transparent, the delay hasn't been a dispute about the invoice itself—the goods and services were delivered as agreed and the amount is correct. The issue has been an internal approval bottleneck on our end. We have a number of invoices moving through our payment authorization process, and this one got caught in the queue longer than anticipated. It's frustrating for us as much as it is for you.\n\nOur cash position is stable, so this isn't about ability to pay—it's about timing and process. However, 10 days is quite tight given where we sit in our approval cycle. I'd like to propose 25 days from today as a realistic commitment we can absolutely meet. That gives us the breathing room to clear the backlog and ensures this payment goes through without further risk or delay.\n\nI recognize you've already waited beyond the original terms, and I want to make this right while being honest about what we can deliver. Would 25 days work for you, or shall we discuss something in between?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 25,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I appreciate your honesty about the approval bottleneck—that's genuinely helpful to understand. And I note that you've confirmed the invoice is correct and that your cash position is stable, which I take seriously.\n\nI can work with 25 days. That's a reasonable commitment given your internal process, and I'm confident we can reach agreement on that basis. Before I confirm, I want to be direct about one thing: as you may know, under the Late Payment of Commercial Debts (Interest) Act 1998, we're entitled to statutory interest and compensation on overdue invoices. Right now, 15 days overdue, that entitlement is accruing.\n\nWhat I'm proposing is this: if you settle the full principal of GBP 1112.71 within 25 days, I'm willing to waive the statutory interest and compensation in full. That's a genuine concession on our part, but it reflects the collaborative spirit you've shown and removes friction from the payment.\n\nDoes that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 25,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the offer and the spirit behind it. Twenty-five days is workable for us, and I take your willingness to waive the statutory interest and compensation as a genuine gesture. That's fair.\n\nHowever, I need to be candid: even with our stable cash position, 25 days is still fairly compressed given the approval backlog we're navigating internally. We've got a number of invoices in the queue ahead of this one, and I can't in good faith commit to a date I'm not confident we'll hit cleanly. What I *can* commit to is 35 days. That gives us proper buffer within our authorization cycle and means you get payment with certainty rather than risk.\n\nI recognize you've waited 15 days already and that's not ideal. But pushing us to 25 when our process requires longer just shifts the risk back onto you. Thirty-five days, and your statutory compensation is off the table—that's a solid, achievable deal for both of us. Can we land there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand the real constraint of your approval cycle. You're right that pushing you to a date you can't confidently hit just moves the risk back to us, and that doesn't help either party.\n\nThirty-five days is longer than I'd ideally settle for at this stage, but I can see the logic in what you're saying. The principal is clear, your cash position is solid, and you're giving me a realistic, achievable commitment rather than a date you might miss.\n\nI'll accept 35 days from today for full payment of GBP 1112.71, and I'll waive the statutory interest and compensation in full as I've outlined. That's a fair outcome on both sides.\n\nLet me just confirm the terms: you commit to settle the full outstanding amount of GBP 1112.71 within 35 days, and in exchange we waive statutory interest and compensation. Do we have an agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

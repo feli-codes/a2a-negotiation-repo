@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_190",
+  "seed": 1,
+  "policy_hash": "ad65925e7345c29e6eb726da5aa37cffed4db3f2a4fa0a5e12fe94cd57c03265",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_190",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 2049.74,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 86.5
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm writing regarding invoice [details] for GBP 2049.74, which was due on schedule 120 days ago and is now 25 days overdue.\n\nWe value our working relationship and I'd like to understand what's causing the delay so we can work this through together. Is there a specific issue with the invoice itself, or is this a cash-flow matter on your end?\n\nI'd propose we settle the full outstanding amount within 14 days. That gives you a clear deadline while allowing us both to move forward. What would make that workable for you, or what timeline would you suggest?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for the professional approach. I appreciate the opportunity to discuss this directly. The invoice itself is not in dispute – the goods and services were delivered satisfactorily. The delay is purely a timing matter on our end. We're currently awaiting settlement of a significant customer invoice, which has created a temporary working capital constraint. This is not a reflection of our financial health or our commitment to you as a valued supplier.\n\nFourteen days is challenging for us given our current position. However, I recognise the urgency from your side. I'd like to propose 45 days from today as a realistic settlement date that reflects our cash-flow cycle. This would allow us to clear the amount in full without creating strain on our other obligations, while still providing you certainty of payment well within a reasonable timeframe.\n\nI'm keen to find a middle ground here. Would you be able to work with something in that region, or shall we explore other options that might help bridge the gap?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I understand that cash-flow timing can be genuine. I also hear that the invoice itself is sound and the service was satisfactory – that's helpful context.\n\nHowever, I need to be plain about where we stand. This invoice is already 25 days overdue. A further 45 days would take it to 70 days past the agreed 120-day term. At that point, we cannot simply absorb the delay.\n\nLet me be clear about the consequences of non-payment beyond a reasonable timeframe. If we do not reach settlement, we will refer this matter to a debt-collection agency within days. That adds costs – typically around 10 per cent commission – which become recoverable from you as part of the debt. \n\nIf that does not resolve matters, we will pursue a county-court claim. A judgment would add statutory interest at 11.75 per cent per annum and our recoverable legal costs on top of the principal. That judgment sits on the public register for six years and will materially damage your access to credit and finance. For an unpaid judgment over £750, we could also apply for a winding-up petition, which creates serious legal jeopardy.\n\nThese are not threats – they are the standard consequences of pursued debt. But they are expensive, damaging, and entirely avoidable with a realistic payment date now.\n\nI recognise your cash-flow point. I'm willing to move to 30 days from today. That's a substantial move toward you, but it's still reasonable given the overdue position and avoids the escalation path. Can you meet 30 days, or do we need to discuss how to bridge a genuine gap?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I understand your position entirely, and I appreciate you laying out the consequences plainly. You're right – escalation serves neither of us, and it would be far more costly and damaging than resolving this now.\n\nYou've made a fair move to 30 days, and I don't want to dismiss that. Let me be equally direct about our position: we have healthy underlying financials, but we're genuinely constrained by timing right now. Our customer settlement is expected within the next few weeks, and once that lands, we'll have immediate clarity and capability. \n\nThirty days puts us in a difficult position because it lands before we can reliably expect that inflow. However, I recognise the invoice is overdue and you've already shown flexibility. I'd like to propose 35 days as a compromise. That gives us a realistic window to absorb this without creating a cascade of problems across our own commitments, while meaningfully addressing your concerns about further delay.\n\nI'm genuinely motivated to settle this – the damage to both of us from escalation isn't worth the extra week or so between our positions. Can we meet at 35 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that. I hear you, and I appreciate your directness in return. The fact that your underlying financials are sound and that this is a genuine timing constraint – not a solvency issue – does make a material difference to how I see this.\n\nYou're right that five days is not a vast gap between us, and you've made a credible argument about when your customer settlement lands. I'm prepared to work with that.\n\nI can accept 35 days from today. That gets us to a clear settlement date, avoids the costs and damage of escalation for both sides, and reflects the reality of your cash-flow cycle. In exchange, I'm going to waive the statutory interest and compensation that has accrued under the Late Payment of Commercial Debts Act. You'll pay the principal of GBP 2049.74 in full by that date, and we move on.\n\nThat's a fair and realistic outcome. Can we confirm 35 days on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 35,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

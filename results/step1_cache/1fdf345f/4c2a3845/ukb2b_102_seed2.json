@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_102",
+  "seed": 2,
+  "policy_hash": "4c2a3845d942dd0d81ebc5b6fa518551529ac80aeea0eac6ddaa5ccde71bba9c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_102",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 72669.07,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 170.18
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out because our invoice GBP 72,669.07, which was due 30 days ago, remains outstanding. I appreciate that larger organisations sometimes face cash-flow timing issues, and I'd like to work with you to resolve this promptly.\n\nCan you help me understand what's causing the delay on your end? Once I know what we're working with, I'd like to propose a concrete payment date so we can move forward together.\n\nI should mention for clarity that under the Late Payment of Commercial Debts Act, we do have entitlement to statutory interest and compensation on overdue debts, but I'd prefer to sort this straightforwardly without needing to escalate. What works for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for calling. I appreciate your professional approach to this, and I want to be upfront with you: the delay on our side is temporary, not a question of ability or willingness to pay. We have a significant customer payment that we're expecting imminently, and once that lands, this invoice will be prioritized immediately.\n\nI understand the statutory entitlements you mention, and I don't want to see this escalate either—that helps neither of us. I'm committed to resolving this, but I do need a reasonable extension to align with our incoming cash position.\n\nGiven the position we're in, I'd like to propose a payment date of 60 days from today. That gives us a clear window to receive our customer funds and settle this properly without any further administrative overhead for either party. Can that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow timing, and I understand the position you're in. Sixty days is longer than I'd ideally prefer, but I can see you're taking this seriously and committed to settling. Let me meet you halfway on this.\n\nI'm prepared to waive the statutory interest and fixed compensation in full—that's a meaningful concession on our part—if you can commit to paying the full principal of GBP 72,669.07 by day 45 from today. That's three weeks less than you've asked for, but it's still a reasonable window to align with your incoming customer payment, and it shows good faith from both sides.\n\nForty-five days for full payment, statutory sum waived entirely. Can we agree that today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate the waiver of the statutory interest and compensation—that's a significant gesture, and I don't take it lightly. Forty-five days is much tighter than the cash position I'm currently looking at, but I can see you're moving to meet me, and I want to reciprocate that good faith.\n\nHere's where I'm at: my customer payment is expected, but there's always some variance in the timing of large transfers. Forty-five days puts me in a difficult position if that payment is delayed even slightly. However, I don't want to leave money on the table or stretch this out unnecessarily either.\n\nWhat if we split the difference? I'd commit to paying the full GBP 72,669.07 in 55 days, and we keep your full waiver of the statutory interest and compensation in place. That gives me a bit more buffer against the cash-flow risk, but it's still a meaningful step toward your position—and it keeps us well away from any escalation or legal process. Does 55 days work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the reciprocal gesture—you've moved meaningfully toward my position, and 55 days is a fair compromise. I can see you're being realistic about the timing risk, and that matters to me in terms of whether I believe this will actually settle.\n\nLet me be direct: 55 days gets us to a place I can work with. The principal of GBP 72,669.07 is firm, the statutory interest and compensation remain fully waived, and you have a realistic window to land your customer payment without unnecessary pressure.\n\nI'm prepared to accept 55 days from today for full payment. Can we lock that in now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 55,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

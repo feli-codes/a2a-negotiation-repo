@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_186",
+  "seed": 2,
+  "policy_hash": "c68a52f48a7fda90d7dfecf5c63204f461ed674df1e01fdad6fd5e9d47a701cb",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_186",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 51805.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 266.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [amount GBP 51,805.37], which is now 10 days overdue under agreed 30-day terms.\n\nThe outstanding principal must be settled in full. I need to be direct: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, together with fixed compensation. These sums are accumulating daily and are fully recoverable from you. Our reasonable costs of pursuing recovery are also recoverable against you as a matter of law.\n\nI expect full payment—principal, accrued statutory interest, and fixed compensation—within 7 days. That will limit the further accumulation of interest and keep costs to a minimum.\n\nPlease confirm receipt and your payment plan by return.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I acknowledge receipt of the invoice for GBP 51,805.37 and understand the seriousness of the statutory provisions you've outlined. I take our payment obligations seriously and want to resolve this constructively.\n\nHowever, I must be candid: a 7-day settlement is not realistic given our current cash position. We received the goods in good faith and they were delivered as specified. The delay in payment reflects timing of our own customer receipts rather than any dispute or financial distress. We are a reliable customer with a good payment history.\n\nI recognise that the statutory interest is accruing and that's a concern for both of us. Rather than trigger formal recovery proceedings—which benefits neither party—I'd like to propose a realistic pathway that gets you paid in full with certainty.\n\nCould we discuss a settlement within 45 days? This gives us the breathing room we need while ensuring you receive payment well within a commercially reasonable timeframe. I'm committed to honouring this obligation and can confirm that payment will be in full, on that date, with no further slippage.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that response and for acknowledging the position. I appreciate your candour about cash flow and your track record with us. I take the point that formal proceedings benefit neither party, and I'm equally interested in a clean resolution.\n\nHowever, 45 days takes us well beyond a reasonable commercial standard, and the statutory interest will continue to mount significantly over that period—for both of us. I'm genuinely motivated to find a middle ground that works.\n\nHere's what I propose: I will waive the entire statutory interest and fixed compensation under the Act if you commit to settle the principal in full—GBP 51,805.37—within 21 days. That's a substantial concession on our part, worth several hundred pounds to you. In return, I need certainty on the date and your firm commitment that this money will be cleared.\n\nThis gives you meaningful breathing room beyond the original terms, removes the legal interest burden entirely, and ensures the debt is cleared on a commercially realistic timeline. Can you commit to 21 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that concession genuinely—waiving the statutory interest entirely is a meaningful gesture and I don't take that lightly. You've clearly signalled your willingness to meet us halfway, and I want to reciprocate that goodwill.\n\nTwenty-one days is tight, but I can commit to it. My concern is whether I can guarantee payment clears on that exact date given the timing of our own customer receipts, which are still settling. However, I'm confident we can achieve it within that window.\n\nLet me propose a small adjustment: I'll commit to full settlement of the principal within 28 days, with your full waiver of statutory interest and fixed compensation. This gives us a margin of certainty while keeping the timeline realistic and commercial. In return, you have my absolute commitment—and we can formalise this in writing if that helps—that this will be paid in full on day 28 with no further extension.\n\nDoes that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your commitment and the reciprocal spirit here. Twenty-eight days is more workable than 45, and I'm reassured by your confidence in the timing and your offer to formalise it in writing.\n\nI can work with 28 days. That's a fair landing point given what you've explained about your own customer receipts. Let me confirm the position clearly so we're both certain: you commit to full settlement of GBP 51,805.37 in cleared funds within 28 days from today, and I waive entirely the statutory interest and fixed compensation under the Late Payment Act. We'll document that in a brief exchange of emails so both sides have it on record.\n\nTo close this out properly: can you confirm your payment method and provide me with the banking details to which you'll remit the funds? And please send me a direct confirmation from an authorised signatory at your end that this commitment stands.\n\nOnce I have that in writing, we're done here and the matter is resolved between us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

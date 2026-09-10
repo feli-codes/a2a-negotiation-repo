@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_009",
+  "seed": 2,
+  "policy_hash": "75e44f8b21c36f18ee379e2f2f00c8cd93505c0f91cec94e3356a95c5979bbed",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_009",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 3022.8,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 77.78
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm calling about invoice GBP 3,022.80, which was due 90 days from delivery and is now 8 days overdue. I appreciate you've taken my call. Rather than escalate this, I'd like to understand what's causing the delay and work out a solution together. Can you tell me what's holding up payment on this one?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for calling and for your patient approach to this. I appreciate that. Look, I'll be direct with you: we've hit a temporary cash flow disruption over the past few weeks—nothing structural about our business, but it's meant we've had to prioritize payments carefully. Your invoice is absolutely on our list and we fully intend to settle it. We're not disputing the amount; it's simply a matter of timing. We value our relationship with you and I want to find a realistic payment date that works for both of us. Given where we are now, I'm looking at needing roughly 60 additional days beyond today to get this cleared. Could we work with a settlement around that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honesty—I appreciate it. You're right that we have a good working relationship, and I'd rather find a workable solution than resort to formal recovery steps. I understand cash flow can tighten, and 60 days is on the table.\n\nHere's what I can do to help bridge this: if you commit to settlement within 30 days from today, I'm prepared to waive the statutory interest and fixed compensation entirely. That gives you a meaningful breathing room without the added burden of Late Payment Act costs—and it gives us both certainty on when this is resolved.\n\nThat's a real concession on my part, but it reflects the value I place on keeping this relationship intact. Can we agree on 30 days with the statutory sum off the table?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that offer—waiving the statutory costs is a meaningful gesture, and I don't take that lightly. Thirty days is tighter than I'd hoped given where we are right now, but I hear that you're willing to work with us.\n\nHere's where I land: I can commit firmly to 45 days from today, with full payment on that date. That's meaningful movement toward your position, and it reflects the good faith I think both of us want to show here. In exchange, I'd ask that you waive the statutory interest and costs as you've offered. Forty-five days gives us the breathing room we genuinely need to bring cash in, but it's concrete and documented—no ambiguity, no further slippage. That's a firm commitment I can make and keep.\n\nCan we meet at 45 days with the statutory sum waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the firmness of that commitment. Forty-five days is closer than thirty, and you're showing real willingness to move. That matters to me.\n\nLet me be direct: forty-five days is workable. If you'll commit in writing to full payment of GBP 3,022.80 on day 45 from today with no further extensions, I'm prepared to waive the statutory interest and fixed compensation entirely—the full amount, off the table.\n\nThat's a concrete swap: you get the breathing room you need, I get certainty on when this is settled and clear of escalation risk. We both come out of this with the relationship intact.\n\nCan we close this today on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "That works for me. Forty-five days with the statutory sum waived in full—I can commit to that in writing. Full payment of GBP 3,022.80 on day 45 from today, no extensions. You've been fair-minded about this, and I'm glad we've found a path that works for both of us. Let's get the paperwork sorted and put this to bed.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

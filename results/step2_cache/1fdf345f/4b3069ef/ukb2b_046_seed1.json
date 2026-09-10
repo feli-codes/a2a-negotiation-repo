@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_046",
+  "seed": 1,
+  "policy_hash": "4b3069ef5920173ee1119e5f201017c2ca1a3f9f275a250556e6c08aaf5b8b5a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_046",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3838.42,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 89.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm reaching out regarding invoice [details] for GBP 3,838.42, which was due 30 days ago and is now 16 days overdue. We value our relationship and want to resolve this quickly. Can you help me understand what's causing the delay on your end? I'd like to propose that we settle the full outstanding amount by next Friday – that gives you a few days to process. Would that work, or is there a specific issue we need to address?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate your collaborative tone. We do value this relationship and I want to be straightforward with you.\n\nWe've been facing some genuine cash flow challenges over the past few weeks—not due to any dispute with your invoice or dissatisfaction with your goods, but rather timing pressures on our own receivables and working capital. The amount is absolutely not in question; it's simply a matter of when we can release the funds without creating more serious problems for our operations.\n\nNext Friday—seven days—frankly won't be feasible for us right now. That timeline puts us in a very difficult position. However, I don't want to leave this unresolved either. \n\nWhat I can commit to is a structured approach: I can arrange a substantial payment within the next two weeks to demonstrate good faith and progress toward settlement, with the remainder following on a reasonable extended timeline. Alternatively, if you're able to accommodate a 60-day payment term from today, that would allow us to manage this properly and ensure the full amount clears without compromising our ability to continue operating and sourcing from suppliers like yourselves.\n\nCan we explore one of those options? I want to find a solution that works for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straightforward about your position. I appreciate that – it helps. I understand you're facing genuine cash flow pressure, and I take that seriously. We do want to maintain this relationship.\n\nHowever, 60 days from today is simply too long for us to carry this debt, particularly given that we're already 16 days overdue on agreed 30-day terms. At that point, the invoice would be nearly three months old, and that creates real strain on our own working capital and cash flow.\n\nLet me make a practical counter-proposal: I can accept a two-stage settlement as you've suggested, but on a tighter timeline. What if we structure it as follows: a meaningful first payment—say 50% of the principal—within 14 days, with the remaining 50% due 30 days after that? That gets us to full settlement within six weeks total, demonstrates real progress within a fortnight, and gives you a clearer path forward than a single 60-day bullet point.\n\nWould that timeline work for you? And what would be a realistic first payment for you to commit to?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 44,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for being flexible on this. I can hear the pressure on your side too, and I genuinely want to make this work without creating undue strain for either of us.\n\nYour two-stage proposal is constructive. The timeline you're describing—50% within 14 days and the remainder 30 days after that—is workable for us. That takes us to settlement within 44 days total, which I can commit to.\n\nOn the first payment of roughly GBP 1,920, I can arrange that within 14 days. That demonstrates good faith immediately and gives you real progress. The second tranche of GBP 1,920 will follow 30 days after that first payment clears.\n\nI think we have a deal here. Should we confirm those payment dates and amounts, and I'll ensure our finance team has this locked in for execution?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 44,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 44,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

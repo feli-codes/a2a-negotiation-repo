@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_063",
+  "seed": 2,
+  "policy_hash": "a91c6b5f5cb3bf246a3902e47eb1fcbcaae3581424b8c66ff78d40ba02ad059c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_063",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 652.45,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.47
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice GBP 652.45, which was due seven days ago and remains unpaid. We've now been without this money for over a week, and as you know, we're entitled to claim statutory interest and a fixed compensation fee under the Late Payment of Commercial Debts Act.\n\nHowever, I'd rather resolve this quickly without escalating the matter. Here's what I'm proposing: if you can commit to paying the full £652.45 within 14 days, I'll waive the statutory interest and compensation entirely. That way you get certainty and a reasonable timeline, and we avoid the cost and friction of formal recovery action.\n\nCan you commit to that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate the offer to waive the statutory interest and compensation. I understand the pressure you're under and I want to resolve this fairly.\n\nI need to be straightforward with you: we're currently experiencing temporary cash flow disruption that's affecting our payment schedule. The 14-day timeline, unfortunately, is too tight for us to commit to with confidence right now, and I'd rather be honest about that than promise something we might struggle to meet.\n\nHowever, I'm very keen to find a solution that works for both of us. You're an important supplier to us, and we value the relationship. Could we look at an extended timeline—perhaps 45 days from today? That would give us the breathing room we need to settle this properly while still getting you paid well within the statutory window. I'd ask you to continue waiving the interest and fixed fee, as that would be a fair trade-off for us committing to a firm date we can actually hit.\n\nWhat would a 45-day settlement look like from your perspective?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I understand you're facing cash flow challenges, and I appreciate your honesty. However, I need to be equally clear about where we stand.\n\nThis invoice is now 7 days overdue. Under the Late Payment of Commercial Debts Act 1998, the debt is accruing statutory interest at 11.75% per annum, and we're also entitled to a fixed compensation fee. These aren't optional—they're accumulating daily as this remains unpaid. On top of that, any reasonable costs we incur in recovering this debt—including the cost of this correspondence and any further recovery action—are recoverable from you.\n\nI recognize your cash flow difficulties, but 45 days is too long. That would mean nearly two months from the original due date, during which statutory costs continue to mount. I cannot waive the statutory interest and compensation under those terms—that would be letting the clock run at my expense.\n\nHere's what I can offer: 21 days from today. That's still reasonable breathing room for you, but it means we settle this before the statutory costs spiral further. On that basis, I will waive the statutory interest and the fixed compensation fee in full, and we move forward cleanly.\n\nCan you commit to 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you spelling out the position clearly, and I understand the statutory costs are real and mounting. You're right that delaying further only makes this worse for both of us.\n\nTwenty-one days is tight, but I can work with that. We're committed to getting this resolved, and a firm commitment to settle by then beats the uncertainty and cost of letting this escalate. The waiver of the statutory interest and compensation is important to us—it shows good faith on both sides—and I'm grateful for that.\n\nLet me confirm: I'm committing to full payment of £652.45 within 21 days from today, and we proceed cleanly from there with no further statutory costs or recovery action. That works for us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

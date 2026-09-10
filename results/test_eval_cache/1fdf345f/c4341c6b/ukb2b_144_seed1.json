@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_144",
+  "seed": 1,
+  "policy_hash": "c4341c6b5eea5f481bbf1dbd4c70536659419dbad3572c4e1c6d21693290daef",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_144",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 14464.45,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 169.85
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice [reference: outstanding balance of GBP 14,464.45], which is now 15 days overdue under our agreed 30-day terms. I'd like to resolve this promptly so we can maintain a good working relationship.\n\nCan you help me understand what's causing the delay? Once I know what you're facing, I'd like to propose a realistic payment date so we can get this settled. The principal amount itself isn't in question—we simply need to agree when it will be paid.\n\nAs you'll be aware, late payment does carry statutory interest and compensation rights under UK law, but my preference is to work this out directly between us rather than escalate matters. What can we do here?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly—I appreciate the constructive approach and agree that resolving this promptly is in both our interests.\n\nI need to be honest with you: the delay on our end has been due to an administrative error in our payment processing system. We've now identified and corrected the issue, and this invoice is now prioritized for settlement. There's no dispute about the amount, and we're very keen to resolve this quickly.\n\nGiven that we've just cleared the administrative block, I'd like to propose we settle this within 20 days from today. That gives us a clean, achievable timeline while keeping things moving. We value our working relationship with you and want to demonstrate that this was a genuine operational hiccup, not a cash-flow problem on our side.\n\nDoes a 20-day settlement work for you, or do you need this resolved sooner?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that transparency—I appreciate you explaining the root cause and taking swift action to correct it. An administrative block rather than a cash-flow issue is genuinely helpful to hear, and I'm glad this is now resolved on your end.\n\nI'm willing to work with 20 days, but given that the invoice is already 15 days overdue, I'd prefer we close this a little sooner if at all possible. Could we settle on 14 days from today? That would put us at 29 days from the original due date—still well within a reasonable recovery window and a strong signal that we've moved this to priority status.\n\nIf 14 days is too tight given your processing cycle, I'm willing to go to 18 days as a middle ground. What's realistic for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your willingness to work with 20 days, and I understand the pressure you're under given the overdue status. Let me be direct about where we stand.\n\nFourteen days is genuinely tight for us. Our payment processing cycle—particularly after we've just identified and cleared the admin block—runs closer to three weeks for large transactions. Moving at 14 days would mean accelerating our normal procedures and potentially creating new errors, which neither of us wants.\n\nHowever, I hear that you want to move quickly, and I don't want to be the obstacle here. Your 18-day middle ground is much more workable. That gets us to 33 days from the original due date—a meaningful demonstration of priority on our side, while staying within realistic operational constraints.\n\nCan we agree on 18 days? That's genuinely the earliest I can commit to with confidence, and I believe it shows good faith on both sides.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty about your processing cycle, and I understand the operational constraints you're facing. Eighteen days is reasonable, and I can work with that timeline. It's clear you're taking this seriously and treating it as a genuine priority, which matters to us.\n\nLet me confirm: you're committing to full payment of GBP 14,464.45 within 18 days from today. That works for us.\n\nBefore we close this, I do want to flag one thing for clarity: as it stands, the late payment entitlements under the Late Payment of Commercial Debts Act will accrue alongside the principal. If we can confirm the 18-day settlement in writing, I'm willing to set those statutory sums aside entirely once payment clears. That's a clean resolution for both of us—you avoid any additional interest or compensation, and we move forward with a clear slate.\n\nCan we shake hands on 18 days and full payment of the principal only?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 18,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

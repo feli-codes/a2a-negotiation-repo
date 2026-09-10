@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_135",
+  "seed": 1,
+  "policy_hash": "9eea90b0047b9dfa38ecd2face48354537eb54e2ca45d88a88ca2f94365cee7e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_135",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 1358.61,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.69
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm reaching out regarding invoice [reference] for £1,358.61, which was due on terms of 60 days and is now 13 days overdue. We value our working relationship and want to resolve this promptly.\n\nCan you help me understand what's caused the delay on your end? Once I know what you're facing, I'd like to propose a concrete payment date so we can get this settled. The principal amount is not in dispute, and of course, under the Late Payment of Commercial Debts (Interest) Act, there are statutory interest and compensation provisions that apply to overdue invoices—but I'd much rather we work this out between us.\n\nWhat would be a realistic date by which you can clear the full £1,358.61?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out in this constructive spirit. I appreciate you framing this as something we can resolve together.\n\nI want to be straightforward with you: we are facing some genuine cash flow challenges at present. The invoice itself and the goods we received are not in question, but we do have a timing issue on our side that's preventing immediate settlement. We're a large corporate operation, and like many businesses right now, we're managing working capital carefully across multiple obligations.\n\nI can absolutely commit to payment, but I need to be realistic about the timeline. Given our current position, I'd propose we settle this by the end of next quarter—around 120 days from today. That gives us the runway we need to reconcile our position while ensuring you receive full payment without any further delay.\n\nI value our relationship and want to find a date that actually works rather than one I can't deliver on. Does a 120-day timeline give you workable headroom, or is there a shorter window you absolutely need me to target?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the cash-flow position, and I understand that large corporates manage working capital across many moving parts. That's fair context.\n\nHowever, 120 days takes us well beyond the original 60-day terms, and frankly, 53 days further overdue is a material strain on a micro business like ours. We need the cash to meet our own obligations.\n\nLet me be direct: I can work with you on a realistic extended date, but not quite that far out. What if we split the difference? I'd propose settlement by day 90—roughly six weeks from now. That still gives you meaningful runway to align your position, but it brings us back towards reasonable commercial ground and makes the gap from today more manageable for us.\n\nCan you work towards day 90? And if not, help me understand what specifically happens around that timeline on your side that would make it unworkable—so I know whether we can find a genuinely shared solution here.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that. I appreciate you meeting me halfway, and I can hear that this timeline matters for your cash position too. Day 90 is genuinely workable for us. That gives us the window we need without creating a situation where I'm making a commitment I can't keep.\n\nI want to be clear: I'm committing to full payment of £1,358.61 by day 90 from today. That's a firm date on our calendar. I recognize this extends beyond the original 60-day terms, and I'm grateful for your flexibility in working with us through this period. This is the commitment we can reliably deliver on.\n\nShall we confirm day 90 as the settlement date and close this out?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 90,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

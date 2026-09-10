@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_134",
+  "seed": 3,
+  "policy_hash": "4c4d98eca7fd5537bceff9c723187d5998c98b9527440b64afae14beb16bf157",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_134",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 50904.95,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 181.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [amount: GBP 50904.95], which is now 5 days overdue under our agreed 30-day terms. I appreciate these things happen, and I'd like to work with you to resolve this promptly.\n\nCan you help me understand what's caused the delay? And more importantly, can we agree on a concrete date when we can expect full payment of the principal amount?\n\nI'm keen to find a pragmatic solution that works for both of us. What would be realistic for your team?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your measured approach. We value our relationship with you as a supplier.\n\nThe invoice amount is not in dispute—the goods and services were received and the work was completed to our satisfaction. The delay is partly due to some timing constraints on our end around cash flow cycles and our current financial position. We're managing some seasonal pressures at the moment, which has created a short-term tightening on our ability to settle all invoices on the standard 30-day cycle.\n\nThat said, we're committed to settling this in full. Rather than pay in dribs and drabs, we'd prefer to arrange a single, clear payment date that we can definitely meet. Based on our current position and forward projections, I believe we can realistically commit to payment within **60 days** from the original invoice date. That would give us breathing room to ensure we meet our commitment without further disruption.\n\nI recognise the invoice is already 5 days overdue, so that represents a 25-day extension from today. I understand that's not ideal for your cash flow, and I'm open to discussing this, but I wanted to put forward something concrete that we can genuinely deliver on. Would a 60-day settlement work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity and for being straightforward about your cash-flow position. I appreciate that seasonal pressures are real, and I'm glad the goods and services met your needs.\n\nI understand the appeal of a single, clear payment date—that works well operationally for both sides. However, 60 days from the original invoice date takes us to 55 days from today, which is a substantial extension. We've already extended once by default due to the overdue period, and our own cash position relies on timely settlement.\n\nLet me ask: is 60 days truly the floor, or is there room to move? Could you meet payment in, say, 40 days from today? That would still give you a meaningful extension to work through your seasonal cycle, but it would acknowledge that we need to recover this sooner rather than later.\n\nI should also note that under the Late Payment of Commercial Debts (Interest) Act 1998, this invoice now carries an entitlement to statutory interest and fixed compensation. I haven't raised that formally yet—I'd prefer to reach agreement on payment terms first—but the statutory position does exist. If we can agree on a reasonable settlement date, I'm happy to set that aside in the interests of maintaining our working relationship.\n\nWhere do you stand on 40 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you laying out the position clearly, and I recognise the pressure you're facing on your own cash position. You're right that 60 days is quite a stretch, and I want to be realistic about what we can both live with.\n\n40 days from today is workable for us. We can commit to that. It's tighter than we'd ideally prefer given our current seasonal cycle, but it's achievable, and I understand your need to close this down.\n\nOn the statutory interest and fixed compensation point—thank you for raising that and for being measured about it. Given that we're moving toward settlement, I'm comfortable with waiving that entirely in the interest of keeping our relationship on an even keel. We've valued working with you, and I'd rather preserve goodwill than bog things down in statutory claims.\n\nSo yes, I can accept: full payment of GBP 50,904.95 within 40 days from today, with the statutory interest and fixed compensation set aside. Can we formalise that?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 40,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_009",
+  "seed": 2,
+  "policy_hash": "e650811c751e2e1bebe721d608fcaf9f0dbce3008ac22641c601b20c75770971",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_009",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 3022.8,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 77.78
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. We're getting in touch about invoice [reference details] for £3,022.80, which was due on day 90 of our agreed terms and is now 8 days overdue. \n\nThe goods/services have been delivered in full, and we understand the principal amount isn't in dispute. Rather than let this drift further, we'd like to understand what's causing the delay and agree on a clear payment date to put this behind us.\n\nCan you help me understand where things stand on your end, and when we can expect payment? I'd suggest we aim to settle this within the next 14 days. What works for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for calling directly. I appreciate you taking this approach rather than escalating immediately.\n\nYou're right that the goods arrived in good order and the invoice is legitimate—we're not disputing the amount. The delay on our end is due to some temporary cash flow disruption we've been working through. It's been a challenging quarter, but it's not permanent.\n\nFourteen days is tight for us right now, I'll be honest. We're actively managing our position and expect to stabilise over the coming weeks, but we need a bit more breathing room than that to make a payment of this size without creating further problems.\n\nWhat if we target 60 days from today? That gives us a realistic window to orchestrate the payment properly and ensures you get paid without us defaulting on other critical commitments. We've been a reliable customer historically, and I'd prefer we keep things on an even keel rather than rush into something that might not stick.\n\nCan we work with a 60-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow situation, and I note your track record as a customer. However, I need to be equally frank with you about where we stand.\n\nThis invoice is now 8 days overdue under 90-day terms. Under the Late Payment of Commercial Debts (Interest) Act 1998, the debt is accruing statutory interest at 11.75% per annum, and you are also liable for fixed compensation of £40. Those charges are accumulating on top of the £3,022.80 principal, and they will continue to accrue daily.\n\nSixty days from today takes us to day 98 beyond the original due date. By that point, the statutory interest and fixed sums will be substantial—and they are recoverable costs that would form part of any further action we need to take.\n\nI understand you need breathing room, but I can't extend the timeline significantly without addressing the statutory position. I'd be prepared to look at 30 days from today—that's realistic for a business stabilising its position, and it keeps the accruing costs within a manageable range.\n\nCan you work with 30 days? That's where I need to pitch this.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you on the statutory position, and I respect you laying that out clearly. You're right that letting this drift isn't in either of our interests, and I understand the Act 1998 charges are real costs that keep accumulating.\n\nThirty days is genuinely difficult for us at this moment—I won't pretend otherwise—but I recognise you need a firm commitment and a realistic endpoint. Here's what I can do:\n\nI can commit to payment in 45 days from today. That's a material compression from my initial 60-day ask, but it's realistic for us to mobilise funds without creating a cascade of other problems. It's also half-way between where we started.\n\nMore importantly, if you'll agree to waive the statutory interest and fixed compensation in full as part of a binding 45-day settlement, we avoid the situation where the debt keeps growing while we work toward payment. We settle the principal only, on a clear date, and both sides move forward without the meter running. From your perspective, you get certainty of payment and closure; from ours, the liability sits at £3,022.80 rather than climbing further.\n\nWould you be willing to accept 45 days with a full waiver of the statutory sums? That feels like fair middle ground and gives us both what we need.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "That's a genuine movement, and I appreciate it. Forty-five days is more workable than sixty, and your offer to take the principal-only settlement in exchange for waiving the statutory sum is fair give-and-take.\n\nI can see the logic: you get certainty that the bill stays at £3,022.80 with no accruing charges, we get a firm commitment to payment on a defined date, and we both avoid the escalation route. From my perspective, that's infinitely better than letting this drift or pursuing formal recovery.\n\nI can accept those terms: full waiver of the statutory interest and fixed compensation under the Late Payment Act, in exchange for payment of the principal of £3,022.80 in full by day 45 from today.\n\nLet me just confirm the detail: you're committing to settle £3,022.80 on or before [45 days from today's date], and in return we waive all accrued and future statutory interest and the fixed £40 compensation. Is that what we're agreeing?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

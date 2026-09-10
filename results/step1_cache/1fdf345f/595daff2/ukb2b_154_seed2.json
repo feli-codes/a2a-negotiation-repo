@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_154",
+  "seed": 2,
+  "policy_hash": "595daff2f9b2c3a0f4c075f3cde34b415f5f9e2cec685ff846a7c23a1181c810",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_154",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1146.76,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 76.64
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding your outstanding invoice for GBP 1146.76, which is now 18 days overdue under our agreed 60-day terms.\n\nI'm keen to resolve this promptly and in good faith. Rather than let this escalate, I'm prepared to make a concrete offer: if you settle the full principal amount of GBP 1146.76 within 14 days, I will waive the statutory interest and compensation that have accrued under the Late Payment of Commercial Debts Act.\n\nThis is conditional on your agreement today. It means you settle the debt in full without any additional charges—just the invoice amount, paid within a fortnight.\n\nCan you confirm you're able to meet that deadline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out constructively. I appreciate your offer to waive the statutory charges, and I do want to work this out professionally.\n\nHowever, I need to be frank about our position: we're currently in a cash-flow timing issue. We have funds committed to other obligations this month, and we're also awaiting settlement from one of our key customers—a matter that's just beyond our immediate control. A 14-day settlement simply isn't realistic for us right now.\n\nThat said, I'm absolutely committed to paying you in full. The invoice and goods were received without dispute, and this isn't about the debt itself—it's purely a timing matter on our side.\n\nWould you be willing to consider a longer window? If you could give us 60 days from today—so mid-August—I can give you absolute certainty of payment. That gives us time to resolve our own customer position and clears this cleanly for both of us. In exchange, I'd be happy to commit to a specific date in writing, and we can explore whether there's any arrangement on the statutory charges that reflects the extended terms.\n\nCan we work with something in that range?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straight with me. I hear you on the cash-flow timing, and I appreciate that you're not disputing the debt—that matters. \n\nSixty days is too far out for me to accept without something concrete in return. That would put us 138 days from invoice, well past where I can leave this hanging. However, I can see the case for a middle ground, and I'm prepared to move substantially towards you.\n\nHere's what I can offer: if you commit in writing today to pay the full GBP 1146.76 by 1st August—so 30 days from now—I will waive the statutory interest and compensation in full. That gives you two weeks beyond my initial offer, a realistic window for your customer settlement to land, and absolute clarity on what you owe: the principal alone, nothing more.\n\nThat's a meaningful concession on my part. In exchange, I need a firm commitment and ideally a written undertaking or standing order to that date.\n\nCan you work with 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—I do appreciate the movement and the waiver of statutory charges. That's a meaningful gesture, and I want to match your constructive tone.\n\nThirty days is still tight for us given our customer settlement timeline, but I can see you need certainty. Let me be transparent: based on our expected cash position, I'm confident we can clear this by mid-August—around 45 days from now. That's where my realistic confidence level sits.\n\nI understand that's further than you want to go, so let me propose this: what if we split the difference and commit to 38 days—so around 7th August? That's still well short of 60, much closer to your comfort zone, and genuinely achievable on my side. I'd be happy to provide that undertaking in writing, or set up a standing order if that gives you the security you need.\n\nI want this resolved cleanly and on good terms. Can we find that middle ground at 38 days with the full statutory waiver in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 38,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the transparency and the effort to meet me halfway. Thirty-eight days takes us to early August, and I can see that's genuinely where your confidence sits on cash timing. That's helpful.\n\nI'm going to accept that. Here's my reasoning: you're not disputing the debt, you've committed to full payment in writing, and 38 days is a reasonable commercial timeline. I'll waive the statutory interest and compensation in full in exchange for that firm commitment and undertaking.\n\nTo be clear: you commit today, in writing, to pay GBP 1146.76 in full by 7th August. I waive all statutory charges under the Late Payment Act. That's the deal, and I'm comfortable with it.\n\nCan you confirm: are you able to give me that written undertaking today? And would a standing order to that date work for you operationally, or would you prefer another method of payment?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 38,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 38,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_200",
+  "seed": 2,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_200",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 17863.12,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 347.27
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm reaching out about invoice GBP 17,863.12, which is now 43 days overdue against our agreed 30-day terms. The goods/services have been delivered in full and the amount remains outstanding.\n\nBefore we discuss next steps, I'd like to understand what's driving the delay on your end. Are there any issues with the invoice itself, or is this a cash-flow matter we can work through together?\n\nI'd like to propose that we settle this by [specific date to be confirmed based on your situation]. As you may be aware, under the Late Payment of Commercial Debts (Interest) Act, overdue invoices do carry an entitlement to statutory interest and fixed compensation, but I'd prefer to resolve this cooperatively without going down that route.\n\nWhat timeframe would work for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate the professional tone and your willingness to work through this together.\n\nI'll be straight with you: we're facing a significant cash-flow squeeze at the moment. It's not a dispute with the invoice—the goods arrived as expected and we have no quarrel with the amount or the delivery. It's purely a timing issue on our side. Several of our major customers have extended their payment cycles, which has created a liquidity crunch that's hit harder than we anticipated.\n\nI understand the Late Payment Act implications, and I genuinely want to avoid putting you in the position of having to pursue statutory remedies. You've been a reliable supplier and that matters to us.\n\nGiven where we are, I cannot realistically settle this within the next 30 days. However, I can commit to a structured plan. I'd like to propose settling the full amount within 120 days from today. That gives us runway to work through the current cash-flow pressure while ensuring you're paid in full on a predictable schedule.\n\nI recognise this is longer than our original terms, and I'm open to discussing it—including whether a partial early payment might help your position. But I need to be realistic about what I can commit to, and 120 days is a genuine timeline I can work to.\n\nWhat are your thoughts on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for your candour. I genuinely appreciate knowing what we're dealing with—customer payment delays cascading down the supply chain is something we see often, and it helps that you're being upfront about it.\n\nI hear you on the cash-flow pressure, and I don't want to be the creditor that tips you over the edge. At the same time, I need to be realistic about my own position. 120 days is a significant extension on top of the 43 days already overdue, and that's a four-month wait from today.\n\nLet me propose a middle ground: I'd be willing to agree to 60 days from today for full settlement. That takes us to mid-point July, and it gives you meaningful breathing room while keeping the timeline manageable for us both.\n\nIf cash-flow allows, I'd also welcome a part-payment of, say, 40% within 30 days, with the balance due at day 60. That would ease pressure on both sides.\n\nI'm holding the statutory position in reserve—I'd rather not invoke it if we can reach agreement—but I do need to know you're able to hit a firmer date than 120. What can you commit to realistically?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—that's genuinely helpful. I appreciate you meeting me partway, and I can hear that you're under real pressure too. Sixty days is tight for us, but I want to show good faith here and I can see you're being equally straight with me.\n\nThe part-payment structure you've suggested—40% at day 30, balance at day 60—is actually workable. That gives us a concrete milestone and demonstrates commitment on both sides. Let me commit to that: we'll get you GBP 7,145 on or before day 30, and the remaining GBP 10,718.12 on or before day 60.\n\nI'll be honest that hitting day 60 tight is a stretch given where we are, but with that staged approach, I can make it work. The 30-day partial payment is achievable and shows we're serious about clearing this, which should also give you some relief on your end.\n\nAs for the statutory position—I genuinely want to avoid that. This agreement, if we lock it in now, means we both move forward without further escalation. That's worth something to both of us.\n\nCan we call this settled? I'll get you a formal acknowledgement in writing today confirming the two-tranche payment schedule. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

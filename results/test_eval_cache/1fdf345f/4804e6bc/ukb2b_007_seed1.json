@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_007",
+  "seed": 1,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_007",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1218.13,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 71.57
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing regarding invoice [reference details] for GBP 1218.13, which was due 60 days ago and is now 4 days overdue. We value our relationship with your company and would like to resolve this straightforwardly.\n\nCan you help me understand what's causing the delay? Once I know what you're facing, we can work out a concrete payment date that works for both of us. The principal amount is not in dispute, so I'm confident we can find a solution quickly.\n\nWhat would be a realistic date by which you could settle this?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly, and I appreciate your collaborative approach to this. You're right that the principal amount isn't in dispute—we received the goods/services and their value is clear.\n\nThe delay on our end stems from an administrative oversight in our payment processing system. These things happen in large organizations, but I want to assure you we're taking it seriously. We've now identified and resolved the issue internally, and payment is now a priority.\n\nGiven our payment cycle and the time needed to process this through our finance team, I'd propose we settle this by day 35 from today. That gives us a clear timeline to work within while allowing us to execute payment smoothly without further complications. I'm confident that's achievable on our end.\n\nI hope that timeframe works for you. If there are any concerns or if you'd prefer to discuss alternatives, I'm open to that conversation.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you—that's helpful clarity, and I appreciate you taking ownership of the issue. An administrative fix sounds entirely plausible, and I'm glad this is now prioritized on your end.\n\nDay 35 is workable, but I do want to flag that we're now 4 days overdue, and under the Late Payment of Commercial Debts (Interest) Act, we're entitled to statutory interest and a fixed compensation sum on top of the principal. Those costs add up quickly the longer this sits.\n\nHere's what I'd like to propose: if you commit to payment in full by day 20 from today, I'm prepared to waive the statutory interest and compensation entirely. That gives you a firm, achievable deadline—closer than day 35, yes, but not unreasonable—and it removes the additional burden of the statutory sums altogether. You pay just the principal, no extras.\n\nDay 20, full waiver of statutory costs, payment in full. That's a genuine trade-off: you get certainty and save money, we get timely settlement. Can you meet that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the offer genuinely—the waiver of statutory costs is meaningful, and I understand the commercial logic. The Act's provisions are a real cost driver, and removing that is valuable.\n\nDay 20 is tight for us, though. Our standard payment processing cycle runs monthly, and accelerating that by 15 days from my initial proposal creates genuine friction in our operations. However, I recognize you're offering real concessions here, so let me meet you halfway.\n\nI can commit to day 28 from today with payment in full. That's a material move toward your timeline—still well ahead of the standard 35-day window I initially proposed, and it reflects the urgency you've rightly flagged. In exchange, I'd ask that you maintain the full waiver of statutory interest and compensation. \n\nDay 28 locks in a firm date, removes the statutory burden entirely, and gives both of us a clean resolution. That feels like a workable middle ground. Can we make day 28 work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that, and day 28 is materially better than day 35—you've clearly made a real effort to move toward us. I hear that day 20 pushes your payment cycle hard, and I don't want to create operational chaos on your end either.\n\nLet me put this plainly: day 28 with full waiver of statutory interest and compensation is acceptable to me. You've met me in the middle, and that's fair. I'm prepared to sign off on that now—the principal of GBP 1218.13, paid in full by day 28, statutory costs waived entirely.\n\nThat gives you certainty, removes the compounding burden of the Act, and gives us a firm resolution. I'm ready to lock this in. Can we confirm day 28, full waiver, as our agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_144",
+  "seed": 1,
+  "policy_hash": "ff8bcbf053a80d70a4483b7bf4ed343b79056935aa1a9c2d325bee7eaab30342",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_144",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 14464.45,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 169.85
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm reaching out regarding invoice [reference] for £14,464.45, which was due 30 days ago and is now 15 days overdue. I appreciate that cashflow can be tight, and I'd like to understand what's causing the delay on your end so we can get this sorted promptly.\n\nCan you tell me what's happened with payment? Once I understand the position, I'd like to propose a concrete date to get the outstanding amount cleared. The principal amount itself isn't in dispute, and I'm keen to resolve this without having to escalate further.\n\nWhat works for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, thank you for reaching out. I appreciate your straightforward approach. Let me be honest about what's happened here – this has been an administrative oversight on our end rather than a cashflow issue. The invoice landed in a processing queue and frankly fell through the cracks during a busy period. There's no dispute on our side about what's owed, and I want to get this resolved properly.\n\nWe do have the funds available to settle this, but I'll need a bit of breathing room to coordinate the payment given our current operational schedule. I'd propose we settle the full outstanding amount of £14,464.45 within 40 days from today. That gives us a clear timeline to ensure the payment processes without any further delays, and we can get this behind us.\n\nI value our business relationship and want to make sure we handle this professionally. Does a 40-day settlement work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the administrative oversight – that's helpful context, and I'm glad there's no dispute on the amount or on your ability to pay. That puts us in a constructive position.\n\nHowever, 40 days takes us to 55 days past the original 30-day term, and at that point the debt will have been outstanding for quite some time. I understand you need operational breathing room, but I also need to be realistic about our position: we've already given 15 days of grace beyond agreed terms.\n\nLet me propose 25 days from today instead. That's still a reasonable extension – it takes us to 40 days from the original invoice date – and it reflects the fact that you do have funds available and the matter is genuinely administrative rather than a liquidity crisis. It's fair to both of us: you get time to coordinate the payment properly, and we get a clear, near-term resolution.\n\nCan we settle on 25 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 25,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you hearing me out, and I understand your position – you've been more than patient already. You're right that 25 days is fair given that we do have funds available and this is genuinely an administrative fault rather than a deeper financial problem.\n\nHowever, I need to be candid: our payment scheduling for the next three weeks is genuinely tight. We have committed payroll and operational outgoings that are already locked in, and moving payment of this size forward to day 25 would create real strain on our liquidity headroom, even though the funds technically exist. It's not a dispute about the debt or our obligation – it's about our ability to execute cleanly without cascading into other issues.\n\nLet me propose 35 days instead. That's a solid compromise: it's still only 5 days beyond your 30-day terms, it's well within a commercial timeframe, and it genuinely gives us the operational space to ensure the payment clears without complications. We get certainty, you get a clear near-term resolution, and we both avoid any need to escalate further.\n\nCan we work with 35 days? I'm genuinely keen to close this down on that basis.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation – that's genuinely useful to hear, and I respect you being straight about the payroll and operational constraints. That changes my read on this.\n\nYou're right that 35 days is still a reasonable commercial timeframe. We're talking about 50 days from the original invoice date – not ideal, but manageable given that this is administrative rather than a solvency issue, and you've been transparent about the actual operational pressure rather than just pushing back.\n\nI can work with 35 days. Let's get this resolved on that basis: full payment of £14,464.45 by day 35 from today. I'll note that under the Late Payment of Commercial Debts (Interest) Act 1998, there would normally be statutory interest and fixed compensation accruing on this debt, but if you settle cleanly on that timeline, we can set that aside and call it closed.\n\nDoes that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

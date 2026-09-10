@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_122",
+  "seed": 2,
+  "policy_hash": "03b24695f599dd92c5b8ad92a3a112410e2a2b03055fc6c5cf2e0eb90b6a501f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_122",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 2827.93,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 84.57
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking the call. We're writing regarding invoice [details on your side] for GBP 2,827.93, which is now 16 days overdue under our agreed 60-day terms. The principal amount is not in dispute, and we want to resolve this promptly. Before we discuss timing, can you help me understand what's causing the delay on your end? Once I know what we're dealing with, I can work with you on a concrete payment date that suits your circumstances.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate your constructive tone, and I want to be equally straightforward with you.\n\nWe absolutely acknowledge the invoice and recognise it's now overdue. The goods/services you provided were exactly what we needed, and there's no dispute on our side about the quality or the amount. \n\nTo be transparent: we're currently working through a tight cashflow period. This isn't about your invoice specifically—it's a timing issue across our operations as several large receivables have been delayed on our end. I want to be clear that this is a working capital challenge, not a solvency question, and we're actively managing it.\n\nGiven that context, I'd like to propose we settle this by the end of March. That gives us roughly 90 days from now, which I'm confident we can commit to. It's longer than I'd ideally prefer to ask of you, but it's a date I can bank on.\n\nI'm hoping that timeline works for your business, and I'd like to explore whether there's any flexibility on the statutory compensation side, given that we're engaging in good faith to resolve this. What are your thoughts on that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I take the working capital explanation at face value. The fact that you've engaged constructively and acknowledged both the debt and the quality of delivery tells me you're serious about settling this. That's reassuring.\n\nHowever, 90 days takes us well past the point where statutory interest and compensation kick in under the Late Payment of Commercial Debts Act. For a small business like ours, that compounds the impact of the delay. I need to be realistic: I can't simply absorb that cost.\n\nHere's what I'd like to propose: can you settle by the end of April instead? That's roughly 60 days from now—still a meaningful extension, but it gets us materially closer to your original terms and reduces the statutory exposure materially on both sides. If you can commit to that date, I'm willing to set aside the statutory claims in full. You get certainty; we get paid within a timeframe we can work with.\n\nDoes end of April look realistic for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that offer, and I can see you're trying to meet us halfway. The fact that you're willing to waive the statutory claims in full if we hit end of April speaks to your reasonableness, and that matters to us.\n\nLet me be direct: end of April is challenging for me. My cashflow forecast shows confidence by early May, but end of April would stretch us uncomfortably tight, and I'd hate to commit to a date I then can't meet—that would be worse for both of us than being realistic now.\n\nWhat I can do is this: I can commit firmly to May 15th. That's only about three weeks beyond your end-of-April marker, but it gives me genuine confidence I can clear this in full without any risk of slippage. In return, I'd ask: can we agree to waive the statutory interest and compensation in full, just as you've offered? That way you get a firm, bankable date that you can rely on, the statutory concerns go away for both of us, and I get the breathing room I need to execute without risk.\n\nMay 15th—can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I respect that you're not overstating your position. The risk of slippage is real, and you're right that a missed date would be worse for us both. May 15th is only three weeks further out, and if that's what genuine confidence looks like on your side, I can work with that.\n\nI'm prepared to accept your offer: full payment of GBP 2,827.93 by May 15th, with the statutory interest and compensation waived in full. That gives you the certainty you need, and it gives us a firm date we can rely on. No ambiguity, no escalation down the line.\n\nLet's confirm the details in writing today and close this out properly. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 75,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

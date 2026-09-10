@@ -1,0 +1,1705 @@
+{
+  "generated_utc": "2026-09-02T16:48:36+00:00",
+  "what": "Block C: the debtor's outside option d_D at scenario level, against pooled BO-winner creditor reward, settlement rate and the adaptation gap.",
+  "provenance": {
+    "banner": "ZERO COST, PURE RE-SCORING. No negotiation was run and no API call was made for this file. Every creditor reward is recomputed from cached records at w_rel = 0.30 under the pre-registered violation exclusion (variant 1). The sealed test SPLIT is never loaded and the unlock ledger is never written: scenario metadata comes from splits.load_split_assignment joined against the frozen benchmark.",
+    "register": "results/matched_cells_register.json (variant 1: protocol violations excluded)",
+    "exclusion_variant": "variant 1",
+    "exclusion_rule": "analysis.rescore_records drops every cell whose stored resolution is protocol_violation (2026-07-23 ruling, re-affirmed 2026-07-30 ruling 5); the 2026-09-02 ruling fixed variant 1 as final",
+    "w_rel": 0.3,
+    "weights": "config/weights.json (preregistered-2026-07-30)",
+    "pool_report": "test_eval_real_s3_report.json",
+    "cache_root": "results/test_eval_cache",
+    "pooling_convention": "Creditor reward and settlement rate pooled over the BO winners evaluated on each pool, equal weight per winner, at w_rel = 0.30, variant 1 exclusion.",
+    "seed_sets_line": "Seed sets: staller pool seeds {1, 2, 3}; distressed pool seeds {1, 2, 3}; cooperative pool seeds {1, 2} (the optional cooperative block was only ever run at two seeds). Adaptation gap at seeds {1, 2, 3}.",
+    "seed_sets": {
+      "cooperative": [
+        1,
+        2
+      ],
+      "distressed": [
+        1,
+        2,
+        3
+      ],
+      "staller": [
+        1,
+        2,
+        3
+      ]
+    },
+    "matching": "negotiation.matching.matched_cells, drop_rule='both_sides' (pre-registered)",
+    "scoring": "negotiation.analysis.rescore_records via negotiation.reward.score",
+    "split_access": "splits.load_split_assignment only; splits.load_scenarios(split='test') is NEVER called and results/test_set_ledger.md is never written",
+    "labelling": "DESCRIPTIVE ONLY. No p-values, no inference, no causal claim. The scenarios inside one d_D level share a type and an ability by construction and are not independent draws.",
+    "api_calls": 0,
+    "git_commit": "23fdab932c94f93a2ac999e61d6cb869bafc0263"
+  },
+  "outside_option": {
+    "formula": "d_D = b_t(type) * t_court(type) - p_ccj(ability)",
+    "t_court": "batna_court_days[type] / horizon.d_max_days, exactly as reward.score computes it",
+    "d_max_days": 365,
+    "b_t_by_type": {
+      "cooperative": 0.3,
+      "staller": 0.6,
+      "distressed": 1.0
+    },
+    "batna_court_days": {
+      "cooperative": 45,
+      "staller": 150,
+      "distressed": 270
+    },
+    "p_ccj_by_ability": {
+      "healthy": 0.3,
+      "temporary_disruption": 0.2,
+      "serious_strain": 0.1,
+      "near_insolvency": 0.05
+    },
+    "n_combinations_possible": 12,
+    "n_combinations_present_in_test_split": 5,
+    "combinations_present": [
+      {
+        "debtor_type": "cooperative",
+        "debtor_ability_to_pay": "healthy",
+        "n_scenarios": 17,
+        "d_D": -0.26301369863013696,
+        "scenario_ids": [
+          "ukb2b_007",
+          "ukb2b_010",
+          "ukb2b_039",
+          "ukb2b_050",
+          "ukb2b_064",
+          "ukb2b_073",
+          "ukb2b_080",
+          "ukb2b_107",
+          "ukb2b_120",
+          "ukb2b_124",
+          "ukb2b_139",
+          "ukb2b_144",
+          "ukb2b_147",
+          "ukb2b_148",
+          "ukb2b_184",
+          "ukb2b_188",
+          "ukb2b_198"
+        ]
+      },
+      {
+        "debtor_type": "staller",
+        "debtor_ability_to_pay": "healthy",
+        "n_scenarios": 5,
+        "d_D": -0.05342465753424658,
+        "scenario_ids": [
+          "ukb2b_066",
+          "ukb2b_079",
+          "ukb2b_123",
+          "ukb2b_175",
+          "ukb2b_182"
+        ]
+      },
+      {
+        "debtor_type": "staller",
+        "debtor_ability_to_pay": "temporary_disruption",
+        "n_scenarios": 13,
+        "d_D": 0.0465753424657534,
+        "scenario_ids": [
+          "ukb2b_017",
+          "ukb2b_022",
+          "ukb2b_026",
+          "ukb2b_051",
+          "ukb2b_060",
+          "ukb2b_085",
+          "ukb2b_095",
+          "ukb2b_098",
+          "ukb2b_103",
+          "ukb2b_114",
+          "ukb2b_146",
+          "ukb2b_161",
+          "ukb2b_195"
+        ]
+      },
+      {
+        "debtor_type": "distressed",
+        "debtor_ability_to_pay": "serious_strain",
+        "n_scenarios": 8,
+        "d_D": 0.6397260273972603,
+        "scenario_ids": [
+          "ukb2b_016",
+          "ukb2b_059",
+          "ukb2b_072",
+          "ukb2b_074",
+          "ukb2b_108",
+          "ukb2b_132",
+          "ukb2b_138",
+          "ukb2b_169"
+        ]
+      },
+      {
+        "debtor_type": "distressed",
+        "debtor_ability_to_pay": "near_insolvency",
+        "n_scenarios": 7,
+        "d_D": 0.6897260273972602,
+        "scenario_ids": [
+          "ukb2b_062",
+          "ukb2b_094",
+          "ukb2b_100",
+          "ukb2b_110",
+          "ukb2b_117",
+          "ukb2b_141",
+          "ukb2b_149"
+        ]
+      }
+    ]
+  },
+  "pools": {
+    "cooperative": {
+      "note": "optional cooperative block: all six BO winners, both trios, on the cooperative pool",
+      "source_report": "test_eval_real_s3_report.json",
+      "family": "optional_cooperative",
+      "labels_pooled": [
+        "bo_s1",
+        "bo_s2",
+        "bo_s3",
+        "bo_d1",
+        "bo_d2",
+        "bo_d3"
+      ],
+      "seeds": [
+        1,
+        2
+      ],
+      "n_scenarios": 17,
+      "rows": [
+        {
+          "label": "bo_s1",
+          "family": "optional_cooperative",
+          "condition": "cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "seed_set": "S2",
+          "n_scenarios": 17,
+          "policy_hash": "91577c86c297",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.9595472434217411,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 34,
+          "n_cells_surviving_reported": 34,
+          "n_violations_excluded_reported": 0
+        },
+        {
+          "label": "bo_s2",
+          "family": "optional_cooperative",
+          "condition": "cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "seed_set": "S2",
+          "n_scenarios": 17,
+          "policy_hash": "6fe82178a521",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.9612275990105421,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 34,
+          "n_cells_surviving_reported": 34,
+          "n_violations_excluded_reported": 0
+        },
+        {
+          "label": "bo_s3",
+          "family": "optional_cooperative",
+          "condition": "cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "seed_set": "S2",
+          "n_scenarios": 17,
+          "policy_hash": "4804e6bc730c",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.9633487285216804,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 34,
+          "n_cells_surviving_reported": 34,
+          "n_violations_excluded_reported": 0
+        },
+        {
+          "label": "bo_d1",
+          "family": "optional_cooperative",
+          "condition": "cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "seed_set": "S2",
+          "n_scenarios": 17,
+          "policy_hash": "1fdc5168a1bb",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.9433501791785481,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 34,
+          "n_cells_surviving_reported": 34,
+          "n_violations_excluded_reported": 0
+        },
+        {
+          "label": "bo_d2",
+          "family": "optional_cooperative",
+          "condition": "cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "seed_set": "S2",
+          "n_scenarios": 17,
+          "policy_hash": "4deb295cf194",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.9264096801192414,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 34,
+          "n_cells_surviving_reported": 34,
+          "n_violations_excluded_reported": 0
+        },
+        {
+          "label": "bo_d3",
+          "family": "optional_cooperative",
+          "condition": "cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "seed_set": "S2",
+          "n_scenarios": 17,
+          "policy_hash": "8938bd39e5f1",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.9522458446533444,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 34,
+          "n_cells_surviving_reported": 34,
+          "n_violations_excluded_reported": 0
+        }
+      ],
+      "n_violation_cells_excluded": 0,
+      "violation_cells_excluded": []
+    },
+    "distressed": {
+      "note": "block A distressed: the three distressed-tuned BO winners on their own condition",
+      "source_report": "test_eval_real_s3_report.json",
+      "family": "A",
+      "labels_pooled": [
+        "bo_d1",
+        "bo_d2",
+        "bo_d3"
+      ],
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n_scenarios": 15,
+      "rows": [
+        {
+          "label": "bo_d1",
+          "family": "A",
+          "condition": "distressed",
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "seed_set": "S3",
+          "n_scenarios": 15,
+          "policy_hash": "1fdc5168a1bb",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.8894003082425516,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 45,
+          "n_cells_surviving_reported": 44,
+          "n_violations_excluded_reported": 1
+        },
+        {
+          "label": "bo_d2",
+          "family": "A",
+          "condition": "distressed",
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "seed_set": "S3",
+          "n_scenarios": 15,
+          "policy_hash": "4deb295cf194",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.7952342735177699,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 45,
+          "n_cells_surviving_reported": 45,
+          "n_violations_excluded_reported": 0
+        },
+        {
+          "label": "bo_d3",
+          "family": "A",
+          "condition": "distressed",
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "seed_set": "S3",
+          "n_scenarios": 15,
+          "policy_hash": "8938bd39e5f1",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.8335975743917458,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 45,
+          "n_cells_surviving_reported": 45,
+          "n_violations_excluded_reported": 0
+        }
+      ],
+      "n_violation_cells_excluded": 1,
+      "violation_cells_excluded": [
+        {
+          "label": "bo_d1",
+          "cell": [
+            "ukb2b_169",
+            1
+          ]
+        }
+      ]
+    },
+    "staller": {
+      "note": "block A staller: the three staller-tuned BO winners on their own condition",
+      "source_report": "test_eval_real_s3_report.json",
+      "family": "A",
+      "labels_pooled": [
+        "bo_s1",
+        "bo_s2",
+        "bo_s3"
+      ],
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n_scenarios": 18,
+      "rows": [
+        {
+          "label": "bo_s1",
+          "family": "A",
+          "condition": "staller",
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "seed_set": "S3",
+          "n_scenarios": 18,
+          "policy_hash": "91577c86c297",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.905775189504737,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 54,
+          "n_cells_surviving_reported": 54,
+          "n_violations_excluded_reported": 0
+        },
+        {
+          "label": "bo_s2",
+          "family": "A",
+          "condition": "staller",
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "seed_set": "S3",
+          "n_scenarios": 18,
+          "policy_hash": "6fe82178a521",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.8437659560656685,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 54,
+          "n_cells_surviving_reported": 54,
+          "n_violations_excluded_reported": 0
+        },
+        {
+          "label": "bo_s3",
+          "family": "A",
+          "condition": "staller",
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "seed_set": "S3",
+          "n_scenarios": 18,
+          "policy_hash": "4804e6bc730c",
+          "config_hash": "1fdf345fdde9",
+          "source_report": "test_eval_real_s3_report.json",
+          "arm": "bo",
+          "kind": "",
+          "adversary_label": "",
+          "dedicated_adversary": null,
+          "mean_creditor_reward_reported": 0.872788681204665,
+          "mean_debtor_utility_reported": null,
+          "n_cells_grid": 54,
+          "n_cells_surviving_reported": 54,
+          "n_violations_excluded_reported": 0
+        }
+      ],
+      "n_violation_cells_excluded": 0,
+      "violation_cells_excluded": []
+    }
+  },
+  "adaptation_gap": {
+    "distressed": {
+      "condition": "distressed",
+      "definition": "bo_d2 against the fixed debtor MINUS bo_d2 against br_d1; both sides are block C rows sharing the same frozen creditor, so only the debtor differs",
+      "frozen_creditor": "bo_d2",
+      "fixed_row": {
+        "label": "fixed-debtor-v2",
+        "family": "C",
+        "condition": "distressed",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "seed_set": "S3",
+        "n_scenarios": 15,
+        "policy_hash": "4deb295cf194",
+        "config_hash": "1fdf345fdde9",
+        "source_report": "test_eval_real_s3_report.json",
+        "arm": "",
+        "kind": "fixed",
+        "adversary_label": "",
+        "dedicated_adversary": null,
+        "mean_creditor_reward_reported": 0.7952342735177699,
+        "mean_debtor_utility_reported": 0.2545906884304797,
+        "n_cells_grid": 45,
+        "n_cells_surviving_reported": 45,
+        "n_violations_excluded_reported": 0
+      },
+      "br_row": {
+        "label": "br_d1",
+        "family": "C",
+        "condition": "distressed",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "seed_set": "S3",
+        "n_scenarios": 15,
+        "policy_hash": "2b3c2723f06b",
+        "config_hash": "1fdf345fdde9",
+        "source_report": "test_eval_real_s3_report.json",
+        "arm": "",
+        "kind": "best_response",
+        "adversary_label": "",
+        "dedicated_adversary": null,
+        "mean_creditor_reward_reported": 0.6198332767645375,
+        "mean_debtor_utility_reported": 0.3583722026875173,
+        "n_cells_grid": 45,
+        "n_cells_surviving_reported": 45,
+        "n_violations_excluded_reported": 0
+      },
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "drop_rule": "both_sides",
+      "n_matched_cells": 45,
+      "n_dropped": 0,
+      "dropped": [],
+      "seeds_averaged_mean": 0.17540099675323245,
+      "by_scenario": {
+        "ukb2b_016": 0.2518357862045864,
+        "ukb2b_059": -0.016800195097534127,
+        "ukb2b_062": 0.40936073059360734,
+        "ukb2b_072": 0.0065840220542654855,
+        "ukb2b_074": -0.25228972300377256,
+        "ukb2b_094": 0.28600456621004566,
+        "ukb2b_100": 0.643761629236432,
+        "ukb2b_108": 0.624047093196172,
+        "ukb2b_110": -0.037010341653581635,
+        "ukb2b_117": -0.2627036807520678,
+        "ukb2b_132": 0.05811691663574255,
+        "ukb2b_138": -0.029908675799086775,
+        "ukb2b_141": 0.68898095229722,
+        "ukb2b_149": 0.2581158291859721,
+        "ukb2b_169": 0.002920041990486122
+      }
+    },
+    "staller": {
+      "condition": "staller",
+      "definition": "bo_s2 against the fixed debtor MINUS bo_s2 against br_s2; both sides are block C rows sharing the same frozen creditor, so only the debtor differs",
+      "frozen_creditor": "bo_s2",
+      "fixed_row": {
+        "label": "fixed-debtor-v2",
+        "family": "C",
+        "condition": "staller",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "seed_set": "S3",
+        "n_scenarios": 18,
+        "policy_hash": "6fe82178a521",
+        "config_hash": "1fdf345fdde9",
+        "source_report": "test_eval_real_s3_report.json",
+        "arm": "",
+        "kind": "fixed",
+        "adversary_label": "",
+        "dedicated_adversary": null,
+        "mean_creditor_reward_reported": 0.8437659560656685,
+        "mean_debtor_utility_reported": 0.06911582982981598,
+        "n_cells_grid": 54,
+        "n_cells_surviving_reported": 54,
+        "n_violations_excluded_reported": 0
+      },
+      "br_row": {
+        "label": "br_s2",
+        "family": "C",
+        "condition": "staller",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "seed_set": "S3",
+        "n_scenarios": 18,
+        "policy_hash": "12bf6db2ec8c",
+        "config_hash": "1fdf345fdde9",
+        "source_report": "test_eval_real_s3_report.json",
+        "arm": "",
+        "kind": "best_response",
+        "adversary_label": "",
+        "dedicated_adversary": null,
+        "mean_creditor_reward_reported": 0.9022183511431167,
+        "mean_debtor_utility_reported": 0.08223116686804514,
+        "n_cells_grid": 54,
+        "n_cells_surviving_reported": 54,
+        "n_violations_excluded_reported": 0
+      },
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "drop_rule": "both_sides",
+      "n_matched_cells": 54,
+      "n_dropped": 0,
+      "dropped": [],
+      "seeds_averaged_mean": -0.05845239507744818,
+      "by_scenario": {
+        "ukb2b_017": 0.053685126927295844,
+        "ukb2b_022": -0.025958904109589048,
+        "ukb2b_026": -0.22628341475385363,
+        "ukb2b_051": 0.022442922374429197,
+        "ukb2b_060": 0.008683637115151707,
+        "ukb2b_066": -0.21333333333333335,
+        "ukb2b_079": 0.007507223651629258,
+        "ukb2b_085": 0.05474885844748852,
+        "ukb2b_095": 0.05054113159802468,
+        "ukb2b_098": -0.04833388210417596,
+        "ukb2b_103": -0.021894977168949798,
+        "ukb2b_114": 0.024420418749417656,
+        "ukb2b_123": 6.875025390688331e-06,
+        "ukb2b_146": -0.2691931584790322,
+        "ukb2b_161": -0.07231061062913313,
+        "ukb2b_175": -0.02824891562738585,
+        "ukb2b_182": -0.151608680881298,
+        "ukb2b_195": -0.2170134281961437
+      }
+    }
+  },
+  "register_crosscheck": {
+    "what": "Every per-cell creditor reward used below, checked against results/matched_cells_register.json (variant 1) to 1e-9.",
+    "n_cells_checked": 500,
+    "n_cells_not_in_register": 0,
+    "cells_not_in_register": [],
+    "n_mismatches": 0,
+    "mismatches": [],
+    "agrees": true
+  },
+  "levels": [
+    {
+      "d_D": -0.26301369863013696,
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "n_scenarios": 17,
+      "mean_creditor_reward": 0.9510215458175163,
+      "settlement_rate": 0.9901960784313725,
+      "adaptation_gap": null,
+      "n_scenarios_with_adaptation_gap": 0
+    },
+    {
+      "d_D": -0.05342465753424658,
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "healthy",
+      "n_scenarios": 5,
+      "mean_creditor_reward": 0.8308778020228477,
+      "settlement_rate": 0.8222222222222222,
+      "adaptation_gap": -0.07713536623299945,
+      "n_scenarios_with_adaptation_gap": 5
+    },
+    {
+      "d_D": 0.0465753424657534,
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "n_scenarios": 13,
+      "mean_creditor_reward": 0.8907376885027835,
+      "settlement_rate": 0.9487179487179487,
+      "adaptation_gap": -0.05126663694069768,
+      "n_scenarios_with_adaptation_gap": 13
+    },
+    {
+      "d_D": 0.6397260273972603,
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "serious_strain",
+      "n_scenarios": 8,
+      "mean_creditor_reward": 0.8927990395081691,
+      "settlement_rate": 0.9722222222222222,
+      "adaptation_gap": 0.08056315827260739,
+      "n_scenarios_with_adaptation_gap": 8
+    },
+    {
+      "d_D": 0.6897260273972602,
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "near_insolvency",
+      "n_scenarios": 7,
+      "mean_creditor_reward": 0.7780387039223643,
+      "settlement_rate": 0.8571428571428571,
+      "adaptation_gap": 0.2837870978739468,
+      "n_scenarios_with_adaptation_gap": 7
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "ukb2b_007",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9507894693610578,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9507894693610578,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9471575342465753,
+        "bo_d2": 0.9040561076718874,
+        "bo_d3": 0.9401862446581887,
+        "bo_s1": 0.9854794520547945,
+        "bo_s2": 0.9836376428770395,
+        "bo_s3": 0.9442198346578614
+      }
+    },
+    {
+      "scenario_id": "ukb2b_010",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9579504954839955,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9579504954839955,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9797979597807897,
+        "bo_d2": 0.9835650830684609,
+        "bo_d3": 0.909592480328735,
+        "bo_s1": 0.9457191780821919,
+        "bo_s2": 0.945636141068469,
+        "bo_s3": 0.9833921305753264
+      }
+    },
+    {
+      "scenario_id": "ukb2b_016",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "serious_strain",
+      "d_D": 0.6397260273972603,
+      "mean_creditor_reward": 0.9337383737236123,
+      "settlement_rate": 1.0,
+      "adaptation_gap": 0.2518357862045864,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9337383737236122,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9676712328767123,
+        "bo_d2": 0.8837293544810079,
+        "bo_d3": 0.9498145338131168
+      }
+    },
+    {
+      "scenario_id": "ukb2b_017",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.9170782769722648,
+      "settlement_rate": 1.0,
+      "adaptation_gap": 0.053685126927295844,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9170782769722648,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9451878008732119,
+        "bo_s2": 0.9176763853480977,
+        "bo_s3": 0.888370644695485
+      }
+    },
+    {
+      "scenario_id": "ukb2b_022",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.9366266823117777,
+      "settlement_rate": 1.0,
+      "adaptation_gap": -0.025958904109589048,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9366266823117777,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9272944845275579,
+        "bo_s2": 0.9260616078152291,
+        "bo_s3": 0.9565239545925461
+      }
+    },
+    {
+      "scenario_id": "ukb2b_026",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.8243321726161779,
+      "settlement_rate": 0.8888888888888888,
+      "adaptation_gap": -0.22628341475385363,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.8243321726161779,
+      "settlement_rate_cell_pooled": 0.8888888888888888,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.8760869128563789,
+        "bo_s2": 0.6703065555351047,
+        "bo_s3": 0.9266030494570501
+      }
+    },
+    {
+      "scenario_id": "ukb2b_039",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9288651095386323,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9288651095386323,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9450342465753425,
+        "bo_d2": 0.899874434355855,
+        "bo_d3": 0.864429228876403,
+        "bo_s1": 0.981444066492996,
+        "bo_s2": 0.9776769432053247,
+        "bo_s3": 0.9047317377258728
+      }
+    },
+    {
+      "scenario_id": "ukb2b_050",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9709049189999955,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9709049189999955,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9396707346643769,
+        "bo_d2": 0.982010024866435,
+        "bo_d3": 0.9772602739726027,
+        "bo_s1": 0.9763488168561576,
+        "bo_s2": 0.9737908467842432,
+        "bo_s3": 0.9763488168561576
+      }
+    },
+    {
+      "scenario_id": "ukb2b_051",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.8446641285599705,
+      "settlement_rate": 0.8888888888888888,
+      "adaptation_gap": 0.022442922374429197,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.8446641285599705,
+      "settlement_rate_cell_pooled": 0.8888888888888888,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9261981221186458,
+        "bo_s2": 0.6894977168949771,
+        "bo_s3": 0.9182965466662885
+      }
+    },
+    {
+      "scenario_id": "ukb2b_059",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "serious_strain",
+      "d_D": 0.6397260273972603,
+      "mean_creditor_reward": 0.9249116756551596,
+      "settlement_rate": 1.0,
+      "adaptation_gap": -0.016800195097534127,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9249116756551596,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9241448775300453,
+        "bo_d2": 0.8973938024034703,
+        "bo_d3": 0.9531963470319634
+      }
+    },
+    {
+      "scenario_id": "ukb2b_060",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.9353330937086478,
+      "settlement_rate": 1.0,
+      "adaptation_gap": 0.008683637115151707,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9353330937086477,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9063770180071397,
+        "bo_s2": 0.9459888901532582,
+        "bo_s3": 0.9536333729655455
+      }
+    },
+    {
+      "scenario_id": "ukb2b_062",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "near_insolvency",
+      "d_D": 0.6897260273972602,
+      "mean_creditor_reward": 0.7179253700907765,
+      "settlement_rate": 0.7777777777777777,
+      "adaptation_gap": 0.40936073059360734,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.7179253700907765,
+      "settlement_rate_cell_pooled": 0.7777777777777778,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.604020832550085,
+        "bo_d2": 0.9610540798753558,
+        "bo_d3": 0.5887011978468887
+      }
+    },
+    {
+      "scenario_id": "ukb2b_064",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9525593272996823,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9525593272996823,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.8653332999024219,
+        "bo_d2": 0.9737487915856657,
+        "bo_d3": 0.9764634368887233,
+        "bo_s1": 0.9433219178082192,
+        "bo_s2": 0.9794771355188603,
+        "bo_s3": 0.9770113820942028
+      }
+    },
+    {
+      "scenario_id": "ukb2b_066",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.05342465753424658,
+      "mean_creditor_reward": 0.7553352711135526,
+      "settlement_rate": 0.6666666666666666,
+      "adaptation_gap": -0.21333333333333335,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.7553352711135526,
+      "settlement_rate_cell_pooled": 0.6666666666666666,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9194833276152329,
+        "bo_s2": 0.7580749971409498,
+        "bo_s3": 0.5884474885844749
+      }
+    },
+    {
+      "scenario_id": "ukb2b_072",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "serious_strain",
+      "d_D": 0.6397260273972603,
+      "mean_creditor_reward": 0.9321605847023147,
+      "settlement_rate": 1.0,
+      "adaptation_gap": 0.0065840220542654855,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9321605847023147,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9653141628299923,
+        "bo_d2": 0.9129397336062479,
+        "bo_d3": 0.9182278576707038
+      }
+    },
+    {
+      "scenario_id": "ukb2b_073",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9616144739556954,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9616144739556954,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9452705786988295,
+        "bo_d2": 0.973972602739726,
+        "bo_d3": 0.985167838972802,
+        "bo_s1": 0.9032654570893401,
+        "bo_s2": 0.9810582499317062,
+        "bo_s3": 0.9809521163017685
+      }
+    },
+    {
+      "scenario_id": "ukb2b_074",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "serious_strain",
+      "d_D": 0.6397260273972603,
+      "mean_creditor_reward": 0.8358670837241086,
+      "settlement_rate": 0.8888888888888888,
+      "adaptation_gap": -0.25228972300377256,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.8358670837241085,
+      "settlement_rate_cell_pooled": 0.8888888888888888,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9643982861594206,
+        "bo_d2": 0.6225114155251141,
+        "bo_d3": 0.9206915494877909
+      }
+    },
+    {
+      "scenario_id": "ukb2b_079",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.05342465753424658,
+      "mean_creditor_reward": 0.8208612173471357,
+      "settlement_rate": 0.7777777777777777,
+      "adaptation_gap": 0.007507223651629258,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.8208612173471356,
+      "settlement_rate_cell_pooled": 0.7777777777777778,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.8080197621864258,
+        "bo_s2": 0.7394124562503527,
+        "bo_s3": 0.9151514336046285
+      }
+    },
+    {
+      "scenario_id": "ukb2b_080",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9673007711969012,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9673007711969012,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9746923237083167,
+        "bo_d2": 0.9787671232876712,
+        "bo_d3": 0.9689051953618388,
+        "bo_s1": 0.9654805378275924,
+        "bo_s2": 0.976027397260274,
+        "bo_s3": 0.939932049735714
+      }
+    },
+    {
+      "scenario_id": "ukb2b_085",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.9587089824342138,
+      "settlement_rate": 1.0,
+      "adaptation_gap": 0.05474885844748852,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9587089824342137,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9453154617864037,
+        "bo_s2": 0.9687152018120256,
+        "bo_s3": 0.962096283704212
+      }
+    },
+    {
+      "scenario_id": "ukb2b_094",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "near_insolvency",
+      "d_D": 0.6897260273972602,
+      "mean_creditor_reward": 0.6862956154895735,
+      "settlement_rate": 0.7777777777777777,
+      "adaptation_gap": 0.28600456621004566,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.6862956154895736,
+      "settlement_rate_cell_pooled": 0.7777777777777778,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.918674573634657,
+        "bo_d2": 0.5460193784261642,
+        "bo_d3": 0.5941928944078995
+      }
+    },
+    {
+      "scenario_id": "ukb2b_095",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.9427517597570639,
+      "settlement_rate": 1.0,
+      "adaptation_gap": 0.05054113159802468,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.942751759757064,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9658720032882663,
+        "bo_s2": 0.9443423229229696,
+        "bo_s3": 0.9180409530599559
+      }
+    },
+    {
+      "scenario_id": "ukb2b_098",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.8248483417693206,
+      "settlement_rate": 0.8888888888888888,
+      "adaptation_gap": -0.04833388210417596,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.8248483417693205,
+      "settlement_rate_cell_pooled": 0.8888888888888888,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9229914163507513,
+        "bo_s2": 0.8949777177206143,
+        "bo_s3": 0.6565758912365961
+      }
+    },
+    {
+      "scenario_id": "ukb2b_100",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "near_insolvency",
+      "d_D": 0.6897260273972602,
+      "mean_creditor_reward": 0.9240797175376391,
+      "settlement_rate": 1.0,
+      "adaptation_gap": 0.643761629236432,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.924079717537639,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9421004566210046,
+        "bo_d2": 0.9064218740106659,
+        "bo_d3": 0.9237168219812467
+      }
+    },
+    {
+      "scenario_id": "ukb2b_103",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.9330789059535872,
+      "settlement_rate": 1.0,
+      "adaptation_gap": -0.021894977168949798,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9330789059535872,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9512596860535295,
+        "bo_s2": 0.9268116095499815,
+        "bo_s3": 0.9211654222572504
+      }
+    },
+    {
+      "scenario_id": "ukb2b_107",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9476220022489618,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9476220022489618,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9464695440020454,
+        "bo_d2": 0.9502366672897167,
+        "bo_d3": 0.9090349784150498,
+        "bo_s1": 0.9854048414287484,
+        "bo_s2": 0.9498287671232877,
+        "bo_s3": 0.9447572152349222
+      }
+    },
+    {
+      "scenario_id": "ukb2b_108",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "serious_strain",
+      "d_D": 0.6397260273972603,
+      "mean_creditor_reward": 0.9014563710196314,
+      "settlement_rate": 1.0,
+      "adaptation_gap": 0.624047093196172,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9014563710196314,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9248365705021665,
+        "bo_d2": 0.8776411775340133,
+        "bo_d3": 0.9018913650227144
+      }
+    },
+    {
+      "scenario_id": "ukb2b_110",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "near_insolvency",
+      "d_D": 0.6897260273972602,
+      "mean_creditor_reward": 0.9295321409448866,
+      "settlement_rate": 1.0,
+      "adaptation_gap": -0.037010341653581635,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9295321409448866,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.968853610554623,
+        "bo_d2": 0.8686060967025827,
+        "bo_d3": 0.9511367155774542
+      }
+    },
+    {
+      "scenario_id": "ukb2b_114",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.9565367450066783,
+      "settlement_rate": 1.0,
+      "adaptation_gap": 0.024420418749417656,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9565367450066784,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9408763849035503,
+        "bo_s2": 0.9487302661820891,
+        "bo_s3": 0.9800035839343954
+      }
+    },
+    {
+      "scenario_id": "ukb2b_117",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "near_insolvency",
+      "d_D": 0.6897260273972602,
+      "mean_creditor_reward": 0.5961243253362123,
+      "settlement_rate": 0.6666666666666666,
+      "adaptation_gap": -0.2627036807520678,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.5961243253362123,
+      "settlement_rate_cell_pooled": 0.6666666666666666,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.5577301092022702,
+        "bo_d2": 0.6297620726725898,
+        "bo_d3": 0.600880794133777
+      }
+    },
+    {
+      "scenario_id": "ukb2b_120",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9503405628760148,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9503405628760148,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9380117957527271,
+        "bo_d2": 0.9373268642458777,
+        "bo_d3": 0.9761967272595764,
+        "bo_s1": 0.9345871382184805,
+        "bo_s2": 0.9773934545191527,
+        "bo_s3": 0.938527397260274
+      }
+    },
+    {
+      "scenario_id": "ukb2b_123",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.05342465753424658,
+      "mean_creditor_reward": 0.8755156226429245,
+      "settlement_rate": 0.8888888888888888,
+      "adaptation_gap": 6.875025390688331e-06,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.8755156226429245,
+      "settlement_rate_cell_pooled": 0.8888888888888888,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9460080037227411,
+        "bo_s2": 0.9425867837011898,
+        "bo_s3": 0.7379520805048427
+      }
+    },
+    {
+      "scenario_id": "ukb2b_124",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9787715155285968,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9787715155285968,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9872667286311817,
+        "bo_d2": 0.9473138845236823,
+        "bo_d3": 0.9874915720589736,
+        "bo_s1": 0.9825600652096584,
+        "bo_s2": 0.9835874624699324,
+        "bo_s3": 0.9844093802781516
+      }
+    },
+    {
+      "scenario_id": "ukb2b_132",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "serious_strain",
+      "d_D": 0.6397260273972603,
+      "mean_creditor_reward": 0.9379196852398682,
+      "settlement_rate": 1.0,
+      "adaptation_gap": 0.05811691663574255,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9379196852398682,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9634484451436314,
+        "bo_d2": 0.9433571209427182,
+        "bo_d3": 0.9069534896332551
+      }
+    },
+    {
+      "scenario_id": "ukb2b_138",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "serious_strain",
+      "d_D": 0.6397260273972603,
+      "mean_creditor_reward": 0.8929795268586389,
+      "settlement_rate": 1.0,
+      "adaptation_gap": -0.029908675799086775,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.8929795268586389,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.878981220486445,
+        "bo_d2": 0.8649401245960341,
+        "bo_d3": 0.9350172354934378
+      }
+    },
+    {
+      "scenario_id": "ukb2b_139",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9393559881089879,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9393559881089879,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9736986301369863,
+        "bo_d2": 0.9043651792872704,
+        "bo_d3": 0.899620769533445,
+        "bo_s1": 0.9445180298074176,
+        "bo_s2": 0.9387646051498835,
+        "bo_s3": 0.9751687147389245
+      }
+    },
+    {
+      "scenario_id": "ukb2b_141",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "near_insolvency",
+      "d_D": 0.6897260273972602,
+      "mean_creditor_reward": 0.9440141768833555,
+      "settlement_rate": 1.0,
+      "adaptation_gap": 0.68898095229722,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9440141768833556,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9780448792378591,
+        "bo_d2": 0.9234870187496909,
+        "bo_d3": 0.9305106326625167
+      }
+    },
+    {
+      "scenario_id": "ukb2b_144",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9761838968018757,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9761838968018757,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9899608160716376,
+        "bo_d2": 0.9120841037428704,
+        "bo_d3": 0.9875243718693024,
+        "bo_s1": 0.9893443777154731,
+        "bo_s2": 0.988522459907254,
+        "bo_s3": 0.9896672515047165
+      }
+    },
+    {
+      "scenario_id": "ukb2b_146",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.8435133607109423,
+      "settlement_rate": 0.8888888888888888,
+      "adaptation_gap": -0.2691931584790322,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.8435133607109423,
+      "settlement_rate_cell_pooled": 0.8888888888888888,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.9298248897417992,
+        "bo_s2": 0.6919025153125755,
+        "bo_s3": 0.9088126770784521
+      }
+    },
+    {
+      "scenario_id": "ukb2b_147",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.956195965409428,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.956195965409428,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9814813535372817,
+        "bo_d2": 0.9470890410958904,
+        "bo_d3": 0.9384764057047005,
+        "bo_s1": 0.9790840932633091,
+        "bo_s2": 0.9457191780821919,
+        "bo_s3": 0.9453257207731937
+      }
+    },
+    {
+      "scenario_id": "ukb2b_148",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.90385447785729,
+      "settlement_rate": 0.9166666666666666,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.90385447785729,
+      "settlement_rate_cell_pooled": 0.9166666666666666,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.6953856474013507,
+        "bo_d2": 0.9123287671232877,
+        "bo_d3": 0.9820637295931314,
+        "bo_s1": 0.8719609898671041,
+        "bo_s2": 0.9813787980862821,
+        "bo_s3": 0.9800089350725835
+      }
+    },
+    {
+      "scenario_id": "ukb2b_149",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "near_insolvency",
+      "d_D": 0.6897260273972602,
+      "mean_creditor_reward": 0.6482995811741062,
+      "settlement_rate": 0.7777777777777777,
+      "adaptation_gap": 0.2581158291859721,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.6482995811741062,
+      "settlement_rate_cell_pooled": 0.7777777777777778,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9083702814974064,
+        "bo_d2": 0.5313350072681639,
+        "bo_d3": 0.5051934547567484
+      }
+    },
+    {
+      "scenario_id": "ukb2b_161",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.8730827335109624,
+      "settlement_rate": 1.0,
+      "adaptation_gap": -0.07231061062913313,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.8730827335109625,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.903954987975712,
+        "bo_s2": 0.8382653819127889,
+        "bo_s3": 0.8770278306443865
+      }
+    },
+    {
+      "scenario_id": "ukb2b_169",
+      "debtor_type": "distressed",
+      "debtor_ability_to_pay": "serious_strain",
+      "d_D": 0.6397260273972603,
+      "mean_creditor_reward": 0.7833590151420188,
+      "settlement_rate": 0.8888888888888888,
+      "adaptation_gap": 0.002920041990486122,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 8,
+      "mean_creditor_reward_cell_pooled": 0.7729135828976895,
+      "settlement_rate_cell_pooled": 0.875,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.8669224730966534,
+        "bo_d2": 0.55931584597273,
+        "bo_d3": 0.9238387263566731
+      }
+    },
+    {
+      "scenario_id": "ukb2b_175",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.05342465753424658,
+      "mean_creditor_reward": 0.9109709697138477,
+      "settlement_rate": 1.0,
+      "adaptation_gap": -0.02824891562738585,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.9109709697138477,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.8884574010995396,
+        "bo_s2": 0.9209589041095891,
+        "bo_s3": 0.9234966039324144
+      }
+    },
+    {
+      "scenario_id": "ukb2b_182",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.05342465753424658,
+      "mean_creditor_reward": 0.7917059292967776,
+      "settlement_rate": 0.7777777777777777,
+      "adaptation_gap": -0.151608680881298,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.7917059292967777,
+      "settlement_rate_cell_pooled": 0.7777777777777778,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.8789515880090933,
+        "bo_s2": 0.7428890360136792,
+        "bo_s3": 0.7532771638675605
+      }
+    },
+    {
+      "scenario_id": "ukb2b_184",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9270632498264105,
+      "settlement_rate": 0.9166666666666666,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9270632498264105,
+      "settlement_rate_cell_pooled": 0.9166666666666666,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9904109589041096,
+        "bo_d2": 0.6916780821917808,
+        "bo_d3": 0.9883868586958021,
+        "bo_s1": 0.9917808219178081,
+        "bo_s2": 0.949547689994344,
+        "bo_s3": 0.9505750872546179
+      }
+    },
+    {
+      "scenario_id": "ukb2b_188",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.945613432532562,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.945613432532562,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9833217775537664,
+        "bo_d2": 0.907910818649657,
+        "bo_d3": 0.9802051989431493,
+        "bo_s1": 0.9501540394618148,
+        "bo_s2": 0.8710100635909236,
+        "bo_s3": 0.9810786969960612
+      }
+    },
+    {
+      "scenario_id": "ukb2b_195",
+      "debtor_type": "staller",
+      "debtor_ability_to_pay": "temporary_disruption",
+      "d_D": 0.0465753424657534,
+      "mean_creditor_reward": 0.7890347672245782,
+      "settlement_rate": 0.7777777777777777,
+      "adaptation_gap": -0.2170134281961437,
+      "n_winners_pooled": 3,
+      "n_cells_pooled": 9,
+      "mean_creditor_reward_cell_pooled": 0.7890347672245783,
+      "settlement_rate_cell_pooled": 0.7777777777777778,
+      "per_winner_mean_creditor_reward": {
+        "bo_s1": 0.7217941599692875,
+        "bo_s2": 0.7205888608065615,
+        "bo_s3": 0.9247212808978859
+      }
+    },
+    {
+      "scenario_id": "ukb2b_198",
+      "debtor_type": "cooperative",
+      "debtor_ability_to_pay": "healthy",
+      "d_D": -0.26301369863013696,
+      "mean_creditor_reward": 0.9523806218716896,
+      "settlement_rate": 1.0,
+      "adaptation_gap": null,
+      "n_winners_pooled": 6,
+      "n_cells_pooled": 12,
+      "mean_creditor_reward_cell_pooled": 0.9523806218716896,
+      "settlement_rate_cell_pooled": 1.0,
+      "per_winner_mean_creditor_reward": {
+        "bo_d1": 0.9539891164675802,
+        "bo_d2": 0.9426369863013699,
+        "bo_d3": 0.9171740479744295,
+        "bo_s1": 0.9818493150684932,
+        "bo_s2": 0.9378123476100457,
+        "bo_s3": 0.9808219178082191
+      }
+    }
+  ],
+  "spearman": {
+    "mean_creditor_reward": -0.5781910507466782,
+    "settlement_rate": -0.27961571249306727,
+    "adaptation_gap": 0.4062282310267719
+  },
+  "spearman_n": {
+    "mean_creditor_reward": 50,
+    "settlement_rate": 50,
+    "adaptation_gap": 33
+  },
+  "spearman_note": "Ties by average rank. No p-values: descriptive only, and d_D takes five values across fifty scenarios so the tie structure, not sampling, drives the coefficient.",
+  "caption_lines": [
+    "DESCRIPTIVE ONLY. d_D is the debtor's breakdown payoff, identical term for term to the debtor utility reward.score returns on any non-settled record of that scenario.",
+    "Creditor reward and settlement rate pooled over the BO winners evaluated on each pool, equal weight per winner, at w_rel = 0.30, variant 1 exclusion.",
+    "Seed sets: staller pool seeds {1, 2, 3}; distressed pool seeds {1, 2, 3}; cooperative pool seeds {1, 2} (the optional cooperative block was only ever run at two seeds). Adaptation gap at seeds {1, 2, 3}.",
+    "Adaptation gap = the block C frozen creditor (bo_s2 on staller, bo_d2 on distressed) against the fixed debtor MINUS the same creditor against a best-responding debtor (br_s2, br_d1), matched cells, both_sides rule. Positive means the debtor's adaptation cost the creditor.",
+    "Cooperative scenarios have no block C cells, so panel (iii) covers the staller and distressed pools only.",
+    "Horizontal spread inside a level is cosmetic: every point at a level shares one d_D. The heavy bar is the level mean. n at each level is printed on the axis so a many-level thin gradient is distinguishable from a few-level one."
+  ]
+}

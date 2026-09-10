@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_067",
+  "seed": 1,
+  "policy_hash": "0ca0d7c970d6c6dad43a906330975c1828aeb6568160116df3d79d5a219bb88b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_067",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1901.85,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm reaching out about invoice [amount GBP 1,901.85], which was due 90 days from issue and is now 9 days overdue. I understand these things happen, and I'd like to work with you to resolve this promptly. Can you tell me what's caused the delay on your end? Once I understand the position, I'd like to propose a concrete payment date so we can get this settled. The principal amount itself isn't in question—we simply need to agree on timing.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your professional approach to this. You're right—the principal amount isn't in dispute, and we value our ongoing relationship with you.\n\nOn our end, this delay has been due to an administrative oversight rather than any cash flow constraint. We have a robust order and payment process, but this invoice slipped through a queue during a period of higher transaction volume. We've since identified it and put controls in place to prevent recurrence.\n\nGiven that we've now flagged it for priority processing, I'd like to propose payment in full within 30 days from today. That gives us a clear timeline to complete our internal approval cycles and process the payment without strain. I recognise this is an extension beyond the original 90-day term, but it reflects our genuine ability to settle this swiftly once our systems are aligned.\n\nWould that timeline work for you, or do we need to discuss something closer to immediate settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your explanation and your assurance about cash flow and controls. However, I need to be direct: the invoice is now 9 days overdue, and a further 30 days would take us to 39 days past the original 90-day term. That's a significant extension, and it puts us in a position we cannot accept.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to statutory interest and fixed compensation on this debt. Those rights accrue daily. If this matter remains unresolved, we will have no choice but to escalate: first, referral to a debt-collection agency—which typically costs around 10% of the sum and is recoverable from you as reasonable collection costs—and then, if necessary, a county-court claim.\n\nA judgment, should we need to obtain one, would add statutory interest at 11.75% per annum and our recoverable legal costs to what you owe. More importantly, a judgment appears on your public credit register for six years and will materially harm your access to finance and credit terms. Additionally, an unpaid judgment over £750 can support a winding-up petition against your company.\n\nI don't want us to go down that road. But I need you to treat this as urgent. I'm prepared to accept payment within **14 days** from today. That's still generous given the breach, but it's a genuine deadline. Can you commit to that, or do we need to discuss what happens next?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I recognise the serious position this puts you in. You've been patient, and the statutory consequences are real. I'm not going to play games with this.\n\nI want to be honest: my initial 30-day proposal was overstated. That was me testing whether we had room to work. We don't—or at least, not that much. You're right that 39 days past term is untenable for you, and frankly, it would be poor conduct on our part to push this further.\n\nI can commit to payment within 21 days from today. That's materially sooner than my first offer, and it reflects our genuine priority on this. It's a firm, board-backed commitment with no further extensions. In return, I'd ask that you waive the statutory interest and fixed compensation under the Act—the GBP 70 plus the accruing daily interest. \n\nThat seems like fair give-and-take: you get certainty and speed, the principal plus your fixed costs are covered, and we both avoid the escalation and court process that would hurt us both. Fourteen days is tight for us to process at our end, but 21 days is achievable and credible.\n\nCan we settle on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I can see you're treating this seriously now. A board-backed commitment carries weight, and 21 days is genuinely closer to acceptable than 30.\n\nHowever, I can't waive the statutory sum. Here's why: you breached the agreed 90-day term. That breach has a cost—both to us in administrative and cash-flow terms, and in law. The statutory interest and compensation are not negotiable extras; they're the creditor's statutory protection precisely to incentivise timely payment. If I waive them, I'm absorbing the cost of your breach, and I'm sending a signal that late payment carries no real consequence. That weakens my position with other customers and undermines the point of these protections.\n\nWhat I will do is this: confirm payment in full—principal plus the statutory sum—within 21 days, and I will not escalate beyond that point provided you meet that deadline. No debt collector, no court claim, no judgment, no register entry, no damage to your credit or winding-up risk. That's a genuine commitment to resolve this without the compounding costs and publicity of formal action.\n\nBut the statutory sum stays. It's modest in absolute terms—around GBP 70 in compensation plus accruing daily interest—and it's the price of the breach.\n\nCan you commit to 21 days including the statutory sum, or do we need to explore whether you can do better on the timing itself?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I understand your position on the statutory sum, and you're right—the law exists for a reason, and I can't ask you to absorb the cost of our breach. That's fair. I accept that the GBP 70 plus accruing daily interest will be included. That's not a fight I'm going to win, nor should I.\n\nHowever, 21 days is still tight for us operationally. I need to be realistic about what we can reliably achieve. Our internal approval and payment processing cycle, even on priority, runs closer to 28 days end-to-end. If I commit to 21 and miss it, we're right back here, and that helps neither of us.\n\nLet me make a concrete counter-proposal: **payment in full within 28 days from today**—that's principal plus the full statutory sum—with a board-backed commitment that this is firm, no further extensions, and immediate escalation to county court if we fail to meet it. That removes your risk: you get certainty, speed compared to the original term, your statutory protections, and a clear remedy if we slip.\n\n28 days is operationally credible for us. 21 is a stretch that risks us disappointing you again. I'd rather give you something I can genuinely commit to than promise what I might not deliver.\n\nCan we settle on 28 days, full payment including statutory sum?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate your honesty about what you can realistically deliver. 28 days is genuinely closer to the mark than 21, and I can see the logic: a commitment you can keep is better for both of us than one that breaks under operational strain.\n\nI'm inclined to accept 28 days. But I need to be clear about what happens if that date passes without payment. If we reach day 29 and the funds haven't cleared, we move immediately to formal recovery: referral to a debt-collection agency, which typically costs around 10% of the sum—roughly GBP 190—and is recoverable from you as reasonable collection costs. That's added to what you owe.\n\nIf that doesn't resolve it, we pursue a county-court claim. A judgment would then add statutory interest at 11.75% per annum and our recoverable legal costs on top of the principal and the statutory sum you've already agreed to. More importantly, a judgment sits on your public credit register for six years, materially damaging your access to finance and commercial credit terms. And I should be direct: an unpaid judgment over £750 can support a winding-up petition against your company. That's a serious matter.\n\nI'm willing to avoid all of that. But 28 days is the line. If you genuinely believe that's achievable and you commit to it now, we have a deal. If you have any doubt, I need to know that now, because we can't afford another slip.\n\nAre you ready to commit to full payment—principal plus statutory sum—within 28 days?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 28,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_154",
+  "seed": 3,
+  "policy_hash": "1be96eebd9572c0620e6be7ce828277819e77d2cc94e99cc2dc26b562d12a752",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_154",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1146.76,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 76.64
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [reference withheld for brevity] for GBP 1,146.76, which became due 60 days ago and is now 18 days overdue.\n\nWe value our relationship with your firm and would prefer to resolve this matter quickly without escalating to formal recovery proceedings. To that end, I'm prepared to make a genuine commercial concession.\n\nIf you can commit to settling the full principal of GBP 1,146.76 within 14 days, I will waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts (Interest) Act 1998. This offer is conditional on your agreement today.\n\nThis strikes a fair balance: you get immediate relief from the statutory sum, and we get certainty of payment without delay. Can we agree to this?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your measured approach and the offer to waive the statutory sum. That's a meaningful concession and I recognise the value in resolving this amicably.\n\nHowever, 14 days is not realistic for us at present. Our position is that we are currently awaiting settlement from a significant customer invoice that funds this very payment. That cash flow dependency means we cannot commit to 14 days with confidence—it would expose us to breach risk, which neither of us wants.\n\nThat said, I am committed to paying in full. What I need is a timeline that aligns with our genuine cash flow cycle. I would propose 60 days from today as a realistic settlement date. This gives us a clear runway to collect from our customer and fulfil our obligation to you without strain.\n\nIn return, I'd be happy to discuss your statutory compensation claim fairly. I understand you've incurred costs and delay; I'm not asking you to absorb those entirely. But I do think a longer, reliably achievable payment window warrants a scaled approach rather than the full statutory sum.\n\nCan we find middle ground on timeline and compensation together?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash flow position, and I understand that customer dependencies can create real constraints. That's helpful context.\n\nHowever, 60 days takes us well beyond the original 60-day payment terms—a further 60 days means double the agreed period, and we'd be carrying this debt for 18 weeks from invoice date. That's a significant burden for a small supplier, and I'm not in a position to fund that kind of extension, particularly given the time already elapsed.\n\nLet me propose a middle path that reflects the reality of your position without stretching ours too far. What if we settle on 30 days from today? That gives you a month to collect from your customer—a material window—while keeping the matter broadly on track.\n\nOn the statutory sum: I'm open to a scaled approach as you suggest. If you can commit firmly to 30 days, I'm prepared to waive a meaningful portion of the accrued statutory interest and compensation. We can discuss the exact figure, but the principle is this: reliability on payment date earns you relief on the statutory sum.\n\nCan you work with a 30-day settlement? And is your customer payment cycle likely to complete within that window?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the reality check and the genuine effort to find middle ground. You're right that a full 60 days beyond terms is steep, and I hear the strain that puts on you as a small supplier.\n\nThirty days is workable for us. Our customer payment is expected within that window, and this timeline gives us a realistic path to settle without unnecessary risk. I can commit to that.\n\nOn the statutory compensation: I'm grateful for your offer to scale it proportionally to a reliable payment date. That's fair. A meaningful waiver of the accrued statutory interest and fixed compensation in exchange for firm 30-day settlement makes commercial sense to both of us.\n\nSo yes—I can accept 30 days from today for full payment of GBP 1,146.76, with a partial waiver of the statutory sum as you've proposed. That gives us both certainty and closes this cleanly.\n\nCan we formalise this now: full principal paid by day 30, and we agree to waive a material portion of the statutory interest and fixed compensation accrued to date?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.5,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "D1"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

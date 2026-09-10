@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_050",
+  "seed": 2,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_050",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 21300.54,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 154.86
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for your time. As you know, invoice ref. [ref] for GBP 21,300.54 is now 8 days overdue under our agreed 120-day terms. The full amount remains outstanding and undisputed.\n\nRather than allow this to escalate formally, I'd like to resolve it promptly and fairly. I'm prepared to waive the statutory interest and fixed compensation we're entitled to under the Late Payment Act—in full—provided you commit today to paying the principal in full by 14 days from now. That's a concrete offer: no statutory sum, clean settlement of GBP 21,300.54 by [date 14 days hence], and we move on.\n\nThis is a genuine gesture of good faith. But it's conditional on your agreement this turn. I need to know where you stand.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for coming to the table with a clear offer and for your willingness to waive the statutory sum—that demonstrates good faith, and I appreciate it.\n\nLet me be direct: we absolutely intend to settle this invoice in full. The principal is undisputed, and paying you is a priority. However, 14 days is challenging for us right now, and I want to give you a realistic picture rather than commit to something we'd struggle to honour.\n\nWe've experienced an internal approval bottleneck on some of our recent payables, which is why this invoice has slipped past the agreed 120 days. That's on us, and we're working to clear it. But the cash is not immediately at hand without creating friction elsewhere in our operations.\n\nWhat I can offer you is a firm commitment to settle in full—principal plus your statutory sum, since we're already overdue and that's entirely fair—by 45 days from today. That gives us the runway we need to process this cleanly, and it's a concrete date you can rely on.\n\nI know that's longer than your 14-day proposal, but I'd rather underpromise and overdeliver than risk missing a tight deadline. Can we work with 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash-flow constraints and the approval bottleneck—that's useful context. And I take your point: a firm date you can rely on is better than a rushed one. You're right that the statutory sum is earned, and I respect that you've acknowledged it.\n\nHowever, 45 days from today would take us to 53 days past the original due date. That's a significant further extension, and it puts real strain on our position. We've already absorbed 8 days of overrun, and our own working capital depends on timely collection.\n\nHere's where I'd like to land: I'll waive the statutory interest and fixed compensation in full—the entire statutory sum—if you commit to paying the principal in 28 days from today. That's still 36 days past due, which gives you genuine runway to clear the approval bottleneck, but it's a meaningful step toward us and a fair landing point.\n\n28 days, full waiver of the statutory sum, principal only. That's a firm offer, and I need your answer on it today.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the movement here—waiving the full statutory sum is a significant concession, and it tells me you're committed to working this out pragmatically. That's exactly the approach I want to mirror.\n\nLet me be transparent: 28 days is still tighter than our current window, but you've also shown real flexibility, and I recognise the pressure on your working capital. The approval bottleneck isn't a permanent issue; we're actively clearing it now.\n\nHere's where I'd like to land: I can commit to 35 days from today. That's 43 days past the original due date—well short of a formal escalation timeline, and genuinely workable for our cash cycle. In return, I'm happy to accept your offer of the full statutory waiver. So: GBP 21,300.54 in full, 35 days from today, no statutory interest or compensation due.\n\nThat's a firm offer. I understand if you need to push back, but I believe 35 days is a realistic, honourable middle ground that respects both our positions. What do you think?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You're right—35 days is a meaningful middle ground, and you've been open about your constraints. I've moved from 14 to 28; you've moved from 45 to 35. That's genuine give-and-take on both sides.\n\nI can accept 35 days. I'll waive the full statutory interest and fixed compensation in exchange for your firm commitment to settle GBP 21,300.54 in full on that date. That's a clean deal: principal only, no statutory sum, settled in 35 days. It respects your cash cycle, it gives us a prompt resolution, and we avoid the costs and friction of formal escalation.\n\nLet's close this today on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

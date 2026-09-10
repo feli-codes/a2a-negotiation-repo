@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_184",
+  "seed": 1,
+  "policy_hash": "c4341c6b5eea5f481bbf1dbd4c70536659419dbad3572c4e1c6d21693290daef",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_184",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 446.85,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.3
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [Amount: GBP 446.85] which was due 14 days ago and remains outstanding. We value our working relationship and would like to resolve this quickly. Can you help me understand what is causing the delay on your end? Once I understand the situation, I'm confident we can agree a clear payment date to get this settled. The principal amount is not in question—it's simply a matter of when we can expect payment. What would work for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out in such a professional manner. We genuinely appreciate your patience and your commitment to maintaining our working relationship—that means a great deal to us.\n\nI want to be completely transparent: the delay here was entirely due to an administrative oversight on our end, not a cash flow issue. The invoice simply fell through the cracks in our processing system, and I apologize for that. We've now identified it and have prioritized its resolution.\n\nGiven that this was a procedural matter rather than a financial constraint, I'm keen to move quickly. However, I do need a few days to coordinate the payment through our finance team given our usual authorization cycle. I'd like to propose that we settle the full amount of GBP 446.85 by 17 days from today. That gives us a reasonable window to process this properly and ensures the payment clears without further delays.\n\nI'm confident that timeline works for us, and I hope it's acceptable to you. Does that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 17,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that explanation and for the transparency—I appreciate you taking ownership of the issue and prioritizing resolution. An administrative oversight is understandable, and I'm glad it's been caught now.\n\nI'm keen to close this today as well. Seventeen days takes us further beyond the original 14-day term than I'd prefer, but I recognize your finance cycle needs accommodation. Here's what I'm willing to do: if you can commit to payment by 10 days from today, I'll waive the statutory interest and compensation in full. That means you pay only the principal of GBP 446.85—nothing more—in exchange for a firm commitment to that date.\n\nThat gives your finance team a reasonable window without excessive delay, and it reflects good faith from both sides. Can we agree to those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that offer genuinely, and the waiver of statutory interest is meaningful. Your willingness to set that aside in exchange for a firm commitment shows good faith, and I don't want to dismiss it lightly.\n\nThat said, 10 days puts us in a very tight spot operationally. Our authorization cycle typically runs 12–14 days for payments of this size, even with priority flagging. I don't want to commit to a date I can't reliably meet—that would only create further friction.\n\nLet me propose a middle ground: 13 days from today. That gives your team a clear commitment well within the month, we stay much closer to your preferred timeline than my initial 17-day ask, and it fits our genuine payment cycle without risk of default. In return, I'd be prepared to accept the waiver of statutory interest and fixed compensation that you've offered.\n\nThat feels like fair give-and-take: you get certainty and speed; we get realistic operational headroom. Can we settle on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 13,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the transparency, and I can see you're genuinely committed to meeting a realistic timeline. Thirteen days is closer to what works for us, and I respect that you're not overcommitting.\n\nHere's where I can meet you: I'll accept 13 days from today as your payment date, and I'll waive the statutory interest and fixed compensation in full. You pay GBP 446.85—the principal only—and we close this out. That's a meaningful concession from us, but it reflects the good faith you've shown and the genuine nature of the administrative error on your side.\n\nThat gives you the operational headroom you need, gives us the certainty and speed we need, and we both move forward. Can we agree to that now?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 13,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "Thank you for that. I genuinely appreciate the clarity and the waiver of statutory interest and compensation—that's a significant concession and it tells me you value this relationship as much as we do.\n\nThirteen days works for us. I'm comfortable committing to full payment of GBP 446.85 on that date, with no further dispute. Let me confirm the terms as I understand them: we pay the principal amount in full by 13 days from today, the statutory interest and fixed compensation are waived entirely, and this matter is closed. \n\nI'm ready to move forward on that basis. Let's get this resolved.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 13,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

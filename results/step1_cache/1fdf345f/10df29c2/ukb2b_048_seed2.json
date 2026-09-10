@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_048",
+  "seed": 2,
+  "policy_hash": "10df29c26184c3700d2a27c93c4d7c4b84113e7f3044dd75d6e17c8dc1991394",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_048",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 24636.57,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 250.69
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about Invoice [ref: outstanding 19 days] for GBP 24,636.57, which should have been settled 19 days ago under our agreed 90-day terms.\n\nThe principal amount is not in dispute, and we've been patient. However, we do have statutory entitlements to interest and fixed compensation under the Late Payment of Commercial Debts Act, which continue to accrue.\n\nI'd like to resolve this today. Here's what I'm proposing: if you commit to paying the full principal of GBP 24,636.57 by the 28th of this month—that's 9 days from now—we will waive the statutory interest and compensation in full. This is a genuine concession on our part, and it's conditional on your agreement to this proposal and that specific date.\n\nCan you confirm that works for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 9,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate your patience and the transparency about the statutory position. I recognise the principal amount is not in dispute, and we take our obligations seriously.\n\nHowever, I must be candid: 9 days is not workable for us. We're currently awaiting settlement from our own customers for the work this invoice relates to, and those inflows aren't yet secured. I cannot commit to a date I cannot reliably meet—that would only create further friction and potential escalation.\n\nThat said, I want to find a genuine resolution here. I'd like to propose payment in full by the 14th of next month—that's 35 days from now. This is realistic and achievable for us given our cash position and expected customer settlements. \n\nIn return, and given the reasonable extended timeline, I'd ask that you waive the statutory interest and fixed compensation as you've offered. That feels fair to both sides: you get your money with certainty, and we avoid the accrual of further charges.\n\nCan we work with that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand your position. But I need to be equally frank: 35 days takes us to the 14th of next month, and at that point the debt will have been outstanding for 54 days beyond our agreed 90-day terms.\n\nThat is not acceptable. This invoice is already 19 days overdue. The Late Payment of Commercial Debts Act is now in effect, and statutory interest is accruing at 11.75% per annum. You are also liable for the fixed compensation element that the Act prescribes. These charges are running every day the principal remains unpaid, and they are your liability, not ours.\n\nMoreover, any reasonable costs we incur in recovery—including correspondence, administration, and escalation—are recoverable from you as a matter of law. The longer this takes to resolve, the higher those costs become.\n\nI made a genuine offer of full statutory waiver if you paid by the 28th of this month. That was a meaningful concession, and it expires now. I cannot hold that position open while you propose a timeline that amounts to a further 35 days of delay.\n\nI'm prepared to move, but not to that extent. I'd propose payment in full by the 7th of next month—that's 21 days from now. At that point, I will waive the statutory interest and fixed compensation in full. That gives you a realistic working window without the debt spiralling further into arrears.\n\nCan you meet the 7th?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear your position clearly, and I respect the legal reality you've outlined. You're right that further delay only compounds the issue for both of us. \n\nI want to be direct: I can meet the 7th of next month. That's 21 days from now, and it's a realistic commitment given our cash position and expected customer inflows. I'm not asking for the impossible—I'm asking for time that's genuinely achievable.\n\nTo be transparent about our situation: we are solvent and we will pay. The delay is cash-flow driven, not insolvency. The 21-day window you've proposed gives us enough time to collect from our own customers and settle with you in full, without the risk of either of us creating problems through an unrealistic deadline.\n\nOn the statutory waiver: I accept your offer in full. Waiving the accruing interest and fixed compensation in exchange for clear, certain payment on the 7th is fair. That removes the risk of escalating costs for both of us and lets us draw a clean line under this.\n\nCan we confirm the 7th of next month, with full statutory waiver, as the agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

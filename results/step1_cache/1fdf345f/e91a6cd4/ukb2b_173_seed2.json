@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_173",
+  "seed": 2,
+  "policy_hash": "e91a6cd42fe241381cd14b4a8c00b1a134f939d503d10daef1e293582cf095a2",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_173",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 10608.46,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 202.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing regarding the overdue invoice for £10,608.46, which became due 90 days ago and is now 30 days past the agreed payment date.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus the Bank of England base rate—currently running at 11.75% per annum. In addition, we are entitled to claim fixed compensation of £40 for this debt.\n\nWe are also entitled to recover our reasonable costs of pursuing this matter, which will be added to what you owe.\n\nWe expect immediate settlement of the full outstanding amount, including the principal of £10,608.46. Please confirm payment within 10 days to avoid further accumulation of interest and costs.\n\nThis is a straightforward matter of honouring agreed terms. I trust you will treat this with the urgency it requires.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I acknowledge the invoice and the overdue position. I understand the gravity of the situation and your entitlement to statutory interest and costs under the 1998 Act.\n\nI want to be direct: we value our relationship with you and take this seriously. However, I must be honest about our current position. While we have every intention to settle in full, immediate payment within 10 days is not feasible given our current cash flow constraints. We are managing several significant commitments this quarter, and a rigid 10-day deadline would create genuine difficulty.\n\nWhat I can offer is a structured settlement that demonstrates good faith on our part. We can commit to full payment of the principal amount of £10,608.46 within 60 days from today. This gives us time to mobilise the funds responsibly while showing you we are serious about resolving this promptly.\n\nI would also like to discuss whether there is any flexibility on the statutory compensation aspect, given that we are moving swiftly to settle rather than forcing escalation through the courts. An extended but committed timeline might be preferable to both of us than protracted collection proceedings.\n\nCan we work towards a settlement on this basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct, and I appreciate your acknowledgement of both the debt and the situation. I hear what you're saying about cash flow constraints this quarter, and I accept that a 10-day deadline may be unrealistic given your current commitments.\n\nSixty days is a significant extension beyond the original 90-day term, and we're already 30 days past that point. Before I can move on the timeline, I need to understand the position more clearly: what is driving the delay? Is this a temporary cash flow issue that will ease during that 60-day window, or is this a broader concern about your ability to settle?\n\nOn the statutory compensation: I'm open to discussing that once I have more confidence in the payment timeline itself. If you're genuinely committed to full settlement of the principal within 60 days and that date is firm, we can certainly talk about the fixed sum of £40. But I need to know we're on solid ground first.\n\nLet me propose this as a working position: full payment of £10,608.46 plus the £40 statutory compensation within 45 days from today. That's a meaningful step towards your position while keeping momentum. Can you commit to that, and can you help me understand what's behind the cash flow position?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your pragmatism and willingness to discuss the structural terms rather than simply demanding the original deadline. That's the approach that works for both of us.\n\nTo answer your question directly: this is a temporary cash flow timing issue, not a solvency concern. We've had a significant client project wind down this month, and the overlap with several other payment obligations has created a genuine squeeze. However, we have committed revenue coming in over the next four to six weeks that will resolve this. By mid-quarter, our position normalises substantially. So this is a timing problem, not a fundamental one.\n\nForty-five days is workable for us. I can commit to full payment of £10,608.46 plus the £40 statutory compensation by that date with confidence. That's a firm commitment from my end. It keeps this matter resolved without escalation, and it means you recover your money reliably within a timeframe that, while extended from the original terms, is still measured in weeks rather than months of ongoing dispute and costs.\n\nI'm satisfied with your proposal. Let's move forward on that basis: full settlement of £10,608.46 plus £40 within 45 days from today. That works for us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

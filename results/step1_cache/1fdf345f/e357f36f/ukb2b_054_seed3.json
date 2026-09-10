@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_054",
+  "seed": 3,
+  "policy_hash": "e357f36f5a4c29c54faf0c17156173c85bc43ac0367d95ef6a007d84af2a2139",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_054",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 13379.87,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 160.3
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello, thank you for taking the time to speak with me today. We're writing regarding invoice [reference as per our records] for £13,379.87, which was due on [60 days from invoice date] under our agreed terms. The invoice is now 14 days overdue, and we still have the full amount outstanding.\n\nI want to work with you to resolve this promptly. Can you help me understand what's caused the delay on your end? And more importantly, what date can we agree on for settlement of the full amount?\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to statutory interest and compensation on overdue invoices. I mention this for clarity, but I'd prefer to resolve this matter cooperatively. What would work for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your direct and professional approach. I want to be equally straightforward with you.\n\nWe absolutely recognise the invoice and take our payment obligations seriously. The delay is not a dispute about the goods or services—those were received as agreed and we're satisfied with the quality. The issue is one of cash flow timing on our end.\n\nWe're currently managing a temporary working capital constraint while we await settlement from one of our own major customers. This is a short-term situation, but it does mean we can't settle the full amount immediately without creating operational difficulties for our business.\n\nI'd like to propose that we agree to payment by day 75 from the original invoice date. This gives us a reasonable window to resolve our own receivables position while still demonstrating good faith on our side. We value our relationship with you as a supplier and want to find a solution that works for both parties.\n\nI also appreciate you mentioning the statutory interest provisions transparently—that kind of honesty makes it easier for me to be open with you about our constraints. Shall we see if we can make day 75 work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation. I appreciate your transparency about the working capital position, and I recognise that you value the relationship—that matters to us too.\n\nI understand you're waiting on settlement from a customer of your own, and I can see why day 75 would help you manage that cycle. However, I need to be straightforward in return: you're already 14 days past the agreed 60-day term, and asking for a further 15 days beyond that takes us to 89 days total from invoice date. That's a significant extension, and it does put real pressure on our own cash position as a smaller business.\n\nI'd like to find middle ground that acknowledges both our positions. Would you be able to settle by day 70? That's still a reasonable buffer for your receivables, but it brings the total delay to 10 days rather than 29—something we can manage without undue strain.\n\nIf day 70 works for you, I'm willing to set aside the statutory interest and compensation that have accrued. That's a tangible gesture of goodwill and recognition of your commitment to resolve this.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—that's genuinely helpful, and I can see you're trying to find workable middle ground. I do appreciate the offer to waive the statutory interest and compensation; that's a meaningful gesture and it tells me you're serious about resolving this cooperatively.\n\nDay 70 is closer to what we need, but I want to be honest: it's still tight given the timing of when we expect to receive our own customer settlement. We're not looking to push you around—I understand you're under pressure too as a smaller operation, and I respect that. But asking us to compress to day 70 risks putting us in a position where we can't deliver reliably.\n\nLet me propose day 72. It's only two days beyond your offer, but it materially improves our certainty of settlement without asking you to wait significantly longer. We're already discussing just a 12-day total overrun from the original 60 days. And I want to be clear: if we agree to day 72 with your offer to waive the statutory amounts, you have my commitment that payment will be made in full on that date. No further extensions, no excuses.\n\nIs day 72 something you can work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 72,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that genuinely, and I hear what you're saying about the timing pressure on your own settlement. Day 72 is close enough to day 70 that I think we can make this work.\n\nYou've been straightforward about your constraints, you've made a firm commitment to payment on day 72 with no further delay, and you've acknowledged the pressure we're under as well. That kind of clarity and commitment matters.\n\nI'm willing to accept day 72 for settlement in full, and I'll waive the statutory interest and compensation that have accrued. In return, I'll rely on your word that the payment is made in full on that date.\n\nLet me confirm the position: £13,379.87 due in full by day 72 from the original invoice date, statutory interest and compensation waived in full. Does that match your understanding?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 72,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 72,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

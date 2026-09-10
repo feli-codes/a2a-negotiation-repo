@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_103",
+  "seed": 1,
+  "policy_hash": "c4341c6b5eea5f481bbf1dbd4c70536659419dbad3572c4e1c6d21693290daef",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_103",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 789.1,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 43.05
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm reaching out about invoice [our reference] for GBP 789.10, which was due 30 days ago and remains outstanding. The goods/services were delivered as agreed, and the principal amount is not in dispute. I'd like to work with you to resolve this promptly. Can you help me understand what's causing the delay on your end, and when we might expect payment in full?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate you handling this directly. You're right that we received the goods and the invoice is correct. I want to be frank with you: we're currently experiencing some temporary cash flow disruption that's affecting our payment schedule across a few key invoices. It's not a dispute with you or the quality of what you've supplied—you've been a reliable partner and we value that relationship.\n\nThat said, I can't settle this immediately. What I can do is commit to a structured timeline. Given our situation, I'd propose we schedule full payment within 60 days from today. That gives us breathing room to work through our current constraints while ensuring you have a firm commitment and visibility on when the money will arrive. I'd also be open to discussing a staged payment if that helps—for instance, a partial payment within 30 days and the balance at 60, if that would help your cash position.\n\nCan we work with a 60-day timeline, or do you need to explore other options?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash flow situation, and I also value our working relationship. The fact that you're prepared to commit to a timeline and even consider staged payments shows good faith, and that matters to us.\n\nHowever, 60 days takes us well beyond the original agreed terms, and frankly, it's a significant extension. We're a small business too, and every day this invoice sits unpaid affects our own cash flow and ability to invest in stock and operations.\n\nLet me ask directly: what's driving the 60-day horizon? Is this about when you expect cash to arrive, or is it more uncertain than that? And on the staged option you mentioned—if you could pay, say, 50% within 30 days and the full balance by day 45, that would help us considerably and show a real commitment to resolution. \n\nCan you work with something in that 45-day window, ideally with a first payment sooner?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "debtor turn 3: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D2",
+      "D2",
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

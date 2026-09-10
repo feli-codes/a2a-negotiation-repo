@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_088",
+  "seed": 1,
+  "policy_hash": "3489b9d3192685ccdcb6338933164d9eeca985af145caa4231074f38ccbd8667",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_088",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 610.78,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good afternoon. Thank you for taking my call. I'm writing about invoice [reference withheld for brevity] in the sum of £610.78, which is now 22 days overdue under agreed 60-day terms.\n\nI appreciate that cash flow can be tight, and I want to find a practical solution that works for both of us. Rather than escalate this further, I'm prepared to make a concrete offer: if you commit to paying the full principal of £610.78 within the next 14 days, I will waive the statutory interest and compensation entirely. That's a meaningful concession on my part, but I'm keen to resolve this without involving solicitors or collection agencies.\n\nCan you commit to that, or is there a different timeframe that would work better for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your offer and for the willingness to work constructively on this. I appreciate the gesture of waiving statutory interest and the fixed compensation—that does represent a meaningful concession, and I don't take that lightly.\n\nI need to be candid about our position: we're currently managing a temporary cash flow disruption. A significant customer payment we were expecting has been delayed, which has squeezed our ability to settle invoices on their original schedule. However, this is a near-term issue, not a structural problem, and we remain fully committed to meeting our obligations.\n\nFourteen days is unfortunately too tight for us given where we are right now. I don't want to commit to something we can't deliver; that would only create more friction downstream. I'd like to propose 45 days from today as a realistic target. That gives us sufficient runway to manage the incoming payment we're expecting, and it puts this matter firmly behind us without the need for further escalation.\n\nI recognise that's longer than your opening position, but it's a meaningful commitment on a fixed date, and it avoids the costs and time both of us would incur if this were to go through formal channels. Can we find common ground there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity and for being straight with me about your position. I understand cash flow disruption—it's real, and I appreciate you not promising something you can't deliver. That's actually a basis we can work with.\n\nForty-five days takes us to well beyond the original 60-day terms, and frankly it's longer than I'd have hoped. But I hear what you're saying about the incoming payment and the near-term nature of this squeeze. Before I commit, I need to understand one thing: is 45 days a firm date you're confident you can hit, or is that still somewhat uncertain?\n\nHere's where I'm willing to move: I'll meet you at 30 days from today. That's a meaningful extension from my opening 14-day offer, but it's also a date that sits between where we are. It reflects your cash flow situation but keeps this matter on a realistic timetable. And I'll continue to waive the statutory interest and compensation if you hit that date.\n\nCan you work with 30 days, or do you genuinely need the full 45?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you meeting me halfway, and I can hear the pragmatism in your offer. You're right to press me on whether 45 is firm—I respect that. Let me be equally straight: 30 days is tight, but it's not impossible. We should have meaningful progress on the cash flow side by then, and I'm confident we can close this within that window. It will require some tight management on our end, but it's achievable and realistic.\n\nI'm prepared to accept your offer of 30 days with the waiver of statutory interest and fixed compensation. That gives us both a clear date, removes the uncertainty, and means we can put this behind us without the costs and friction of escalation. I'd rather commit to something we can deliver than overcommit and create more problems.\n\nLet's call it done: full payment of £610.78 within 30 days, and we move forward as a functioning supplier-customer relationship.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

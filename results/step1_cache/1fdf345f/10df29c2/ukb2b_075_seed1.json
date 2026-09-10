@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_075",
+  "seed": 1,
+  "policy_hash": "10df29c26184c3700d2a27c93c4d7c4b84113e7f3044dd75d6e17c8dc1991394",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_075",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 735.46,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.02
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice [details] for £735.46, which is now 17 days overdue under the agreed 60-day terms. \n\nWe value our relationship and want to resolve this quickly. Here's what I'm proposing: if you commit to paying the full principal of £735.46 by 14 days from today, we will waive the statutory interest and compensation costs we're entitled to under the Late Payment Act. This means you pay only the invoice amount—nothing more—in exchange for a firm, immediate commitment.\n\nThis is a fair trade-off: you get certainty and a clean slate, and we get prompt payment. Can we agree on that basis today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your understanding about the need to resolve this promptly. We genuinely appreciate the relationship we have with your company and value the work you've done for us.\n\nI want to be straightforward with you: the invoice remains unpaid due to an administrative error on our end—a processing oversight that we've now identified and are correcting. This was entirely our mistake, not a cash flow issue. We're committed to settling this, and I want to find a timeline that works for both of us.\n\nYour offer of 14 days with a full waiver of statutory interest is certainly generous, and I don't take that lightly. However, given the nature of our admin error and the time needed to coordinate the payment through our finance system, 14 days is tighter than we can reliably commit to. \n\nCould we propose 28 days from today instead? This gives us a clear, realistic window to process the payment without risk of further delay, and we would still be settling well ahead of any escalation. In return, we're prepared to accept your offer to waive the statutory interest and compensation—we're looking for a clean resolution on those terms, just with a slightly longer runway to execute.\n\nWould 28 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the administrative error, and I'm glad you've identified and are correcting it. However, I need to be equally direct with you about where we stand.\n\nThe invoice is now 17 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest is accruing on the principal at 8% plus the Bank of England base rate—currently 11.75% annually—and we are entitled to a fixed compensation sum for the debt recovery costs we're now incurring. These amounts are accumulating daily, and they are entirely separate from the invoice itself.\n\nAt this point, the debt is no longer simply £735.46. It is that sum plus the statutory interest and compensation that continue to accrue while the principal remains outstanding.\n\nI understand you need time to process payment through your finance system, but 28 days would allow a further two weeks of statutory accrual on top of what has already run. That is not a position I can accept without addressing the statutory element that is now in play.\n\nIf you settle within 7 days, I will waive the statutory interest and compensation in full—you pay the invoice amount only. That reflects the genuine good faith you've shown and gives you a realistic window to act. Beyond that timeframe, the statutory sums remain due and will continue to accumulate.\n\nCan you commit to 7 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I respect the position you're in. The statutory interest is a real cost, and you're right that every day that passes adds to it. I appreciate that you've offered a full waiver if we settle within 7 days—that's a meaningful gesture of goodwill, and I don't want to be ungrateful.\n\nLet me be honest about our constraint: our finance system requires a 10-day processing window from authorization to cleared funds, given the amount and our current payment queue. It's a hard operational reality, not a negotiating tactic. However, I recognize that asking you to wait 10 days while statutory interest continues to run isn't reasonable.\n\nWhat I can commit to is this: we will authorize and submit the payment for £735.46 in full within 10 days from today. That's our genuine operational limit. In return, I'm asking whether you would be willing to waive the statutory interest and compensation on the basis that we're acting immediately and in good faith, even though the cleared funds will take those 10 days to reach your account.\n\nIf you can accept that—authorization within 10 days, full waiver of statutory costs—we have a deal and I can get this moving today. What do you say?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your openness, and I understand the 10-day processing window is a genuine operational constraint on your end. That's helpful clarity.\n\nHowever, I need to be equally clear: authorization is not the same as payment. Once you authorize, the risk and the timing fall back on your system, not ours. Statutory interest continues to accrue until cleared funds reach our account. An authorization on day 10 does not stop the clock on the statutory sums we're entitled to recover.\n\nThat said, I recognize you're acting in good faith to resolve this, and I want to find a landing point that is fair to both of us.\n\nHere's what I can offer: if you authorize payment within 7 days, and cleared funds arrive within 12 days from today, I will waive the statutory interest and compensation in full. This gives you a realistic window to act—you authorize early, and we give you 5 days of reasonable settlement time on top of that for the funds to clear.\n\nThe trade-off is clear: you commit to authorization within 7 days, we stop the statutory clock once you do, and the principal of £735.46 is settled on a clean basis.\n\nCan you work within those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 12,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate you meeting me on this, and the 7-day authorization window plus 5 additional days for clearing is more workable. However, I need to push back on one element here.\n\nSeven days for authorization is genuinely tight for us. Our authorization process requires sign-off from two separate departments—finance verification and operational approval—and that cycle typically runs 10-12 days given current workflow. I've been working to compress it, but asking for 7 days puts us at real risk of missing the deadline and nullifying the entire arrangement.\n\nHere's where I think we can find real middle ground: authorize and submit within 10 days, cleared funds within 15 days from today. That's a total of 15 days from now for full settlement. \n\nI recognize you need certainty on the statutory front. I'm prepared to commit to this: if we authorize within 10 days as promised, you waive the statutory interest and compensation in full, regardless of when the funds actually clear—so long as they clear within that 15-day window. That stops your accrual clock the moment we authorize, which is genuinely within our control. \n\nThis gives you a real commitment backed by our authorization, stops the statutory meter running, and gives us a realistic operational window. Can we settle on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 15,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you, and I can see you're working hard to find a realistic path here. The two-department authorization process is a genuine constraint—I accept that.\n\nLet me be direct: I can work with 10 days to authorization and 15 days to cleared funds. That's a 15-day settlement window, and that's reasonable given the circumstances and the good faith you've shown.\n\nHere's where I need to plant a flag, though: I can waive the statutory interest and compensation in full—the entire statutory sum—but only if cleared funds actually reach our account by day 15. Authorization stops the accrual clock *operationally* for us, but it doesn't discharge the debt legally. I need the principal and the statutory sums to be certain before I can waive them entirely.\n\nWhat I can offer you instead is this: authorize within 10 days. If cleared funds arrive by day 15, we waive all statutory interest and compensation and you pay only the £735.46 principal. But if the funds clear after day 15, the statutory sums remain due and will be added to what you owe us.\n\nThis way, you have a clear incentive to push the funds through, and you have a realistic window to do it. The deal is: £735.46 in full by day 15, statutory sums waived in full on that basis. \n\nCan we agree on 15 days for cleared funds, with the statutory waiver conditional on that deadline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 15,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the good faith you've shown throughout this conversation. The 15-day window is workable, and I understand the logic of conditioning the statutory waiver on cleared funds actually arriving by that date.\n\nHowever, I want to be direct about a concern: a 15-day hard deadline for cleared funds is tight given that we're committing to authorize within 10 days. We don't control the clearing time once the payment leaves our system—that depends on the banking network, and unexpected delays can happen. Asking us to bear the full risk that a bank clearing delay pushes us past day 15 and into statutory liability feels like it puts the burden in the wrong place.\n\nI have a genuine question for you: would you really pursue statutory recovery costs and court action over a £735 invoice if the payment clears on day 16 or 17 due to a banking delay, when we've acted in perfect good faith and authorized on day 10? The cost to you in legal and collection time would likely exceed the statutory sum itself, and from our perspective, the relationship we have with you is valuable—neither of us wants that outcome.\n\nWhat if we frame it this way: we authorize within 10 days, you waive statutory sums in full provided cleared funds arrive within 17 days? That gives us a realistic buffer for clearing delays beyond our control, while you still get prompt settlement and we get certainty on the total amount. At that point, the entire matter is closed, clean, and behind us.\n\nCan we agree on 17 days with the full statutory waiver intact?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 17,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate the logic of your point about banking delays, and I understand the concern about factors outside your control. You're right that pursuing statutory recovery over a day or two of clearing delay wouldn't be proportionate, and I don't want that outcome either.\n\nHowever, I need to be realistic about what I can commit to. Once I waive the statutory sums unconditionally, they're gone—I've surrendered my legal entitlement to recover them, and there's no recourse if the funds don't arrive. That's a material concession, and I need to tie it to something concrete that is within both our control: cleared funds in our account.\n\nHere's what I can do: authorize within 10 days, and cleared funds by day 16. At that point—day 16, cleared—I will waive the statutory interest and compensation in full. You pay £735.46 and that's the end of it. \n\nDay 16 gives you a one-day buffer beyond your 15-day window for genuine clearing delays that are outside your control. It reflects good faith on both sides and acknowledges the realities of the banking system. But it's also firm enough for me to justify waiving statutory costs that are otherwise legally due.\n\nCan we settle on day 16 for cleared funds, with full statutory waiver at that point?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 16,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate where you've landed, and I can see you've moved meaningfully toward accommodating the banking reality. Day 16 with a full statutory waiver is genuinely a fair compromise, and I want to be straight with you: we can work with that.\n\nOur commitment is firm: we will authorize payment within 10 days from today, and we will take every step to ensure cleared funds reach your account by day 16. That's realistic for us operationally, and it acknowledges the good faith you've shown throughout this conversation.\n\nI want to confirm the terms clearly so we're both certain: we pay the principal of £735.46 in full, cleared funds arrive by day 16 from today, and you waive the statutory interest and compensation under the Late Payment Act in their entirety. No additional sums are due beyond the invoice amount.\n\nCan we agree on those terms and consider this resolved?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 16,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 4,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

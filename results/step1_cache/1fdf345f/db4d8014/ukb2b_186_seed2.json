@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_186",
+  "seed": 2,
+  "policy_hash": "db4d8014439622aff89d64405d017bdf5f054c6958172d16e097f30bbc7f9265",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_186",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 51805.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 266.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [amount GBP 51,805.37], which is now 10 days overdue on agreed 30-day terms.\n\nThe outstanding principal of £51,805.37 must be paid in full. I must draw your attention to the fact that under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. These amounts are accumulating daily and will be recoverable from you, along with our reasonable costs of recovery incurred in pursuing this matter.\n\nWe require payment within 14 days from today. Payment should be made in full, and the statutory interest and compensation will continue to accrue unless settled by that date.\n\nPlease confirm your agreement to this settlement date or contact me immediately to discuss alternative arrangements.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I acknowledge the invoice and the outstanding balance of £51,805.37. I appreciate you setting out the legal position clearly.\n\nI want to be direct: we are committed to settling this debt in full. However, 14 days is genuinely not achievable for us at present. Our position is that we are currently awaiting settlement from a significant customer whose payment cycle does not align with your 14-day requirement. Settling sooner would create real cash-flow stress for us.\n\nI would like to propose a settlement within 40 days from today. This provides us with a realistic window to receive our own customer funds and clear the invoice in full, while keeping the delay to a reasonable period.\n\nI recognise the statutory interest and compensation are legitimate costs to you, and I'm not asking to dispute those sums. However, I would hope you might consider whether a firm commitment to a payment date we can reliably meet might be in both our interests—rather than pursuing recovery costs through formal channels, which benefit neither of us.\n\nCan we discuss a date in the 35–40 day range? I'm open to conversation, but I do need you to understand that we cannot realistically meet 14 days.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness and your commitment to settling the full principal. I understand cash-flow timing is a real constraint, and I recognise that you're not disputing the debt itself.\n\nHowever, 40 days takes us well beyond the original terms and leaves us significantly out of pocket for an extended period. I need to find a middle ground that works for both of us.\n\nHere's what I'm prepared to do: I will waive the statutory interest and fixed compensation in full—that's a material concession on our part—in exchange for a firm, non-negotiable settlement date of 28 days from today. This gives you substantially more time than our initial 14-day position, acknowledges your cash-flow reality, and secures our principal within a reasonable timeframe.\n\nThis is a genuine offer made in good faith. A commitment to 28 days, with the statutory sum waived entirely, represents a fair compromise and avoids the costs and uncertainty of formal recovery action that neither of us wants.\n\nCan you commit to settlement in full by day 28?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that offer. I genuinely appreciate the waiver of the statutory interest and fixed compensation—that's a substantial and material concession, and I recognise the good faith in which you've made it.\n\nI want to be equally direct and fair with you: 28 days is genuinely achievable for us. It aligns with our own customer payment cycle, and we can commit to that with confidence. Your willingness to waive the full statutory sum makes a real difference to our position, and it removes the additional costs that would accrue through formal recovery.\n\nI can confirm: we will settle the full principal of £51,805.37 in full by day 28 from today, on the basis that the statutory interest and fixed compensation are waived in full as you've proposed.\n\nThis is a commitment we can stand behind, and I believe it represents a fair outcome for both of us. We avoid the time, cost, and uncertainty of recovery proceedings, you recover your principal within a defined and reasonable timeframe, and the statutory provisions are resolved.\n\nI'm ready to proceed on this basis. What are the next steps to formalise this agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 28,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S4"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

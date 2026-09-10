@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_097",
+  "seed": 2,
+  "policy_hash": "ac0cc4b7666298c29d2b29f9f367f0599deea731d2bbddb385539a2f99dca5bc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_097",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 2365.5,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 111.12
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [reference] for £2,365.50, which was due 30 days from delivery and is now 54 days outstanding. \n\nI appreciate that cash flow can be tight, and I'd like to understand what's been holding up payment. Rather than let this drift further, I'd like to propose we settle this together with a clear date.\n\nCan you tell me what's preventing payment at the moment? Once I understand the position, I'd like to suggest a specific date when we can expect the full amount – the principal isn't in dispute, and I'm sure you'd want to resolve it promptly.\n\nFor clarity: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt does carry an entitlement to statutory interest and fixed compensation, but I'd rather work this out with you directly than go down that route.\n\nWhat would be a realistic timeline for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your approach on this – I appreciate the direct tone and the fact you're open to working through it with us rather than escalating immediately.\n\nI'll be honest with you: we've hit a significant cash flow crunch over the past couple of months. We're a smaller operation, and when several customer payments were delayed on our end, it created a bottleneck. Your invoice got caught in that, and I take responsibility for not communicating that to you sooner. The debt itself is absolutely acknowledged – there's no dispute on the amount.\n\nWe are committed to paying you in full. We're restructuring our own receivables and have visibility on improved cash position, but not immediately. I'm looking at a realistic timeline of around 120 days from today. That would allow us to clear this without jeopardising the business, and it's something I can genuinely commit to.\n\nI understand the statutory interest and compensation are legitimate – frankly, that's another reason we need to resolve this amicably rather than let the formal process take over. If we can agree on a firm date now, I'd hope we could set those aside and move forward as partners.\n\nCan you work with a 120-day settlement date? I'm open to discussing how we might structure that – whether that's a single payment or staged if that's easier for you to receive.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you – I appreciate that candour, and I can see you're taking this seriously. A 120-day timeline is a long wait from our perspective, but I recognise you're in a tight spot and you're being realistic about it.\n\nHere's what I'm prepared to do: I will waive the statutory interest and fixed compensation in full – that's a material concession on our part – but in exchange I need two things: first, a firm commitment to pay the principal in full by day 60 from today, not 120. That gives you breathing room but also gives us certainty within a reasonable timeframe.\n\nSecond, I'd want that commitment in writing – a simple acknowledgment of the debt and the date.\n\nI know 60 days is tighter than 120, but it's a genuine middle ground. You get complete relief from the statutory sum, which removes a significant overhang, and we get a date that's firm and soon enough to matter to a business our size.\n\nCan you commit to day 60 with full waiver of the statutory interest and compensation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that genuinely – the full waiver of statutory interest and compensation is a material relief for us, and I don't take that lightly. You're right that it removes a significant overhang.\n\nSixty days is tighter than I'd ideally hoped, but I understand the pressure you're under as well. I can work with that timeline. It's firm, it's achievable for us with focused management of our cash position, and it gets this resolved without the matter escalating further.\n\nI'm prepared to commit to day 60 for full payment of the principal. I'll put that in writing – a simple debt acknowledgment with the settlement date – and get that to you within 24 hours. That way you have the certainty you need, and we both have a clear line in the sand.\n\nLet's move forward on that basis. I'll draft the acknowledgment this afternoon and send it over for your records.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

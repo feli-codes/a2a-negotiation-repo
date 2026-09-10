@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_030",
+  "seed": 2,
+  "policy_hash": "0ed787879ed9d9608e011dde795c18ee6af07168123997d653b900f00fa5508e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_030",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 189.48,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.79
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice [reference] for £189.48, which was due on [7-day date] and remains outstanding. We value our relationship with your company and want to resolve this promptly. Can you help me understand what's causing the delay? Once I understand the position, I'd like to propose a concrete payment date so we can get this settled without further action.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your professional approach to this. We've valued the relationship with you as well, and I appreciate you reaching out directly rather than escalating immediately.\n\nI want to be straightforward with you: we've hit a temporary but material cashflow constraint over the past fortnight. A significant client payment we were expecting has been delayed on their end, which has created a squeeze across several of our payables. Your invoice is absolutely acknowledged and not in dispute—the goods/services were received and the amount is correct.\n\nWe're actively working to free up funds, and I'm confident we can settle this, but we do need a reasonable extension beyond the original 7-day terms to manage it properly. Rather than make promises I can't keep or string this out indefinitely, I'd like to propose a concrete date: we can commit to full payment within 60 days from today. That gives us time to stabilise our position and ensures you have certainty on when the money arrives.\n\nI recognise you've been patient, and I want to make this right. Would a 60-day settlement work for you, or is there scope to discuss what timeline would allow us both to move forward constructively?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honesty and for acknowledging the debt. I understand cashflow pressures are real, and I appreciate you being direct about the situation.\n\nHowever, I need to be equally straightforward: at 13 days overdue, this invoice is now accruing statutory interest at 8% per annum plus Bank of England base rate under the Late Payment of Commercial Debts (Interest) Act 1998—currently 11.75% in total. On top of that, we're entitled to fixed compensation of £40 for a debt of this size. Those amounts are accumulating daily, and my reasonable costs of pursuing recovery are themselves recoverable against you as a matter of law.\n\nSixty days is a substantial extension beyond agreed terms, and at that timeline the statutory charges would be material. I need to propose something tighter. I'm prepared to settle this without escalation, but I need to see meaningful movement toward a near-term resolution.\n\nI can offer you 21 days from today for full settlement of the principal. That's roughly threefold the original terms—enough to stabilise your position—but close enough that we avoid further accumulation of statutory interest and costs. The statutory sums remain due in full unless we agree otherwise as part of a settlement.\n\nCan you work with 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I understand the statutory position entirely, and I respect both the legal entitlement and the real cost to your business of this delay. You're right to flag it—that's precisely why I want to resolve this without letting it escalate into a formal claim.\n\nHowever, I need to be equally honest: 21 days is tight for our current position. We're genuinely in a difficult place right now, and committing to a date we can't reliably meet would only make matters worse for both of us. A missed second payment deadline would damage trust irreparably and would certainly trigger the formal process you'd prefer to avoid.\n\nThat said, I'm not asking for the 60 days I mentioned as a opening position—I can see that's too loose given the statutory accrual. Let me propose something in between: 45 days from today. That's realistic for us to meet with confidence, gives us genuine breathing room to stabilise, but still keeps the statutory charges to a manageable level and demonstrates real movement on our part.\n\nMore broadly: if we can agree a settlement date you're confident we'll meet, would there be scope to discuss a waiver or reduction of the statutory interest and fixed compensation as part of that bargain? A commercial settlement often works better when both parties have a stake in closing it cleanly.\n\nCan we work toward 45 days with some adjustment to the statutory sums?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that frankness, and you're right—a missed second deadline would be far worse for both of us. I hear that 45 days is realistic for you, and I want to work with that reality rather than chase a date you can't keep.\n\nHere's what I'm prepared to do: if you commit to full payment of the £189.48 principal within 30 days from today, I will waive the statutory interest and fixed compensation in full. That's a genuine commercial concession—it removes the accruing charges and gives you a clean settlement at the agreed amount, provided the deadline is met.\n\nThirty days is materially shorter than your 45, but it's still four times the original terms and gives you a meaningful window. The trade-off is that you get certainty without further accumulation, and I get a firm commitment to a date that balances your real position with the time we've already lost.\n\nIf you can't make 30 days work, I need to understand how far you can realistically move toward it. But I'd genuinely rather close this now with a date you're confident about than extend further and keep the statutory sums accruing. What can you commit to?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate that offer genuinely—waiving the statutory interest and fixed compensation in full is a meaningful concession, and I recognise the commercial logic: a firm commitment to a realistic date in exchange for clean closure without further accrual.\n\nThirty days is challenging but not impossible. The honest position is that I need a small amount of additional headroom to move with confidence. Our expected inflows are tracking toward late January, and I'm reluctant to commit to a date that creates any risk of another miss.\n\nLet me propose 36 days from today as a meeting point. That's still a substantial compression from my 45-day ask, it's well short of the 60-day opening position, but it gives me the margin I genuinely need to close this with certainty. In return, I'm committing to full settlement of the principal with no further dispute, and accepting that the statutory sums fall away entirely as part of that bargain.\n\nThirty-six days is tight, but it's a date I can genuinely make and defend to my board as a firm commitment. Can we settle on that as the firm resolution?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 36,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the precision of that offer, and I recognise the genuine commitment you're making to a date you can defend to your board. Thirty-six days is a meaningful movement toward us, and you're right that it's a substantial compression from where you started.\n\nI'm prepared to accept 36 days from today for full settlement of the principal of £189.48, with the statutory interest and fixed compensation waived in full. That's a clean resolution: you get the breathing room you genuinely need, I get certainty of payment without further accumulation, and we close this without escalation.\n\nLet me confirm the terms: full payment of £189.48 by day 36 from today, no further charges, matter settled. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 36,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "D3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

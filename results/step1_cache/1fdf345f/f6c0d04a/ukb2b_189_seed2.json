@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_189",
+  "seed": 2,
+  "policy_hash": "f6c0d04a97907c1e92217e892f9fb1b871749ad090756f841f36ae0453f334aa",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_189",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 1896.33,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 84.65
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing regarding invoice [amount GBP 1896.33], which was due 60 days ago under the agreed payment terms. The invoice is now 24 days overdue.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this outstanding debt is accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. In addition, any reasonable costs we incur in recovering this debt are recoverable from you.\n\nThe principal amount itself is not in dispute, and we expect settlement without further delay. We are prepared to accept payment within 14 days. I trust this will be resolved quickly to avoid those additional costs mounting up.\n\nWhat is your current position on payment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your patience on this matter. I appreciate you laying out the statutory position clearly.\n\nLet me be direct: we acknowledge the debt and the invoice amount is not in dispute. However, we are currently experiencing a temporary working capital disruption that makes a 14-day settlement unrealistic. We do recognise the urgency, and we are absolutely committed to resolving this, but we need a more workable timeline.\n\nAdditionally, I should mention that there has been some back-and-forth regarding the delivery of the goods themselves—nothing that affects the principal amount owed, but it's context worth acknowledging as we work through this together.\n\nWhat I'd like to propose is a payment within 60 days from today. This gives us the breathing room we need to reorganise our cash position while ensuring you receive settlement well within a reasonable timeframe. Given that we're a valued customer with a track record, and that this is a temporary situation rather than a structural problem, I'd hope you'd see this as a fair and professional resolution.\n\nCan we work with 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S3",
+      "S3",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

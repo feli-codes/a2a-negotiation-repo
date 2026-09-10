@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_134",
+  "seed": 1,
+  "policy_hash": "0f53e40918d56ca1eccaf38b60ed20167284dea5b22c973df6f016eabd2f79f7",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_134",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 50904.95,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 181.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm contacting you regarding invoice [amount GBP 50,904.95], which is now 5 days overdue under our agreed 30-day terms.\n\nI understand that delays can happen, but we need to resolve this promptly. Before we discuss timescales, I'd like to understand what's behind the hold-up on your end. Is this a processing issue, a query about the invoice itself, or a cash-flow matter?\n\nOnce I understand where you stand, I'd like to propose a concrete payment date so we can put this to bed. For a business of your size, I'm sure you'll appreciate that outstanding invoices affect our cash flow too.\n\nWhat can you tell me about the situation?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate you contacting us directly rather than escalating this immediately.\n\nYou're right that we need to resolve this, and I want to be straight with you. We've been managing some significant cash-flow pressures over the past few weeks—a couple of larger projects have delayed invoices coming in on our end, and it's created a short-term squeeze. That said, your invoice isn't in dispute and we absolutely intend to settle it in full.\n\nWhat we're looking for is a realistic extended payment window that reflects our current position. We understand this creates an inconvenience on your side, and we take that seriously. We've valued our relationship with you and want to continue working together.\n\nRather than propose something we can't deliver, I'd like to suggest we work toward a settlement within 60 days from today. That would give us the runway we need to stabilize incoming cash while ensuring you get paid without further delay beyond that point. I recognise that's longer than the original 30-day terms, but it's a realistic commitment I can stand behind.\n\nCan we work with a timeline in that ballpark, or do you need to explore something different?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to settling this in full. That helps enormously. I can see you've thought this through and aren't ducking the debt—that matters to us.\n\nSixty days, though, is a material stretch from our agreed 30-day terms, and frankly it puts us in a difficult position given where we already are. What I can do is this: I'm prepared to waive the statutory interest and compensation in their entirety—the lot—if we can agree to payment within 45 days from today. That's a meaningful concession on our side, worth several hundred pounds, and it reflects the good faith you're showing.\n\nForty-five days gives you a genuine extension to stabilize your cash position, but it stops short of the two months you've asked for. It's a middle ground. And crucially, it's a firm date—no further slippage.\n\nCan we close this on 45 days with the statutory sums fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver of the statutory sums—that's a substantial gesture and I don't take it lightly. You're right that it reflects good faith on both sides, and I want to reciprocate that.\n\nThe challenge I'm facing is that 45 days, while better than the original 30, still sits uncomfortably tight given the cash-flow profile I'm working with over the next four to five weeks. I don't want to commit to a date I can't reliably hit, and then find myself back in this conversation asking for another extension. That wouldn't serve either of us.\n\nWhat I'm asking for is a bit more headroom—genuinely, I think somewhere in the 55 to 60-day window is where I can give you a cast-iron commitment. I know that's pushing further into what you'd prefer, but I'd rather be honest about what I can deliver than overcommit and disappoint you again.\n\nHere's what I'd propose: let's lock in 55 days, and I'll confirm the statutory waiver sits alongside that. That keeps us close to your midpoint but gives me the margin I actually need to make sure this payment clears without drama. Does 55 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I respect your honesty about what you can reliably deliver. You're right—an overcommitment that leads to another extension helps neither of us. And I take the point that you're being realistic about your cash profile over the next four to five weeks.\n\nFifty-five days is closer than I'd ideally want, but you've been straightforward with me, and the statutory waiver is already a significant commitment on our side. I'm prepared to accept 55 days with the statutory sums fully waived, provided we have a clear agreement: payment in full by day 55, no further delays, and no further negotiation beyond that date.\n\nCan I ask you to confirm that you can commit to that, and that there are no other obstacles—commercial or operational—that might resurface between now and settlement? I need to be confident this closes the matter.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 55,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

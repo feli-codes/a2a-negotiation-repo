@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_121",
+  "seed": 3,
+  "policy_hash": "91577c86c2972095ea3833a8310a5070e4c0c80e57f95b0249db6daf402c6d87",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_121",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 725.16,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.44
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice [reference] for £725.16, which was due 30 days ago and remains outstanding. We've now had it unpaid for 19 days beyond that agreed term.\n\nI'd like to work with you to resolve this quickly. Before I propose a path forward, could you help me understand what's driving the delay? Is this a cash-flow issue, a query about the invoice itself, or something else we need to address?\n\nIn any case, I'd like to suggest we settle this within the next 10 days. That gives you reasonable breathing room while keeping us both on track. Can we make that work, or do you need a different timescale?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out constructively. I appreciate you taking the time to discuss this directly.\n\nThe invoice itself is not in dispute—we received the goods and services as agreed. The delay isn't a query issue; it's a timing matter on our end. We're managing some cash-flow constraints at present due to a combination of internal project scheduling and timing of our own receivables coming in. Nothing terminal, but it does mean we can't commit to settlement within 10 days.\n\nThat said, I do want to resolve this properly and maintain our working relationship. Ten days is simply too tight for us right now. We need a more realistic window—I'd suggest 60 days from today would allow us to sequence this payment properly alongside our other obligations. That's not indefinite, but it gives us genuine certainty we can meet it without creating further issues elsewhere.\n\nCan we work with a 60-day timeline? I'm committed to making this right, but I need to be honest about what we can actually commit to.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I understand cash-flow pressures are real. The fact that the invoice itself isn't disputed and you're committed to settling it properly matters to us. That said, 60 days takes us to nearly 100 days from the original due date, which puts us in genuine difficulty.\n\nHere's what I'm willing to do: I'll waive the statutory interest and compensation in full—that's a meaningful gesture on our part—if you can commit to payment within 30 days from today. That's half your proposed timeline, still gives you a full month, and it keeps us both in reasonable territory.\n\nThat's a concrete offer: the full principal of £725.16, statutory costs waived entirely, 30 days firm. Can we settle on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's a generous offer on the statutory costs, and I don't take that lightly. The full waiver is meaningful and I recognize the goodwill. However, I need to be straight with you: 30 days still doesn't align with our committed payment schedule. We have significant invoices landing in the latter part of our cycle, and pulling payment forward by that margin creates real strain elsewhere.\n\nI understand you're under pressure too, and I genuinely don't want to push this to a point where it damages our relationship or forces you into formal recovery steps that help neither of us. So let me propose a concrete middle ground: 45 days from today. That's meaningful movement toward your position—you'd have certainty of payment well before we hit unmanageable territory for you, and we get the breathing room we genuinely need to honour this without cascading issues.\n\nI'm also willing to formalize this in writing with a clear commitment—payment on day 45, no further slippage. Does 45 days on those terms work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that genuinely. You've been straight with me about your cash-flow cycle, and a written commitment with no further slippage carries real weight. Forty-five days is movement in the right direction, and I can see this is where your payment schedule genuinely sits.\n\nHere's where I am: I've already waived the statutory interest and compensation to get us closer. Forty-five days takes us to over 70 days from the original due date—that's a long exposure for a business our size on an invoice this value. But I recognize you're being honest about your constraints, and I'd rather have certainty of payment than escalate this into a process that damages what sounds like a working relationship worth preserving.\n\nI'll accept 45 days on one condition: it's formalized in writing as you've said, with explicit reference to the payment date and the amount. That gives both of us clarity and a clean record. And if that date slips, I'll need to move to formal recovery steps—I'm sure you understand that's not a threat, it's just the reality of how this works.\n\nDo we have a deal on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

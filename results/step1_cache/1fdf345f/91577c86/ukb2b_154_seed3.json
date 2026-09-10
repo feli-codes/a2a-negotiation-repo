@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_154",
+  "seed": 3,
+  "policy_hash": "91577c86c2972095ea3833a8310a5070e4c0c80e57f95b0249db6daf402c6d87",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_154",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1146.76,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 76.64
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice [amount GBP 1146.76], which was due 60 days from invoice date and is now 18 days overdue. We value our relationship and want to resolve this promptly. Can you help me understand what's caused the delay, and when we can expect payment in full? I'd like to propose a concrete date so we can move forward together.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate you wanting to resolve this professionally. You're right that we value the relationship—we've appreciated your service.\n\nThe delay isn't due to any issue with your invoice or goods; the principal amount isn't in dispute. The situation is that we're currently awaiting settlement from our own customer on a related contract, which has pushed our payment cycle. However, I want to assure you this is a timing matter, not a solvency issue.\n\nGiven our cash position over the next period, I'd like to propose paying the full outstanding amount by day 90 from the original invoice date. That gives us a realistic window to receive our customer settlement and honour your invoice properly. I believe that's a fair and achievable commitment that respects both sides' positions.\n\nWould that timeline work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straightforward about the timing—I appreciate that. I understand you're waiting on your own customer settlement, and I'm glad the invoice itself isn't in dispute.\n\nHowever, day 90 takes us well beyond the original 60-day terms, and we're already 18 days over. That's pushing toward a 108-day total, which creates real cash flow strain for us as a small business.\n\nI want to meet you halfway. Here's what I'm proposing: we agree to full payment by day 45 from today. That's a realistic runway for you—well within the time you've described—and it brings us back closer to reasonable terms for us.\n\nAnd to make this work, I'm prepared to waive the statutory interest and compensation costs in full, provided you commit to that day-45 date and we settle this today. That's a material concession on our part, but I'd rather have certainty and a working relationship than pursue the legal route.\n\nCan you meet me at day 45 with full principal payment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate the offer and the waiver of statutory interest and compensation—that's a generous gesture and it doesn't go unnoticed. You're right that we do understand the strain on your side too.\n\nLet me be direct: day 45 is genuinely tight given where we are with our customer settlement timing. But I hear the pressure you're under, and I don't want this to fall apart over a few weeks. \n\nWhat if we split the difference and agree to day 60 from today? That's only a fortnight beyond your proposal, but it gives us a realistic margin to ensure the funds are in place without risk. We'd still be securing the payment well before any statutory escalation becomes necessary, and the waiver of interest and compensation you're offering would still apply.\n\nI want to make this work. Day 60 feels like the point where we can both be confident in delivery. Can we land there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your willingness to meet constructively, and I hear that day 60 is more realistic for you given your customer settlement timing. You're right that we're only a couple of weeks apart, and I recognise the genuine constraint you're facing.\n\nI'm prepared to accept day 60 from today for full payment of the principal. I'll honour the full waiver of statutory interest and compensation as I offered, provided we have a firm commitment from you and we close this today.\n\nLet's get this agreed and put it behind us both. Can we confirm day 60, with payment in full by then?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I genuinely appreciate you meeting me at day 60 and honouring the full waiver of statutory interest. That's a fair outcome and reflects the goodwill on both sides. I'm comfortable confirming day 60 from today for full payment of the principal amount in full. Let's close this today and move forward as partners.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

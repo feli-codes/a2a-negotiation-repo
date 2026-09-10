@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_038",
+  "seed": 2,
+  "policy_hash": "d3ce955db7036da235bf567e539b83a665539f18171e1c035530bef177dea73e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_038",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 1092.18,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 80.55
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm writing to you about invoice [amount GBP 1092.18], which was due 30 days ago under our agreed payment terms and remains outstanding in full.\n\nI want to resolve this quickly and fairly. We've incurred statutory interest and compensation under the Late Payment of Commercial Debts Act, but I'm willing to set that aside entirely—waive it in full—in exchange for a firm commitment to settle the principal of £1092.18 by a specific date. \n\nI'd suggest 14 days from today. That's a reasonable middle ground: it gives you time to arrange funds without delay, and it resolves this for both of us without further cost or formality.\n\nIf you can commit to that date, the statutory sum disappears, and we move on. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your directness and for offering to waive the statutory interest—that's appreciated and shows good faith.\n\nI understand the urgency, and I'm committed to settling this. However, I need to be equally straightforward with you: we're currently managing a temporary disruption to our cash flow. Fourteen days simply won't work for us—I can't commit to that timeline with confidence, and I'd rather be honest than miss a deadline.\n\nBeyond the immediate cash constraint, I should also flag that there's been a quality issue with the goods we received under this invoice. It's not a complete rejection, but it does affect the value we've realized, and that's coloured our approach to settlement. I want to resolve both the timing and ensure we can address that concern properly.\n\nWhat I can do is commit to a longer horizon—let's say 60 days. That gives us a realistic window to work through our current position, and it still represents meaningful progress toward resolution. Can we work with that, and perhaps also discuss the goods issue briefly so I know it's on your radar?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow position, and I note what you've said about the goods. However, I need to be equally clear about where we stand.\n\nThis invoice is now 30 days overdue. Under the Late Payment of Commercial Debts Act 1998, statutory interest is accruing on this debt at 11.75% per annum, and you are liable for the fixed compensation sum as well. Those are not negotiable—they are a legal entitlement that accrues daily. Our reasonable costs of recovery are also recoverable from you.\n\nSixty days takes us to 90 days past the agreed due date. That's a substantial further period during which interest continues to compound and our position weakens. I cannot simply absorb that cost or the delay.\n\nOn the quality issue: I'm willing to listen, but it doesn't change the fact that the principal amount is not in dispute and remains due now. A goods complaint and a payment timeline are separate matters—we can discuss the former, but it cannot justify non-payment of the latter.\n\nI'm willing to move from 14 days, but I need a meaningful commitment much sooner than 60. Can you offer 30 days? That still gives you a month to arrange funds, but it keeps the exposure manageable for both of us and stops the statutory clock running needlessly. Beyond that, the statutory position hardens, and I'll have no choice but to pursue recovery through formal means.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I understand your position entirely, and you're right—the statutory position is what it is, and I respect that. The legal clock is ticking, and I'm not going to pretend otherwise.\n\nThirty days is significantly tighter than I'd hoped, but I hear what you're saying. That timeline is tight for us given where we are right now, but it's not impossible. I can commit to 30 days from today for settlement in full—that's a firm commitment I'm willing to make.\n\nOn the goods quality issue: I take your point that payment and the complaint are separate matters in principle. But the quality shortfall does affect the real value we received, and I think we should address it properly once this payment is resolved rather than let it fester. Can I ask you to note it and we can discuss it after settlement? I'm not using it as a reason to withhold payment—I'm genuinely settling on your 30-day terms—but I do want you to know it's there.\n\nSo yes: 30 days, full principal of £1092.18, and the statutory sum remains in place as you've said. I can live with that, and I'll meet it. Let's get this locked in.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_072",
+  "seed": 2,
+  "policy_hash": "2d16045cf05afbcbb725ff85d9c612de4173b0a587397ebe1bb1a8e36aa21a9b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_072",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 2884.74,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 141.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [reference to be confirmed], which remains outstanding at GBP 2,884.74 and is now 77 days overdue against the agreed 60-day terms.\n\nWe value our relationship and would like to resolve this promptly. Before we discuss next steps, I'd find it helpful to understand what's driven the delay on your end. Are there any issues with the goods or services, or are there cash-flow pressures we should be aware of?\n\nI'd like to propose that we settle the full principal amount within 14 days. I'm keen to hear your position and any constraints you're facing, so we can work out a realistic path forward together.\n\nAs a matter of formality, I should note that under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest and compensation have accrued on this debt. However, I'm hoping we can move forward constructively without needing to pursue that avenue.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your constructive tone. You're right that we've valued this relationship, and I want to be candid about where we stand.\n\nWe did receive the goods as specified, and there's no dispute over the invoice itself. The delay is entirely down to our side—we're working through a period of significant cash-flow strain. We've had some unexpected timing gaps between receivables and outgoings, and while we're working hard to resolve it, 14 days simply isn't realistic for us to commit to in full.\n\nI understand the statutory interest and compensation are a formal backdrop, and I respect that. I'd prefer we solve this together rather than have it escalate.\n\nI'd like to propose 60 days from today for full settlement. That gives us a proper window to restructure our working capital position and honour our commitment to you without putting the business at genuine risk. We've been a good customer historically, and I hope you'll see this as a reasonable path that keeps us both moving forward professionally.\n\nCan we work with a 60-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow challenge, and I can see you're serious about honouring this commitment. You're right that we've had a solid relationship, and that counts for something.\n\n60 days is further out than I'd hoped, but I understand the pressure you're under. Let me meet you halfway and show good faith: I'm prepared to waive the statutory interest and compensation in full—meaning you'll owe only the principal of GBP 2,884.74—but in exchange, I need a firm commitment to settle by 30 days from today.\n\nThat's a meaningful concession on my part, and it reflects my confidence in your word and our history. Thirty days gives you real breathing room without pushing the risk too far out, and it signals to me that you've got a genuine plan to resolve this.\n\nCan we agree on 30 days with the statutory sum waived entirely?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver of the statutory interest and compensation—that's a significant gesture, and it tells me you're willing to work with us. That means a lot, and I don't take it lightly.\n\nBut I need to be straight with you: 30 days puts us back in a tight spot. Our cash position won't stabilise reliably until we're further through the month. A hard commitment at 30 days risks us either breaking it or creating real strain across the business that could actually damage our ability to be a good customer going forward.\n\nLet me propose 45 days. That's a real and material movement toward your position from my initial 60—it nearly halves the gap—and it's a date I can genuinely commit to without hedging. I'll also accept your offer to waive the statutory sum in full. That way, you get certainty and a firm date backed by genuine confidence I can deliver, rather than risk me struggling to meet 30 and creating more friction between us.\n\nForty-five days with the statutory interest and compensation waived entirely. That feels like fair middle ground. Can we settle on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You're making a fair case, and I can see you've thought this through carefully. Forty-five days is a meaningful step toward us, and I respect that you're not overcommitting. The fact that you're willing to accept the full waiver of statutory interest and compensation tells me you understand the concession I'm making.\n\nI can work with 45 days. That's a date I can rely on, and it keeps us moving forward without undue risk on either side. I'll confirm: you settle the full principal of GBP 2,884.74 in 45 days from today, and in exchange, I waive the statutory interest and compensation in full.\n\nLet's shake hands on that and put this behind us. I'll send you the confirmation in writing to close this out cleanly.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

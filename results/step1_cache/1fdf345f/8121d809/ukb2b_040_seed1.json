@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_040",
+  "seed": 1,
+  "policy_hash": "8121d809c009ad0d8452b5870c89bbb782d35cf4c0dc6618c71a1c2a40fb6323",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_040",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 12383.35,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 215.61
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out regarding invoice [amount GBP 12,383.35], which is now 29 days overdue under our agreed 30-day payment terms.\n\nI want to resolve this quickly and fairly. Rather than pursue formal recovery action, I'm prepared to make you a genuine offer: if you can commit to paying the full principal of £12,383.35 within 14 days, I will waive the statutory interest and fixed compensation that we're entitled to under the Late Payment of Commercial Debts Act.\n\nThat's a significant concession on our part—it saves you several hundred pounds—but I believe it's fair given the principle is not in dispute and we need certainty of payment. \n\nCan you commit to settlement on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for coming to the table with that offer—I appreciate the willingness to waive the statutory interest and fees. That's constructive, and I don't want this to escalate either.\n\nI need to be straight with you: the invoice has been outstanding due to an administrative error on our end, not a cash-flow problem. We've identified and fixed the issue, but it does mean I can't commit to 14 days. Our payment cycle runs to the end of the month, and that's when we'll have full clarity on all outstanding items and can batch-process settlements.\n\nI can commit to 28 days from today with confidence. That gives you certainty of payment, keeps us out of the courts, and means both of us can move on. The principal is undisputed—you'll get the full £12,383.35 in full on that timeline.\n\nWould 28 days work for you, with the statutory interest and fees waived on both sides as you've proposed?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the administrative error, and I understand payment cycles are real constraints. However, I need to be equally direct with you.\n\nThis debt is now accruing statutory interest at 11.75% per annum under the Late Payment Act, plus fixed compensation. Every day that passes, those costs are accumulating on top of the £12,383.35 principal. By day 28, you'll owe us not just the principal but also several hundred pounds in statutory interest and compensation—costs that, if we pursue formal recovery, become legally recoverable from you.\n\nMy initial offer—full waiver of all statutory charges for payment within 14 days—was a genuine gesture to avoid those costs building up. But I can't simply waive the statutory sums while extending the timeline to 28 days. That would mean we absorb the entire cost of your payment delay.\n\nI'm willing to work with you, but the terms need to reflect the reality: if you need 28 days, then the statutory interest and fixed compensation remain in the debt and will be payable alongside the principal. \n\nAlternatively, if you can accelerate payment to 18 days, I will still waive the statutory charges in full. That strikes a fair balance between your payment cycle and our position.\n\nWhat can you realistically commit to?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and you're right—the statutory interest is a real cost I need to take seriously. I appreciate you laying that out directly.\n\nLet me be honest about what I can move: 18 days is tight against our payment cycle, but it's not impossible if I prioritise this. The administrative error is ours to fix, and I don't want to leave you absorbing the cost of our mistake.\n\nI can commit to full payment of the £12,383.35 within 21 days. That's three days longer than your 18-day offer, but it gives me genuine certainty I can deliver without scrambling our operational cash flow. In return, I'm asking you to waive the statutory interest and fixed compensation—which I think is fair given we're settling the principal in full and well before any court process would move.\n\n21 days, full principal, statutory charges waived. Can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the movement, and I can see you're genuinely working within your operational constraints. Twenty-one days is closer, and the fact that you're prepared to prioritise this tells me you're serious about settling.\n\nLet me meet you at 21 days. The principal of £12,383.35 will be paid in full, and I'm prepared to waive the statutory interest and fixed compensation in exchange for that commitment and the certainty it brings us both.\n\nI'll need this confirmed in writing—just a simple email stating that payment of £12,383.35 will be made in full by [21 days from today's date], and we're both treating the statutory charges as waived. That protects us both and gives us both a clean record.\n\nCan you send that confirmation today, and we'll call this resolved?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

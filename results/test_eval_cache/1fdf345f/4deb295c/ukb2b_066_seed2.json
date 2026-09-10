@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_066",
+  "seed": 2,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_066",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 866.83,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.56
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [the one now 2 days overdue] for £866.83, which was due on [30 days from invoice date] under our standard terms. The principal amount remains outstanding and we'd like to resolve this promptly.\n\nCan you help me understand what's causing the delay? Once I know what we're dealing with, we should be able to agree a firm payment date and move forward together. The sooner we settle this, the better for both of us.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out on this. I appreciate you approaching this constructively.\n\nWe certainly recognise the invoice and the outstanding £866.83. I want to be direct with you: we've experienced some cash flow timing challenges over the past few weeks that have impacted our payment scheduling across several suppliers. It's not a dispute with you or the goods/services—those were received and accepted—it's simply a matter of managing our working capital through a tight period.\n\nThat said, we value our relationship with you and want to find a solution that works. We're working through our cash position now and should have substantially improved visibility within the next few weeks.\n\nI'd like to propose we settle this by day 60 from today. That gives us the runway we need to get our cash cycle back in order, while keeping the resolution within a reasonable timeframe. Would that timeline work for you, or do we need to discuss what's realistic on your side?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honesty about your cash position. I appreciate you being straightforward, and I'm glad the goods and services themselves are not in question.\n\nI understand that working capital timing can be tight, especially for larger operations managing multiple supplier schedules. However, 60 days takes us well beyond our standard 30-day terms, and frankly, puts a material burden on a small business like ours when we've already delivered and performed.\n\nLet me be clear about where we stand: the invoice is now 2 days overdue. Under the Late Payment of Commercial Debts (Interest) Act, we're entitled to statutory interest and a fixed compensation sum. I'd prefer not to invoke those, but they are a factor in the math if we're discussing extended timelines.\n\nHere's what I'd like to propose: can we settle this in 45 days from today? That's a meaningful extension from our original terms and gives you a genuine runway without putting us in an unreasonable position. If your cash position genuinely improves within weeks as you've indicated, 45 days should be achievable. \n\nWhat would make that work for you, and are there any other immediate blockers I should know about?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that clarity and for being fair-minded about the constraints on a small business. I hear you, and I don't want to be unreasonable either.\n\nForty-five days is genuinely workable for us. Our cash position should have stabilised meaningfully by then, and that timeline aligns with the visibility we have on incoming funds. You're right that it's a meaningful extension but a reasonable one given the circumstances.\n\nI'm happy to accept a settlement date of 45 days from today. I'd like to confirm: that takes us to [45 days out], and we'll arrange payment in full of £866.83 by that date. On the statutory interest and compensation—I appreciate you've mentioned those provisions. Since we're moving to agreement, shall we treat this as settled at the principal amount with no additional statutory sums, in the interest of getting this behind us cleanly?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

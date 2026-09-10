@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_198",
+  "seed": 1,
+  "policy_hash": "19e82c2ee54c98e2e9fb5310d798b6dde533deae2d45a4694256f54778180962",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_198",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 157.03,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.06
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. We're writing to discuss invoice [details] for GBP 157.03, which was due 14 days after delivery and is now 21 days overdue.\n\nWe value our working relationship and would like to resolve this promptly. Before we discuss next steps, could you help us understand what's causing the delay on your end? Is this a processing issue, a dispute with the goods or services, or a cash-flow matter on your side?\n\nIn the meantime, I'd like to propose that we settle the full outstanding principal of GBP 157.03 within 7 days. That gives you a clear deadline and us a path forward. Can you confirm whether that's workable, and let me know what's holding things up?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your patience. I appreciate your collaborative tone, and I want to be direct with you about where we stand.\n\nThe delay on this invoice is not a dispute—the goods and services were received and are in order. This is purely an internal approval bottleneck on our side. As you may understand with a large corporate operation, invoices of this value require sign-off through multiple approval channels, and we've experienced some process delays in recent weeks. That's entirely on us, and I'm sorry for the impact on you.\n\nI cannot, however, commit to 7 days. That's too tight given the approval structure we're working within, and I won't make a promise I can't keep. What I *can* commit to is a firm settlement within 32 days from today. That gives us enough runway to clear the internal approvals while ensuring you have certainty and a clear resolution.\n\nI also want to note that while I understand the statutory provisions, I'd prefer to resolve this as a business matter between us. A 32-day timeline should allow that without triggering those additional costs.\n\nCan we work with 32 days as a concrete target?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I appreciate your honesty about the approval bottleneck, and I understand that large corporates do have process constraints. The fact that this isn't a dispute and the goods are in order is helpful.\n\nHowever, 32 days takes us to 53 days total from the original due date—more than three times the agreed 14-day term. That's a significant extension, and frankly it puts us in a difficult position. We're a micro business; cash flow tied up for that long has real consequences for us.\n\nI'd like to find a middle ground that works for both of us. Can you commit to 21 days from today? That's still a week longer than your original payment terms, which feels fair given the approval delays you've described, but it gets us a resolution much sooner and demonstrates good faith on your part.\n\nIf 21 days is achievable, I'm happy to set that as a firm commitment and we move forward as partners. What's your read on whether that's feasible within your approval structure?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that thoughtful counter. I hear the real pressure you're under—microbusinesses operating on tight cash flow are particularly vulnerable to these delays, and I respect you pushing back firmly on this.\n\nLet me be honest about what I'm working with. 21 days is genuinely tight for us given the approval backlog I mentioned. However, I recognise that 32 days is a stretch for you and puts you in a difficult position. I don't want to leave you hanging or damage our working relationship over a few days.\n\nLet me propose 28 days from today. That's still a material extension from the original 14-day terms, but it's a meaningful compromise on both sides. It's genuinely achievable within our approval structure—I can commit to that with confidence—and it cuts 4 days off my original ask. It demonstrates that I'm listening to your constraints and willing to meet you.\n\nBeyond 28 days I really can't go without creating problems internally that could jeopardise approval altogether. But 28 days is real, it's soon enough to ease your cash flow strain, and it keeps us on good terms as partners.\n\nCan you work with 28 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that genuinely. You've listened, you've explained your constraints clearly, and you're meeting me halfway. That means something to us, and I don't take it lightly.\n\n28 days is workable. That gets us to a definite settlement date, you've committed to it with confidence, and it keeps the relationship intact. I can see you're taking this seriously and not just stringing us along.\n\nI'm happy to accept 28 days as our firm agreement. Let's move forward on that basis. Can you confirm: payment in full of GBP 157.03 on or before 28 days from today, and I'll get that documented as a binding commitment from both sides?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

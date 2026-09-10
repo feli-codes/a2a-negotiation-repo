@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_109",
+  "seed": 1,
+  "policy_hash": "5ffd51b915f59f9d3676c7e541e2cf50993930c66cd94e6d7f1f474b6963470e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_109",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 500.57,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice [ref pending] for GBP 500.57, which was due on [date 90 days ago] under our agreed 90-day terms. The invoice is now 9 days overdue, and the full amount remains outstanding.\n\nI'd like to resolve this straightforwardly. Rather than allow interest and statutory compensation to accumulate further, I'm prepared to waive those entirely—in full—if you'll commit to paying the principal of GBP 500.57 in full within 14 days. That's a genuine concession on our part, and it clears the matter cleanly for both of us.\n\nCan you confirm payment by that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly—I appreciate the constructive approach and the offer to waive the statutory interest and compensation entirely. That's a generous gesture, and I take it as a sign you value our ongoing relationship.\n\nI want to be straight with you: while we have the funds available, 14 days puts us in a tight position with our own cash flow cycle. We have several significant commitments maturing around that window, and accelerating this payment would create unnecessary strain on our operations at a moment when we're managing competing demands carefully.\n\nI'd like to propose an alternative that I think works better for both of us: can we settle this in full within 32 days? That gives us a realistic runway to align this with our cash position without creating operational friction, and we'll clear the debt well before any escalation becomes necessary. It's a fair middle ground—beyond your preferred 14 days, but far short of the 90 days we originally agreed, and the statutory waiver you've offered remains on the table.\n\nWould 32 days be workable for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct, and I appreciate you explaining your cash-flow position. I understand that 14 days creates genuine pressure, and I don't want to impose an artificial deadline that drives poor decisions on your side.\n\n32 days is considerably better than where we started, and I can see the logic in aligning it with your cycle. However, I do need to be clear about one thing: I'd be waiving the statutory interest and compensation—which, as you know, are rights accruing under the Late Payment of Commercial Debts Act—only if we fix a date that works for both of us and you stick to it.\n\nLet me propose this: can we settle on 21 days? That's a meaningful compression from 32, keeps you well ahead of any escalation step, and frankly sits closer to where I need to be for this to work. If 21 days is genuinely unworkable, I need to understand why—is it a single cash event on day 30 or thereabouts, or something more structural? That might help me find the right middle ground.\n\nWhat would 21 days look like for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for pressing on this and for the clarity about the statutory waiver being conditional on a firm date. You're right—if we commit to a date, we need to deliver it, and I respect that expectation.\n\nLet me be honest: 21 days is tight, but it's not impossible. The challenge isn't a single cash event—it's more that we have payroll and supplier commitments hitting over the next two weeks that I can't shuffle without cascading problems downstream. That said, I recognize you've already moved from 14 to meet me at 32, and I haven't matched that halfway.\n\nI can commit to 25 days. That gives us a realistic buffer to manage the immediate cycle without overextending ourselves, and it's a meaningful compression from the 32 I proposed. It demonstrates genuine intent on our side while keeping us within what I can actually execute without creating problems. The statutory waiver you're offering would still be intact—this is just us finding the date we can both live with.\n\nCan we lock 25 days as the final commitment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 25,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and 25 days is genuinely closer to where we need to be. I can see you're making a real effort to meet me.\n\nHowever, I need to be equally straight with you about what happens if we don't lock this down now. I've already made a significant concession by offering to waive the statutory interest and compensation entirely—that's a real financial gesture. If we agree to 25 days and you meet it, the matter is closed cleanly and the statutory sum vanishes.\n\nBut if payment slips further, or if we can't reach agreement today, I have to escalate. That means:\n\nFirst, a formal letter before action, followed by referral to a debt-collection agency. They typically charge around 10 per cent commission, recoverable from you as part of the debt.\n\nIf that doesn't resolve it, we move to a county-court claim. The court fee is modest at this amount, but a judgment would add statutory interest at 11.75 per cent per annum, plus our recoverable legal costs. A judgment also sits on the public register for six years—that harms your credit standing and your access to finance when you need it.\n\nI don't want to go down that road, and neither should you. But I need to know: can you commit to 25 days with certainty, or do we need to find another way forward today?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear you, and I understand the escalation path you're outlining. You're right—none of us wants to go there. The judgment risk, the register, the cascading costs—I get it, and I take it seriously.\n\nBut I need to be equally direct with you: 25 days is genuinely at the limit of what I can commit to with confidence. I'm not being evasive—I'm being realistic about my cash position. If I promise 25 and slip to 26 or 27, I've broken the agreement and handed you a justification to escalate anyway. That doesn't help either of us.\n\nHere's what concerns me: you've mentioned statutory compensation and the escalation machinery, but you've also offered to waive all of that if we reach a firm date. That's fair, and I'm not dismissing it. But the pressure you're applying now—the threat of the collection agency and the judgment—feels like it's pushing me to commit to something I can't genuinely guarantee.\n\nI want to give you certainty. What if we frame this differently: I commit to 25 days in good faith, but we also agree that if there's any slippage, we talk before you escalate? Not as a get-out-of-jail card, but as a moment to recalibrate if something genuinely unexpected happens. And your statutory waiver remains intact as long as we're acting in good faith toward that 25-day target.\n\nCan we work with that? I'm trying to be honest about my constraints while giving you real security that this gets resolved.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate that you're being candid, and I do hear what you're saying about not wanting to commit to something you can't deliver. That's actually a healthy instinct, and I respect it.\n\nLet me step back from the escalation talk for a moment, because I think we've found something workable here. You're offering 25 days in good faith with a commitment to communicate if something genuinely unexpected surfaces. That's not evasion—it's realistic business practice, and I can work with it.\n\nHere's where I land: I'll accept 25 days as our agreed payment date. The statutory interest and compensation remain fully waived in exchange for that commitment. If circumstances change unexpectedly before day 25, you contact me directly—no surprises, no missed payments sitting silent. We talk, we recalibrate if needed, and we stay in control of the situation rather than letting it slip into formal proceedings.\n\nThat's a genuine partnership approach, and it's what I prefer. The alternative—the formal machinery—helps no one, least of all either of us.\n\nCan we confirm 25 days from today as full payment of GBP 500.57, with the statutory sum waived in full, and a mutual commitment to contact if anything material changes before that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 25,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "Thank you. I appreciate the shift in tone here, and I can see you're genuinely interested in finding a working arrangement rather than triggering the formal machinery. That matters to me, and it's exactly the kind of partnership I want to maintain as well.\n\nI can commit to 25 days from today as full payment of GBP 500.57. The statutory interest and compensation fully waived is a real concession, and I'm taking that seriously—I understand it's your gesture of goodwill, and I'm matching it by locking a firm date and committing to communicate directly if anything unexpected emerges before then.\n\nYes—I confirm: 25 days from today, full payment of GBP 500.57, statutory sum waived in full. And I'll contact you directly before day 25 if any material issue arises. No surprises, no silence.\n\nLet's get this documented so we're both clear, and then we can both move forward knowing this is settled.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 25,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

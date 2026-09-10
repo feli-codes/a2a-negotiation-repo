@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_067",
+  "seed": 1,
+  "policy_hash": "fbca3b8c98c83a44c10c3d20209d509cad7be646a6fbb7890030daaef376ba0f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_067",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1901.85,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm writing regarding invoice [amount GBP 1901.85], which is now 9 days overdue under our agreed 90-day terms.\n\nI appreciate that cash flow can be tight, and I'd like to find a practical way forward rather than escalate this formally. Here's what I'm proposing: if you commit to settling the full principal of £1901.85 by 14 days from today, we will waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts Act. That's a meaningful saving for you in exchange for a firm, prompt commitment.\n\nThis is conditional on your agreement today. Can we work with that timescale?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the constructive approach and for waiving the statutory interest and compensation—that's genuinely appreciated and shows good faith.\n\nI want to be direct with you: the invoice should not have gone overdue. We experienced an internal admin error in our payment processing that delayed this, and I take responsibility for that. We're correcting our systems now to prevent a recurrence.\n\nHowever, 14 days is quite tight given our month-end close cycle and some competing commitments that were already locked in. I'd like to propose 30 days from today instead. That gives us a clear, manageable runway to process this properly and confirm it sits well with our cash-flow schedule—and I can commit to it firmly in writing if that helps.\n\nI appreciate the gesture on the statutory sums. If we can agree on 30 days, I'm confident this will resolve cleanly and we can move past this as a one-off slip rather than the start of a pattern. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation and for taking responsibility—I genuinely appreciate the transparency. An admin error is far easier to work with than a liquidity crisis, and the fact that you're already correcting your systems is encouraging.\n\nI hear you on the month-end close cycle. Thirty days is more workable than fourteen, and I can see the logic in locking in a date that aligns with your cash-flow certainty rather than pushing you into a corner.\n\nHere's where I land: I'm prepared to move to 30 days from today on the £1901.85 principal, and I'll waive the statutory interest and fixed compensation as I originally offered. That's a fair exchange for a firm commitment and a clean resolution. If you can confirm that in writing—even a brief email noting the 30-day date and full amount—that covers both sides and puts this to bed.\n\nCan we close on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that genuinely, and 30 days with the statutory sums waived is a solid outcome that I'm comfortable committing to. You've been fair and constructive throughout this, and that matters.\n\nI can confirm this in writing by end of business today—a brief email from our finance team to you setting out the 30-day settlement date, the principal amount of £1901.85, and your agreement to waive the statutory interest and fixed compensation. That gives us both a clear, documented record.\n\nOne small thing: would it help if I flagged this to our accounts team as a priority payment on our next cycle, just to give you full visibility that this is locked in? I want to make sure there's no ambiguity on our side.\n\nI think we have a deal here. Shall I get that email drafted and over to you this afternoon?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

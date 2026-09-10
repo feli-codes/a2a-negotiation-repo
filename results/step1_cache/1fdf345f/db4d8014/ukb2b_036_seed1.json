@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_036",
+  "seed": 1,
+  "policy_hash": "db4d8014439622aff89d64405d017bdf5f054c6958172d16e097f30bbc7f9265",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_036",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1875.79,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 87.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing regarding invoice [details as per your records] for GBP 1,875.79, which is now 29 days overdue on agreed 30-day terms.\n\nThe full principal remains outstanding and in dispute with no one. However, I must be clear: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum from the due date, together with fixed compensation. These amounts are accumulating daily and are recoverable from you as a matter of law.\n\nFurthermore, our reasonable costs incurred in recovering this debt—including administration, correspondence, and recovery procedures—are themselves recoverable from you as part of the debt.\n\nWe now require settlement of the principal of GBP 1,875.79 in full within 7 days. I trust this matter will be treated with appropriate urgency so that we can avoid further cost and complication.\n\nPlease confirm your commitment to settlement by return.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your letter. We acknowledge the invoice and recognise the seriousness of the position under the 1998 Act. The principal amount of GBP 1,875.79 is not disputed and we are committed to settling this matter promptly.\n\nHowever, I must be frank: a 7-day settlement is not feasible given our current position. The invoice was delayed due to an internal approval bottleneck on our end—a process issue now being resolved—rather than any liquidity concern. We are actively working through that backlog.\n\nWe can realistically commit to full settlement within 21 days. This gives us sufficient time to clear the approval process and execute payment without further delay. We recognise the statutory interest and compensation that are accumulating, and we want to resolve this expeditiously to minimise those additional costs for both of us.\n\nI propose we agree a payment date of 21 days from today. This is a firm commitment we can deliver against. I would welcome your agreement so we can move this matter to closure.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your acknowledgment of both the principal debt and the statutory position. A process bottleneck is a manageable issue, and I note your commitment to resolution.\n\nHowever, I must be plain: 21 days takes us a further three weeks from today. The invoice is already 29 days overdue, and the statutory interest and compensation continue to accrue daily. At that pace, the additional costs would be substantial—costs that will ultimately fall to you in law.\n\nI am willing to make a material concession to incentivise prompt closure: if you commit to settlement of the full principal of GBP 1,875.79 within 10 days from today, I will waive the statutory interest and fixed compensation in their entirety. That is a significant gesture—the statutory sum is now running to tens of pounds weekly—but it reflects our shared interest in closing this matter swiftly and avoiding the escalation to formal recovery procedures.\n\nThis offer is firm and conditional on your agreement to the 10-day date this turn. If we cannot agree today, I will have no choice but to move to the next step in our formal recovery process.\n\nCan you commit to 10 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the offer and the concession on statutory interest and compensation—that is genuinely significant, and it reflects your willingness to find a workable solution. I do not take that lightly.\n\nHowever, I must be direct with you: 10 days remains tight against our current approval cycle. We are moving those bottlenecks, but internal sign-off processes do not move at will. Committing to 10 days creates real risk that we miss the date and find ourselves in a worse position—triggering escalation and formal recovery costs for us both.\n\nI want to meet you materially closer. I can commit to 15 days. At that point, the approval process will be clear, and payment will be executed in full. That is a firm commitment I can deliver.\n\nIn return, I am asking you to waive the statutory interest and fixed compensation—just as you have offered—in exchange for this certainty of payment at day 15. This gives us both an outcome: you avoid further accumulation of charges and move to certain closure; we execute a manageable settlement within our operational constraints.\n\nCan we agree to 15 days with the statutory interest and compensation waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 15,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I recognise that 15 days is a material movement toward us. You have also been clear about the constraint—an internal approval cycle that is genuinely beyond your immediate control. That carries weight.\n\nLet me be equally direct: I can work with 15 days. The principal of GBP 1,875.79 will be paid in full at that point, and I will waive the statutory interest and fixed compensation in their entirety. That is a fair and final resolution.\n\nI do need one thing in return to close this: I need written confirmation from you today—by email if necessary—that this is a binding commitment to settle GBP 1,875.79 in full on day 15. That protects us both: it creates a clear record and gives you certainty that further escalation does not follow if payment lands on time.\n\nCan you provide that confirmation this afternoon?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 15,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

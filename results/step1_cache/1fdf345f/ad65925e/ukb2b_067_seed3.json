@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_067",
+  "seed": 3,
+  "policy_hash": "ad65925e7345c29e6eb726da5aa37cffed4db3f2a4fa0a5e12fe94cd57c03265",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_067",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1901.85,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm writing regarding invoice [amount GBP 1901.85], which is now 9 days overdue under agreed 90-day terms.\n\nAs you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum from the due date, plus a fixed compensation sum. Beyond that, any reasonable costs we incur in recovery—correspondence, administration, and professional fees—are themselves recoverable from your company as a matter of law.\n\nThe clock is running on all of these. We need the full outstanding principal of GBP 1901.85 settled within 14 days from today. That will keep this matter straightforward and proportionate.\n\nCan you confirm when we can expect payment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for bringing this to my attention. I appreciate the clarity on the statutory position. I want to be straightforward with you: this invoice is the result of an administrative error on our end rather than any cash flow difficulty, and I'm committed to resolving it promptly.\n\nHowever, 14 days is tighter than our current payment cycle allows. We process supplier payments on a monthly schedule, and given the timing, settling within that window would require an exception to our standard procedures.\n\nI can commit to full payment within 35 days from today. That gives us a clean calendar month to process this through our accounts payable system and avoids the additional costs and friction that recovery action would create for both of us. Given that this is simply an admin error on our part rather than a fundamental dispute, I'd hope that timeline works as a reasonable middle ground.\n\nCan we work with 35 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency and I accept that this is an administrative matter rather than a cash-flow problem. That changes the tenor of this conversation, and I want to work with you.\n\nHowever, 35 days takes us well past the point where statutory interest and compensation begin to compound. I need to propose something that works for both of us.\n\nHere's what I can offer: if you commit to full payment of the principal—GBP 1901.85—within 21 days from today, I will waive the statutory interest and fixed compensation in full. That's a material concession on my part, but it reflects your good faith and avoids the friction of formal recovery action.\n\n21 days is a tight window, but it sits between your monthly cycle and our need for closure. It signals urgency on your side and gives me confidence that this truly is just an administrative slip that you're treating as a priority.\n\nCan you commit to 21 days with the statutory costs waived in exchange?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the gesture of waiving statutory interest and compensation—that's a meaningful concession, and it doesn't go unnoticed. The fact that you're willing to work with us on this tells me we can find a workable middle ground.\n\nHowever, 21 days still pushes us to the edge of what our payment cycle permits. The challenge isn't cash—as I said, this is purely an admin error—but rather the mechanics of getting approval and processing through our monthly payment run without creating internal disruption.\n\nLet me offer this: I can commit firmly to full payment of GBP 1901.85 within 28 days from today. That's a solid commitment—firm, dated, and achievable without forcing exceptions to our standard process. It sits much closer to your position than my opening 35, and it still allows you to close this cleanly without escalation or recovery costs.\n\nIn return, I'm asking: would you be prepared to waive the statutory interest and compensation on a 28-day settlement? That gets you certainty, closure, and the principal in full within a month. From your perspective, that's a clean resolution without legal friction.\n\nCan we shake on 28 days with the statutory costs waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You're right—28 days is a reasonable meeting point, and I appreciate the firmness of your commitment. Given that this is an administrative error on your side rather than a dispute, and given your willingness to move meaningfully from 35 days, I'm prepared to accept your position.\n\nI will waive the statutory interest and fixed compensation in full in exchange for your firm commitment to pay the full principal of GBP 1901.85 by 28 days from today. That closes this cleanly for both of us—you avoid the friction and cost of escalation, and we get certainty of payment without legal action.\n\nLet's do this: 28 days, principal only, statutory costs waived. Can I take that as agreed?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

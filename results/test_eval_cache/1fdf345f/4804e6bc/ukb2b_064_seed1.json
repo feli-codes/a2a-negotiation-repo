@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_064",
+  "seed": 1,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_064",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 272.49,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.67
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for engaging on this matter. As you'll be aware, invoice INV-[reference] for £272.49 is now 19 days overdue under our agreed 60-day terms. \n\nRather than pursue statutory remedies, which would add significant cost and complexity to both sides, I'd like to propose a straightforward resolution. I'm prepared to waive the statutory interest and compensation entirely—the fixed sum claim we're entitled to under the Late Payment Act—in full if you'll commit to settling the full principal of £272.49 within 14 days from today.\n\nThis is a genuine commercial gesture. We're both keen to move past this; a clean, prompt settlement works for us both. Can we agree that figure?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for the professional approach and for your willingness to waive the statutory claims—that's genuinely appreciated and shows good faith on both sides.\n\nI want to be transparent about where we stand. The invoice itself is not in dispute, and we're absolutely committed to settling it in full. However, I should explain our position candidly: we're currently awaiting confirmation on a significant customer receipt that's due imminently, and that timing is critical to our working capital position right now. \n\nFourteen days is tight for us given that dependency. I'd struggle to guarantee that timeline with confidence, and I'd rather be honest about that than commit and risk falling short.\n\nCould we look at something in the region of 30 days? That gives us reasonable certainty we can meet it cleanly, keeps the turnaround relatively brisk, and means we settle this decisively without further back-and-forth. The waiver of statutory costs you've offered is valuable to us, and I'd be keen to lock that in alongside a realistic payment date we can both rely on.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency and the clear explanation of your position. It's helpful to understand the constraint you're working with, and I respect that you're being realistic rather than over-committing.\n\nI can see the logic in 30 days—it gives you breathing room to land that customer receipt and settle this cleanly. That's fair.\n\nHere's what I'm prepared to do: I'll move to 21 days from today, and I'll waive the full statutory interest and compensation in exchange. That's a meaningful concession—we're writing off our legal entitlements entirely—but it reflects the good faith you're showing and the genuine commitment you've just demonstrated.\n\nTwenty-one days is a middle ground: it's realistic for you given your timing dependency, but it's also sufficiently prompt that it preserves our cash position without undue strain. It signals a clean, no-nonsense resolution without the overhead of further negotiation.\n\nCan we settle on 21 days with full waiver of the statutory sum?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—I genuinely appreciate that movement and the logic behind it. Twenty-one days is considerably more workable than fourteen, and the full waiver of statutory costs is a meaningful gesture that I don't take lightly.\n\nI want to work with you here. The challenge is that our customer receipt confirmation—which is genuinely beyond our control—typically doesn't land until around day 24 to 26 of our cycle. I know that's close to your twenty-one-day ask, but it's a real constraint on our end.\n\nHere's what I can offer in good faith: I'll commit firmly to payment within 26 days from today. That's only five days further out than your proposal, but it gives us genuine confidence we can clear this without risk of slippage. In return, I'm absolutely prepared to lock in the full waiver of the statutory interest and fixed compensation you've offered—no haggling, no come-back. \n\nThis way, you get certainty of payment with no legal overhead, we get realistic headroom to land this cleanly, and we close the matter decisively. Can we settle on 26 days with the full statutory waiver in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 26,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for laying that out so clearly. I can see the genuine constraint you're facing, and I respect the firmness of your commitment to the 26-day position.\n\nLook, we're very close here. You've been transparent, you've shown good faith, and you're clearly serious about settling this. Five days is a small margin in the scheme of things, and I'd rather close this decisively with a partner who's being straight with me than spend time and cost chasing a technical point.\n\nI'm going to meet you at 26 days. Full waiver of statutory interest and compensation—the entire claim under the Late Payment Act—in exchange for your firm commitment to settle the full principal of £272.49 by day 26 from today. That's it. Clean, final, no further negotiation.\n\nCan we shake hands on that?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 26,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

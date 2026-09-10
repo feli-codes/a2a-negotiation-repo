@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_031",
+  "seed": 3,
+  "policy_hash": "ad65925e7345c29e6eb726da5aa37cffed4db3f2a4fa0a5e12fe94cd57c03265",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_031",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 327.79,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing about your outstanding invoice of £327.79, which is now 13 days overdue under the agreed 60-day payment terms.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus the Bank of England base rate—currently 11.75% per annum. You are also liable for a fixed compensation payment of £40 for late payment of a commercial debt.\n\nIn addition, our reasonable costs of recovering this debt are themselves recoverable from you.\n\nThe principal amount is not negotiable. I need your undertaking that full payment of £327.79 will be made within 14 days from today. The statutory interest and compensation will continue to accrue until settlement in full.\n\nWhen can you confirm payment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I appreciate you setting out the position clearly, and I understand the statutory position under the Act.\n\nLet me be frank: we have received the goods and the invoice amount of £327.79 is not in dispute. However, we're currently in a position where we're awaiting settlement from one of our own customers, which is directly impacting our cash flow. This is a temporary position, not a chronic issue.\n\nFourteen days is quite tight for us given that constraint. I want to commit to a realistic payment date that we can absolutely meet without further difficulty, and I'd prefer not to rack up statutory interest and recovery costs when we're looking for a straightforward commercial solution here.\n\nCan we discuss a settlement within 32 days? That would get you paid well within the extended terms, allow us to manage our own receivables, and avoid the unnecessary expense and friction of formal recovery proceedings. We've been a reliable customer, and I'd like us to stay on good terms.\n\nWhat flexibility do you have on the timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for your candour. I can see you're in a genuine liquidity position and we do value the relationship. I'm willing to work with you here.\n\nHere's what I can offer: I will waive the statutory interest and the £40 fixed compensation in full—that's a meaningful concession—in exchange for you confirming payment of the principal of £327.79 by day 21 from today. That's a middle ground: it's materially sooner than your 32 days, but gives you just over three weeks to manage your own receivables. And in return, all statutory claims are off the table.\n\nThis is a fair trade: you get certainty and cost relief, we get prompt payment of what is plainly owed. Can you commit to 21 days with the statutory sum waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that concession genuinely—waiving the statutory interest and the £40 compensation is a meaningful gesture, and I don't take that lightly. It demonstrates good faith on your part, and I want to reciprocate.\n\nTwenty-one days is tight, but it's workable. I can commit to that. Our position should clarify within that window, and it's a reasonable balance between our respective positions. I'd rather settle this on commercial terms with a supplier we value than let it escalate into a formal process that serves neither of us.\n\nI can confirm payment in full of £327.79 by day 21 from today, with the statutory interest and fixed compensation waived as you've offered. Let's get this resolved on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_079",
+  "seed": 1,
+  "policy_hash": "d808e1e96e94cbfed34f1813ae34fb2dc4379c0adf7575a118958229b71a44ec",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_079",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 16729.75,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 164.63
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm reaching out regarding invoice GBP 16,729.75, which is now 12 days overdue on our agreed 60-day terms. The principal amount is clearly due and we need to resolve this promptly. Before we proceed, I'd like to understand what's causing the delay on your end – is this a process issue, or are there other factors at play? I'd like to propose that we settle this in full within the next 14 days. That gives you a reasonable window while ensuring we can close this matter. What would work for your side?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate your directness. I want to be equally transparent: we received the goods as agreed, and the invoice principal is not in dispute. However, we are currently managing a significant cash flow challenge. We've had a project delay on our end that's impacted our working capital, and a 14-day settlement simply isn't feasible without creating serious operational strain.\n\nThat said, I recognize the position this puts you in, and I'm committed to finding a solution that works for both of us. You are an important supplier to us, and we value the relationship. I'd like to propose a phased approach: we can make a good-faith partial payment within 14 days, with the balance settled over an extended but firm timeline – perhaps 90 days from today for full clearance. This gives us a realistic path to honor our obligation while maintaining our operations. \n\nCan we explore something in that range?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and I hear the cash flow pressure you're facing. The relationship matters to us too, which is why I want to find something workable. However, 90 days takes us well beyond the point where statutory interest and compensation begin to accumulate significantly – and frankly, it puts us in a difficult position.\n\nHere's what I'm prepared to do to show good faith and keep this moving: I'll waive the statutory interest and fixed compensation in full – which represents a meaningful concession on our part – but I need a firm commitment to full payment within 45 days from today. That's a real compromise on timing; it gives you the breathing room you need while keeping us from drifting into extended recovery costs and legal proceedings.\n\nA partial payment in 14 days followed by the balance at 45 days would also work, if you'd prefer to structure it that way. But I do need the full principal cleared by day 45, and I need your confirmation on that today. Can we close on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that offer – I genuinely appreciate the gesture in waiving the statutory interest and compensation in full. That's a meaningful concession and shows real willingness to work with us. Forty-five days is significantly tighter than I'd hoped, but given the good faith you're demonstrating, I want to meet you halfway and close this today.\n\nI can commit to full settlement by day 60 from today. That's only 15 days beyond your 45-day proposal, but it's a firmer, more realistic timeline for us given our current cash flow cycle. Combined with your waiver of the statutory charges, that gives us both a clear resolution: we avoid escalation and legal costs on your side, and we get the breathing room we genuinely need.\n\nCan we close on full payment by day 60, with the statutory interest and compensation waived as you've proposed?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate you meeting me halfway, and I can see you're genuinely committed to resolving this. Day 60 is closer to where I need to be than your initial 90-day proposal, and combined with your commitment to full settlement on that date, this gives us both a clear path forward without escalation or legal involvement.\n\nI'm satisfied that we can close on this basis: full payment of GBP 16,729.75 by day 60 from today, with the statutory interest and compensation waived in full on my side. That's a fair resolution that acknowledges both the cash flow reality you're facing and our need for certainty and timely settlement.\n\nLet me confirm the terms clearly: you commit to full payment by day 60; I waive all statutory interest and fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998. Is that correct, and can we agree to those terms now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

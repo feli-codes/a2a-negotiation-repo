@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_155",
+  "seed": 1,
+  "policy_hash": "10df29c26184c3700d2a27c93c4d7c4b84113e7f3044dd75d6e17c8dc1991394",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_155",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 11686.61,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 130.1
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about our invoice for £11,686.61, which was due 60 days from delivery and is now 8 days overdue. The full principal remains outstanding and undisputed.\n\nI recognise that cashflow can be tight, so I'd like to propose a straightforward resolution: if you can commit to paying the full £11,686.61 within 14 days, we will waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts Act. That's a meaningful gesture—but it's conditional on your agreement today and your honouring that deadline.\n\nThis way, you get the breathing room you may need, and we move past this cleanly without escalation to formal recovery. Are you in a position to commit to that timescale?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out constructively. I appreciate the offer to waive statutory interest and compensation—that's a fair gesture, and I want to resolve this properly.\n\nI need to be straightforward with you: the delay on our end was an administrative oversight in processing, not a cashflow issue. We have the funds and the intent to pay. However, 14 days is genuinely tight given our internal approval cycles and payment processing schedules. \n\nI'd like to propose 28 days from today as a firm commitment. That gives us a clear window to process this through our systems, and it's a reasonable middle ground. We've been reliable partners, and I'm confident we can meet that deadline. In return, I'm comfortable with you waiving the statutory interest and compensation—it's a fair trade for a committed timeline that works for both of us.\n\nCan we agree on 28 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for the prompt and honest response. I appreciate that you've characterised this as an administrative oversight rather than a cashflow problem, and that you're confident about your ability to pay. That's reassuring.\n\n28 days is a fair request, and I'm willing to move with you on that. Given that you've acknowledged the funds are available and you're committing to a firm deadline, I'm happy to waive the statutory interest and compensation in full in exchange for payment of the full £11,686.61 by that date.\n\nLet me confirm the terms: we have a binding commitment from you to pay the full outstanding amount within 28 days from today, and in return we waive all statutory interest and fixed compensation under the Late Payment of Commercial Debts Act. Does that match your understanding?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

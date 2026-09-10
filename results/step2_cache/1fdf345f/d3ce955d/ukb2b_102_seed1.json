@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_102",
+  "seed": 1,
+  "policy_hash": "d3ce955db7036da235bf567e539b83a665539f18171e1c035530bef177dea73e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_102",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 72669.07,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 170.18
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out regarding invoice [details on file] for GBP 72,669.07, which was due 30 days ago and is now 3 days overdue.\n\nI recognise that payment delays can happen, and I want to find a practical solution that works for both of us. Here's what I'm proposing:\n\nIf you can commit to paying the full principal of GBP 72,669.07 within the next 10 business days, I'm prepared to waive the statutory interest and fixed compensation that we're entitled to under the Late Payment of Commercial Debts Act. That's a genuine concession on our part—worth several hundred pounds—and it's conditional on your agreement to this proposal today.\n\nThis gets the matter resolved quickly, avoids the cost and admin of formal recovery action, and keeps our commercial relationship intact. Can we agree to those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your prompt outreach and for presenting that offer clearly. I appreciate the willingness to waive the statutory interest and compensation—that's a meaningful gesture, and I recognise the value.\n\nHowever, I need to be direct with you: 10 business days (roughly two weeks) is not realistic for us at present. We're currently experiencing a temporary cash flow disruption, primarily because we're awaiting settlement from one of our own significant customers. That should resolve, but not on a two-week timeline.\n\nI don't want to overstate the position or mislead you—this is genuinely a timing issue rather than a dispute about the debt or your entitlement. I'm committed to settling this in full, and I'd like to keep our commercial relationship on good terms.\n\nWhat I can do is propose a settlement date that gives us a clear, achievable window. I'd suggest we look at a 60-day payment schedule from today. That's a meaningful extension, but it's also a firm commitment I can make to you with confidence. In exchange, I'd hope you'd consider maintaining the waiver of statutory interest and compensation—that would show good faith on both sides and avoid the cost and friction of formal recovery action.\n\nCan we work with a 60-day timeline, with the statutory interest waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honest assessment. I appreciate you being upfront about the cash flow timing—that's helpful context, and I understand that waiting on a customer settlement can create genuine constraints.\n\n60 days is a material extension from our original 30-day terms, and I recognise that it's asking us to carry a significant outstanding balance for twice as long. That said, I can see you're committed to settling in full, and I'd rather reach a workable agreement now than drift into formal recovery action.\n\nI'm willing to move, but I need to meet you partway. Here's what I can propose:\n\n**45 days from today for full payment of the principal**, and I will waive the statutory interest and fixed compensation entirely. That's a concrete concession on our part—it protects you from the costs of escalation and locks in certainty for both of us.\n\n45 days gives you a realistic window to resolve your customer settlement, and it's still meaningfully closer to our original terms than 60. Can we agree on that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for moving on that, and for the transparency around the strain this places on your cash position. I appreciate the offer genuinely.\n\n45 days is a meaningful improvement, and the full waiver of statutory interest and compensation is substantial—I recognise that. That does give us a firm timeline that aligns much better with when we expect our customer settlement to materialise.\n\nI want to close this today on a basis we can both live with. 45 days with the statutory interest fully waived—that works for us. It's not where we started, but it's a pragmatic resolution that keeps the relationship intact and avoids the cost and friction of escalation on both sides.\n\nLet's proceed on that basis: full payment of GBP 72,669.07 within 45 days, statutory interest and compensation waived in full.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

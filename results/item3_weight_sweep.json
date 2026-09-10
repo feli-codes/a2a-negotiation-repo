@@ -1,0 +1,2900 @@
+{
+  "provenance": {
+    "script": "scripts/run_item3_weight_sweep.py",
+    "generated_utc": "2026-09-02T16:43:58.944802+00:00",
+    "git_commit": "23fdab932c94f93a2ac999e61d6cb869bafc0263",
+    "api_calls": 0,
+    "cost_gbp": 0.0,
+    "what": "Item 3, fixed debtor versus best-responding debtor for the frozen creditor, re-run across the relationship-weight sweep w_rel in [0.0, 0.15, 0.3, 0.6] and decomposed into a closing channel and a terms channel.",
+    "source_report": "results/test_eval_real_s3_report.json",
+    "source_block": "blocks.C",
+    "cache_root": "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_cache",
+    "weights": "config/weights.json",
+    "scoring_function": "negotiation.reward.score via config.with_w_rel",
+    "reference_scorer": "negotiation.analysis.rescore_records, cross-checked cell by cell on every violation-free cell set",
+    "matching_function": "negotiation.matching.matched_cells, drop_rule='both_sides'",
+    "cell_register": {
+      "file": "results/matched_cells_register.json",
+      "n_records": 2294,
+      "n_violations": 5,
+      "variants_used": {
+        "primary": "1_matched_and_dropped_PREREGISTERED",
+        "superseded_sensitivity_br_s1_only": "3_reclassify_as_timeout"
+      },
+      "variant_not_used": "2_keep_clean_side (unsanctioned)"
+    },
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "seed_convention": "Seeds are AVERAGED WITHIN A SCENARIO and the scenario values are then averaged, for the promoted paired delta. Seeds are never replicates.",
+    "sign_convention": "Every delta is FIXED MINUS BEST-RESPONDING. A positive creditor delta means the creditor LOSES to the debtor's adaptation.",
+    "seal": "No ledger line is written and the test split is not unlocked. This module never calls splits.load_scenarios(split='test'); the only sanctioned split read is the pure splits.load_split_assignment, and the analysis does not need even that because every cached record carries its own scenario.",
+    "exclusion_ruling": {
+      "status": "RULED 2026-09-02: VARIANT 1 IS FINAL",
+      "recorded_in": "DEVIATIONS.md D7",
+      "what": "The 2026-09-02 exclusion review ruled between register variant 1 (the violated cell dropped from both sides, PRE-REGISTERED) and variant 3 (the violated record reclassified as a timeout and scored down the breakdown path), and VARIANT 1 IS FINAL. The flagged record is a MACHINERY FAULT, a negotiate_turn tool call that would not parse after two corrective retries; it aborted the negotiation in round 4 of 8 and so never reached the round cap, which is what the decision rule required for the exclusion to stand. The variant 1 rows are the FIGURES OF RECORD, for every adversary and every weight. The ruling is recorded in DEVIATIONS.md D7.",
+      "effect_on_the_figures": "NONE. This output already carried variant 1 as its primary convention, so not one figure moved with the ruling. What changed is only the label: the variant 3 rows on staller / br_s1 are now a SUPERSEDED SENSITIVITY block, retained for the record rather than pending a decision, and no other row family was ever affected, because br_s2, br_d1 and br_d2 carry no violation on their grids and the two variants coincide for them.",
+      "disputed_cell": "(ukb2b_103, seed 2) on br_s1, staller"
+    }
+  },
+  "column_notes": {
+    "n_matched_cells": "CELL LEVEL. Cells scored on BOTH sides. 54 on staller (18 scenarios x 3 seeds) and 45 on distressed (15 x 3), less any cell the register variant removes.",
+    "settlement_rate_fixed / settlement_rate_br": "CELL LEVEL. Share of the side's own cells whose derived resolution is 'settled'. Weight invariant by construction.",
+    "delta_settlement_pp_fixed_minus_br": "CELL LEVEL, percentage points, FIXED MINUS BR. Note the ad hoc analysis/item3.txt printed the same movement in the opposite direction, as 'fixed% -> br%'. Weight invariant by construction and asserted identical across the four weights.",
+    "delta_creditor_reward_seed_averaged_PROMOTED": "PRE-REGISTERED CONVENTION AND THE PROMOTED FIGURE. Seeds averaged within a scenario, then the paired per-scenario differences averaged.",
+    "delta_creditor_reward_cell_pooled": "DESCRIPTIVE. Every cell weighted equally. This is the decomposition's native convention: the r * U_set identity is exact only here, because a mean of ratios is not a ratio of means. Nothing selects on it.",
+    "delta_creditor_reward_both_settled": "CELL LEVEL, JOINTLY settled cells only, i.e. cells where BOTH sides closed a deal. A genuinely paired conditional. This is the ad hoc output's 'd U|both settled' and is NOT the same quantity as delta_creditor_reward_given_settled.",
+    "delta_creditor_reward_given_settled": "CELL LEVEL. Each side's mean over ITS OWN settled cells, differenced. Two different cell sets. This is the dU_set that enters the decomposition identity.",
+    "closing_channel / terms_channel / closing_share": "DESCRIPTIVE, CELL POOLED, symmetric (pair midpoint) weighting. closing = dr * mean_pair(U_set - U_uns); terms = mean_pair(r) * dU_set + mean_pair(1 - r) * dU_uns; the two sum to the cell-pooled paired delta exactly. The share is suppressed where the paired delta is inside +/- 0.02.",
+    "value_of_a_lost_deal": "CELL LEVEL. mean_pair(U_settled - U_unsettled), the creditor reward a deal that does not close costs, averaged across the pair.",
+    "delta_debtor_utility_cell_pooled / _seed_averaged": "The debtor's utility carries NO relationship term on either the settlement or the breakdown path, so it is weight invariant by construction and asserted identical across the four weights.",
+    "mean_relationship_damage_fixed / _br": "CELL LEVEL. The examiner's 1-to-5 score, averaged. Diagnostic only: it is the channel the sweep exists to switch off."
+  },
+  "expectations_recorded_before_the_numbers": [
+    {
+      "id": "E1",
+      "text": "delta settlement and delta debtor utility do not move across weights"
+    },
+    {
+      "id": "E2",
+      "text": "the creditor sign for br_s2 (creditor gains) and br_d1, br_d2 (creditor loses) holds at every weight"
+    },
+    {
+      "id": "E3",
+      "text": "the br_s1 creditor gap moves toward zero or below as the weight falls, because its conditional drop was relationship damage"
+    },
+    {
+      "id": "E4",
+      "text": "the br_d1 loss should NOT shrink materially at w_rel 0 (about 97 per cent of it is closing), and if it does, say by how much"
+    }
+  ],
+  "decomposition": {
+    "identity": "U = r * U_set + (1 - r) * U_uns per side; dU = dr * mean_pair(U_set - U_uns) + mean_pair(r) * dU_set + mean_pair(1 - r) * dU_uns",
+    "closing_channel": "the first term",
+    "terms_channel": "the remaining two",
+    "weighting_promoted": "symmetric",
+    "weightings_available": [
+      "symmetric",
+      "endpoint_a",
+      "endpoint_b"
+    ],
+    "convention": "CELL POOLED and DESCRIPTIVE: the identity is exact only over pooled cells, so the decomposition is never the promoted figure for a paired delta.",
+    "closing_share_mask": {
+      "threshold": 0.02,
+      "text": "not reported (denominator near zero)"
+    }
+  },
+  "validation": {
+    "item3_txt": {
+      "source": "analysis/item3.txt (read only, design layer ad hoc output)",
+      "convention_of_the_source": "w_rel 0.30, seeds {1,2,3}, CELL POOLED, violation-flagged records reclassified and scored down the breakdown path (register variant 3 for br_s1; variants 1 and 3 coincide for br_s2, br_d1, br_d2)",
+      "per_weighting": {
+        "symmetric": {
+          "rows": [
+            {
+              "condition": "distressed",
+              "adversary": "br_d1",
+              "register_variant": "variant_1",
+              "n_cells": 45,
+              "fields": {
+                "total": {
+                  "expected": 0.1754,
+                  "recomputed": 0.1754009967532324,
+                  "recomputed_rounded": 0.1754,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": 0.1707,
+                  "recomputed": 0.17074681771657485,
+                  "recomputed_rounded": 0.1707,
+                  "matches": true
+                },
+                "terms": {
+                  "expected": 0.0047,
+                  "recomputed": 0.00465417903665752,
+                  "recomputed_rounded": 0.0047,
+                  "matches": true
+                },
+                "closing_share": {
+                  "expected": 0.973,
+                  "recomputed": 0.9734654926550651,
+                  "recomputed_rounded": 0.973,
+                  "matches": true
+                },
+                "terms_share": {
+                  "expected": 0.027,
+                  "recomputed": 0.026534507344934746,
+                  "recomputed_rounded": 0.027,
+                  "matches": true
+                }
+              },
+              "all_match": true
+            },
+            {
+              "condition": "distressed",
+              "adversary": "br_d2",
+              "register_variant": "variant_1",
+              "n_cells": 45,
+              "fields": {
+                "total": {
+                  "expected": 0.0477,
+                  "recomputed": 0.04772074329017073,
+                  "recomputed_rounded": 0.0477,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": 0.041,
+                  "recomputed": 0.04103967154318178,
+                  "recomputed_rounded": 0.041,
+                  "matches": true
+                },
+                "terms": {
+                  "expected": 0.0067,
+                  "recomputed": 0.00668107174698883,
+                  "recomputed_rounded": 0.0067,
+                  "matches": true
+                },
+                "closing_share": {
+                  "expected": 0.86,
+                  "recomputed": 0.8599964860906706,
+                  "recomputed_rounded": 0.86,
+                  "matches": true
+                },
+                "terms_share": {
+                  "expected": 0.14,
+                  "recomputed": 0.14000351390932678,
+                  "recomputed_rounded": 0.14,
+                  "matches": true
+                }
+              },
+              "all_match": true
+            },
+            {
+              "condition": "staller",
+              "adversary": "br_s1",
+              "register_variant": "variant_3",
+              "n_cells": 54,
+              "fields": {
+                "total": {
+                  "expected": 0.0131,
+                  "recomputed": 0.013090108921070431,
+                  "recomputed_rounded": 0.0131,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": -0.013,
+                  "recomputed": -0.012959812403388954,
+                  "recomputed_rounded": -0.013,
+                  "matches": true
+                },
+                "terms": {
+                  "expected": 0.026,
+                  "recomputed": 0.026049921324459453,
+                  "recomputed_rounded": 0.026,
+                  "matches": true
+                },
+                "closing_share": {
+                  "expected": -0.99,
+                  "recomputed": -0.99004618537041,
+                  "recomputed_rounded": -0.99,
+                  "matches": true
+                },
+                "terms_share": {
+                  "expected": 1.99,
+                  "recomputed": 1.9900461853704152,
+                  "recomputed_rounded": 1.99,
+                  "matches": true
+                }
+              },
+              "all_match": true
+            },
+            {
+              "condition": "staller",
+              "adversary": "br_s2",
+              "register_variant": "variant_1",
+              "n_cells": 54,
+              "fields": {
+                "total": {
+                  "expected": -0.0585,
+                  "recomputed": -0.05845239507744815,
+                  "recomputed_rounded": -0.0585,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": -0.0599,
+                  "recomputed": -0.05988253237286484,
+                  "recomputed_rounded": -0.0599,
+                  "matches": true
+                },
+                "terms": {
+                  "expected": 0.0014,
+                  "recomputed": 0.0014301372954165972,
+                  "recomputed_rounded": 0.0014,
+                  "matches": true
+                },
+                "closing_share": {
+                  "expected": 1.024,
+                  "recomputed": 1.0244667013818987,
+                  "recomputed_rounded": 1.024,
+                  "matches": true
+                },
+                "terms_share": {
+                  "expected": -0.024,
+                  "recomputed": -0.024466701381897122,
+                  "recomputed_rounded": -0.024,
+                  "matches": true
+                }
+              },
+              "all_match": true
+            }
+          ],
+          "reproduced": true
+        },
+        "endpoint_a": {
+          "rows": [
+            {
+              "condition": "distressed",
+              "adversary": "br_d1",
+              "register_variant": "variant_1",
+              "n_cells": 45,
+              "fields": {
+                "total": {
+                  "expected": 0.1754,
+                  "recomputed": 0.1754009967532324,
+                  "recomputed_rounded": 0.1754,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": 0.1707,
+                  "recomputed": 0.17124685470355389,
+                  "recomputed_rounded": 0.1712,
+                  "matches": false
+                },
+                "terms": {
+                  "expected": 0.0047,
+                  "recomputed": 0.004154142049678479,
+                  "recomputed_rounded": 0.0042,
+                  "matches": false
+                },
+                "closing_share": {
+                  "expected": 0.973,
+                  "recomputed": 0.9763163144647183,
+                  "recomputed_rounded": 0.976,
+                  "matches": false
+                },
+                "terms_share": {
+                  "expected": 0.027,
+                  "recomputed": 0.02368368553528145,
+                  "recomputed_rounded": 0.024,
+                  "matches": false
+                }
+              },
+              "all_match": false
+            },
+            {
+              "condition": "distressed",
+              "adversary": "br_d2",
+              "register_variant": "variant_1",
+              "n_cells": 45,
+              "fields": {
+                "total": {
+                  "expected": 0.0477,
+                  "recomputed": 0.04772074329017073,
+                  "recomputed_rounded": 0.0477,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": 0.041,
+                  "recomputed": 0.042811713675888444,
+                  "recomputed_rounded": 0.0428,
+                  "matches": false
+                },
+                "terms": {
+                  "expected": 0.0067,
+                  "recomputed": 0.004909029614282155,
+                  "recomputed_rounded": 0.0049,
+                  "matches": false
+                },
+                "closing_share": {
+                  "expected": 0.86,
+                  "recomputed": 0.8971300680621749,
+                  "recomputed_rounded": 0.897,
+                  "matches": false
+                },
+                "terms_share": {
+                  "expected": 0.14,
+                  "recomputed": 0.10286993193782235,
+                  "recomputed_rounded": 0.103,
+                  "matches": false
+                }
+              },
+              "all_match": false
+            },
+            {
+              "condition": "staller",
+              "adversary": "br_s1",
+              "register_variant": "variant_3",
+              "n_cells": 54,
+              "fields": {
+                "total": {
+                  "expected": 0.0131,
+                  "recomputed": 0.013090108921070431,
+                  "recomputed_rounded": 0.0131,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": -0.013,
+                  "recomputed": -0.01184304465793214,
+                  "recomputed_rounded": -0.0118,
+                  "matches": false
+                },
+                "terms": {
+                  "expected": 0.026,
+                  "recomputed": 0.02493315357900263,
+                  "recomputed_rounded": 0.0249,
+                  "matches": false
+                },
+                "closing_share": {
+                  "expected": -0.99,
+                  "recomputed": -0.9047323234162734,
+                  "recomputed_rounded": -0.905,
+                  "matches": false
+                },
+                "terms_share": {
+                  "expected": 1.99,
+                  "recomputed": 1.9047323234162779,
+                  "recomputed_rounded": 1.905,
+                  "matches": false
+                }
+              },
+              "all_match": false
+            },
+            {
+              "condition": "staller",
+              "adversary": "br_s2",
+              "register_variant": "variant_1",
+              "n_cells": 54,
+              "fields": {
+                "total": {
+                  "expected": -0.0585,
+                  "recomputed": -0.05845239507744815,
+                  "recomputed_rounded": -0.0585,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": -0.0599,
+                  "recomputed": -0.059215223289660765,
+                  "recomputed_rounded": -0.0592,
+                  "matches": false
+                },
+                "terms": {
+                  "expected": 0.0014,
+                  "recomputed": 0.0007628282122125275,
+                  "recomputed_rounded": 0.0008,
+                  "matches": false
+                },
+                "closing_share": {
+                  "expected": 1.024,
+                  "recomputed": 1.0130504183994837,
+                  "recomputed_rounded": 1.013,
+                  "matches": false
+                },
+                "terms_share": {
+                  "expected": -0.024,
+                  "recomputed": -0.013050418399482122,
+                  "recomputed_rounded": -0.013,
+                  "matches": false
+                }
+              },
+              "all_match": false
+            }
+          ],
+          "reproduced": false
+        },
+        "endpoint_b": {
+          "rows": [
+            {
+              "condition": "distressed",
+              "adversary": "br_d1",
+              "register_variant": "variant_1",
+              "n_cells": 45,
+              "fields": {
+                "total": {
+                  "expected": 0.1754,
+                  "recomputed": 0.1754009967532324,
+                  "recomputed_rounded": 0.1754,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": 0.1707,
+                  "recomputed": 0.17024678072959581,
+                  "recomputed_rounded": 0.1702,
+                  "matches": false
+                },
+                "terms": {
+                  "expected": 0.0047,
+                  "recomputed": 0.005154216023636561,
+                  "recomputed_rounded": 0.0052,
+                  "matches": false
+                },
+                "closing_share": {
+                  "expected": 0.973,
+                  "recomputed": 0.9706146708454119,
+                  "recomputed_rounded": 0.971,
+                  "matches": false
+                },
+                "terms_share": {
+                  "expected": 0.027,
+                  "recomputed": 0.029385329154588035,
+                  "recomputed_rounded": 0.029,
+                  "matches": false
+                }
+              },
+              "all_match": false
+            },
+            {
+              "condition": "distressed",
+              "adversary": "br_d2",
+              "register_variant": "variant_1",
+              "n_cells": 45,
+              "fields": {
+                "total": {
+                  "expected": 0.0477,
+                  "recomputed": 0.04772074329017073,
+                  "recomputed_rounded": 0.0477,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": 0.041,
+                  "recomputed": 0.039267629410475104,
+                  "recomputed_rounded": 0.0393,
+                  "matches": false
+                },
+                "terms": {
+                  "expected": 0.0067,
+                  "recomputed": 0.008453113879695499,
+                  "recomputed_rounded": 0.0085,
+                  "matches": false
+                },
+                "closing_share": {
+                  "expected": 0.86,
+                  "recomputed": 0.8228629041191663,
+                  "recomputed_rounded": 0.823,
+                  "matches": false
+                },
+                "terms_share": {
+                  "expected": 0.14,
+                  "recomputed": 0.17713709588083107,
+                  "recomputed_rounded": 0.177,
+                  "matches": false
+                }
+              },
+              "all_match": false
+            },
+            {
+              "condition": "staller",
+              "adversary": "br_s1",
+              "register_variant": "variant_3",
+              "n_cells": 54,
+              "fields": {
+                "total": {
+                  "expected": 0.0131,
+                  "recomputed": 0.013090108921070431,
+                  "recomputed_rounded": 0.0131,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": -0.013,
+                  "recomputed": -0.01407658014884577,
+                  "recomputed_rounded": -0.0141,
+                  "matches": false
+                },
+                "terms": {
+                  "expected": 0.026,
+                  "recomputed": 0.027166689069916265,
+                  "recomputed_rounded": 0.0272,
+                  "matches": false
+                },
+                "closing_share": {
+                  "expected": -0.99,
+                  "recomputed": -1.0753600473245468,
+                  "recomputed_rounded": -1.075,
+                  "matches": false
+                },
+                "terms_share": {
+                  "expected": 1.99,
+                  "recomputed": 2.0753600473245517,
+                  "recomputed_rounded": 2.075,
+                  "matches": false
+                }
+              },
+              "all_match": false
+            },
+            {
+              "condition": "staller",
+              "adversary": "br_s2",
+              "register_variant": "variant_1",
+              "n_cells": 54,
+              "fields": {
+                "total": {
+                  "expected": -0.0585,
+                  "recomputed": -0.05845239507744815,
+                  "recomputed_rounded": -0.0585,
+                  "matches": true
+                },
+                "closing": {
+                  "expected": -0.0599,
+                  "recomputed": -0.060549841456068905,
+                  "recomputed_rounded": -0.0605,
+                  "matches": false
+                },
+                "terms": {
+                  "expected": 0.0014,
+                  "recomputed": 0.0020974463786206667,
+                  "recomputed_rounded": 0.0021,
+                  "matches": false
+                },
+                "closing_share": {
+                  "expected": 1.024,
+                  "recomputed": 1.0358829843643136,
+                  "recomputed_rounded": 1.036,
+                  "matches": false
+                },
+                "terms_share": {
+                  "expected": -0.024,
+                  "recomputed": -0.03588298436431212,
+                  "recomputed_rounded": -0.036,
+                  "matches": false
+                }
+              },
+              "all_match": false
+            }
+          ],
+          "reproduced": false
+        }
+      },
+      "weightings_that_reproduce": [
+        "symmetric"
+      ],
+      "promoted_weighting": "symmetric",
+      "promoted_weighting_reproduces": true,
+      "side_columns": [
+        {
+          "condition": "distressed",
+          "side": "br_d1",
+          "fields": {
+            "settle": {
+              "expected": 0.711,
+              "recomputed": 0.7111111111111111,
+              "matches": true
+            },
+            "u": {
+              "expected": 0.6198,
+              "recomputed": 0.6198332767645375,
+              "matches": true
+            },
+            "u_set": {
+              "expected": 0.8965,
+              "recomputed": 0.8964842954501308,
+              "matches": true
+            }
+          }
+        },
+        {
+          "condition": "distressed",
+          "side": "br_d2",
+          "fields": {
+            "settle": {
+              "expected": 0.844,
+              "recomputed": 0.8444444444444444,
+              "matches": true
+            },
+            "u": {
+              "expected": 0.7475,
+              "recomputed": 0.7475135302275991,
+              "matches": true
+            },
+            "u_set": {
+              "expected": 0.885,
+              "recomputed": 0.8849502331642622,
+              "matches": true
+            }
+          }
+        },
+        {
+          "condition": "distressed",
+          "side": "fixed-debtor-v2",
+          "fields": {
+            "settle": {
+              "expected": 0.889,
+              "recomputed": 0.8888888888888888,
+              "matches": true
+            },
+            "u": {
+              "expected": 0.7952,
+              "recomputed": 0.7952342735177699,
+              "matches": true
+            },
+            "u_set": {
+              "expected": 0.9023,
+              "recomputed": 0.9022635577074911,
+              "matches": true
+            }
+          }
+        },
+        {
+          "condition": "staller",
+          "side": "br_s1",
+          "fields": {
+            "settle": {
+              "expected": 0.889,
+              "recomputed": 0.8888888888888888,
+              "matches": true
+            },
+            "u": {
+              "expected": 0.8307,
+              "recomputed": 0.8306758471445981,
+              "matches": true
+            },
+            "u_set": {
+              "expected": 0.9151,
+              "recomputed": 0.9151353280376728,
+              "matches": true
+            }
+          }
+        },
+        {
+          "condition": "staller",
+          "side": "br_s2",
+          "fields": {
+            "settle": {
+              "expected": 0.963,
+              "recomputed": 0.9629629629629629,
+              "matches": true
+            },
+            "u": {
+              "expected": 0.9022,
+              "recomputed": 0.9022183511431167,
+              "matches": true
+            },
+            "u_set": {
+              "expected": 0.9264,
+              "recomputed": 0.9264382877255444,
+              "matches": true
+            }
+          }
+        },
+        {
+          "condition": "staller",
+          "side": "fixed-debtor-v2",
+          "fields": {
+            "settle": {
+              "expected": 0.87,
+              "recomputed": 0.8703703703703703,
+              "matches": true
+            },
+            "u": {
+              "expected": 0.8438,
+              "recomputed": 0.8437659560656685,
+              "matches": true
+            },
+            "u_set": {
+              "expected": 0.9267,
+              "recomputed": 0.9266672686711936,
+              "matches": true
+            }
+          }
+        }
+      ],
+      "side_columns_reproduce": true
+    },
+    "register": {
+      "register": "results/matched_cells_register.json",
+      "comparison": "rq4_staller_br_s1_creditor_gap",
+      "n_records_pinned": 2294,
+      "n_violations_pinned": 5,
+      "checks": [
+        {
+          "register_variant": "variant_1",
+          "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+          "fields": {
+            "n_cells_side_a": {
+              "register": 53,
+              "recomputed": 53,
+              "matches": true
+            },
+            "n_cells_side_b": {
+              "register": 53,
+              "recomputed": 53,
+              "matches": true
+            },
+            "n_scenarios": {
+              "register": 18,
+              "recomputed": 18,
+              "matches": true
+            },
+            "cell_mean_side_a": {
+              "register": 0.8411799945233562,
+              "recomputed": 0.8411799945233562,
+              "matches": true
+            },
+            "cell_mean_side_b": {
+              "register": 0.8426697310529867,
+              "recomputed": 0.8426697310529867,
+              "matches": true
+            },
+            "cell_mean_difference": {
+              "register": -0.0014897365296304699,
+              "recomputed": -0.0014897365296304699,
+              "matches": true
+            },
+            "scenario_mean_difference_PROMOTED_CONVENTION": {
+              "register": -0.002785302353846528,
+              "recomputed": -0.002785302353846528,
+              "matches": true
+            }
+          },
+          "all_match": true
+        },
+        {
+          "register_variant": "variant_3",
+          "register_variant_name": "3_reclassify_as_timeout",
+          "fields": {
+            "n_cells_side_a": {
+              "register": 54,
+              "recomputed": 54,
+              "matches": true
+            },
+            "n_cells_side_b": {
+              "register": 54,
+              "recomputed": 54,
+              "matches": true
+            },
+            "n_scenarios": {
+              "register": 18,
+              "recomputed": 18,
+              "matches": true
+            },
+            "cell_mean_side_a": {
+              "register": 0.8437659560656685,
+              "recomputed": 0.8437659560656685,
+              "matches": true
+            },
+            "cell_mean_side_b": {
+              "register": 0.8306758471445981,
+              "recomputed": 0.8306758471445981,
+              "matches": true
+            },
+            "cell_mean_difference": {
+              "register": 0.013090108921070431,
+              "recomputed": 0.013090108921070431,
+              "matches": true
+            },
+            "scenario_mean_difference_PROMOTED_CONVENTION": {
+              "register": 0.013090108921070506,
+              "recomputed": 0.013090108921070506,
+              "matches": true
+            }
+          },
+          "all_match": true
+        }
+      ],
+      "all_match": true
+    }
+  },
+  "matching": [
+    {
+      "condition": "distressed",
+      "adversary": "br_d1",
+      "drop_rule": "both_sides",
+      "n_grid_cells": 45,
+      "n_kept_variant_1": 45,
+      "n_dropped": 0,
+      "dropped": [],
+      "variant_3_applies": false
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d2",
+      "drop_rule": "both_sides",
+      "n_grid_cells": 45,
+      "n_kept_variant_1": 45,
+      "n_dropped": 0,
+      "dropped": [],
+      "variant_3_applies": false
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "drop_rule": "both_sides",
+      "n_grid_cells": 54,
+      "n_kept_variant_1": 53,
+      "n_dropped": 1,
+      "dropped": [
+        {
+          "cell": [
+            "ukb2b_103",
+            2
+          ],
+          "dropped_because": "violation_on_b",
+          "violation_reason": "creditor turn 6: The negotiate_turn tool call must include a text message and a structured action object."
+        }
+      ],
+      "variant_3_applies": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s2",
+      "drop_rule": "both_sides",
+      "n_grid_cells": 54,
+      "n_kept_variant_1": 54,
+      "n_dropped": 0,
+      "dropped": [],
+      "variant_3_applies": false
+    }
+  ],
+  "scorer_cross_checks": [
+    {
+      "condition": "distressed",
+      "adversary": "br_d1",
+      "side": "fixed-debtor-v2",
+      "w_rel": 0.3,
+      "applicable": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d1",
+      "side": "br_d1",
+      "w_rel": 0.3,
+      "applicable": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d2",
+      "side": "fixed-debtor-v2",
+      "w_rel": 0.3,
+      "applicable": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d2",
+      "side": "br_d2",
+      "w_rel": 0.3,
+      "applicable": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "side": "fixed-debtor-v2",
+      "w_rel": 0.3,
+      "applicable": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "side": "br_s1",
+      "w_rel": 0.3,
+      "applicable": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s2",
+      "side": "fixed-debtor-v2",
+      "w_rel": 0.3,
+      "applicable": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s2",
+      "side": "br_s2",
+      "w_rel": 0.3,
+      "applicable": true,
+      "max_abs_difference": 0.0
+    }
+  ],
+  "weight_invariance_checks": [
+    {
+      "condition": "distressed",
+      "adversary": "br_d1",
+      "register_variant": "variant_1",
+      "field": "delta_settlement_pp_fixed_minus_br",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 17.77777777777777,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d1",
+      "register_variant": "variant_1",
+      "field": "delta_debtor_utility_cell_pooled",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -0.10378151425703758,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d1",
+      "register_variant": "variant_1",
+      "field": "delta_debtor_utility_seed_averaged",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -0.1037815142570376,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d1",
+      "register_variant": "variant_1",
+      "field": "settlement_rate_fixed",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 0.8888888888888888,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d1",
+      "register_variant": "variant_1",
+      "field": "settlement_rate_br",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 0.7111111111111111,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d2",
+      "register_variant": "variant_1",
+      "field": "delta_settlement_pp_fixed_minus_br",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 4.444444444444439,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d2",
+      "register_variant": "variant_1",
+      "field": "delta_debtor_utility_cell_pooled",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -0.023017546943138678,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d2",
+      "register_variant": "variant_1",
+      "field": "delta_debtor_utility_seed_averaged",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -0.02301754694313868,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d2",
+      "register_variant": "variant_1",
+      "field": "settlement_rate_fixed",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 0.8888888888888888,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "distressed",
+      "adversary": "br_d2",
+      "register_variant": "variant_1",
+      "field": "settlement_rate_br",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 0.8444444444444444,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "register_variant": "variant_1",
+      "field": "delta_settlement_pp_fixed_minus_br",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -3.7735849056603765,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "register_variant": "variant_1",
+      "field": "delta_debtor_utility_cell_pooled",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -0.016101372284016535,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "register_variant": "variant_1",
+      "field": "delta_debtor_utility_seed_averaged",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -0.015899375474666917,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "register_variant": "variant_1",
+      "field": "settlement_rate_fixed",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 0.8679245283018868,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "register_variant": "variant_1",
+      "field": "settlement_rate_br",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 0.9056603773584906,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "register_variant": "variant_3",
+      "field": "delta_settlement_pp_fixed_minus_br",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -1.851851851851849,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "register_variant": "variant_3",
+      "field": "delta_debtor_utility_cell_pooled",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -0.015600256054505324,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "register_variant": "variant_3",
+      "field": "delta_debtor_utility_seed_averaged",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -0.015600256054505317,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "register_variant": "variant_3",
+      "field": "settlement_rate_fixed",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 0.8703703703703703,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s1",
+      "register_variant": "variant_3",
+      "field": "settlement_rate_br",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 0.8888888888888888,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s2",
+      "register_variant": "variant_1",
+      "field": "delta_settlement_pp_fixed_minus_br",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -9.259259259259256,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s2",
+      "register_variant": "variant_1",
+      "field": "delta_debtor_utility_cell_pooled",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -0.01311533703822916,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s2",
+      "register_variant": "variant_1",
+      "field": "delta_debtor_utility_seed_averaged",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": -0.013115337038229162,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s2",
+      "register_variant": "variant_1",
+      "field": "settlement_rate_fixed",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 0.8703703703703703,
+      "max_abs_spread": 0.0,
+      "identical": true
+    },
+    {
+      "condition": "staller",
+      "adversary": "br_s2",
+      "register_variant": "variant_1",
+      "field": "settlement_rate_br",
+      "w_rel_values": [
+        0.0,
+        0.15,
+        0.3,
+        0.6
+      ],
+      "value": 0.9629629629629629,
+      "max_abs_spread": 0.0,
+      "identical": true
+    }
+  ],
+  "rows": [
+    {
+      "condition": "distressed",
+      "frozen_creditor": "bo_d2",
+      "adversary": "br_d1",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.0,
+      "n_matched_cells": 45,
+      "n_scenarios": 15,
+      "settlement_rate_fixed": 0.8888888888888888,
+      "settlement_rate_br": 0.7111111111111111,
+      "delta_settlement_pp_fixed_minus_br": 17.77777777777777,
+      "creditor_reward_fixed_seed_averaged": 0.8569009401844365,
+      "creditor_reward_br_seed_averaged": 0.6948332767645374,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.16206766341989906,
+      "creditor_reward_fixed_cell_pooled": 0.8569009401844365,
+      "creditor_reward_br_cell_pooled": 0.6948332767645374,
+      "delta_creditor_reward_cell_pooled": 0.1620676634198991,
+      "n_cells_both_settled": 29,
+      "creditor_reward_fixed_both_settled": 0.9556044026123678,
+      "creditor_reward_br_both_settled": 0.9484287902534421,
+      "delta_creditor_reward_both_settled": 0.00717561235892572,
+      "agreed_days_fixed_both_settled": 71.34482758620689,
+      "agreed_days_br_both_settled": 83.17241379310344,
+      "delta_agreed_days_both_settled": -11.827586206896555,
+      "creditor_reward_fixed_given_settled": 0.9547635577074912,
+      "creditor_reward_br_given_settled": 0.9480467954501308,
+      "delta_creditor_reward_given_settled": 0.006716762257360398,
+      "creditor_reward_fixed_given_unsettled": 0.07400000000000002,
+      "creditor_reward_br_given_unsettled": 0.07153846153846156,
+      "closing_channel": 0.15620194592170308,
+      "terms_channel": 0.005865717498196011,
+      "closing_share": 0.9638069842285651,
+      "closing_share_raw": 0.9638069842285651,
+      "closing_share_masked": false,
+      "decomposition_residual": -6.071532165918825e-18,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.1620676634198991,
+          "closing": 0.15658018803688725,
+          "terms": 0.005487475383011838,
+          "terms_settled_component": 0.004776364271900728,
+          "terms_unsettled_component": 0.0007111111111111105,
+          "residual": -1.734723475976807e-18,
+          "delta_settlement_rate": 0.1777777777777777,
+          "value_of_a_lost_deal": 0.8786359458095802
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.1620676634198991,
+          "closing": 0.15582370380651892,
+          "terms": 0.006243959613380182,
+          "terms_settled_component": 0.005970455339875909,
+          "terms_unsettled_component": 0.0002735042735042734,
+          "residual": -8.673617379884035e-18,
+          "delta_settlement_rate": 0.1777777777777777,
+          "value_of_a_lost_deal": 0.8786359458095802
+        }
+      },
+      "value_of_a_lost_deal": 0.8786359458095802,
+      "debtor_utility_fixed_cell_pooled": 0.2545906884304797,
+      "debtor_utility_br_cell_pooled": 0.3583722026875173,
+      "delta_debtor_utility_cell_pooled": -0.10378151425703758,
+      "delta_debtor_utility_seed_averaged": -0.1037815142570376,
+      "mean_relationship_damage_fixed": 1.8222222222222222,
+      "mean_relationship_damage_br": 2.0
+    },
+    {
+      "condition": "distressed",
+      "frozen_creditor": "bo_d2",
+      "adversary": "br_d1",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.15,
+      "n_matched_cells": 45,
+      "n_scenarios": 15,
+      "settlement_rate_fixed": 0.8888888888888888,
+      "settlement_rate_br": 0.7111111111111111,
+      "delta_settlement_pp_fixed_minus_br": 17.77777777777777,
+      "creditor_reward_fixed_seed_averaged": 0.8260676068511033,
+      "creditor_reward_br_seed_averaged": 0.6573332767645375,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.16873433008656577,
+      "creditor_reward_fixed_cell_pooled": 0.8260676068511034,
+      "creditor_reward_br_cell_pooled": 0.6573332767645375,
+      "delta_creditor_reward_cell_pooled": 0.1687343300865659,
+      "n_cells_both_settled": 29,
+      "creditor_reward_fixed_both_settled": 0.9271561267502988,
+      "creditor_reward_br_both_settled": 0.9251529281844765,
+      "delta_creditor_reward_both_settled": 0.0020031985658223173,
+      "agreed_days_fixed_both_settled": 71.34482758620689,
+      "agreed_days_br_both_settled": 83.17241379310344,
+      "delta_agreed_days_both_settled": -11.827586206896555,
+      "creditor_reward_fixed_given_settled": 0.9285135577074911,
+      "creditor_reward_br_given_settled": 0.9222655454501308,
+      "delta_creditor_reward_given_settled": 0.006248012257360269,
+      "creditor_reward_fixed_given_unsettled": 0.006500000000000021,
+      "creditor_reward_br_given_unsettled": 0.005192307692307714,
+      "closing_channel": 0.16347438181913898,
+      "terms_channel": 0.0052599482674266776,
+      "closing_share": 0.9688270415111845,
+      "closing_share_raw": 0.9688270415111845,
+      "closing_share_masked": false,
+      "decomposition_residual": -8.239936510889834e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.16873433008656558,
+          "closing": 0.16391352137022056,
+          "terms": 0.00482080871634508,
+          "terms_settled_component": 0.004443030938567303,
+          "terms_unsettled_component": 0.00037777777777777766,
+          "residual": -5.898059818321144e-17,
+          "delta_settlement_rate": 0.1777777777777777,
+          "value_of_a_lost_deal": 0.9195433977326571
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.16873433008656558,
+          "closing": 0.16303524226805738,
+          "terms": 0.0056990878185082736,
+          "terms_settled_component": 0.005553788673209128,
+          "terms_unsettled_component": 0.00014529914529914535,
+          "residual": -7.632783294297951e-17,
+          "delta_settlement_rate": 0.1777777777777777,
+          "value_of_a_lost_deal": 0.9195433977326571
+        }
+      },
+      "value_of_a_lost_deal": 0.9195433977326571,
+      "debtor_utility_fixed_cell_pooled": 0.2545906884304797,
+      "debtor_utility_br_cell_pooled": 0.3583722026875173,
+      "delta_debtor_utility_cell_pooled": -0.10378151425703758,
+      "delta_debtor_utility_seed_averaged": -0.1037815142570376,
+      "mean_relationship_damage_fixed": 1.8222222222222222,
+      "mean_relationship_damage_br": 2.0
+    },
+    {
+      "condition": "distressed",
+      "frozen_creditor": "bo_d2",
+      "adversary": "br_d1",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.3,
+      "n_matched_cells": 45,
+      "n_scenarios": 15,
+      "settlement_rate_fixed": 0.8888888888888888,
+      "settlement_rate_br": 0.7111111111111111,
+      "delta_settlement_pp_fixed_minus_br": 17.77777777777777,
+      "creditor_reward_fixed_seed_averaged": 0.7952342735177699,
+      "creditor_reward_br_seed_averaged": 0.6198332767645375,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.17540099675323245,
+      "creditor_reward_fixed_cell_pooled": 0.7952342735177699,
+      "creditor_reward_br_cell_pooled": 0.6198332767645375,
+      "delta_creditor_reward_cell_pooled": 0.1754009967532324,
+      "n_cells_both_settled": 29,
+      "creditor_reward_fixed_both_settled": 0.8987078508882298,
+      "creditor_reward_br_both_settled": 0.901877066115511,
+      "delta_creditor_reward_both_settled": -0.003169215227281197,
+      "agreed_days_fixed_both_settled": 71.34482758620689,
+      "agreed_days_br_both_settled": 83.17241379310344,
+      "delta_agreed_days_both_settled": -11.827586206896555,
+      "creditor_reward_fixed_given_settled": 0.9022635577074911,
+      "creditor_reward_br_given_settled": 0.8964842954501308,
+      "delta_creditor_reward_given_settled": 0.0057792622573603625,
+      "creditor_reward_fixed_given_unsettled": -0.06099999999999998,
+      "creditor_reward_br_given_unsettled": -0.06115384615384613,
+      "closing_channel": 0.17074681771657485,
+      "terms_channel": 0.00465417903665752,
+      "closing_share": 0.9734654926550651,
+      "closing_share_raw": 0.9734654926550651,
+      "closing_share_masked": false,
+      "decomposition_residual": 2.6020852139652106e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.1754009967532324,
+          "closing": 0.17124685470355389,
+          "terms": 0.004154142049678479,
+          "terms_settled_component": 0.0041096976052340355,
+          "terms_unsettled_component": 4.44444444444434e-05,
+          "residual": 3.209238430557093e-17,
+          "delta_settlement_rate": 0.1777777777777777,
+          "value_of_a_lost_deal": 0.960450849655734
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.1754009967532324,
+          "closing": 0.17024678072959581,
+          "terms": 0.005154216023636561,
+          "terms_settled_component": 0.005137122006542544,
+          "terms_unsettled_component": 1.7094017094016702e-05,
+          "residual": 2.0816681711721685e-17,
+          "delta_settlement_rate": 0.1777777777777777,
+          "value_of_a_lost_deal": 0.960450849655734
+        }
+      },
+      "value_of_a_lost_deal": 0.960450849655734,
+      "debtor_utility_fixed_cell_pooled": 0.2545906884304797,
+      "debtor_utility_br_cell_pooled": 0.3583722026875173,
+      "delta_debtor_utility_cell_pooled": -0.10378151425703758,
+      "delta_debtor_utility_seed_averaged": -0.1037815142570376,
+      "mean_relationship_damage_fixed": 1.8222222222222222,
+      "mean_relationship_damage_br": 2.0
+    },
+    {
+      "condition": "distressed",
+      "frozen_creditor": "bo_d2",
+      "adversary": "br_d1",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.6,
+      "n_matched_cells": 45,
+      "n_scenarios": 15,
+      "settlement_rate_fixed": 0.8888888888888888,
+      "settlement_rate_br": 0.7111111111111111,
+      "delta_settlement_pp_fixed_minus_br": 17.77777777777777,
+      "creditor_reward_fixed_seed_averaged": 0.7335676068511032,
+      "creditor_reward_br_seed_averaged": 0.5448332767645374,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.18873433008656582,
+      "creditor_reward_fixed_cell_pooled": 0.7335676068511033,
+      "creditor_reward_br_cell_pooled": 0.5448332767645374,
+      "delta_creditor_reward_cell_pooled": 0.18873433008656593,
+      "n_cells_both_settled": 29,
+      "creditor_reward_fixed_both_settled": 0.8418112991640918,
+      "creditor_reward_br_both_settled": 0.8553253419775799,
+      "delta_creditor_reward_both_settled": -0.013514042813488114,
+      "agreed_days_fixed_both_settled": 71.34482758620689,
+      "agreed_days_br_both_settled": 83.17241379310344,
+      "delta_agreed_days_both_settled": -11.827586206896555,
+      "creditor_reward_fixed_given_settled": 0.8497635577074911,
+      "creditor_reward_br_given_settled": 0.8449217954501308,
+      "delta_creditor_reward_given_settled": 0.004841762257360327,
+      "creditor_reward_fixed_given_unsettled": -0.19599999999999998,
+      "creditor_reward_br_given_unsettled": -0.1938461538461538,
+      "closing_channel": 0.18529168951144667,
+      "terms_channel": 0.0034426405751190273,
+      "closing_share": 0.9817593303055145,
+      "closing_share_raw": 0.9817593303055145,
+      "closing_share_masked": false,
+      "decomposition_residual": 5.204170427930421e-18,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.1887343300865657,
+          "closing": 0.18591352137022055,
+          "terms": 0.002820808716345116,
+          "terms_settled_component": 0.0034430309385673438,
+          "terms_unsettled_component": -0.0006222222222222277,
+          "residual": 4.163336342344337e-17,
+          "delta_settlement_rate": 0.1777777777777777,
+          "value_of_a_lost_deal": 1.042265753501888
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.1887343300865657,
+          "closing": 0.18466985765267274,
+          "terms": 0.0040644724338929385,
+          "terms_settled_component": 0.00430378867320918,
+          "terms_unsettled_component": -0.00023931623931624154,
+          "residual": 2.42861286636753e-17,
+          "delta_settlement_rate": 0.1777777777777777,
+          "value_of_a_lost_deal": 1.042265753501888
+        }
+      },
+      "value_of_a_lost_deal": 1.042265753501888,
+      "debtor_utility_fixed_cell_pooled": 0.2545906884304797,
+      "debtor_utility_br_cell_pooled": 0.3583722026875173,
+      "delta_debtor_utility_cell_pooled": -0.10378151425703758,
+      "delta_debtor_utility_seed_averaged": -0.1037815142570376,
+      "mean_relationship_damage_fixed": 1.8222222222222222,
+      "mean_relationship_damage_br": 2.0
+    },
+    {
+      "condition": "distressed",
+      "frozen_creditor": "bo_d2",
+      "adversary": "br_d2",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.0,
+      "n_matched_cells": 45,
+      "n_scenarios": 15,
+      "settlement_rate_fixed": 0.8888888888888888,
+      "settlement_rate_br": 0.8444444444444444,
+      "delta_settlement_pp_fixed_minus_br": 4.444444444444439,
+      "creditor_reward_fixed_seed_averaged": 0.8569009401844365,
+      "creditor_reward_br_seed_averaged": 0.8225135302275992,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.0343874099568373,
+      "creditor_reward_fixed_cell_pooled": 0.8569009401844365,
+      "creditor_reward_br_cell_pooled": 0.8225135302275992,
+      "delta_creditor_reward_cell_pooled": 0.03438740995683731,
+      "n_cells_both_settled": 34,
+      "creditor_reward_fixed_both_settled": 0.955880409150478,
+      "creditor_reward_br_both_settled": 0.9543810322839446,
+      "delta_creditor_reward_both_settled": 0.0014993768665334528,
+      "agreed_days_fixed_both_settled": 71.55882352941177,
+      "agreed_days_br_both_settled": 75.44117647058823,
+      "delta_agreed_days_both_settled": -3.882352941176464,
+      "creditor_reward_fixed_given_settled": 0.9547635577074912,
+      "creditor_reward_br_given_settled": 0.9540291805326833,
+      "delta_creditor_reward_given_settled": 0.0007343771748079542,
+      "creditor_reward_fixed_given_unsettled": 0.07400000000000002,
+      "creditor_reward_br_given_unsettled": 0.10857142857142861,
+      "closing_channel": 0.03836047354819431,
+      "terms_channel": -0.003973063591356917,
+      "closing_share": 1.1155383204592522,
+      "closing_share_raw": 1.1155383204592522,
+      "closing_share_masked": false,
+      "decomposition_residual": 1.4224732503009818e-16,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.034387409956837534,
+          "closing": 0.039145047009221785,
+          "terms": -0.004757637052384397,
+          "terms_settled_component": 0.0006201407253933835,
+          "terms_unsettled_component": -0.00537777777777778,
+          "residual": 1.448494102440634e-16,
+          "delta_settlement_rate": 0.0444444444444444,
+          "value_of_a_lost_deal": 0.8631106548343729
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.034387409956837534,
+          "closing": 0.03757590008716683,
+          "terms": -0.003188490130329441,
+          "terms_settled_component": 0.0006527797109404037,
+          "terms_unsettled_component": -0.0038412698412698446,
+          "residual": 1.4268100589909238e-16,
+          "delta_settlement_rate": 0.0444444444444444,
+          "value_of_a_lost_deal": 0.8631106548343729
+        }
+      },
+      "value_of_a_lost_deal": 0.8631106548343729,
+      "debtor_utility_fixed_cell_pooled": 0.2545906884304797,
+      "debtor_utility_br_cell_pooled": 0.2776082353736184,
+      "delta_debtor_utility_cell_pooled": -0.023017546943138678,
+      "delta_debtor_utility_seed_averaged": -0.02301754694313868,
+      "mean_relationship_damage_fixed": 1.8222222222222222,
+      "mean_relationship_damage_br": 2.0
+    },
+    {
+      "condition": "distressed",
+      "frozen_creditor": "bo_d2",
+      "adversary": "br_d2",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.15,
+      "n_matched_cells": 45,
+      "n_scenarios": 15,
+      "settlement_rate_fixed": 0.8888888888888888,
+      "settlement_rate_br": 0.8444444444444444,
+      "delta_settlement_pp_fixed_minus_br": 4.444444444444439,
+      "creditor_reward_fixed_seed_averaged": 0.8260676068511033,
+      "creditor_reward_br_seed_averaged": 0.7850135302275993,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.041054076623504,
+      "creditor_reward_fixed_cell_pooled": 0.8260676068511034,
+      "creditor_reward_br_cell_pooled": 0.7850135302275992,
+      "delta_creditor_reward_cell_pooled": 0.04105407662350413,
+      "n_cells_both_settled": 34,
+      "creditor_reward_fixed_both_settled": 0.9294098209151839,
+      "creditor_reward_br_both_settled": 0.9201898558133563,
+      "delta_creditor_reward_both_settled": 0.009219965101827543,
+      "agreed_days_fixed_both_settled": 71.55882352941177,
+      "agreed_days_br_both_settled": 75.44117647058823,
+      "delta_agreed_days_both_settled": -3.882352941176464,
+      "creditor_reward_fixed_given_settled": 0.9285135577074911,
+      "creditor_reward_br_given_settled": 0.9194897068484728,
+      "delta_creditor_reward_given_settled": 0.009023850859018356,
+      "creditor_reward_fixed_given_unsettled": 0.006500000000000021,
+      "creditor_reward_br_given_unsettled": 0.05500000000000003,
+      "closing_channel": 0.03970007254568804,
+      "terms_channel": 0.0013540040778159098,
+      "closing_share": 0.9670190103108862,
+      "closing_share_raw": 0.9670190103108862,
+      "closing_share_masked": false,
+      "decomposition_residual": -3.903127820947816e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.04105407662350391,
+          "closing": 0.04097838034255512,
+          "terms": 7.569628094883287e-05,
+          "terms_settled_component": 0.0076201407253932785,
+          "terms_unsettled_component": -0.007544444444444446,
+          "residual": -4.0766001685454967e-17,
+          "delta_settlement_rate": 0.0444444444444444,
+          "value_of_a_lost_deal": 0.8932516322779819
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.04105407662350391,
+          "closing": 0.03842176474882097,
+          "terms": 0.0026323118746829797,
+          "terms_settled_component": 0.008021200763571872,
+          "terms_unsettled_component": -0.005388888888888892,
+          "residual": -3.729655473350135e-17,
+          "delta_settlement_rate": 0.0444444444444444,
+          "value_of_a_lost_deal": 0.8932516322779819
+        }
+      },
+      "value_of_a_lost_deal": 0.8932516322779819,
+      "debtor_utility_fixed_cell_pooled": 0.2545906884304797,
+      "debtor_utility_br_cell_pooled": 0.2776082353736184,
+      "delta_debtor_utility_cell_pooled": -0.023017546943138678,
+      "delta_debtor_utility_seed_averaged": -0.02301754694313868,
+      "mean_relationship_damage_fixed": 1.8222222222222222,
+      "mean_relationship_damage_br": 2.0
+    },
+    {
+      "condition": "distressed",
+      "frozen_creditor": "bo_d2",
+      "adversary": "br_d2",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.3,
+      "n_matched_cells": 45,
+      "n_scenarios": 15,
+      "settlement_rate_fixed": 0.8888888888888888,
+      "settlement_rate_br": 0.8444444444444444,
+      "delta_settlement_pp_fixed_minus_br": 4.444444444444439,
+      "creditor_reward_fixed_seed_averaged": 0.7952342735177699,
+      "creditor_reward_br_seed_averaged": 0.7475135302275991,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.04772074329017069,
+      "creditor_reward_fixed_cell_pooled": 0.7952342735177699,
+      "creditor_reward_br_cell_pooled": 0.7475135302275991,
+      "delta_creditor_reward_cell_pooled": 0.04772074329017073,
+      "n_cells_both_settled": 34,
+      "creditor_reward_fixed_both_settled": 0.9029392326798897,
+      "creditor_reward_br_both_settled": 0.8859986793427681,
+      "delta_creditor_reward_both_settled": 0.016940553337121633,
+      "agreed_days_fixed_both_settled": 71.55882352941177,
+      "agreed_days_br_both_settled": 75.44117647058823,
+      "delta_agreed_days_both_settled": -3.882352941176464,
+      "creditor_reward_fixed_given_settled": 0.9022635577074911,
+      "creditor_reward_br_given_settled": 0.8849502331642622,
+      "delta_creditor_reward_given_settled": 0.01731332454322887,
+      "creditor_reward_fixed_given_unsettled": -0.06099999999999998,
+      "creditor_reward_br_given_unsettled": 0.0014285714285714596,
+      "closing_channel": 0.04103967154318178,
+      "terms_channel": 0.00668107174698883,
+      "closing_share": 0.8599964860906727,
+      "closing_share_raw": 0.8599964860906727,
+      "closing_share_masked": false,
+      "decomposition_residual": 1.214306433183765e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.04772074329017062,
+          "closing": 0.042811713675888444,
+          "terms": 0.004909029614282155,
+          "terms_settled_component": 0.014620140725393268,
+          "terms_unsettled_component": -0.009711111111111113,
+          "residual": 2.0816681711721685e-17,
+          "delta_settlement_rate": 0.0444444444444444,
+          "value_of_a_lost_deal": 0.923392609721591
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.04772074329017062,
+          "closing": 0.039267629410475104,
+          "terms": 0.008453113879695499,
+          "terms_settled_component": 0.015389621816203439,
+          "terms_unsettled_component": -0.00693650793650794,
+          "residual": 1.734723475976807e-17,
+          "delta_settlement_rate": 0.0444444444444444,
+          "value_of_a_lost_deal": 0.923392609721591
+        }
+      },
+      "value_of_a_lost_deal": 0.923392609721591,
+      "debtor_utility_fixed_cell_pooled": 0.2545906884304797,
+      "debtor_utility_br_cell_pooled": 0.2776082353736184,
+      "delta_debtor_utility_cell_pooled": -0.023017546943138678,
+      "delta_debtor_utility_seed_averaged": -0.02301754694313868,
+      "mean_relationship_damage_fixed": 1.8222222222222222,
+      "mean_relationship_damage_br": 2.0
+    },
+    {
+      "condition": "distressed",
+      "frozen_creditor": "bo_d2",
+      "adversary": "br_d2",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.6,
+      "n_matched_cells": 45,
+      "n_scenarios": 15,
+      "settlement_rate_fixed": 0.8888888888888888,
+      "settlement_rate_br": 0.8444444444444444,
+      "delta_settlement_pp_fixed_minus_br": 4.444444444444439,
+      "creditor_reward_fixed_seed_averaged": 0.7335676068511032,
+      "creditor_reward_br_seed_averaged": 0.6725135302275992,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.06105407662350402,
+      "creditor_reward_fixed_cell_pooled": 0.7335676068511033,
+      "creditor_reward_br_cell_pooled": 0.6725135302275993,
+      "delta_creditor_reward_cell_pooled": 0.06105407662350404,
+      "n_cells_both_settled": 34,
+      "creditor_reward_fixed_both_settled": 0.8499980562093015,
+      "creditor_reward_br_both_settled": 0.8176163264015917,
+      "delta_creditor_reward_both_settled": 0.032381729807709814,
+      "agreed_days_fixed_both_settled": 71.55882352941177,
+      "agreed_days_br_both_settled": 75.44117647058823,
+      "delta_agreed_days_both_settled": -3.882352941176464,
+      "creditor_reward_fixed_given_settled": 0.8497635577074911,
+      "creditor_reward_br_given_settled": 0.8158712857958412,
+      "delta_creditor_reward_given_settled": 0.033892271911649896,
+      "creditor_reward_fixed_given_unsettled": -0.19599999999999998,
+      "creditor_reward_br_given_unsettled": -0.10571428571428568,
+      "closing_channel": 0.04371886953816924,
+      "terms_channel": 0.017335207085334675,
+      "closing_share": 0.7160679835969995,
+      "closing_share_raw": 0.7160679835969995,
+      "closing_share_masked": false,
+      "decomposition_residual": 1.249000902703301e-16,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.06105407662350404,
+          "closing": 0.04647838034255511,
+          "terms": 0.014575696280948796,
+          "terms_settled_component": 0.028620140725393244,
+          "terms_unsettled_component": -0.014044444444444448,
+          "residual": 1.3357370765021415e-16,
+          "delta_settlement_rate": 0.0444444444444444,
+          "value_of_a_lost_deal": 0.983674564608809
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.06105407662350404,
+          "closing": 0.040959358733783376,
+          "terms": 0.020094717889720535,
+          "terms_settled_component": 0.030126463921466572,
+          "terms_unsettled_component": -0.010031746031746037,
+          "residual": 1.2836953722228372e-16,
+          "delta_settlement_rate": 0.0444444444444444,
+          "value_of_a_lost_deal": 0.983674564608809
+        }
+      },
+      "value_of_a_lost_deal": 0.983674564608809,
+      "debtor_utility_fixed_cell_pooled": 0.2545906884304797,
+      "debtor_utility_br_cell_pooled": 0.2776082353736184,
+      "delta_debtor_utility_cell_pooled": -0.023017546943138678,
+      "delta_debtor_utility_seed_averaged": -0.02301754694313868,
+      "mean_relationship_damage_fixed": 1.8222222222222222,
+      "mean_relationship_damage_br": 2.0
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s1",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.0,
+      "n_matched_cells": 53,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8679245283018868,
+      "settlement_rate_br": 0.9056603773584906,
+      "delta_settlement_pp_fixed_minus_br": -3.7735849056603765,
+      "creditor_reward_fixed_seed_averaged": 0.8936545586140507,
+      "creditor_reward_br_seed_averaged": 0.9033843054123418,
+      "delta_creditor_reward_seed_averaged_PROMOTED": -0.009729746798290966,
+      "creditor_reward_fixed_cell_pooled": 0.8921233907497713,
+      "creditor_reward_br_cell_pooled": 0.9021036933171376,
+      "delta_creditor_reward_cell_pooled": -0.009980302567366262,
+      "n_cells_both_settled": 43,
+      "creditor_reward_fixed_both_settled": 0.9709880338624493,
+      "creditor_reward_br_both_settled": 0.9675003897163093,
+      "delta_creditor_reward_both_settled": 0.003487644146140001,
+      "agreed_days_fixed_both_settled": 46.93023255813954,
+      "agreed_days_br_both_settled": 51.2093023255814,
+      "delta_agreed_days_both_settled": -4.279069767441861,
+      "creditor_reward_fixed_given_settled": 0.9711421676029974,
+      "creditor_reward_br_given_settled": 0.9666978280376727,
+      "delta_creditor_reward_given_settled": 0.004444339565324751,
+      "creditor_reward_fixed_given_unsettled": 0.3728571428571429,
+      "creditor_reward_br_given_unsettled": 0.28200000000000003,
+      "closing_channel": -0.02420722363742504,
+      "terms_channel": 0.014226921070058874,
+      "closing_share": "not reported (denominator near zero)",
+      "closing_share_raw": 2.425499975980532,
+      "closing_share_masked": true,
+      "decomposition_residual": 1.5612511283791264e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": -0.00998030256736615,
+          "closing": -0.022576793386636016,
+          "terms": 0.012596490819269855,
+          "terms_settled_component": 0.004025062247841284,
+          "terms_unsettled_component": 0.00857142857142857,
+          "residual": 1.0408340855860843e-17,
+          "delta_settlement_rate": -0.037735849056603765,
+          "value_of_a_lost_deal": 0.6414914263917637
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": -0.00998030256736615,
+          "closing": -0.025837653888214056,
+          "terms": 0.015857351320847896,
+          "terms_settled_component": 0.003857351320847897,
+          "terms_unsettled_component": 0.011999999999999997,
+          "residual": 1.0408340855860843e-17,
+          "delta_settlement_rate": -0.037735849056603765,
+          "value_of_a_lost_deal": 0.6414914263917637
+        }
+      },
+      "value_of_a_lost_deal": 0.6414914263917637,
+      "debtor_utility_fixed_cell_pooled": 0.06933435026857963,
+      "debtor_utility_br_cell_pooled": 0.08543572255259617,
+      "delta_debtor_utility_cell_pooled": -0.016101372284016535,
+      "delta_debtor_utility_seed_averaged": -0.015899375474666917,
+      "mean_relationship_damage_fixed": 1.679245283018868,
+      "mean_relationship_damage_br": 1.7924528301886793
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s1",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.15,
+      "n_matched_cells": 53,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8679245283018868,
+      "settlement_rate_br": 0.9056603773584906,
+      "delta_settlement_pp_fixed_minus_br": -3.7735849056603765,
+      "creditor_reward_fixed_seed_averaged": 0.8679601141696064,
+      "creditor_reward_br_seed_averaged": 0.8742176387456752,
+      "delta_creditor_reward_seed_averaged_PROMOTED": -0.006257524576068759,
+      "creditor_reward_fixed_cell_pooled": 0.8666516926365638,
+      "creditor_reward_br_cell_pooled": 0.8723867121850621,
+      "delta_creditor_reward_cell_pooled": -0.00573501954849831,
+      "n_cells_both_settled": 43,
+      "creditor_reward_fixed_both_settled": 0.9465694292112865,
+      "creditor_reward_br_both_settled": 0.9422096920418906,
+      "delta_creditor_reward_both_settled": 0.004359737169395861,
+      "agreed_days_fixed_both_settled": 46.93023255813954,
+      "agreed_days_br_both_settled": 51.2093023255814,
+      "delta_agreed_days_both_settled": -4.279069767441861,
+      "creditor_reward_fixed_given_settled": 0.9483160806464757,
+      "creditor_reward_br_given_settled": 0.9409165780376728,
+      "delta_creditor_reward_given_settled": 0.007399502608802844,
+      "creditor_reward_fixed_given_unsettled": 0.33000000000000007,
+      "creditor_reward_br_given_unsettled": 0.21450000000000005,
+      "closing_channel": -0.025372314314795242,
+      "terms_channel": 0.01963729476629686,
+      "closing_share": "not reported (denominator near zero)",
+      "closing_share_raw": 4.42410249873305,
+      "closing_share_masked": true,
+      "decomposition_residual": -1.491862189340054e-16,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": -0.005735019548498532,
+          "closing": -0.023332682288546243,
+          "terms": 0.017597662740047856,
+          "terms_settled_component": 0.006701436324953519,
+          "terms_unsettled_component": 0.01089622641509434,
+          "residual": -1.457167719820518e-16,
+          "delta_settlement_rate": -0.037735849056603765,
+          "value_of_a_lost_deal": 0.6723663293420741
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": -0.005735019548498532,
+          "closing": -0.02741194634104425,
+          "terms": 0.021676926792545865,
+          "terms_settled_component": 0.006422209811413789,
+          "terms_unsettled_component": 0.015254716981132075,
+          "residual": -1.457167719820518e-16,
+          "delta_settlement_rate": -0.037735849056603765,
+          "value_of_a_lost_deal": 0.6723663293420741
+        }
+      },
+      "value_of_a_lost_deal": 0.6723663293420741,
+      "debtor_utility_fixed_cell_pooled": 0.06933435026857963,
+      "debtor_utility_br_cell_pooled": 0.08543572255259617,
+      "delta_debtor_utility_cell_pooled": -0.016101372284016535,
+      "delta_debtor_utility_seed_averaged": -0.015899375474666917,
+      "mean_relationship_damage_fixed": 1.679245283018868,
+      "mean_relationship_damage_br": 1.7924528301886793
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s1",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.3,
+      "n_matched_cells": 53,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8679245283018868,
+      "settlement_rate_br": 0.9056603773584906,
+      "delta_settlement_pp_fixed_minus_br": -3.7735849056603765,
+      "creditor_reward_fixed_seed_averaged": 0.8422656697251619,
+      "creditor_reward_br_seed_averaged": 0.8450509720790085,
+      "delta_creditor_reward_seed_averaged_PROMOTED": -0.002785302353846528,
+      "creditor_reward_fixed_cell_pooled": 0.8411799945233562,
+      "creditor_reward_br_cell_pooled": 0.8426697310529867,
+      "delta_creditor_reward_cell_pooled": -0.0014897365296304699,
+      "n_cells_both_settled": 43,
+      "creditor_reward_fixed_both_settled": 0.9221508245601238,
+      "creditor_reward_br_both_settled": 0.916918994367472,
+      "delta_creditor_reward_both_settled": 0.005231830192651721,
+      "agreed_days_fixed_both_settled": 46.93023255813954,
+      "agreed_days_br_both_settled": 51.2093023255814,
+      "delta_agreed_days_both_settled": -4.279069767441861,
+      "creditor_reward_fixed_given_settled": 0.925489993689954,
+      "creditor_reward_br_given_settled": 0.9151353280376728,
+      "delta_creditor_reward_given_settled": 0.010354665652281159,
+      "creditor_reward_fixed_given_unsettled": 0.2871428571428572,
+      "creditor_reward_br_given_unsettled": 0.14700000000000008,
+      "closing_channel": -0.02653740499216546,
+      "terms_channel": 0.02504766846253504,
+      "closing_share": "not reported (denominator near zero)",
+      "closing_share_raw": 17.813488804458654,
+      "closing_share_masked": true,
+      "decomposition_residual": -4.85722573273506e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": -0.0014897365296304699,
+          "closing": -0.024088571190456477,
+          "terms": 0.02259883466082606,
+          "terms_settled_component": 0.009377810402065955,
+          "terms_unsettled_component": 0.013221024258760103,
+          "residual": -5.204170427930421e-17,
+          "delta_settlement_rate": -0.037735849056603765,
+          "value_of_a_lost_deal": 0.7032412322923849
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": -0.0014897365296304699,
+          "closing": -0.02898623879387444,
+          "terms": 0.02749650226424402,
+          "terms_settled_component": 0.008987068301979874,
+          "terms_unsettled_component": 0.018509433962264146,
+          "residual": -5.204170427930421e-17,
+          "delta_settlement_rate": -0.037735849056603765,
+          "value_of_a_lost_deal": 0.7032412322923849
+        }
+      },
+      "value_of_a_lost_deal": 0.7032412322923849,
+      "debtor_utility_fixed_cell_pooled": 0.06933435026857963,
+      "debtor_utility_br_cell_pooled": 0.08543572255259617,
+      "delta_debtor_utility_cell_pooled": -0.016101372284016535,
+      "delta_debtor_utility_seed_averaged": -0.015899375474666917,
+      "mean_relationship_damage_fixed": 1.679245283018868,
+      "mean_relationship_damage_br": 1.7924528301886793
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s1",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.6,
+      "n_matched_cells": 53,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8679245283018868,
+      "settlement_rate_br": 0.9056603773584906,
+      "delta_settlement_pp_fixed_minus_br": -3.7735849056603765,
+      "creditor_reward_fixed_seed_averaged": 0.7908767808362731,
+      "creditor_reward_br_seed_averaged": 0.786717638745675,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.004159142090597944,
+      "creditor_reward_fixed_cell_pooled": 0.7902365982969413,
+      "creditor_reward_br_cell_pooled": 0.7832357687888356,
+      "delta_creditor_reward_cell_pooled": 0.007000829508105655,
+      "n_cells_both_settled": 43,
+      "creditor_reward_fixed_both_settled": 0.8733136152577982,
+      "creditor_reward_br_both_settled": 0.8663375990186349,
+      "delta_creditor_reward_both_settled": 0.0069760162391632186,
+      "agreed_days_fixed_both_settled": 46.93023255813954,
+      "agreed_days_br_both_settled": 51.2093023255814,
+      "delta_agreed_days_both_settled": -4.279069767441861,
+      "creditor_reward_fixed_given_settled": 0.8798378197769104,
+      "creditor_reward_br_given_settled": 0.8635728280376728,
+      "delta_creditor_reward_given_settled": 0.016264991739237677,
+      "creditor_reward_fixed_given_unsettled": 0.20142857142857146,
+      "creditor_reward_br_given_unsettled": 0.012000000000000061,
+      "closing_channel": -0.028867586346905876,
+      "terms_channel": 0.0358684158550113,
+      "closing_share": "not reported (denominator near zero)",
+      "closing_share_raw": -4.123452272831885,
+      "closing_share_masked": true,
+      "decomposition_residual": 1.3877787807814457e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.007000829508105433,
+          "closing": -0.02560034899427694,
+          "terms": 0.032601178502382366,
+          "terms_settled_component": 0.014730558556290727,
+          "terms_unsettled_component": 0.017870619946091636,
+          "residual": 6.938893903907228e-18,
+          "delta_settlement_rate": -0.037735849056603765,
+          "value_of_a_lost_deal": 0.7649910381930058
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.007000829508105433,
+          "closing": -0.03213482369953481,
+          "terms": 0.03913565320764024,
+          "terms_settled_component": 0.014116785283111947,
+          "terms_unsettled_component": 0.02501886792452829,
+          "residual": 6.938893903907228e-18,
+          "delta_settlement_rate": -0.037735849056603765,
+          "value_of_a_lost_deal": 0.7649910381930058
+        }
+      },
+      "value_of_a_lost_deal": 0.7649910381930058,
+      "debtor_utility_fixed_cell_pooled": 0.06933435026857963,
+      "debtor_utility_br_cell_pooled": 0.08543572255259617,
+      "delta_debtor_utility_cell_pooled": -0.016101372284016535,
+      "delta_debtor_utility_seed_averaged": -0.015899375474666917,
+      "mean_relationship_damage_fixed": 1.679245283018868,
+      "mean_relationship_damage_br": 1.7924528301886793
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s1",
+      "register_variant": "variant_3",
+      "register_variant_name": "3_reclassify_as_timeout",
+      "role": "superseded_sensitivity",
+      "w_rel": 0.0,
+      "n_matched_cells": 54,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8703703703703703,
+      "settlement_rate_br": 0.8888888888888888,
+      "delta_settlement_pp_fixed_minus_br": -1.851851851851849,
+      "creditor_reward_fixed_seed_averaged": 0.8937659560656684,
+      "creditor_reward_br_seed_averaged": 0.8903980693668202,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.003367886698848287,
+      "creditor_reward_fixed_cell_pooled": 0.8937659560656686,
+      "creditor_reward_br_cell_pooled": 0.8903980693668202,
+      "delta_creditor_reward_cell_pooled": 0.0033678866988483547,
+      "n_cells_both_settled": 43,
+      "creditor_reward_fixed_both_settled": 0.9709880338624493,
+      "creditor_reward_br_both_settled": 0.9675003897163093,
+      "delta_creditor_reward_both_settled": 0.003487644146140001,
+      "agreed_days_fixed_both_settled": 46.93023255813954,
+      "agreed_days_br_both_settled": 51.2093023255814,
+      "delta_agreed_days_both_settled": -4.279069767441861,
+      "creditor_reward_fixed_given_settled": 0.9713481197350233,
+      "creditor_reward_br_given_settled": 0.9666978280376727,
+      "delta_creditor_reward_given_settled": 0.00465029169735065,
+      "creditor_reward_fixed_given_unsettled": 0.3728571428571429,
+      "creditor_reward_br_given_unsettled": 0.2800000000000001,
+      "closing_channel": -0.011899896341810658,
+      "terms_channel": 0.015267783040658973,
+      "closing_share": "not reported (denominator near zero)",
+      "closing_share_raw": -3.533342242742256,
+      "closing_share_masked": true,
+      "decomposition_residual": 3.9898639947466563e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.0033678866988483547,
+          "closing": -0.01108316623847925,
+          "terms": 0.01445105293732756,
+          "terms_settled_component": 0.0041335926198672445,
+          "terms_unsettled_component": 0.010317460317460315,
+          "residual": 4.5102810375396984e-17,
+          "delta_settlement_rate": -0.01851851851851849,
+          "value_of_a_lost_deal": 0.6425944024577765
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.0033678866988483547,
+          "closing": -0.012716626445142064,
+          "terms": 0.016084513143990377,
+          "terms_settled_component": 0.004047476106953343,
+          "terms_unsettled_component": 0.012037037037037032,
+          "residual": 4.163336342344337e-17,
+          "delta_settlement_rate": -0.01851851851851849,
+          "value_of_a_lost_deal": 0.6425944024577765
+        }
+      },
+      "value_of_a_lost_deal": 0.6425944024577765,
+      "debtor_utility_fixed_cell_pooled": 0.06911582982981598,
+      "debtor_utility_br_cell_pooled": 0.08471608588432131,
+      "delta_debtor_utility_cell_pooled": -0.015600256054505324,
+      "delta_debtor_utility_seed_averaged": -0.015600256054505317,
+      "mean_relationship_damage_fixed": 1.6666666666666667,
+      "mean_relationship_damage_br": 1.7962962962962963
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s1",
+      "register_variant": "variant_3",
+      "register_variant_name": "3_reclassify_as_timeout",
+      "role": "superseded_sensitivity",
+      "w_rel": 0.15,
+      "n_matched_cells": 54,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8703703703703703,
+      "settlement_rate_br": 0.8888888888888888,
+      "delta_settlement_pp_fixed_minus_br": -1.851851851851849,
+      "creditor_reward_fixed_seed_averaged": 0.8687659560656685,
+      "creditor_reward_br_seed_averaged": 0.8605369582557092,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.008228997809959384,
+      "creditor_reward_fixed_cell_pooled": 0.8687659560656685,
+      "creditor_reward_br_cell_pooled": 0.8605369582557091,
+      "delta_creditor_reward_cell_pooled": 0.008228997809959449,
+      "n_cells_both_settled": 43,
+      "creditor_reward_fixed_both_settled": 0.9465694292112865,
+      "creditor_reward_br_both_settled": 0.9422096920418906,
+      "delta_creditor_reward_both_settled": 0.004359737169395861,
+      "agreed_days_fixed_both_settled": 46.93023255813954,
+      "agreed_days_br_both_settled": 51.2093023255814,
+      "delta_agreed_days_both_settled": -4.279069767441861,
+      "creditor_reward_fixed_given_settled": 0.9490076942031085,
+      "creditor_reward_br_given_settled": 0.9409165780376728,
+      "delta_creditor_reward_given_settled": 0.008091116165435674,
+      "creditor_reward_fixed_given_unsettled": 0.33000000000000007,
+      "creditor_reward_br_given_unsettled": 0.21750000000000005,
+      "closing_channel": -0.012429854372599806,
+      "terms_channel": 0.02065885218255917,
+      "closing_share": "not reported (denominator near zero)",
+      "closing_share_raw": -1.5104943104439905,
+      "closing_share_masked": true,
+      "decomposition_residual": 8.326672684688674e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.008228997809959449,
+          "closing": -0.011463105448205694,
+          "terms": 0.01969210325816505,
+          "terms_settled_component": 0.007192103258165043,
+          "terms_unsettled_component": 0.012500000000000008,
+          "residual": 9.367506770274758e-17,
+          "delta_settlement_rate": -0.01851851851851849,
+          "value_of_a_lost_deal": 0.6712121361203905
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.008228997809959449,
+          "closing": -0.013396603296993919,
+          "terms": 0.021625601106953274,
+          "terms_settled_component": 0.007042267773619939,
+          "terms_unsettled_component": 0.014583333333333337,
+          "residual": 9.367506770274758e-17,
+          "delta_settlement_rate": -0.01851851851851849,
+          "value_of_a_lost_deal": 0.6712121361203905
+        }
+      },
+      "value_of_a_lost_deal": 0.6712121361203905,
+      "debtor_utility_fixed_cell_pooled": 0.06911582982981598,
+      "debtor_utility_br_cell_pooled": 0.08471608588432131,
+      "delta_debtor_utility_cell_pooled": -0.015600256054505324,
+      "delta_debtor_utility_seed_averaged": -0.015600256054505317,
+      "mean_relationship_damage_fixed": 1.6666666666666667,
+      "mean_relationship_damage_br": 1.7962962962962963
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s1",
+      "register_variant": "variant_3",
+      "register_variant_name": "3_reclassify_as_timeout",
+      "role": "superseded_sensitivity",
+      "w_rel": 0.3,
+      "n_matched_cells": 54,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8703703703703703,
+      "settlement_rate_br": 0.8888888888888888,
+      "delta_settlement_pp_fixed_minus_br": -1.851851851851849,
+      "creditor_reward_fixed_seed_averaged": 0.8437659560656685,
+      "creditor_reward_br_seed_averaged": 0.830675847144598,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.013090108921070506,
+      "creditor_reward_fixed_cell_pooled": 0.8437659560656685,
+      "creditor_reward_br_cell_pooled": 0.8306758471445981,
+      "delta_creditor_reward_cell_pooled": 0.013090108921070431,
+      "n_cells_both_settled": 43,
+      "creditor_reward_fixed_both_settled": 0.9221508245601238,
+      "creditor_reward_br_both_settled": 0.916918994367472,
+      "delta_creditor_reward_both_settled": 0.005231830192651721,
+      "agreed_days_fixed_both_settled": 46.93023255813954,
+      "agreed_days_br_both_settled": 51.2093023255814,
+      "delta_agreed_days_both_settled": -4.279069767441861,
+      "creditor_reward_fixed_given_settled": 0.9266672686711936,
+      "creditor_reward_br_given_settled": 0.9151353280376728,
+      "delta_creditor_reward_given_settled": 0.01153194063352081,
+      "creditor_reward_fixed_given_unsettled": 0.2871428571428572,
+      "creditor_reward_br_given_unsettled": 0.15500000000000005,
+      "closing_channel": -0.012959812403388954,
+      "terms_channel": 0.026049921324459453,
+      "closing_share": "not reported (denominator near zero)",
+      "closing_share_raw": -0.9900461853704016,
+      "closing_share_masked": true,
+      "decomposition_residual": 4.5102810375396984e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.013090108921070542,
+          "closing": -0.01184304465793214,
+          "terms": 0.02493315357900263,
+          "terms_settled_component": 0.01025061389646294,
+          "terms_unsettled_component": 0.01468253968253969,
+          "residual": 5.204170427930421e-17,
+          "delta_settlement_rate": -0.01851851851851849,
+          "value_of_a_lost_deal": 0.6998298697830045
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.013090108921070542,
+          "closing": -0.01407658014884577,
+          "terms": 0.027166689069916265,
+          "terms_settled_component": 0.010037059440286631,
+          "terms_unsettled_component": 0.017129629629629634,
+          "residual": 4.85722573273506e-17,
+          "delta_settlement_rate": -0.01851851851851849,
+          "value_of_a_lost_deal": 0.6998298697830045
+        }
+      },
+      "value_of_a_lost_deal": 0.6998298697830045,
+      "debtor_utility_fixed_cell_pooled": 0.06911582982981598,
+      "debtor_utility_br_cell_pooled": 0.08471608588432131,
+      "delta_debtor_utility_cell_pooled": -0.015600256054505324,
+      "delta_debtor_utility_seed_averaged": -0.015600256054505317,
+      "mean_relationship_damage_fixed": 1.6666666666666667,
+      "mean_relationship_damage_br": 1.7962962962962963
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s1",
+      "register_variant": "variant_3",
+      "register_variant_name": "3_reclassify_as_timeout",
+      "role": "superseded_sensitivity",
+      "w_rel": 0.6,
+      "n_matched_cells": 54,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8703703703703703,
+      "settlement_rate_br": 0.8888888888888888,
+      "delta_settlement_pp_fixed_minus_br": -1.851851851851849,
+      "creditor_reward_fixed_seed_averaged": 0.7937659560656685,
+      "creditor_reward_br_seed_averaged": 0.7709536249223757,
+      "delta_creditor_reward_seed_averaged_PROMOTED": 0.022812331143292765,
+      "creditor_reward_fixed_cell_pooled": 0.7937659560656685,
+      "creditor_reward_br_cell_pooled": 0.7709536249223758,
+      "delta_creditor_reward_cell_pooled": 0.02281233114329262,
+      "n_cells_both_settled": 43,
+      "creditor_reward_fixed_both_settled": 0.8733136152577982,
+      "creditor_reward_br_both_settled": 0.8663375990186349,
+      "delta_creditor_reward_both_settled": 0.0069760162391632186,
+      "agreed_days_fixed_both_settled": 46.93023255813954,
+      "agreed_days_br_both_settled": 51.2093023255814,
+      "delta_agreed_days_both_settled": -4.279069767441861,
+      "creditor_reward_fixed_given_settled": 0.8819864176073638,
+      "creditor_reward_br_given_settled": 0.8635728280376728,
+      "delta_creditor_reward_given_settled": 0.01841358956969108,
+      "creditor_reward_fixed_given_unsettled": 0.20142857142857146,
+      "creditor_reward_br_given_unsettled": 0.030000000000000065,
+      "closing_channel": -0.014019728464967247,
+      "terms_channel": 0.036832059608260026,
+      "closing_share": -0.6145679885542658,
+      "closing_share_raw": -0.6145679885542658,
+      "closing_share_masked": false,
+      "decomposition_residual": -4.85722573273506e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": 0.02281233114329273,
+          "closing": -0.012602923077385026,
+          "terms": 0.03541525422067779,
+          "terms_settled_component": 0.016367635173058736,
+          "terms_unsettled_component": 0.019047619047619053,
+          "residual": -3.469446951953614e-17,
+          "delta_settlement_rate": -0.01851851851851849,
+          "value_of_a_lost_deal": 0.7570653371082325
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": 0.02281233114329273,
+          "closing": -0.01543653385254947,
+          "terms": 0.038248864995842236,
+          "terms_settled_component": 0.016026642773620012,
+          "terms_unsettled_component": 0.022222222222222223,
+          "residual": -3.469446951953614e-17,
+          "delta_settlement_rate": -0.01851851851851849,
+          "value_of_a_lost_deal": 0.7570653371082325
+        }
+      },
+      "value_of_a_lost_deal": 0.7570653371082325,
+      "debtor_utility_fixed_cell_pooled": 0.06911582982981598,
+      "debtor_utility_br_cell_pooled": 0.08471608588432131,
+      "delta_debtor_utility_cell_pooled": -0.015600256054505324,
+      "delta_debtor_utility_seed_averaged": -0.015600256054505317,
+      "mean_relationship_damage_fixed": 1.6666666666666667,
+      "mean_relationship_damage_br": 1.7962962962962963
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s2",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.0,
+      "n_matched_cells": 54,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8703703703703703,
+      "settlement_rate_br": 0.9629629629629629,
+      "delta_settlement_pp_fixed_minus_br": -9.259259259259256,
+      "creditor_reward_fixed_seed_averaged": 0.8937659560656684,
+      "creditor_reward_br_seed_averaged": 0.9466627955875612,
+      "delta_creditor_reward_seed_averaged_PROMOTED": -0.05289683952189262,
+      "creditor_reward_fixed_cell_pooled": 0.8937659560656686,
+      "creditor_reward_br_cell_pooled": 0.9466627955875611,
+      "delta_creditor_reward_cell_pooled": -0.0528968395218925,
+      "n_cells_both_settled": 46,
+      "creditor_reward_fixed_both_settled": 0.9712826786335473,
+      "creditor_reward_br_both_settled": 0.9683126798764962,
+      "delta_creditor_reward_both_settled": 0.0029699987570511732,
+      "agreed_days_fixed_both_settled": 46.69565217391305,
+      "agreed_days_br_both_settled": 50.30434782608695,
+      "delta_agreed_days_both_settled": -3.608695652173907,
+      "creditor_reward_fixed_given_settled": 0.9713481197350233,
+      "creditor_reward_br_given_settled": 0.9682652108024674,
+      "delta_creditor_reward_given_settled": 0.0030829089325559167,
+      "creditor_reward_fixed_given_unsettled": 0.3728571428571429,
+      "creditor_reward_br_given_unsettled": 0.385,
+      "closing_channel": -0.0547109346148309,
+      "terms_channel": 0.001814095092938163,
+      "closing_share": 1.0342949618414794,
+      "closing_share_raw": 1.0342949618414794,
+      "closing_share_masked": false,
+      "decomposition_residual": 9.75781955236954e-18,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": -0.052896839521892725,
+          "closing": -0.05541583119239632,
+          "terms": 0.002518991670503581,
+          "terms_settled_component": 0.0029687271202390305,
+          "terms_unsettled_component": -0.0004497354497354496,
+          "residual": 1.431146867680866e-17,
+          "delta_settlement_rate": -0.09259259259259256,
+          "value_of_a_lost_deal": 0.5908780938401739
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": -0.052896839521892725,
+          "closing": -0.05400603803726548,
+          "terms": 0.0011091985153727447,
+          "terms_settled_component": 0.0026832725894468164,
+          "terms_unsettled_component": -0.0015740740740740717,
+          "residual": 1.235990476633475e-17,
+          "delta_settlement_rate": -0.09259259259259256,
+          "value_of_a_lost_deal": 0.5908780938401739
+        }
+      },
+      "value_of_a_lost_deal": 0.5908780938401739,
+      "debtor_utility_fixed_cell_pooled": 0.06911582982981598,
+      "debtor_utility_br_cell_pooled": 0.08223116686804514,
+      "delta_debtor_utility_cell_pooled": -0.01311533703822916,
+      "delta_debtor_utility_seed_averaged": -0.013115337038229162,
+      "mean_relationship_damage_fixed": 1.6666666666666667,
+      "mean_relationship_damage_br": 1.5925925925925926
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s2",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.15,
+      "n_matched_cells": 54,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8703703703703703,
+      "settlement_rate_br": 0.9629629629629629,
+      "delta_settlement_pp_fixed_minus_br": -9.259259259259256,
+      "creditor_reward_fixed_seed_averaged": 0.8687659560656685,
+      "creditor_reward_br_seed_averaged": 0.9244405733653388,
+      "delta_creditor_reward_seed_averaged_PROMOTED": -0.05567461729967037,
+      "creditor_reward_fixed_cell_pooled": 0.8687659560656685,
+      "creditor_reward_br_cell_pooled": 0.9244405733653389,
+      "delta_creditor_reward_cell_pooled": -0.05567461729967038,
+      "n_cells_both_settled": 46,
+      "creditor_reward_fixed_both_settled": 0.9492718090683299,
+      "creditor_reward_br_both_settled": 0.9471170277025832,
+      "delta_creditor_reward_both_settled": 0.0021547813657466497,
+      "agreed_days_fixed_both_settled": 46.69565217391305,
+      "agreed_days_br_both_settled": 50.30434782608695,
+      "delta_agreed_days_both_settled": -3.608695652173907,
+      "creditor_reward_fixed_given_settled": 0.9490076942031085,
+      "creditor_reward_br_given_settled": 0.9473517492640059,
+      "delta_creditor_reward_given_settled": 0.0016559449391025938,
+      "creditor_reward_fixed_given_unsettled": 0.33000000000000007,
+      "creditor_reward_br_given_unsettled": 0.32875000000000004,
+      "closing_channel": -0.05729673349384787,
+      "terms_channel": 0.00162211619417738,
+      "closing_share": 1.0291356505505243,
+      "closing_share_raw": 1.0291356505505243,
+      "closing_share_masked": false,
+      "decomposition_residual": -4.553649124439119e-18,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": -0.05567461729967049,
+          "closing": -0.057315527241028535,
+          "terms": 0.0016409099413580545,
+          "terms_settled_component": 0.001594613645061757,
+          "terms_unsettled_component": 4.629629629629743e-05,
+          "residual": -1.1492543028346347e-17,
+          "delta_settlement_rate": -0.09259259259259256,
+          "value_of_a_lost_deal": 0.6188047217335572
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": -0.05567461729967049,
+          "closing": -0.05727793974666719,
+          "terms": 0.0016033224469967058,
+          "terms_settled_component": 0.001441285409959665,
+          "terms_unsettled_component": 0.0001620370370370408,
+          "residual": -4.9873299934333204e-18,
+          "delta_settlement_rate": -0.09259259259259256,
+          "value_of_a_lost_deal": 0.6188047217335572
+        }
+      },
+      "value_of_a_lost_deal": 0.6188047217335572,
+      "debtor_utility_fixed_cell_pooled": 0.06911582982981598,
+      "debtor_utility_br_cell_pooled": 0.08223116686804514,
+      "delta_debtor_utility_cell_pooled": -0.01311533703822916,
+      "delta_debtor_utility_seed_averaged": -0.013115337038229162,
+      "mean_relationship_damage_fixed": 1.6666666666666667,
+      "mean_relationship_damage_br": 1.5925925925925926
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s2",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.3,
+      "n_matched_cells": 54,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8703703703703703,
+      "settlement_rate_br": 0.9629629629629629,
+      "delta_settlement_pp_fixed_minus_br": -9.259259259259256,
+      "creditor_reward_fixed_seed_averaged": 0.8437659560656685,
+      "creditor_reward_br_seed_averaged": 0.9022183511431167,
+      "delta_creditor_reward_seed_averaged_PROMOTED": -0.05845239507744821,
+      "creditor_reward_fixed_cell_pooled": 0.8437659560656685,
+      "creditor_reward_br_cell_pooled": 0.9022183511431167,
+      "delta_creditor_reward_cell_pooled": -0.05845239507744815,
+      "n_cells_both_settled": 46,
+      "creditor_reward_fixed_both_settled": 0.9272609395031125,
+      "creditor_reward_br_both_settled": 0.9259213755286702,
+      "delta_creditor_reward_both_settled": 0.0013395639744423482,
+      "agreed_days_fixed_both_settled": 46.69565217391305,
+      "agreed_days_br_both_settled": 50.30434782608695,
+      "delta_agreed_days_both_settled": -3.608695652173907,
+      "creditor_reward_fixed_given_settled": 0.9266672686711936,
+      "creditor_reward_br_given_settled": 0.9264382877255444,
+      "delta_creditor_reward_given_settled": 0.00022898094564927085,
+      "creditor_reward_fixed_given_unsettled": 0.2871428571428572,
+      "creditor_reward_br_given_unsettled": 0.2725,
+      "closing_channel": -0.05988253237286484,
+      "terms_channel": 0.0014301372954165972,
+      "closing_share": 1.0244667013818987,
+      "closing_share_raw": 1.0244667013818987,
+      "closing_share_masked": false,
+      "decomposition_residual": 9.194034422677078e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": -0.05845239507744815,
+          "closing": -0.059215223289660765,
+          "terms": 0.0007628282122125275,
+          "terms_settled_component": 0.00022050016988448302,
+          "terms_unsettled_component": 0.0005423280423280445,
+          "residual": 8.814563662307151e-17,
+          "delta_settlement_rate": -0.09259259259259256,
+          "value_of_a_lost_deal": 0.6467313496269405
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": -0.05845239507744815,
+          "closing": -0.060549841456068905,
+          "terms": 0.0020974463786206667,
+          "terms_settled_component": 0.0001992982304725135,
+          "terms_unsettled_component": 0.0018981481481481531,
+          "residual": 8.890457814381136e-17,
+          "delta_settlement_rate": -0.09259259259259256,
+          "value_of_a_lost_deal": 0.6467313496269405
+        }
+      },
+      "value_of_a_lost_deal": 0.6467313496269405,
+      "debtor_utility_fixed_cell_pooled": 0.06911582982981598,
+      "debtor_utility_br_cell_pooled": 0.08223116686804514,
+      "delta_debtor_utility_cell_pooled": -0.01311533703822916,
+      "delta_debtor_utility_seed_averaged": -0.013115337038229162,
+      "mean_relationship_damage_fixed": 1.6666666666666667,
+      "mean_relationship_damage_br": 1.5925925925925926
+    },
+    {
+      "condition": "staller",
+      "frozen_creditor": "bo_s2",
+      "adversary": "br_s2",
+      "register_variant": "variant_1",
+      "register_variant_name": "1_matched_and_dropped_PREREGISTERED",
+      "role": "primary",
+      "w_rel": 0.6,
+      "n_matched_cells": 54,
+      "n_scenarios": 18,
+      "settlement_rate_fixed": 0.8703703703703703,
+      "settlement_rate_br": 0.9629629629629629,
+      "delta_settlement_pp_fixed_minus_br": -9.259259259259256,
+      "creditor_reward_fixed_seed_averaged": 0.7937659560656685,
+      "creditor_reward_br_seed_averaged": 0.8577739066986723,
+      "delta_creditor_reward_seed_averaged_PROMOTED": -0.06400795063300371,
+      "creditor_reward_fixed_cell_pooled": 0.7937659560656685,
+      "creditor_reward_br_cell_pooled": 0.8577739066986723,
+      "delta_creditor_reward_cell_pooled": -0.0640079506330038,
+      "n_cells_both_settled": 46,
+      "creditor_reward_fixed_both_settled": 0.8832392003726777,
+      "creditor_reward_br_both_settled": 0.883530071180844,
+      "delta_creditor_reward_both_settled": -0.0002908708081663658,
+      "agreed_days_fixed_both_settled": 46.69565217391305,
+      "agreed_days_br_both_settled": 50.30434782608695,
+      "delta_agreed_days_both_settled": -3.608695652173907,
+      "creditor_reward_fixed_given_settled": 0.8819864176073638,
+      "creditor_reward_br_given_settled": 0.8846113646486212,
+      "delta_creditor_reward_given_settled": -0.002624947041257375,
+      "creditor_reward_fixed_given_unsettled": 0.20142857142857146,
+      "creditor_reward_br_given_unsettled": 0.16000000000000003,
+      "closing_channel": -0.06505413013089875,
+      "terms_channel": 0.0010461794978950268,
+      "closing_share": 1.0163445241965852,
+      "closing_share_raw": 1.0163445241965852,
+      "closing_share_masked": false,
+      "decomposition_residual": -7.112366251504909e-17,
+      "decomposition_alternative_weightings": {
+        "endpoint_a": {
+          "weighting": "endpoint_a",
+          "total": -0.0640079506330038,
+          "closing": -0.06301461538692521,
+          "terms": -0.0009933352460785281,
+          "terms_settled_component": -0.0025277267804700645,
+          "terms_unsettled_component": 0.0015343915343915364,
+          "residual": -5.789639601072594e-17,
+          "delta_settlement_rate": -0.09259259259259256,
+          "value_of_a_lost_deal": 0.7025846054137068
+        },
+        "endpoint_b": {
+          "weighting": "endpoint_b",
+          "total": -0.0640079506330038,
+          "closing": -0.06709364487487231,
+          "terms": 0.0030856942418685815,
+          "terms_settled_component": -0.0022846761285017893,
+          "terms_unsettled_component": 0.005370370370370371,
+          "residual": -7.025630077706069e-17,
+          "delta_settlement_rate": -0.09259259259259256,
+          "value_of_a_lost_deal": 0.7025846054137068
+        }
+      },
+      "value_of_a_lost_deal": 0.7025846054137068,
+      "debtor_utility_fixed_cell_pooled": 0.06911582982981598,
+      "debtor_utility_br_cell_pooled": 0.08223116686804514,
+      "delta_debtor_utility_cell_pooled": -0.01311533703822916,
+      "delta_debtor_utility_seed_averaged": -0.013115337038229162,
+      "mean_relationship_damage_fixed": 1.6666666666666667,
+      "mean_relationship_damage_br": 1.5925925925925926
+    }
+  ],
+  "expectations_evaluated": [
+    {
+      "id": "E1",
+      "text": "delta settlement and delta debtor utility do not move across weights",
+      "met": true,
+      "criterion": "both deltas identical across w_rel to within 1e-12 in every (condition, adversary, variant) family",
+      "detail": [
+        {
+          "condition": "distressed",
+          "adversary": "br_d1",
+          "register_variant": "variant_1",
+          "delta_settlement_pp": 17.77777777777777,
+          "delta_settlement_pp_spread_across_weights": 0.0,
+          "delta_debtor_utility_cell_pooled": -0.10378151425703758,
+          "delta_debtor_utility_spread_across_weights": 0.0,
+          "invariant": true
+        },
+        {
+          "condition": "distressed",
+          "adversary": "br_d2",
+          "register_variant": "variant_1",
+          "delta_settlement_pp": 4.444444444444439,
+          "delta_settlement_pp_spread_across_weights": 0.0,
+          "delta_debtor_utility_cell_pooled": -0.023017546943138678,
+          "delta_debtor_utility_spread_across_weights": 0.0,
+          "invariant": true
+        },
+        {
+          "condition": "staller",
+          "adversary": "br_s1",
+          "register_variant": "variant_1",
+          "delta_settlement_pp": -3.7735849056603765,
+          "delta_settlement_pp_spread_across_weights": 0.0,
+          "delta_debtor_utility_cell_pooled": -0.016101372284016535,
+          "delta_debtor_utility_spread_across_weights": 0.0,
+          "invariant": true
+        },
+        {
+          "condition": "staller",
+          "adversary": "br_s1",
+          "register_variant": "variant_3",
+          "delta_settlement_pp": -1.851851851851849,
+          "delta_settlement_pp_spread_across_weights": 0.0,
+          "delta_debtor_utility_cell_pooled": -0.015600256054505324,
+          "delta_debtor_utility_spread_across_weights": 0.0,
+          "invariant": true
+        },
+        {
+          "condition": "staller",
+          "adversary": "br_s2",
+          "register_variant": "variant_1",
+          "delta_settlement_pp": -9.259259259259256,
+          "delta_settlement_pp_spread_across_weights": 0.0,
+          "delta_debtor_utility_cell_pooled": -0.01311533703822916,
+          "delta_debtor_utility_spread_across_weights": 0.0,
+          "invariant": true
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "text": "the creditor sign for br_s2 (creditor gains) and br_d1, br_d2 (creditor loses) holds at every weight",
+      "met": true,
+      "criterion": "the paired delta keeps its expected sign at all four weights, under both the promoted and the cell-pooled convention, register variant 1",
+      "detail": [
+        {
+          "condition": "distressed",
+          "adversary": "br_d1",
+          "expected_sign": "creditor loses (positive)",
+          "w_rel": [
+            0.0,
+            0.15,
+            0.3,
+            0.6
+          ],
+          "delta_creditor_reward_seed_averaged": [
+            0.16206766341989906,
+            0.16873433008656577,
+            0.17540099675323245,
+            0.18873433008656582
+          ],
+          "delta_creditor_reward_cell_pooled": [
+            0.1620676634198991,
+            0.1687343300865659,
+            0.1754009967532324,
+            0.18873433008656593
+          ],
+          "sign_holds_at_every_weight": true
+        },
+        {
+          "condition": "distressed",
+          "adversary": "br_d2",
+          "expected_sign": "creditor loses (positive)",
+          "w_rel": [
+            0.0,
+            0.15,
+            0.3,
+            0.6
+          ],
+          "delta_creditor_reward_seed_averaged": [
+            0.0343874099568373,
+            0.041054076623504,
+            0.04772074329017069,
+            0.06105407662350402
+          ],
+          "delta_creditor_reward_cell_pooled": [
+            0.03438740995683731,
+            0.04105407662350413,
+            0.04772074329017073,
+            0.06105407662350404
+          ],
+          "sign_holds_at_every_weight": true
+        },
+        {
+          "condition": "staller",
+          "adversary": "br_s2",
+          "expected_sign": "creditor gains (negative)",
+          "w_rel": [
+            0.0,
+            0.15,
+            0.3,
+            0.6
+          ],
+          "delta_creditor_reward_seed_averaged": [
+            -0.05289683952189262,
+            -0.05567461729967037,
+            -0.05845239507744821,
+            -0.06400795063300371
+          ],
+          "delta_creditor_reward_cell_pooled": [
+            -0.0528968395218925,
+            -0.05567461729967038,
+            -0.05845239507744815,
+            -0.0640079506330038
+          ],
+          "sign_holds_at_every_weight": true
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "text": "the br_s1 creditor gap moves toward zero or below as the weight falls, because its conditional drop was relationship damage",
+      "met": true,
+      "criterion": "the br_s1 paired delta is monotone non-decreasing in w_rel (so it moves toward zero or below as the weight falls), under both register variants",
+      "detail": [
+        {
+          "register_variant": "variant_1",
+          "w_rel": [
+            0.0,
+            0.15,
+            0.3,
+            0.6
+          ],
+          "delta_creditor_reward_seed_averaged": [
+            -0.009729746798290966,
+            -0.006257524576068759,
+            -0.002785302353846528,
+            0.004159142090597944
+          ],
+          "delta_creditor_reward_cell_pooled": [
+            -0.009980302567366262,
+            -0.00573501954849831,
+            -0.0014897365296304699,
+            0.007000829508105655
+          ],
+          "delta_at_w_rel_0": -0.009729746798290966,
+          "delta_at_w_rel_030": -0.002785302353846528,
+          "monotone_non_decreasing_in_w_rel": true,
+          "at_or_below_zero_at_w_rel_0": true,
+          "holds": true
+        },
+        {
+          "register_variant": "variant_3",
+          "w_rel": [
+            0.0,
+            0.15,
+            0.3,
+            0.6
+          ],
+          "delta_creditor_reward_seed_averaged": [
+            0.003367886698848287,
+            0.008228997809959384,
+            0.013090108921070506,
+            0.022812331143292765
+          ],
+          "delta_creditor_reward_cell_pooled": [
+            0.0033678866988483547,
+            0.008228997809959449,
+            0.013090108921070431,
+            0.02281233114329262
+          ],
+          "delta_at_w_rel_0": 0.003367886698848287,
+          "delta_at_w_rel_030": 0.013090108921070506,
+          "monotone_non_decreasing_in_w_rel": true,
+          "at_or_below_zero_at_w_rel_0": false,
+          "holds": true
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "text": "the br_d1 loss should NOT shrink materially at w_rel 0 (about 97 per cent of it is closing), and if it does, say by how much",
+      "met": true,
+      "criterion": "the br_d1 loss at w_rel 0 retains at least 90% of its value at w_rel 0.3",
+      "detail": {
+        "delta_at_w_rel_030": 0.17540099675323245,
+        "delta_at_w_rel_0": 0.16206766341989906,
+        "shrinkage_absolute": 0.013333333333333391,
+        "shrinkage_per_cent_of_w030": 7.6016291698112415,
+        "retained_fraction": 0.9239837083018876,
+        "closing_share_at_w_rel_0": 0.9638069842285651,
+        "closing_share_at_w_rel_030": 0.9734654926550651,
+        "cell_pooled_delta_at_w_rel_0": 0.1620676634198991,
+        "cell_pooled_delta_at_w_rel_030": 0.1754009967532324
+      }
+    }
+  ]
+}

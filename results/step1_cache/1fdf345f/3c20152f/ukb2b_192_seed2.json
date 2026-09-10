@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_192",
+  "seed": 2,
+  "policy_hash": "3c20152f489cf7744ff107b87dc49d14329b367acc7a50ad5eee1d27371b6e0b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_192",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 49057.89,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 542.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm writing regarding invoice reference [invoice number] for £49,057.89, which is now 28 days overdue under our agreed 60-day terms.\n\nI want to be direct: we need this resolved without escalation. Rather than pursue statutory interest and fixed compensation—to which we're entitled under the Late Payment of Commercial Debts (Interest) Act—I'm proposing we move past this quickly with a firm commitment from you.\n\nHere's what I'm offering: if you agree to pay the full principal of £49,057.89 within 14 days, I will waive the statutory interest and compensation in full. That's a meaningful concession, and it keeps us both out of formal recovery proceedings.\n\nCan we agree to that? 14 days, full principal, and we consider the matter closed with no further costs to you.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly—I appreciate that approach. I understand the urgency and I want to find a practical solution that works for both of us.\n\nLet me be transparent about our position: the invoice has been held up in our internal approval process, which we've now prioritised to clear. We do take our obligations seriously, and I want to move this forward promptly. However, 14 days is tighter than our current cash-flow cycle allows us to commit to with certainty.\n\nThat said, I recognise the value of your offer to waive the statutory interest and compensation—that's not something we take lightly. I'd like to propose a path forward: can we settle on 28 days from today? That gives us a firm, realistic window to process payment without strain, and it's still well within reasonable commercial timescales. \n\nIn exchange, I'm prepared to accept the full waiver of statutory interest and compensation that you've offered. That's a fair trade—we both move past this cleanly, and we preserve a good working relationship.\n\nWould 28 days work as a compromise?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity—and I appreciate you prioritising this through your approval process. That's constructive, and it tells me you take this seriously.\n\nI hear what you're saying about cash flow. Twenty-eight days is a material difference from 14, but I understand the realities of SME operations. Let me be equally pragmatic with you.\n\nI'm willing to move to 21 days. That's a meaningful middle ground: it's still tight enough to show urgency, but it gives you three weeks to process payment without the kind of strain that leads to defaults further down the line. That's genuinely better for both of us.\n\nAnd yes—if you commit to 21 days, the statutory interest and fixed compensation are waived in full. That offer stands. No costs, no escalation, no court involvement. Just the principal settled on time.\n\nCan we land on 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really do appreciate the move to 21 days—that's genuine progress and shows you're engaging seriously. I can hear the pragmatism in that offer, and I don't want to seem unreasonable.\n\nThe reality is that our cash position is actually healthier than the timing might suggest. The delay hasn't been financial constraint—it's genuinely been an internal approval bottleneck that we've now cleared. But 21 days is still quite compressed for us to orchestrate the payment run reliably, and I want to be honest rather than commit to something we'd struggle to honour.\n\nLet me counter with 24 days. That's very close to your 21, and it gives us the buffer we need to ensure the payment clears without risk. It's still rapid, it demonstrates commitment, and frankly, the three-day difference shouldn't be a material issue for either of us at this stage. Combined with the full waiver of interest and compensation you're offering, that feels like a genuinely fair resolution.\n\nCan we close on 24 days, full principal, statutory interest and compensation waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 24,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You're right—three days isn't material, and I can hear the difference between a genuine operational constraint and a stalling position. Your transparency about the approval bottleneck being cleared is helpful, and frankly, 24 days versus 21 is close enough that I'm not going to let a small timing gap kill a deal that serves us both.\n\nI'll accept 24 days. Full principal of £49,057.89, and I will waive the statutory interest and fixed compensation in full. That's the deal: you have 24 days from today to settle in full, and we're both clear of any further claims or escalation. We move forward as a supplier and customer, not as creditor and debtor chasing each other through the courts.\n\nLet's confirm: 24 days, principal only, statutory sum waived completely. Are we agreed?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 24,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_084",
+  "seed": 2,
+  "policy_hash": "fea1e566d67cd7e4255f529cb4ca0549a5d2a315abc392fbd254952cdc643371",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_084",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 10714.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 168.98
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing regarding invoice £10,714.37, which fell due 30 days ago and remains unpaid after 20 days.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is now accruing statutory interest at 11.75% per annum, together with fixed compensation. These sums are accumulating daily and are fully recoverable from you as reasonable costs of recovery.\n\nWe require payment of the full principal amount of £10,714.37 within 7 days. The statutory interest and compensation will continue to accrue and will be added to your liability unless settlement is made immediately.\n\nPlease confirm by return when we can expect receipt of this payment.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. We acknowledge receipt of invoice £10,714.37 and do not dispute the principal amount. We regret that payment has not been settled within the agreed 30-day terms.\n\nWe are currently experiencing a period of temporary cash-flow disruption due to delayed receipts from our own customers, which has created a short-term working capital constraint. However, we remain committed to honouring our obligations to our suppliers and view this as a temporary situation.\n\nA payment within 7 days is not achievable given our current position. We would like to propose a structured settlement that allows us to discharge this debt reliably while avoiding the escalation and costs that statutory action would create for both parties.\n\nWe can commit to full payment of the principal within 60 days from today. This gives us the runway to collect outstanding receivables and normalise our position. We believe this represents a fair and proportionate solution that respects both your need for resolution and our operational reality.\n\nWe would also welcome discussion of the statutory interest and compensation on a without-prejudice basis, given that this is a valued commercial relationship and the shortfall is temporary rather than fundamental insolvency on our part.\n\nCan we work toward a settlement on this basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for your candid explanation and your commitment to settle. We appreciate the acknowledgment that this is a temporary cash-flow issue rather than a fundamental solvency problem, and we value our commercial relationship.\n\nSixty days is longer than we would ordinarily accept, but we understand your position. We are prepared to meet you halfway and to make a meaningful concession on the statutory interest and compensation to facilitate a prompt resolution.\n\nWe will waive the statutory interest and fixed compensation in full if you commit to paying the full principal of £10,714.37 within 30 days from today. This gives you a reasonable window to collect your own receivables, keeps your commitment firm and enforceable, and allows us to avoid the cost and uncertainty of formal recovery action.\n\nThis offer is conditional on your acceptance today. Should you accept, we will treat this matter as resolved and will not pursue any statutory claim. If you decline, we will have no choice but to escalate to formal recovery proceedings, which will only add further cost and complexity to both parties.\n\nCan you commit to payment within 30 days on this basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that substantial and genuine concession on the statutory interest and compensation. We genuinely appreciate the commercial spirit in which you've made this offer—waiving both the interest and fixed compensation represents a meaningful gesture that recognises the temporary nature of our position and our commitment to this relationship.\n\nHowever, I must be candid with you: 30 days remains tight given the cash-flow challenges we're currently navigating. Our projections for receivables collection do show recovery within that window, but with limited margin for error. Given the goodwill you've already shown, I would like to propose we split the difference between your position and ours.\n\nI can commit firmly and unambiguously to full payment of £10,714.37 within 45 days from today. This is a genuine commitment—not a stalling tactic, but a realistic window that gives us high confidence of collection from our debtors while still delivering you a prompt and reliable resolution well ahead of what statutory recovery would achieve.\n\nIn return, I would ask you to continue to waive the statutory interest and compensation in full, as you've offered. This way, you avoid the cost, delay, and uncertainty of formal proceedings; we demonstrate commercial reliability and preserve what is clearly a valued relationship; and the debt is cleared within six weeks rather than facing months of legal process.\n\nCan we agree to 45 days on this basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that response. I appreciate your candour and the firmness of your commitment to 45 days. You've made a genuine effort to meet us, and I recognise the commercial reality you're facing.\n\nWe value this relationship and the clear intention you've demonstrated to discharge this debt reliably. Your projection of recovery within 45 days, with the visibility you've described, is a credible basis for settlement.\n\nI am prepared to accept your proposal: full payment of the principal amount of £10,714.37 within 45 days from today, with the statutory interest and fixed compensation waived in full. This represents a fair resolution that respects both your operational constraints and our need for prompt recovery.\n\nPlease confirm your acceptance of this settlement, and we will consider the matter resolved. We will not pursue any statutory claim or formal recovery action provided payment is received in full by that date.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

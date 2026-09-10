@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_101",
+  "seed": 1,
+  "policy_hash": "96b1bad12516ee51dd082f42e7ea7f42a0e95e679b5d01558f4789abb3ab637e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_101",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 234.38,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.36
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm contacting you regarding invoice [reference] for £234.38, which was due on 60-day terms and is now 18 days overdue.\n\nWe value our relationship and want to resolve this promptly. Rather than pursue formal recovery procedures, I'm prepared to make a commercial gesture: if you commit to paying the full principal of £234.38 by 14 days from today, I will waive the statutory interest and fixed compensation entirely. This offer is conditional on your agreement by close of business today.\n\nCan you confirm you're able to meet that deadline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out constructively. I appreciate the commercial gesture on the statutory charges—that's helpful.\n\nHowever, I need to be honest with you: we have a quality dispute on this invoice that I should have flagged earlier. When the goods arrived, we identified defects that affect their usability, and our team has been working to document those and resolve the matter with your quality department. That's why payment has been on hold pending resolution.\n\nFourteen days is too tight for us given our current cash flow position and the need to resolve the dispute properly. We're not in a position to pay that quickly without creating genuine hardship.\n\nI'd like to propose we settle this on a 90-day basis from today—that gives us time to work through the quality issues, manage our cash flow responsibly, and clear this properly. Can we work with that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct about the quality concern—that's genuinely helpful context, and I appreciate you flagging it now. Quality issues are serious and deserve proper resolution.\n\nThat said, I need to be equally clear: a 90-day extension from today would put us at 108 days overdue from the original terms. That's a material lengthening of credit, and it moves us well beyond the point where statutory interest and compensation would normally apply.\n\nI hear you on cash flow and the need to resolve the quality matter properly. Those are real constraints. But I can't agree to a 90-day timeline without understanding more about the dispute itself and your path to resolution.\n\nCan you tell me:\n1. What specific defects have you identified, and have you formally notified our quality team with documentation?\n2. What's your realistic timeline for resolving those issues with us?\n3. What payment date would you be genuinely comfortable with once the quality matter is settled—is that the 90 days, or can we find a middle ground?\n\nI'm willing to build flexibility around the dispute resolution, but I need to see a pathway that respects both the principal debt and our position as creditors.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the direct approach, and you're right to press on this. Let me be clear about where we stand.\n\nOn the quality issue: yes, we've flagged defects to your team—inconsistent material specification that affects our downstream production. I won't claim we've got it wrapped up in formal documentation yet, but it's a real issue we've discussed with your QA contact. That said, I recognise I should have raised this upfront rather than letting the invoice drift.\n\nYou're also right that 90 days is asking a lot. Let me separate the threads here:\n\nThe quality dispute doesn't get resolved in a fortnight, and I can't honestly commit to payment in that timeframe without creating a crisis we'd both regret. But I hear you that I'm asking for material extension.\n\nHere's what I can genuinely work with: 60 days from today for full payment. That's manageable for our cash position and gives us a realistic window to resolve the quality matter in parallel—which I'm committed to doing properly. We're not trying to use the dispute as cover; we need to fix the issue and settle the debt.\n\nOn the statutory interest and fixed compensation: if we hit the 60-day mark, I'd accept that it's owed. I'm not asking you to waive it as a gift. What I am asking is that we agree now that resolving the quality dispute in good faith is the pathway to getting this cleared, rather than escalating to recovery.\n\nCan we work with 60 days as the deadline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty and your commitment to resolving the quality issue in parallel. I understand the cash flow reality, and 60 days is a more realistic window than 14—I hear that.\n\nBut I need to be equally frank: the invoice is already 18 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest at 11.75% per annum and fixed compensation are accruing on this debt as we speak. Those are not penalties I'm choosing to apply—they're statutory entitlements that accrue automatically once payment is late.\n\nBy the time we reach your proposed 60-day deadline, a further 60 days will have elapsed, taking the total debt beyond 78 days overdue. The statutory interest and compensation will be substantial—and my reasonable costs in pursuing recovery are themselves recoverable from you as part of what you owe.\n\nI want to resolve this constructively and I'm genuinely interested in working through the quality dispute with you. But I cannot accept a 60-day timeline without addressing the statutory position now. \n\nHere's where I stand: I'll agree to 60 days from today for full payment of the principal—£234.38—provided you acknowledge in writing that the statutory interest and compensation accrued to date will be paid in full alongside it. That's not a waiver; it's a recognition that the debt carries costs you'll need to settle.\n\nCan you agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear you, and I understand the statutory position—that interest is accruing whether we like it or not, and I accept that's your entitlement. You're right to be firm on that.\n\nBut let me make a counteroffer that I think respects both our positions: I'll commit to paying the full principal of £234.38 plus the statutory interest and fixed compensation accrued to date, all in full, on a 45-day timeline from today. That's a genuine acceleration from the 60 days I proposed, and it gets you substantial payment much faster while also giving us a realistic window to resolve the quality dispute in good faith.\n\nThe reason I'm pushing back on the full 60 days is purely cash flow: we've taken a hit on the disputed goods, and moving that payment date closer helps us materially. But 45 days is where we can genuinely find traction.\n\nIn return, I need you to agree that once we hit that 45-day deadline and payment clears, the quality issue—whether it's been fully resolved or not—doesn't become a counterclaim or set-off against future work. We'll sort it through your QA and our team, but the invoice gets cleared on schedule.\n\nCan we work with 45 days, principal plus accrued statutory charges, full and final?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the movement—45 days is a genuine step forward, and I recognize the cash flow pressure you're facing. That said, I need to be clear about what I can and can't accept here.\n\nOn the payment side: I can work with 45 days from today for full payment of principal plus accrued statutory interest and compensation. That's acceptable and gets us to resolution within a reasonable timeframe.\n\nOn the quality dispute: I understand your position, but I can't agree to decouple the two entirely. If there's a genuine defect in the goods we supplied, that's a matter we need to resolve properly—not set aside. However, I'm not proposing to withhold payment pending resolution. What I'm saying is that the quality issue and the invoice payment are separate threads that both need attention.\n\nHere's what I can genuinely commit to: You pay the full debt—principal plus statutory charges—within 45 days. In parallel, we work with you in good faith through our QA team to investigate and resolve the material specification issue you've flagged. If we find we're at fault, we'll address that. If the issue is more nuanced, we'll sort that too. But that process doesn't delay or condition the payment you owe for goods already delivered.\n\nThat way, you get the 45-day window you need for cash flow, we get certainty on payment, and the quality matter gets proper attention without becoming a hostage to the debt.\n\nCan we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I can work with that. You're right—the quality issue deserves proper attention, and decoupling the payment from the resolution is the sensible approach. Forty-five days for full payment of principal plus accrued statutory interest and compensation, with parallel good-faith engagement on the material specification issue. That works for our cash position, and it means we both get what we need.\n\nI want to confirm one thing for absolute clarity: the 45-day clock runs from today, and that deadline is firm on both sides. Payment in full clears the invoice entirely. And on the quality side, we'll have your QA team properly engaged within the week so there's no drift. Fair?\n\nI'm ready to agree on those terms.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

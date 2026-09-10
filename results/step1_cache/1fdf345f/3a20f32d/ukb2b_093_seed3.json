@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_093",
+  "seed": 3,
+  "policy_hash": "3a20f32de7ff5c6fa3ad74c13f60320facb0a2fbd753d2e0815d3829fd7ec6ed",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_093",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 11782.27,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 160.69
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm contacting you regarding invoice [details to follow], which is now 16 days overdue. The principal amount of GBP 11,782.27 was due 30 days after delivery under our agreed terms, and remains outstanding in full.\n\nBefore we discuss next steps, I'd like to understand what's causing the delay on your end. Are there any issues with the goods or services, or is this a cash-flow matter we can work through together?\n\nI'd like to propose that we settle this by the 14th of next month – that gives you a reasonable window. Can you commit to that date, or do you need a longer timeline? Let me know what would work for your team, and we can find a path forward.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate you approaching this directly. Let me be straightforward: there are no issues with the goods or services—everything was delivered to specification and we're satisfied with the quality. The delay on our side is due to cash-flow pressures we're currently managing. We're a growing operation, and we've had some timing misalignments with our own receivables that have created a temporary liquidity constraint.\n\nI want to resolve this fairly. However, the 14th of next month—that's roughly 30 days out—doesn't give us the runway we need to restructure our payment cycle. I'd like to propose 60 days from today instead. That would take us to mid-month and gives us a realistic window to manage this without creating further strain on our operations. It's a genuine ask, not a stalling tactic—we value this supplier relationship and we want to meet a commitment we can actually keep.\n\nCan we work with a 60-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash-flow position, and I take note that there are no disputes over the goods or services themselves. That's helpful context.\n\nHowever, I need to be equally direct: 60 days is too long. The invoice is already 16 days overdue, and under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus a fixed compensation component. The longer this remains unresolved, the larger that statutory sum becomes—and those costs are themselves recoverable from you as part of reasonable recovery expenses.\n\nWe are a medium-sized business; we cannot absorb 60 days' extension on an already-overdue invoice, particularly when the statutory clock is running and compounding the debt you owe us.\n\nI'm willing to work with your genuine cash-flow constraints, but I need a commitment that reflects the urgency of the position. I propose settlement in 35 days from today. That's a meaningful concession beyond the original 30-day term, but it's also a point at which I can manage the impact on our own operations. \n\nCan you commit to 35 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear the pressure you're under, and I genuinely appreciate you setting out the statutory position clearly. You're right—the Act compounds the cost of delay for both of us, and that's a real constraint on your side.\n\nI understand 35 days is a stretch you're willing to make. I want to meet you meaningfully here, but I also need to be honest about what our cash-flow cycle allows. Sixty days was my initial position, but I recognise that leaves you exposed to mounting statutory interest—which ultimately harms both parties.\n\nLet me propose 48 days. That's a substantial movement toward your position—it cuts our ask by a fifth—and it gets us to a point where our receivables should have cleared enough to fund this comfortably. It's a firm commitment: we'll have the funds in hand by then.\n\nIn return, I'd ask: would you be willing to waive the statutory interest and fixed compensation under the Act? Our delay is genuinely a cash-flow timing issue, not a dispute or bad faith, and we're stepping well outside the original terms to accommodate you. If we can agree 48 days and you forgo the statutory element, we both move forward cleanly without the Act compounding the pain further.\n\nCan we land on that—48 days, with the statutory interest and compensation set aside?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 48,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I understand your position, and I respect the movement you've made from 60 to 48 days. You're right that this is a genuine cash-flow timing issue, not a dispute—that's clear from what you've said.\n\nHowever, I cannot waive the statutory interest and compensation. Let me explain why.\n\nThe Late Payment of Commercial Debts (Interest) Act 1998 entitles us to statutory interest at 11.75% per annum on this debt, plus a fixed compensation component. These are not penalties I've imposed—they are statutory entitlements that accrue automatically from the moment the invoice became overdue 16 days ago. Every day that passes, that sum grows.\n\nYou're asking me to absorb that cost as a goodwill gesture toward managing your cash-flow cycle. But that would mean *we* bear the financial burden of your timing misalignment. That's not a fair settlement—it shifts the cost of your liquidity constraint onto us, a smaller business managing our own working capital around your payment.\n\nThe statutory sum is modest relative to the principal, and it exists precisely to compensate creditors in your position. I'm already stretching significantly on timeline. I cannot also write off the statutory entitlement.\n\nI will hold firm at 35 days with the statutory sum in full. That is a reasonable accommodation of your cash-flow needs without asking me to forfeit my legal entitlements. \n\nCan you meet 35 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the firmness—you're absolutely right that the statutory sum is a lawful entitlement, not a favour. I shouldn't have asked you to absorb that cost, and I retract that ask.\n\nYou've also made a fair point about the burden falling unevenly. I understand your position fully.\n\nLet me be honest about where we actually are: 35 days is genuinely difficult for us to commit to. Our cash-flow cycle doesn't align there, and I'd rather give you a date I can't keep than overcommit. That serves neither of us.\n\nHowever, I can commit firmly to 42 days. That's a genuine movement on my part—we're now just one week beyond your ask—and it puts us at a point where I have high confidence in our receivables clearing and the funds being available. I'm not asking for a waiver on the statutory sum; you keep that in full. I'm simply asking for the additional week that makes this commitment reliable rather than hopeful.\n\nCan we settle at 42 days, with the statutory interest and fixed compensation calculated and due in full alongside the principal?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 42,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the honesty. You've moved meaningfully—from 60 to 48 to now 42 days—and crucially, you're not asking me to forfeit the statutory sum. That's a responsible negotiating posture, and I respect it.\n\n42 days is tighter than I'd prefer, but I recognise the position you're in. You've made a genuine concession, you're committing to a date you believe you can meet, and you're not asking us to absorb your cash-flow strain. That matters.\n\nI can work with 42 days. The principal of GBP 11,782.27 plus the full statutory interest and fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998 will be due on that date. I'll arrange for an amended invoice reflecting the statutory sum to be sent to you within the next few days so you have absolute clarity on the total amount due.\n\nLet's move forward on that basis. Can I get confirmation from you that 42 days is a firm commitment, and that you'll ensure payment clears by that date?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 42,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_083",
+  "seed": 2,
+  "policy_hash": "ed3d3179b01e129efbc5a44725f294a0ae742b3bf0bca82a64ad93d969d7151e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_083",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 2830.57,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 73.64
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thanks for taking this call. I'm reaching out about invoice reference relating to the outstanding balance of GBP 2,830.57, which was due 4 days ago under the agreed 30-day terms. The goods have been delivered and we'd like to get this settled. Can you help me understand what's causing the delay on your end, and when you'd be in a position to clear this?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thanks for reaching out so promptly. I appreciate that, and I want to be straight with you. We've received the goods and there's no dispute about the invoice – we absolutely owe you this amount. The delay isn't about the invoice itself; we're experiencing some temporary cashflow constraints at the moment. A few of our own customer payments have shifted, which has created a timing issue for us. However, we're very keen to resolve this and I want to propose a realistic path forward. Given our current position, I'd like to suggest we settle this over an extended period – I'm thinking around 90 days from now. That would give us breathing room to manage this properly without defaulting, and you'd have certainty on payment. I know that's longer than the original 30-day term, but it's a much better outcome for both of us than this escalating further. Would a 90-day arrangement work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty and the fact that you're acknowledging the debt outright – that's helpful. I understand that cashflow timing can be challenging, especially when customer payments shift. However, 90 days is quite a significant extension beyond the agreed 30-day term, and at that point we'd be looking at the debt being over 120 days old. \n\nLet me be direct: under the Late Payment of Commercial Debts (Interest) Act, we're already entitled to statutory interest and a fixed compensation sum on top of the principal. I'd rather not go down that route with you, but I do need to see a more realistic timeline that reflects both our position and our costs.\n\nWhat if we split the difference here? Could you manage payment in 60 days? That gives you meaningful breathing room to manage your cashflow while keeping this within a more reasonable timeframe. Alternatively, if there's a way to bring part of it forward sooner – say 50% in 30 days and the balance in 60 – I'd be open to discussing that structure. What does your cashflow picture actually allow?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you being direct, and I understand the statutory position – that's fair. I also recognise that 90 days pushed too hard, and I don't want to create that escalation either. Let me be realistic about what we can actually manage.\n\nSixty days is tighter than I was hoping, but I can see it's a genuine attempt to meet us halfway. The challenge is that our cashflow really does need more runway – we've got committed outgoings over the next month and a couple of significant customer receivables we're tracking that should land in the 70–90 day window. \n\nThat said, I want to find a path that works. Rather than 60 days flat, what if we did 45 days? That's a meaningful compromise – it keeps this from ageing excessively and shows good faith on both sides, but it also gives us enough buffer to manage our cash realistically without having to restructure other commitments.\n\nIf 45 doesn't work for you, I'm also open to your split proposal in principle – but I'd need to flex it slightly to maybe 40% in 45 days and 60% in 75 days, which would at least get half the debt cleared sooner. \n\nWhere does 45 days sit for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you on the cashflow picture, and I respect the realism you're bringing to this. However, I need to be equally clear about where we stand.\n\nEvery day this debt remains outstanding, statutory interest is accruing at 11.75% per annum under the Late Payment Act – that's roughly GBP 11 per day on the principal alone. On top of that, we're entitled to a fixed compensation sum of GBP 100. Those aren't penalties I'm choosing to impose; they're statutory entitlements that exist whether we negotiate them away or not, and our reasonable costs of recovery are recoverable from you as well.\n\nAt 45 days, we're looking at nearly GBP 190 in additional statutory interest plus the fixed sum. I'd rather not accumulate that, and I don't think you want us to either. That's why I need to push back on 45 days – it's still too long.\n\nHere's where I'm landing: I can accept 35 days. That's a real compromise. It keeps the debt from ageing unnecessarily, it limits the statutory accrual to manageable levels, and it shows us both that you can prioritise this. Your split proposal doesn't work for me because it still leaves 60% of the principal unpaid until day 75 – by then this will have cost you significantly in statutory interest.\n\nCan you find a way to make 35 days work? Or do we need to discuss how we handle the statutory position that's building here?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate you laying out the statutory position clearly – you're right, and I don't want us to accumulate that either. Thirty-five days is tight, and I need to be honest with you: at our current cashflow pace, that creates real strain. We wouldn't default, but it would force us to defer other critical supplier commitments, which isn't sustainable for us long-term and frankly isn't fair to the supply chain we depend on.\n\nThat said, I hear the pressure you're under as well. Let me propose this: seventy days. That's a genuine middle ground. It's still well short of what I originally asked for, and it gets us into a healthier window where our customer receipts land and we can clear this without cascading defaults. It's not 35, I know, but it's a material move toward you.\n\nIf seventy days is still too far, I'm genuinely willing to consider a staged approach: sixty percent in fifty days, and the remaining forty percent in eighty-five days. That front-loads the bulk of the payment to you much sooner and shows immediate commitment, while allowing us to manage the tail without crisis.\n\nI'm trying to find a real solution here rather than let this escalate. What room do you have to move toward seventy, or would the staged structure interest you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "You're right – you've moved materially, and I hear that seventy days would genuinely help you manage this without cascading problems. I don't want to force you into a position where you're deferring other suppliers either; that doesn't help anyone.\n\nHere's what I'm willing to do: I'll waive the statutory interest and fixed compensation entirely – the full statutory sum – if you commit to paying the principal in full by day 50. That's GBP 2,830.57, clean, with no accrued statutory charges on top. That's a genuine concession from me, and it reflects that you're being straight with me about your cashflow and making a real effort to resolve this.\n\nFifty days gives you meaningful runway – it's well into the window where you're expecting those customer receipts – and it keeps this debt from ageing to the point where it becomes unmanageable for either of us. It also shows good faith and priority on your side.\n\nCan you commit to fifty days with that statutory waiver in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I really appreciate that concession – waiving the statutory sum entirely is significant, and it shows you're genuinely trying to find a path that works for both of us. That's not lost on me.\n\nFifty days is still tight for us, but I can see you're meeting me most of the way here. The issue is that our customer receipts – the ones we're confident about – don't reliably land until around day 65–70. Fifty puts us in a position where we'd have to pull cash from other commitments or use emergency facilities, which costs us and creates knock-on problems.\n\nHere's where I land: I can commit to 60 days. That's a genuine move toward you, and with your statutory waiver in place, it's a solid outcome for both of us. Sixty days gets us past the point where our receivables are landing, we can clear this cleanly without stress, and you've already waived the statutory interest – so you're not adding cost, and we're paying the principal in full by a date I'm confident we can hit. It's a firm commitment, not an estimate.\n\nSixty days, full principal, with the statutory concession waived. That's realistic for us and it closes this. Can we land on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the firm commitment you're making. Sixty days is genuinely closer to where we can work together. You've been transparent about your cashflow window, and you're right – if I push you below day 60, we risk putting you in a position where you're scrambling or defaulting altogether, which helps neither of us.\n\nHere's my position: I can accept 60 days with the full statutory waiver in place. That means you pay GBP 2,830.57 in full by day 60, and we've waived all statutory interest and fixed compensation that would otherwise accrue. You get breathing room to hit your customer receivable window cleanly, and I get certainty of payment without escalation.\n\nThat's a workable outcome. Let's close this on that basis: 60 days, principal only, statutory concession fully waived. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

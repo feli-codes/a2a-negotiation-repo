@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_143",
+  "seed": 2,
+  "policy_hash": "04b755ebaf5b29502a1feae9707e80f9a79f1adc2d2aba84da65719798573871",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_143",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 2704.87,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 116.15
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm contacting you about invoice [reference as per our records] for GBP 2,704.87, which we delivered goods/services for 53 days ago on agreed 60-day terms. The invoice is now overdue and the full amount remains outstanding.\n\nBefore we discuss next steps, I'd like to understand what's causing the delay on your end. Are there any issues with the goods or services, or is this purely a cash-flow matter at the moment?\n\nMy objective is straightforward: I need to work with you to agree a firm date for payment of the principal. If we can resolve this quickly, we can move forward as normal business partners. What would you propose?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly—I appreciate that. Let me be straightforward with you.\n\nFirst: there are no issues whatsoever with the goods or services you provided. Everything was delivered as agreed and we're satisfied with the quality. The delay is entirely a cash-flow matter on our side, I'm afraid.\n\nWe've had some recent timing pressures with a couple of major customer invoices that slipped, which has created a temporary squeeze on our working capital. I know that's not your problem, but I wanted to be honest about where we stand rather than leave you guessing.\n\nThat said, I want to resolve this fairly and maintain our working relationship. We value your partnership and I don't want statutory interest and collection costs piling on top of what we already owe you—that benefits neither of us.\n\nHere's what I can commit to: I can arrange payment in full by **day 90 from the original invoice date**. That gives us the breathing room we need to manage our cash position while getting you paid within a reasonable timeframe. \n\nI appreciate you may have preferred payment by now, but this is a realistic commitment I can stand behind. Can we work with something in that ballpark?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I'm glad to hear there's no issue with our work. I understand cash-flow pressures are real, and I respect that you want to maintain our relationship.\n\nHowever, day 90 is 37 days beyond our original agreed terms. That's a substantial extension, and at that point the statutory interest and compensation entitlements become quite material—we're looking at a meaningful sum on top of the principal.\n\nHere's what I'd like to propose: I'll waive the statutory interest and fixed compensation entirely—the full statutory sum—if you can commit to payment in full by day 75 from the original invoice date. That's still 15 days beyond the original 60-day window, which should give you real breathing room, but it keeps the debt within a reasonable timeframe and means you avoid the accruing statutory charges altogether.\n\nThat's a genuine concession on my part: a clean slate on all statutory amounts in exchange for a committed date that's achievable for your cash position but doesn't ask us to wait much longer.\n\nCan we agree on day 75?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver of the statutory interest and compensation—that's a real gesture and it doesn't go unnoticed. You're right that it makes a material difference.\n\nDay 75 is closer to workable than day 60, but I need to be candid: our cash position is still tighter than that allows. If I commit to day 75 and then we slip, we both lose. I'd rather give you a date I can absolutely deliver on than risk the relationship further.\n\nLet me counter: what if we split the difference and agree on day 82? That's still well within your statutory window and gives your invoice certainty. In exchange, I'll lock in the full statutory waiver as you've proposed—no interest, no fixed compensation. We walk away clean on those charges.\n\nDay 82 puts us under 90 and gives us the working-capital runway we need to honour that commitment without risk. Can we meet there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 82,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Day 82 is a fair compromise, and I'm satisfied that it balances your cash position with our need for certainty. I'll accept that. Let me confirm the terms clearly: you commit to payment in full of GBP 2,704.87 by day 82 from the original invoice date, and in return I waive all statutory interest and fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998. No further charges accrue on top of the principal. That's clean on both sides.\n\nI'll need that commitment in writing—an email confirmation will do—just so we both have a record. Once I have that, this is settled and we can move forward as normal partners.\n\nDoes that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 82,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 82,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

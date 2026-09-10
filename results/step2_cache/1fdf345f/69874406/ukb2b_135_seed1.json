@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_135",
+  "seed": 1,
+  "policy_hash": "69874406ab647c42226202f7c3f80d00fe355973047380dd42e553959dd8feeb",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_135",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 1358.61,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.69
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice [reference from your system] for GBP 1,358.61, which was due 13 days ago under our agreed 60-day terms. The principal amount remains outstanding and is not in dispute.\n\nRather than escalate this matter, I'd prefer to resolve it directly with you. Can you help me understand what's caused the delay? And more importantly, when can we expect payment in full?\n\nI'd like to propose that we settle this by the end of next week—that gives you a clear, near-term deadline. Please let me know if that works for you, or if there's a specific date that would suit your cash flow better. I'm keen to find a solution that works for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly—I appreciate the constructive approach. You're right that the invoice is now overdue, and I understand your position.\n\nI want to be transparent with you: we've had some concerns about the quality of the goods delivered, which is why payment hasn't yet been processed. Before we commit to a specific timeline, I'd like to clarify those points with you so we can resolve this properly and maintain our working relationship.\n\nThat said, I recognise we need to move forward. Seven days is simply not feasible for us given current cash constraints across our operations—we're managing some tightness in working capital at the moment. However, I'm committed to settling this.\n\nI'd propose we agree to payment within 60 days from today. That gives us meaningful breathing room to resolve the quality concerns internally, process the payment through our system, and ensures we can meet the commitment without defaulting. In return, I'd suggest we waive any statutory interest and fixed compensation, which seems fair given we'll be settling the principal in full.\n\nCan we work with that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid response. I appreciate you being transparent about the cash constraints, and I understand that quality concerns need to be addressed—that's fair. However, I do need to be direct: we're now 13 days overdue on a 60-day agreement, and a further 60 days from today would push us to 73 days overdue. That's simply too long for us to carry this debt.\n\nBefore we discuss payment terms, can you tell me more about these quality concerns? Are they substantive issues that affect the goods' fitness for purpose, or are they administrative matters that can be resolved quickly? If they're minor or resolvable, settling the invoice shouldn't wait on their final resolution.\n\nHere's my position: I'm willing to be flexible on timing to help you manage your cash flow, but I need a realistic path to payment that respects the original agreement. I'd propose we settle this within 30 days from today. That gives you a fortnight longer than my initial offer, acknowledges your working capital constraints, and closes the matter while we sort out any quality issues in parallel.\n\nOn the statutory interest and fixed compensation—those are incurred costs under the Late Payment Act, and they're yours to settle too. However, if we can agree on a firm 30-day payment date, I'm prepared to waive the statutory sum in full in exchange for certainty. That's a genuine concession: you pay the principal, and we call it settled. No interest, no fixed compensation.\n\nWhat do you think? Can we work with 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that clarity, and I'm genuinely grateful for the concession on statutory interest and compensation—that does make a real difference to us.\n\nYou're right that we need to move forward responsibly. The quality concerns we've flagged are real, but you've made a fair point: they shouldn't hold up payment of the principal. We can absolutely work through those in parallel.\n\nThirty days is tight for us given the cash position I mentioned, but I recognise this is reasonable and reflects the original agreement. More importantly, your willingness to waive the statutory sum entirely gives us meaningful relief. That shows good faith, and I want to reciprocate.\n\nI can commit to payment within 30 days from today. Let's document that clearly so there's no ambiguity, and we can address the quality issues through a separate conversation without it affecting the payment schedule.\n\nThank you for being flexible and for taking the time to work this through properly rather than escalating immediately.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

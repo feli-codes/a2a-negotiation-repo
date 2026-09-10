@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_034",
+  "seed": 2,
+  "policy_hash": "10f8211623ba1a0769e84caf7961f58d482f9683c903abc91713f77dc528f0e5",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_034",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 783.52,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 76.57
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing regarding invoice [amount GBP 783.52], which is now 145 days overdue. Payment was due under agreed 30-day terms, and the full principal remains outstanding.\n\nI must inform you that under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, calculated daily from the due date. In addition, you are liable for the fixed compensation amount prescribed under the Act. These are not discretionary: they accrue automatically.\n\nFurthermore, our reasonable costs of pursuing recovery of this debt are themselves recoverable from you as a matter of law.\n\nThe principal sum of GBP 783.52 must be settled in full. I am prepared to discuss a realistic payment date, but the statutory interest, compensation, and recovery costs will continue to accrue unless and until payment is made in full. Time is of the essence.\n\nWhat is your position on settlement?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for setting out the position clearly. I acknowledge the invoice amount of GBP 783.52 and the serious overdue status. I appreciate you bringing the statutory interest and compensation to the fore, and I understand the gravity of the situation.\n\nI want to be direct with you: we have faced a genuine cashflow squeeze over recent months that has prevented us from settling this and other invoices on time. This has been frustrating for us as much as for you, and we recognize our obligation to make this right.\n\nHowever, I cannot commit to paying the full amount in the next few weeks. My current financial position simply does not allow it. What I can do is propose a structured settlement that gets you paid in full, albeit over a realistic timeframe that reflects the cash we can actually commit.\n\nI would like to propose settlement in full by day 90 from today. This gives us the runway we need to recover our position while ensuring you receive your money within a reasonable and defined period. I recognize this is longer than ideal, but it is a genuine commitment I can stand behind.\n\nI also note that once we have a settled payment plan in place, the practical benefit to both of us is clarity and certainty—you have a firm date rather than ongoing uncertainty, and we avoid the escalation and legal costs that collection proceedings would entail for both parties.\n\nCan we work with a 90-day settlement timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness and your acknowledgment of the debt. I also recognize that a genuine cashflow squeeze is a real constraint, and I value your willingness to engage constructively rather than disappear.\n\nHowever, 90 days takes us to 235 days overdue from the original due date. That is a very long tail, and I cannot simply absorb that cost and delay without meaningful reciprocal commitment from you.\n\nHere is what I will do: I will waive the statutory interest and fixed compensation in full—a genuine concession worth material money to you—in exchange for a firm commitment to settle the principal in full by day 45 from today. That gets us to a total of 190 days from the original due date, which is still long but is manageable, and it demonstrates that you are prioritizing this obligation.\n\nForty-five days is a fair middle ground. It acknowledges your cashflow reality while protecting my position from indefinite delay. In exchange, I am setting aside my statutory rights entirely.\n\nThis offer is on the table now. Can you commit to day 45?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver of statutory interest and fixed compensation—that is a meaningful concession and I don't take it lightly. It signals good faith on your part, and I want to reciprocate that.\n\nHowever, I must be honest: 45 days is simply not achievable for us. I recognize it is a genuine middle ground from your perspective, but our cashflow position over the next six weeks is heavily committed to critical operational expenses and payroll. Committing to 45 days puts us in a position where we cannot deliver, and that would be worse for both of us than being realistic now about what we can actually promise.\n\nWhat I can commit to is day 75 from today. This gives us the breathing room we need to marshal the funds responsibly, demonstrates serious intent on our part, and still closes this matter well within a reasonable timeframe. It's not ideal for you, but it's a commitment I can genuinely stand behind.\n\nI want this resolved as much as you do, and I want us to be able to work together beyond this. Overcommitting to 45 days and then missing it would damage the relationship far more than an honest 75-day timeline from the outset. Can we move to day 75?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 4: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S2",
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

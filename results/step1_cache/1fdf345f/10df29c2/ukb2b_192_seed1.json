@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_192",
+  "seed": 1,
+  "policy_hash": "10df29c26184c3700d2a27c93c4d7c4b84113e7f3044dd75d6e17c8dc1991394",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_192",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 49057.89,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 542.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice £49,057.89, which is now 28 days overdue under our agreed 60-day terms. The full amount remains outstanding and undisputed.\n\nI want to resolve this promptly and fairly. Rather than pursue formal recovery procedures, I'm prepared to offer a commercial solution: if you commit to paying the principal in full within 14 days, I will waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts Act.\n\nThat's a meaningful concession—worth several hundred pounds—and it's conditional on your agreement to this proposal today. The principal of £49,057.89 remains firm, but this gives you breathing room on the statutory costs in exchange for a firm commitment to settle quickly.\n\nCan we agree on 14 days from today for full payment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for laying out your position clearly, and I appreciate your willingness to waive the statutory costs. I take that offer seriously.\n\nLet me be direct about where we stand. The invoice remains undisputed, and we're committed to settling it in full—but I need to be honest about our current position. We're facing an internal approval bottleneck that's delayed payment, not a cash flow crisis. That said, I cannot commit to 14 days. Our approval process and payment cycle mean that timeframe is genuinely unrealistic for us.\n\nHowever, I recognise the merit in your proposal and don't want this to escalate unnecessarily. I'd like to counter with 28 days from today for full payment. That gives us reasonable time to clear the internal holds, and it's a commercially sensible middle ground. In exchange, I'd be prepared to accept your offer to waive the statutory interest and compensation.\n\nCan we work with a 28-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I hear that this is an approval process issue rather than a liquidity problem. That's a material distinction, and it helps me understand your position.\n\n28 days is a reasonable ask, and I'm willing to meet you there. You've been straightforward with me, and I want to be constructive in return. If you can confirm that 28 days is a firm, achievable date—with the approvals in motion—then I'm prepared to accept: full payment of £49,057.89 in 28 days, and I will waive the statutory interest and fixed compensation in full.\n\nBefore I confirm, I do need one thing: can you confirm that the approvals are genuinely in process and that 28 days is a date your finance team can commit to, not a best guess? I want to be sure we're both entering into something we can deliver on.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your willingness to meet at 28 days and your commitment to waiving the statutory costs in full. That's a fair and constructive position, and I want to be equally straightforward with you.\n\nYes, I can confirm that 28 days is a firm and achievable date. Our approvals are in active process right now—this is not a stalled or uncertain timeline. Our finance team has visibility on the approvals and can commit to settlement within 28 days from today. You have my word on that.\n\nGiven that clarity, I'm ready to accept your offer: full payment of £49,057.89 within 28 days, with the statutory interest and fixed compensation waived in full. That's a fair resolution for both of us, and it avoids unnecessary friction on both sides.\n\nLet's move forward on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

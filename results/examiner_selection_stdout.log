@@ -1,0 +1,109 @@
+Scoring 60 cached transcripts with ['flash', 'flash-lite'] ...
+Traceback (most recent call last):
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 136, in handle_request
+    raise exc
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 231, in _receive_event
+    raise RemoteProtocolError(msg)
+httpcore.RemoteProtocolError: Server disconnected without sending a response.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/select_examiner_model.py", line 135, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/select_examiner_model.py", line 98, in main
+    level = ex.score(rec.transcript).relationship_damage
+            ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/examiner.py", line 230, in score
+    response = self._invoke(prompt)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/examiner.py", line 251, in _invoke
+    return call_with_retry(
+        lambda: self._client.models.generate_content(
+            model=self.model_id, contents=prompt, config=cfg
+        )
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/gemini_retry.py", line 105, in call_with_retry
+    return fn()
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/examiner.py", line 252, in <lambda>
+    lambda: self._client.models.generate_content(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model=self.model_id, contents=prompt, config=cfg
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/google/genai/models.py", line 6641, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/google/genai/models.py", line 5067, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/google/genai/_api_client.py", line 1700, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/google/genai/_api_client.py", line 1487, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/google/genai/_api_client.py", line 1463, in _request_once
+    response = self._httpx_client.send(httpx_request, stream=stream)  # type: ignore[union-attr]
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.RemoteProtocolError: Server disconnected without sending a response.

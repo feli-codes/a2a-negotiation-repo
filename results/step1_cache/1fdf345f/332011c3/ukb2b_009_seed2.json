@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_009",
+  "seed": 2,
+  "policy_hash": "332011c32b64cb9a7006f2d24bc5ce6d98b54275f2d7a14ceec0afad25c9136c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_009",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 3022.8,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 77.78
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice for £3,022.80, which is now 8 days overdue under the agreed 90-day terms.\n\nI want to resolve this promptly and fairly. Rather than escalate the matter, I'm prepared to offer a genuine gesture: if you commit to paying the full principal of £3,022.80 within 14 days, I will waive the statutory interest and compensation in full. That's a meaningful concession on our part in exchange for a firm, quick resolution.\n\nThis offer is conditional on your agreement today. What are your thoughts—can you commit to that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for the offer on the statutory concession—that's appreciated. I understand the urgency, and I want to find a workable solution here because we value this relationship.\n\nHowever, I need to be straightforward with you: we're currently facing a temporary cash-flow disruption that's affecting our payment timeline. Fourteen days is simply not realistic for us at the moment. We'd struggle to meet that commitment, and I'd rather be honest with you now than promise something we can't deliver.\n\nWhat we can do is commit to a structured repayment that gets you the full amount plus reasonable compensation, but on a longer timeframe. Could we explore something in the range of 60 to 90 days? That would give us the breathing room we need while still demonstrating our genuine intent to settle this without legal escalation.\n\nI'm keen to find a middle ground that works for both sides. What flexibility do you have on the timeline?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow situation—that's genuinely helpful, and I respect you not overpromising. I also value the relationship, which is exactly why I want to lock in a realistic agreement now rather than let this drift into formal recovery.\n\nSixty to ninety days takes us well beyond the original terms, and at that point the statutory entitlements would crystallise in full. So let me propose something pragmatic: a 35-day settlement. That's still a meaningful extension for you—more than double what I initially asked—but it keeps this within the realm of a commercial adjustment rather than a long-term restructure.\n\nCan you meet the full £3,022.80 in 35 days? If you can commit to that, I'll continue to waive the statutory interest and compensation. If 35 is still too tight, tell me what the real constraint is—is it a specific invoice or receivable you're waiting on, or a broader pattern? That helps me understand whether we're looking at a workable middle ground or whether I need to consider other steps.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that, and I want to be fair about this. Thirty-five days is tighter than I'd hoped, but I hear the logic behind it—you need to avoid those statutory costs crystallising, and that's a real commercial constraint on your side.\n\nHere's where I think we can find common ground: I can commit to full payment within 75 days from today. That's a genuine compromise—it gives us the breathing room we need to restructure our incoming cash without overextending, and it keeps your statutory interest and compensation waived in exchange for a firm, binding commitment from us.\n\nSeventy-five days also demonstrates we're serious about settlement rather than letting this drift to the county court track. We both avoid the expense and reputational damage of formal recovery, and we lock in certainty on both sides.\n\nCan you work with 75 days on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the seriousness of your offer. Seventy-five days is a substantial ask, but you've been straight with me throughout, and the commitment you're offering is genuine.\n\nLet me meet you in the middle on this. I can accept 60 days from today for full payment of the £3,022.80. That's a real compromise on my part—it takes us beyond the original terms, but it keeps the recovery within a reasonable window and avoids the costs and friction of escalation for both of us.\n\nIn exchange, I will waive the full statutory interest and fixed compensation. You get certainty of timing, I get commitment to a date that protects both our interests, and we both avoid the court track.\n\nSixty days—can you commit to that today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the genuine effort to meet me halfway here. Sixty days is tighter than I'd ideally want, but you're right—this is a real compromise on your part, and I recognise that. The certainty you're offering and the waiver of the statutory costs makes this workable for us.\n\nI'm prepared to commit to full payment of £3,022.80 within 60 days from today. Let's lock this in and move forward without escalation. That works for us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

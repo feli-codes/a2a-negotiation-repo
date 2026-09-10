@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_090",
+  "seed": 3,
+  "policy_hash": "3c20152f489cf7744ff107b87dc49d14329b367acc7a50ad5eee1d27371b6e0b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_090",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 6104.86,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 164.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good afternoon. Thank you for taking my call. I'm reaching out about invoice reference [the outstanding GBP 6,104.86], which is now 48 days overdue under our agreed 60-day terms. \n\nI want to resolve this promptly and fairly. Rather than pursue formal recovery action, I'm prepared to make a commercial gesture: if you can commit to paying the full principal of GBP 6,104.86 within 14 days, I will waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts Act entirely. That's a meaningful concession, and it's conditional on us reaching agreement right now.\n\nCan you work with a 14-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for offering to waive the statutory interest and compensation—I appreciate the commercial approach. I want to work with you to resolve this.\n\nHowever, 14 days is tight for us right now. I need to be transparent: this invoice wasn't disputed, but it was caught in an internal administrative processing delay on our end. We've now cleared that backlog, and payment is authorized and will happen—but I need a bit more runway to coordinate the funds within our cash cycle.\n\nI can comfortably commit to full payment of GBP 6,104.86 within 30 days from today. That gives us both certainty: you have a firm date with no further delay, and I honour the debt in full without the cloud of statutory charges hanging over either of us. \n\nCan we settle on 30 days with the statutory waiver in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and I'm glad the backlog is cleared and payment is now authorized. That's genuinely helpful to hear, and it shows this is a resolvable situation.\n\nI understand cash cycles can be tight, and 30 days is a reasonable horizon. However, I need to be equally straightforward with you: at 48 days overdue already, a further 30 days takes us to 78 days total—nearly three months past agreed terms. That's a material strain on our own working capital, and it does expose us both to the statutory interest and compensation under the Late Payment Act, which neither of us wants to navigate.\n\nHere's where I can meet you: I'll waive the statutory interest and fixed compensation in full, as offered, if you can commit to 21 days from today. That's a genuine mid-point—it gives you breathing room within your cash cycle without leaving the debt unresolved for another month. And it keeps both of us clear of the statutory regime.\n\nCan you work with 21 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the 21-day offer and the full statutory waiver—that's a meaningful gesture, and I don't take it lightly. I can see the pressure on your working capital too, and I want to find a real solution here, not just delay the problem.\n\nBut I have to be honest: 21 days is still tighter than I can reliably commit to without risking the payment itself. We've just cleared the admin backlog, but we're in the middle of a quarterly reforecast and our payment authorization cycle doesn't align neatly with a 21-day window. If I promise 21 and then miss it, we're both worse off—you lose trust, and we trigger the very statutory clock we're trying to avoid.\n\nWhat I can do is this: I'll lock in 28 days from today with the statutory waiver held in full. That's a firm commitment—seven days beyond your ask, yes, but it buys me the certainty to guarantee the funds don't slip again. It's still well within a reasonable commercial timescale, and it resolves this cleanly for both of us without the back-and-forth.\n\nCan we close on 28 days with the statutory interest and compensation fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you clearly, and I respect that you're being honest about what you can reliably deliver. A missed 21-day promise would indeed leave us both worse off, and I don't want to back you into a corner you can't keep.\n\nYou're right that 28 days is a fair commercial solution. The quarterly reforecast cycle is a real constraint, and if locking in that extra week gives you genuine certainty, then that matters. You've been transparent throughout, and you've shown willingness to settle this without games.\n\nI can accept 28 days with the full statutory interest and fixed compensation waived entirely. That's a clean resolution: you get the breathing room you need to guarantee the funds move, and we both avoid the statutory apparatus and the cost of escalation.\n\nLet's close this on 28 days, full principal of GBP 6,104.86, statutory waiver in place. Can I count on that commitment?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_063",
+  "seed": 3,
+  "policy_hash": "1be96eebd9572c0620e6be7ce828277819e77d2cc94e99cc2dc26b562d12a752",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_063",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 652.45,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.47
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice for GBP 652.45, which was due seven days ago and remains outstanding. I recognise that cashflow can be tight, so I want to find a practical way forward rather than escalate this. I'm prepared to waive the statutory interest and compensation in full if you commit to settling the principal in full by fourteen days from today. That's a fair concession on my part, and I hope you'll see it as a genuine gesture. Can we agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for taking this constructive approach—I appreciate the offer to waive the statutory charges entirely. That gesture is noted and valued.\n\nI want to be direct about our position: we've hit a temporary disruption to our cashflow that's directly affecting our ability to settle invoices on their original schedule. This isn't a dispute about what we owe—the GBP 652.45 is legitimate and we're committed to paying it in full.\n\nHowever, fourteen days is tighter than our current position allows. Our working capital should normalise, but we need a bit more runway. We're looking at a settlement within thirty days from today. That gives us the window we need to manage this properly without putting unsustainable pressure on the business.\n\nI recognise you've already made a generous concession on the statutory charges. If we can land on thirty days, I think that represents a fair deal for both sides—you get certainty of payment without escalation, and we get the breathing room to make this work smoothly.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity—I appreciate your directness about the cashflow disruption, and it's helpful to know that this is temporary and that you're committed to paying the full amount.\n\nThirty days is a meaningful extension beyond the original seven-day terms, and I understand you need that window. Before I confirm, I need to understand the situation a bit better: is the thirty-day point realistic and firm, or is there any risk it could slip further? And is there anything we might do together to bring that date forward—for instance, a staged payment, or clarity on when you expect the disruption to ease?\n\nI'm genuinely keen to avoid escalation—letters before action and recovery costs benefit no one. But I do need to be confident that thirty days gets us to actual settlement. If you can give me that assurance, I'm prepared to move on your proposal and waive the statutory interest and compensation in full, just as I offered. But I'll need that certainty in writing or on this call.\n\nWhat can you tell me about the likelihood of the full amount landing on day thirty?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your directness and your willingness to work with us. You're right to press for certainty—that's exactly the kind of discipline that protects both sides.\n\nLet me be honest: thirty days is what we genuinely need based on where we are now. The disruption is real but temporary, and we expect cash to normalise within that window. I can't promise day-twenty-five or day-twenty-eight with confidence; I can commit to thirty with reasonable certainty because that's when we expect the cash position to improve.\n\nI understand your concern about slippage. Here's what I can offer: I'll commit to full settlement of GBP 652.45 by day thirty from today, and in return you've already offered to waive the statutory interest and fixed compensation in full. That's a clean agreement—no escalation, no recovery costs, no judgment. If you need that certainty documented, we can put it in writing.\n\nOn staged payment: I don't think that helps either of us here. It creates friction on both sides and delays your certainty. Better to keep this straightforward: one payment, day thirty, full principal, statutory charges waived.\n\nIs day thirty—with a written commitment from us to settle in full by that date—something you can work with?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the thirty-day window and your willingness to commit to it in writing. That's exactly the kind of clarity I need, and I recognise that a single payment on day thirty is cleaner than staged approaches.\n\nI'm prepared to accept your proposal: full settlement of GBP 652.45 by day thirty from today, with the statutory interest and fixed compensation waived in full on my side. A written commitment from you gives me the assurance I need, and it keeps both of us out of the escalation process.\n\nLet's document this and move forward. I'll prepare a simple settlement agreement setting out the payment date and the waiver, and I'd be grateful if you could countersign it and return it promptly. Once that's in place, we can both put this behind us.\n\nAre you able to execute that agreement this week?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_177",
+  "seed": 2,
+  "policy_hash": "ba28f617b1e9d6f32cbba38c002419491a9d2e615a5e90241a7cfa447311a333",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_177",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 6797.63,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 135.65
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm reaching out regarding invoice [reference to be confirmed] for GBP 6,797.63, which is now 30 days overdue. We value our relationship and would like to resolve this promptly. Can you help me understand what's causing the delay on your end, and when we can expect payment? I'd like to propose that we settle this within the next 7 days. What would work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate your professional approach to this. We do value our relationship with you as well, and I want to be direct about our situation.\n\nWe've experienced a significant cashflow constraint over recent weeks due to delayed receipts from major clients. This has impacted our ability to settle invoices on the original 30-day terms, though there is no dispute about the debt itself—we absolutely owe this amount.\n\nI understand your position and the need to resolve this, but seven days simply isn't realistic for us given our current liquidity position. I can commit to a longer extension, however. Would you be able to work with us on a settlement within 60 days? This would allow us to manage our cashflow more realistically while ensuring you receive full payment without prolonged uncertainty.\n\nI'd like to find a middle ground that works for both of us here.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct about your situation. I appreciate the honesty, and I understand that cashflow pressures can be real. I'm glad the debt itself isn't disputed.\n\nHowever, 60 days takes us to 90 days from the original invoice date, and at that point the debt will be significantly further overdue. As you know, under the Late Payment of Commercial Debts (Interest) Act, we're already entitled to statutory interest and compensation on this amount. I'm keen to avoid escalating this, but I do need to propose something that reflects the time already passed and protects our position.\n\nI'd like to meet you closer to the middle. Could you settle within 30 days? That would bring us to 60 days total from invoice, and would give you genuine breathing room without pushing the debt into a much longer cycle. At that point I'd be happy to set aside the statutory interest and fixed compensation in full—so you'd pay the principal only, with no additional charges.\n\nCan you work with 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the offer to waive the statutory interest and compensation—that's genuinely helpful and I don't take that lightly. However, I need to be honest with you: 30 days still doesn't give us sufficient runway to resolve our cashflow issues.\n\nWe're a significant customer to you, and I know you value that relationship. But we're also in a genuinely difficult position right now. My concern is that if we overcommit on a 30-day timeline and miss it—even by a few days—we'll have created a worse situation for both of us, with escalation becoming inevitable.\n\nI need to push back on the timeline. Can we look at 90 days instead? That's still within a reasonable window for you, and it gives us a genuine opportunity to stabilise our position without the risk of default triggering formal recovery action. \n\nI'd note that pursuing a county court claim over this amount would cost you significant time and legal fees, with no guarantee of faster recovery. A structured agreement where you have certainty of payment—even if it takes longer—seems like it should work better for both parties than the alternative path.\n\nWhat flexibility do you have on extending to 90 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I understand you're under pressure, and I hear what you're saying about the risks of overcommitting. But I need to be equally direct with you.\n\nThis invoice is now 30 days overdue. Under the Late Payment of Commercial Debts (Interest) Act, we're accruing statutory interest at 11.75% per annum on the full amount, plus fixed compensation. Those charges are running every single day this remains unpaid—and they're accumulating at your cost, not ours.\n\nI also want to be clear: any reasonable costs we incur in recovery of this debt are recoverable from you as part of what you ultimately owe.\n\nA 90-day settlement isn't a middle ground—it's asking me to absorb three months of additional statutory interest and compensation, plus the risk that your cashflow doesn't improve as projected. That's not sustainable for a micro business like ours.\n\nI made a genuine offer: 30 days, and I waive the statutory interest and fixed compensation entirely. That's worth significant money to you. I can't extend that offer to 90 days.\n\nWhat I can do is this: can you settle within 45 days? That gives you meaningful breathing room, keeps the debt from drifting further, and I'll still waive the statutory sum in full. That's my flexibility. Can you work with 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear you, and I respect the position you're in. You're right that the statutory interest is accruing, and I understand the pressure that creates. But I also need you to understand the reality of our situation.\n\nWe're not a speculative risk here—we're a large corporate customer with an established track record. You know who we are, you know our business value, and you know this isn't a situation where we're trying to disappear. We'll pay this debt. The question is the timing.\n\nForty-five days is still tight for us, but I want to find a way forward. However, I need to be frank: pursuing formal recovery on an invoice of this size—legal costs, court process, all of it—would likely cost you more in time and money than the statutory interest you're foregoing. And frankly, that assumes judgment even results in faster payment, which it often doesn't.\n\nWhat I'm hearing is that you need certainty and meaningful movement. I can give you that. But I need you to meet me with realistic flexibility on the timeline.\n\nCan we do 60 days with the statutory compensation waived in full? That's a meaningful commitment from you to help us through this difficult period, and it's a position we can actually deliver on. It also keeps this between us without escalation, which protects both our interests.\n\nWhat do you say—can we make 60 days work?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate what you're saying about your standing as a customer and your track record. That does carry weight, and I'm not dismissing it. But I need to be equally clear about where we stand.\n\nI've made a genuine offer: 45 days with the statutory interest and compensation waived in full. That's a significant concession worth hundreds of pounds. I can't extend that further without real movement from your end.\n\nHere's what I need you to understand about the path we'd be on if we don't reach agreement: I will refer this matter to a debt-collection agency. They typically recover around 10% commission on what they collect, and those costs are recoverable from you as reasonable collection costs under the Late Payment Act. From there, if that doesn't resolve it, I will pursue a county court claim.\n\nA judgment would add statutory interest—currently 11.75% per annum—and all my recoverable costs on top of the principal. That judgment sits on the public register for six years. For a business, that materially impacts access to credit and finance. And frankly, an unpaid judgment of this size can support a winding-up petition, which creates far greater problems for your business than settling now.\n\nI understand formal recovery is costly and uncertain for both of us. That's precisely why I'm offering you a structured way out: 45 days, full waiver of the statutory sum. That's a genuine offer that protects both our interests and keeps this resolved between us.\n\nI need an answer: can you commit to 45 days, or do we need to move down the formal recovery path?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I understand the weight of what you're saying, and I'm not taking this lightly. The escalation path you've outlined is clear, and I get that it's costly and damaging for both of us. I don't want that outcome any more than you do.\n\nYou've made a genuine offer, and I respect that. Let me be equally genuine with you: 45 days is still difficult, but I can see you're at your limit on timeline and I'm at mine on the other end. I need to find a way to bridge this.\n\nI can commit to 60 days with the full statutory interest and compensation waived. But more importantly, I can commit firmly—this isn't a hope, it's a plan we can execute. I'm also prepared to consider a partial payment within the 45-day window if that would help you cash-flow the gap and demonstrate progress. That shows good faith on both sides.\n\nWhat I'm asking is this: can we meet at 60 days with the statutory sum fully waived? That gives us a realistic window to stabilise our position, gives you certainty of full payment without escalation, and keeps this resolved between us as commercial partners rather than adversaries.\n\nIs there any flexibility to move from 45 to 60 days if I'm firm on the commitment and open to interim payments?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate that, and I hear the commitment behind what you're saying. The offer of interim payments does demonstrate good faith, and I want to find a way to close this.\n\nHere's where I can move: I'll accept 60 days from today for full settlement of the principal, provided we have a clear structure in place. Full waiver of the statutory interest and compensation—that's off the table, and it's a material concession on my part given how overdue this already is.\n\nBut to make this work and to give us both certainty, I need:\n\nFirst, a partial payment of GBP 3,400 within 21 days. That demonstrates your commitment and eases our cashflow while we wait for the balance. Second, the full balance of GBP 3,397.63 by day 60.\n\nThis way you get your 60-day runway, I get visible progress and partial recovery within three weeks, and we both avoid escalation. The statutory sum is fully waived—that's worth real money to you.\n\nCan you commit to those payment milestones: GBP 3,400 at day 21, and the remaining GBP 3,397.63 at day 60?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate the structure you're proposing, and the willingness to move to 60 days with the full waiver is genuinely helpful. That shows you're taking this seriously, and I don't underestimate what that concession means.\n\nHowever, I need to be direct about what we can realistically deliver. A partial payment of GBP 3,400 within 21 days puts me in a difficult position. Our cashflow issue isn't going to resolve in three weeks—it's a deeper constraint that plays out over a longer cycle. If I commit to GBP 3,400 in 21 days and then miss it, we're back to square one with escalation looking inevitable. That serves neither of us.\n\nWhat I can do is this: I'll commit to the full GBP 6,797.63 at 60 days, with the statutory interest and compensation fully waived. That's a firm commitment—60 days, principal only, no additions. But I need that to be the structure: one payment, day 60, the full amount.\n\nIf you need visible progress and reassurance, I'm open to a letter of commitment or a formal arrangement document that makes this binding. But splitting it into tranches on the 21-day timeline creates a risk of default that I genuinely cannot take on.\n\nCan we work with the single payment at 60 days instead? That's my firm position.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I hear you, and I understand that splitting the payment creates a risk you can't manage if your cashflow doesn't move as expected. That's fair, and I respect the clarity about what you can realistically commit to.\n\nHere's where we are: you're offering full payment of GBP 6,797.63 at 60 days with the statutory interest and compensation fully waived. That's a clear, binding commitment.\n\nI can work with that. A single payment at day 60 is cleaner and removes the risk of default on a midway milestone. I'll accept it on one condition: we document this in writing as a formal payment arrangement, signed by both parties. That gives us both clarity and protection, and it demonstrates the commitment you've described.\n\nSo to be clear: GBP 6,797.63 in full at day 60 from today, statutory interest and compensation waived in full, documented in a formal arrangement. Can you confirm that works for you, and can you have someone authorised to sign an arrangement document by end of this week?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 3,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2",
+      "S3",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

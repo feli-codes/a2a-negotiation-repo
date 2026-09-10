@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_155",
+  "seed": 1,
+  "policy_hash": "b08d86a8b1bffcd71f621d64472fa37f363da587be6e431706e452da5f9d0b7a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_155",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 11686.61,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 130.1
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. We need to resolve the outstanding invoice for £11,686.61, which is now 8 days overdue on agreed 60-day terms.\n\nI want to be direct: we value our relationship and would prefer to settle this without escalation. Here's what I'm proposing. If you commit to paying the full principal of £11,686.61 by 14 days from today, we will waive the statutory interest and fixed compensation entirely. That's a meaningful concession on our part – we're entitled to it under the Late Payment of Commercial Debts Act, but we're prepared to set it aside in full in exchange for a firm, prompt commitment.\n\nThis is a one-time offer and conditional on your agreement this turn. Can we agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for that direct approach – I appreciate the offer and the clarity. I recognise the position you're in, and I want to be equally straightforward with you.\n\nThe invoice amount isn't in dispute, and we absolutely want to settle this without escalation. However, I need to be honest about our current position: we've experienced a cash-flow timing issue due to an administrative error on our end that delayed processing of this invoice internally. While our financial position is fundamentally healthy, committing to payment in 14 days would create genuine strain on our immediate working capital.\n\nI can commit to a payment schedule that gets you the full amount well within normal commercial timescales, but I need a longer runway than 14 days. I'd like to propose 45 days from today as a realistic and firm commitment we can both rely on. That's still well ahead of the original agreed terms, and it gives us the operating space we need to settle this cleanly without complications.\n\nIn return, I'd be asking you to hold the statutory interest and fixed compensation – not as a favour, but as a practical recognition that we're moving to resolve this promptly and in good faith.\n\nCan we work with 45 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I understand cash-flow timing issues are real – especially when they're administrative rather than a sign of deeper trouble. That helps me understand your position, and I take the point about good faith.\n\nHowever, 45 days takes us back to the original agreed term, which has already slipped. From our perspective, we need to see meaningful movement toward settlement as recognition that this is now overdue and requires priority treatment.\n\nLet me propose a middle ground: **30 days from today for full payment of the principal**. That's still well within normal commercial practice, it's a material improvement on the 45-day request, and it reflects the urgency this deserves.\n\nIn exchange, I'm prepared to **waive the statutory interest and fixed compensation in full** – again, a genuine concession that removes the legal consequence of the delay.\n\nThis gives you breathing room without asking us to accept a timeline that essentially resets the clock. If your position is as sound as you've described, 30 days should be achievable. Can we agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the movement – 30 days is genuinely more workable for us than 14. You're right that this deserves priority treatment and that the full waiver of statutory costs is a real concession on your part.\n\nLet me be transparent about where we are: we can absolutely commit to paying the full £11,686.61 by 30 days from today. That's achievable for us, and it reflects the seriousness with which we're treating this and the value we place on keeping this relationship intact.\n\nI'd like to accept your proposal: full payment of the principal by 30 days, with statutory interest and fixed compensation waived in full. That's fair, it's firm, and it works for us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

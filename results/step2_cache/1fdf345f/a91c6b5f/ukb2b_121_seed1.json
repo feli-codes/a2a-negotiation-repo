@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_121",
+  "seed": 1,
+  "policy_hash": "a91c6b5f5cb3bf246a3902e47eb1fcbcaae3581424b8c66ff78d40ba02ad059c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_121",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 725.16,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.44
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good afternoon. Thank you for taking this call. We need to resolve the outstanding invoice of £725.16, which is now 19 days overdue on agreed 30-day terms.\n\nI recognise that cash flow can sometimes cause delays, and we want to work pragmatically with you. Here's what I'd like to propose: if you commit to settling the full principal of £725.16 within the next 10 days, we're willing to waive the statutory interest and fixed compensation entitlements that have accrued under the Late Payment of Commercial Debts Act.\n\nThat's a meaningful concession on our side—we're asking only that you meet us halfway on timing and give us certainty of payment by that date. In return, you avoid the additional cost burden of the statutory sum, which would only grow from here.\n\nCan we agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "I appreciate the pragmatic approach, and I do want to resolve this fairly. You're right that we've had some cash flow pressures recently—we're managing a significant working capital cycle at present, and that's why this has slipped beyond our original 30-day window.\n\nHowever, I need to be honest: 10 days is genuinely not realistic for us right now. We're committed to settling this, but we need a little more breathing room. Given the scale of our relationship and our track record as customers, I'd like to propose 45 days from today. That gives us time to complete a funding cycle we have underway, and ensures we can pay you in full without creating cash flow stress that might affect other commitments.\n\nIn exchange, I recognise your willingness to waive the statutory interest and compensation, and we'd absolutely accept that concession if we can agree on the 45-day timeline. I think that's a fair middle ground—you get certainty of full payment without the additional statutory costs, and we get the time we genuinely need.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the working capital cycle, and I hear that 45 days reflects a genuine constraint rather than a negotiating position. That's helpful context.\n\nHowever, 45 days takes us to nearly two months from the invoice date—49 days overdue in total. That's a significant extension, and it puts us in a difficult position given our own obligations.\n\nLet me propose a compromise that splits the difference: 28 days from today. That gives you a clear four-week window—more realistic than 10 days, but not so extended that we're waiting nearly seven weeks in total. And here's what I'll do in exchange: we'll waive the full statutory interest and fixed compensation entitlements under the Late Payment of Commercial Debts Act. You'll pay only the principal of £725.16—nothing more.\n\nThat's a concrete concession worth money to you. We're absorbing the cost of the delay in order to reach a deal today. But I do need a commitment to 28 days as the boundary. Can we agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—I genuinely appreciate that concession on the statutory costs. That matters to us, and I can see you're meeting us in good faith here.\n\nLook, I want to be straight with you: 28 days is tight, but I can work with it. Our funding cycle should be complete by then, and I'd rather reach a deal today on terms we can both live with than have this drag on. You've been reasonable about the timing, and waiving the statutory interest and compensation is meaningful to us.\n\nI can commit to 28 days from today for full payment of £725.16, with no additional statutory sum. Let's close this out.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

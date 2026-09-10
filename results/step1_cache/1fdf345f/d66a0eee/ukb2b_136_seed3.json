@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_136",
+  "seed": 3,
+  "policy_hash": "d66a0eeeba89ecb0e6a7fa332985bf89435f50cde9d8780d89a0a6542a236ff1",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_136",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 1370.58,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.29
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. We need to resolve the outstanding invoice for GBP 1370.58, which is now 12 days overdue on agreed 60-day terms.\n\nI must be clear: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, and you are also liable for fixed compensation. Additionally, our reasonable recovery costs—including administration, correspondence, and any further steps we need to take—are recoverable from you as a matter of law.\n\nThe clock is running on all of these. The sooner this is settled in full, the sooner those costs stop mounting.\n\nI need to know: can you settle this by the end of next week—that is, within 7 days from today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your clarity on the statutory position. I appreciate the urgency and I want to resolve this constructively.\n\nI need to be equally direct with you: we are currently experiencing significant cashflow constraints that make a 7-day settlement impossible. Settling within a week would create serious difficulties for our operations and would not be realistic.\n\nHowever, I recognise both the legal position you've outlined and the business relationship between us. We value the supply arrangement and want to find a solution that allows us to meet our obligation while managing our current liquidity position responsibly.\n\nI can commit to a structured repayment within a reasonable extended timeframe. I'd propose settlement within 120 days from today, which gives us a firm deadline while allowing us to clear this alongside our other commitments. This is genuinely what our cash position can sustain.\n\nCan we work with a 120-day settlement? I'm prepared to formalise this commitment today if that helps demonstrate good faith.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour on the cashflow position and your commitment to resolve this. The relationship does matter, and I hear that you want to act responsibly. However, 120 days takes us well beyond what I can accept without significant cost to us both.\n\nHere's what I'm prepared to do to make this work: I will waive the statutory interest and fixed compensation in full—that's a material concession worth some GBP 200+ in your favour—but only in exchange for a firm commitment to settle the principal of GBP 1370.58 within 30 days from today.\n\nThis means you get immediate relief from the accruing statutory costs. You keep the focus on managing the principal repayment alone. And we move this into the short term where both of us can manage it.\n\n30 days is still generous—it's half the original agreed term—but it's a hard deadline I need in order to justify writing off the statutory entitlement. Can you commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver of statutory interest and fixed compensation—that is a significant concession and it does materially help our position. Thank you for recognising the relationship and our good faith effort to resolve this.\n\nI hear the 30-day firm deadline, and I understand you need certainty to justify that waiver. Let me be candid: 30 days is tight for us given current cashflow, but I recognise it's a genuine compromise on your part and I want to work with you.\n\nI can commit to 45 days from today. That's still well within a reasonable timeframe, it allows me to firm up our payment schedule with confidence, and it demonstrates that we're meeting you more than halfway from where we started. In return, the statutory waiver holds—we both benefit, and this closes today.\n\nCan we settle on 45 days with the full statutory waiver? I can confirm that commitment in writing immediately.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that candour, and I respect that 45 days represents a genuine stretch for you. You've moved significantly from 120, and I've waived the statutory sum entirely. That shows we're both serious about finding middle ground.\n\n45 days is workable for me. I'll accept that, and the statutory waiver holds in full. Let me confirm the position clearly: you commit to settle GBP 1370.58 in full within 45 days from today, and in return we draw a line under all statutory interest, fixed compensation, and recovery costs. This resolves the matter cleanly between us today.\n\nCan I have your formal confirmation of that commitment now, and the name and reference of the person authorising it on your side so we can document this properly?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

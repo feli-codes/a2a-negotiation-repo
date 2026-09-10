@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_050",
+  "seed": 2,
+  "policy_hash": "8938bd39e5f1064fb855355a31e50dc4893290c4d61e0ba22ece26f721a66b10",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_050",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 21300.54,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 154.86
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm calling about invoice [reference] for GBP 21,300.54, which was due 120 days from issue and is now 8 days overdue. The goods have been delivered and the amount is not in dispute. \n\nBefore we discuss next steps, I'd like to understand what's causing the delay on your end. Are there any issues with the goods or services, or is this simply a matter of cash flow timing? \n\nI'm keen to resolve this promptly and fairly. Can you tell me what's happening and when you'd realistically be able to settle the full amount?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good day. Thank you for reaching out directly. I appreciate the straightforward tone. Let me be equally candid with you.\n\nThe delay isn't due to any issue with the goods or services—they were received in good order and we're satisfied with the quality. The holdup has been entirely on our internal side: an approval bottleneck in our finance department. These things happen in larger organizations, but I recognize it's frustrating for you and unfair to hold your money beyond terms.\n\nWe absolutely intend to settle this in full. Our cash position is healthy, and the invoice isn't disputed. What we need is a reasonable extension to complete the internal approvals and process payment cleanly.\n\nI'd propose we settle the full amount of GBP 21,300.54 within 60 days from today. That gives us the breathing room to move this through our process without creating further friction, and it's only moderately beyond our original agreed terms. Does a 60-day settlement work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity and for acknowledging the overdue position. I appreciate your candour about the internal bottleneck, and I'm glad the goods and service are satisfactory. That helps.\n\nSixty days from today takes us to well beyond the original 120-day window—we'd be at 188 days from invoice date, which is a significant extension. I understand you need processing time, but that's a stretch for a small business carrying this debt.\n\nHere's what I'm prepared to do: I'll waive the statutory interest and fixed compensation in full—which under the Late Payment of Commercial Debts Act amounts to a material concession on our side—in exchange for settlement of the principal within 30 days from today. That's a meaningful gesture from us, and it gives you a clear, firm date to work towards.\n\nThe trade-off is fair: you get relief from statutory costs; we get confidence in a prompt resolution without legal proceedings. Can we settle on 30 days with the statutory sum waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the concession on statutory interest and compensation—that's significant and I don't take it lightly. You're right that 60 days pushes the original terms, and I hear your concern about cash flow as a small business. That matters to me.\n\nHowever, 30 days is tight for us given the approval bottleneck I mentioned. Our finance team has a pipeline of authorization requests, and while I'm pushing hard to prioritize this, I can't responsibly commit to 30 days without risking either a broken promise or creating operational chaos internally—which helps neither of us.\n\nLet me propose a middle ground: 45 days from today. That's still materially sooner than my initial ask, it reflects the genuine constraint we're working within, and it's only 165 days from your invoice date—a reasonable extension given the circumstances. In return, I'm accepting your full waiver of statutory costs. That's a fair trade: you get meaningful acceleration, we get the space we genuinely need to execute cleanly.\n\nCan we settle on 45 days with the statutory sum fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the transparency about your internal constraints. A 45-day window is a genuine improvement on your opening position, and I recognize you're pushing hard on your end. Let me meet you there.\n\nI'll accept 45 days from today for full settlement of the principal—GBP 21,300.54. And I'm confirming: the statutory interest and fixed compensation under the Late Payment Act are waived in full. That's a real concession on a debt now overdue, and it reflects my confidence that you're genuine about clearing this.\n\nThis works for both of us: you get the space to execute your internal approvals cleanly, and I get a firm commitment from a solvent, reputable customer. No legal proceedings, no collection costs, no further friction.\n\nCan we close this on those terms right now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

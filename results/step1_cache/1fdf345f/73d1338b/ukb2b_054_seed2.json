@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_054",
+  "seed": 2,
+  "policy_hash": "73d1338b0e6b7e9440b262071722f93f972e0b1d43c9869ae60760019e2cad53",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_054",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 13379.87,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 160.3
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm contacting you regarding invoice [reference details] for GBP 13,379.87, which was due on [agreed 60-day date] and remains outstanding as of today—now 14 days overdue.\n\nWe've delivered the goods/services in full, the invoice is not in dispute, and we need to resolve this promptly. I recognise that payment schedules can slip, and I'm keen to find a practical solution that works for both of us.\n\nHere's what I'm proposing: if you can commit today to paying the full principal of GBP 13,379.87 by the 21st of this month—that's 7 days from now—I'm prepared to waive the statutory interest and fixed compensation in full. That's a meaningful concession on our part, and it clears the matter cleanly for you.\n\nAlternatively, if 7 days is too tight, I'm open to discussing a slightly longer window—say, 14 days—in which case I'd ask you to cover part of the accrued statutory sum as a middle ground.\n\nWhat's realistic for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your professionalism in reaching out directly. I appreciate the offer and your willingness to work with us.\n\nLet me be candid about where we stand. We received the goods in full and the invoice amount is absolutely not in dispute—that's clear. However, we're currently experiencing a temporary cash flow disruption. A key customer payment we were expecting has been delayed on their end, which has created a short-term funding constraint for us. This isn't a solvency issue; it's timing.\n\nSeven days is, I'm afraid, not realistic given that constraint. We simply don't have visibility to funds arriving in that window. Fourteen days is still tight, but let me be more specific: I can commit to full payment within 30 days from today. That gives us a reasonable runway to collect from our own customer and ensures you get paid without question.\n\nI recognise the statutory interest question. That's a legitimate concern on your side, and I don't want to dismiss it. If you can work with a 30-day timeline, I'd be prepared to discuss a contribution toward the fixed compensation element as a gesture of goodwill—say, covering the GBP 100 fixed sum—while asking if the statutory interest element could be waived given that we're committed to resolution within a month.\n\nIs a 30-day window workable, and would that kind of arrangement on the statutory elements work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I appreciate your transparency about the cash flow timing—that's helpful context, and it's reassuring that this is a liquidity issue rather than a solvency concern.\n\nThirty days is certainly more workable than seven, and I recognise the genuine constraint you're facing. I'm glad we can move forward on that basis.\n\nOn the statutory elements: I hear your offer to contribute the £100 fixed compensation. That's a positive gesture. However, I do need to be direct: under the Late Payment of Commercial Debts (Interest) Act, we're entitled to both the fixed sum *and* statutory interest on the outstanding amount from the invoice due date. That's now accruing daily at 8% plus the Bank of England base rate.\n\nHere's what I'm prepared to do: if you commit today to full payment of the GBP 13,379.87 principal within 30 days, I will waive the statutory interest entirely and ask you to cover only the £100 fixed compensation. That way, your total outlay remains the invoice amount plus a modest £100—no compounding interest charge on top. That's a genuine concession on our part, and it resolves this cleanly for both of us.\n\nCan you confirm: 30 days for the full principal, and you'll cover the £100 fixed sum? If that works, we can document it today and move on.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the clarity on the statutory position, and I understand the legal entitlement. Thirty days is genuinely the earliest point at which I can have full visibility to the funds, so I'm committed to that timeline.\n\nOn the statutory elements: I hear what you're saying about the Act, and I don't dispute the legal position. However, I need to be straightforward with you—a £100 fixed sum on top of the principal is a harder ask for us right now than the £30-per-day statutory interest charge, counterintuitive as that may sound. Our cash position is constrained, and a lump fixed fee creates immediate pressure, whereas the statutory interest accrues over time and reflects the delay cost more fairly.\n\nHere's where I'd like to push back a little: if you're genuinely looking for a clean resolution that sticks, the most workable path for me is 30 days for the full principal with the statutory interest waived *entirely*—including the fixed compensation. That removes the friction, keeps us both out of any escalation, and you get paid in full without legal recovery costs or collection agency involvement.\n\nI recognise you have legitimate costs tied up in this debt, but from my side, asking me to absorb an artificial fixed sum on top of the principal—when I'm already working within a tight liquidity window—risks tipping this into territory where my options become less favourable to both of us.\n\nCan we work with 30 days, principal only, no fixed sum?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I understand the cash flow pressure you're under. You're right that a lump fixed sum hits harder than accrued interest when liquidity is tight, and I hear that.\n\nLet me be equally direct: I need to close this today with a genuine concession on my side, but one that also reflects the cost we've incurred in chasing this debt. Walking away empty-handed isn't an option for us—we'll escalate through formal channels, which benefits neither of us.\n\nHere's my final move: 30 days from today for the full principal of GBP 13,379.87, and I will waive *all* of the statutory interest. The only contribution I'm asking from you is the fixed compensation element—the £100 statutory fixed sum under the Act. That's genuinely the floor for me.\n\nIn exchange, you get: no interest charge accruing, no collection agency involvement, no court costs, and a clean resolution. The £100 is modest against what enforcement would cost us both.\n\nCan we close on that basis today? Thirty days, principal plus the £100 fixed sum only?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear you, and I respect the position you're in. You've been fair in this conversation, and I don't want to pretend the £100 isn't on the table or that we haven't reached a critical point.\n\nBut I need to be honest: you're asking me to accept a lump fixed sum when I'm already constrained. The truth is, escalation through formal channels—collections, court—takes time too. Weeks if I do nothing, months if this moves through the courts. That delay, while costly and disruptive, is still delay. And frankly, the county court route costs you real money in legal fees and recovery costs that will dwarf the £100 we're discussing here.\n\nI'm not threatening that path; I'm saying it's not obviously in your interest either, and it definitely isn't in mine.\n\nHere's where I land: I will absolutely commit to 30 days for the full principal. That's firm. On the statutory elements—and I want to be clear-eyed about this—I genuinely cannot absorb the £100 lump sum on top without creating a cash crisis that makes the 30-day commitment harder to meet. \n\nWhat I *can* do is this: waive the fixed sum, and I'll voluntarily pay you the statutory interest as it accrues—but only *after* day 30, once the principal is cleared. That way, you get compensated for the cost of the debt, I'm not hit with a lump demand I can't meet, and we both avoid escalation.\n\nCan we close on 30 days for principal, with voluntary statutory interest paid post-settlement?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate your candour, and you're right that formal escalation is costly and slow for both sides. I don't want that outcome any more than you do.\n\nHowever, I need to be clear about what you're proposing: you're asking me to accept the principal in 30 days with no fixed sum upfront, and then to wait indefinitely for voluntary interest payments after settlement. That doesn't work. Once the principal is paid, my leverage is gone—there's no mechanism to ensure those interest payments actually materialise, and no practical recourse if they don't.\n\nThat's asking me to take on unquantified risk in return for a promise to pay later.\n\nHere's what I can do: I'll meet you genuinely halfway. Thirty days for the full principal is locked in. On the statutory sum: I'll reduce what I'm asking for right now. Instead of the full £100 fixed compensation upfront, I'm prepared to accept £50 as a gesture now, and we can call the balance of accrued statutory interest waived. That's a real concession—I'm asking you to absorb roughly half the statutory entitlement, while protecting us both from escalation.\n\nThirty days, principal plus £50. That's a fair landing point. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I understand the logic of your position, and you're right—once principal is paid, leverage shifts. Fair point. And I hear that you're genuinely coming down from the £100 to £50. That's a real movement, and I want to acknowledge that.\n\nBut I need to be equally straight with you: we're a significant customer for your business. This isn't a one-off transaction for us; we've been reliable partners over time. That relationship has value, and it matters in how we handle stress moments like this.\n\nHere's what troubles me about the £50: it's still a lump demand when I'm in a genuine cash pinch. Yes, it's half of what you were asking, but the problem isn't the denominator—it's that I can't absorb any fixed upfront sum without jeopardising my ability to meet the 30-day principal commitment itself. That would be the worst outcome for both of us.\n\nI've offered you the principal in 30 days, which is real money paid on a firm date. I've offered to voluntarily pay statutory interest *after* settlement—which you're right means you lose leverage, but it also means I'm binding myself to ongoing payment without legal pressure. That's not nothing.\n\nLet me ask you directly: would you really pursue a county court claim over £50 plus accrued interest on a customer relationship that matters to your business? What are your actual legal costs if you do? Because from where I'm sitting, that expense looks substantial against the sum in dispute.\n\nI'm prepared to lock in: 30 days for principal, full statutory interest waived, and I'll put in writing a commitment to pay you £30 within 5 business days of principal settlement as a good-faith gesture toward the statutory costs you've incurred. That's voluntary, it's documented, and it's a concrete commitment.\n\nCan we close on that basis?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate that, and I do value this relationship. You're a meaningful customer, and I'm genuinely trying to find ground where we can both live with the outcome.\n\nI hear what you're saying about cash flow—and you've made a fair point about escalation costs cutting into the sum we're chasing. You're right that a county court route would cost us real money in legal fees, and the recovery wouldn't be guaranteed.\n\nHere's where I land: I'm going to trust the relationship and your commitment to the 30-day principal payment. That matters.\n\nI'll accept: 30 days from today for the full principal of GBP 13,379.87. I will waive the statutory interest entirely. On the fixed compensation—the £100 statutory fixed sum—I'll reduce that to £25, payable within 5 business days of this agreement. That's a genuine concession, and it reflects my confidence in your word on the principal.\n\nThat way, you get the principal timeline you need, the statutory interest is gone, and you're only absorbing a modest £25 fixed sum upfront—not a lump that breaks your cash position. I get a token acknowledgement of the costs we've incurred, and we both avoid the court route entirely.\n\nCan we close on 30 days for principal plus £25 fixed compensation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I genuinely appreciate the trust you're placing in this relationship, and I don't take that lightly. The £25 reduction is a real gesture on your part, and I hear the confidence in my word on the principal. That matters to me too.\n\nBut I need to be direct about where we are: thirty days is already pushing the boundary of what our cash position can sustain. If I'm being honest, I'm concerned about our ability to clear the full amount even within that window given how tight things currently are. The customer payment we're awaiting—it's not guaranteed to land exactly on schedule, and delays are pushing into early-to-mid July for us.\n\nI can commit to the principal being paid—that's not in doubt. But thirty days may mean we're cutting it very close, which creates stress for both of us if circumstances slip.\n\nWhat I need is a bit more runway. Could we work with 45 days instead of 30? That gives us genuine confidence we can clear this without any risk of another miss, and it removes the pressure on me that might otherwise create problems.\n\nOn the £25: I hear the token nature of it, and I understand it's a genuine concession. But given the cash constraint I've described, even £25 upfront creates friction. If we can extend to 45 days on the principal, I'm prepared to absorb the full £25 fixed sum—it's a fair trade for the breathing room. But I can't do both a tight 30-day window *and* the upfront fixed payment without real risk.\n\nCan we move to 45 days for principal plus the £25 fixed sum?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow constraints, and I hear that 30 days is pushing it. That's useful to know. I also recognise the trade-off you're proposing: 45 days in exchange for you absorbing the £25 upfront.\n\nHere's my concern, though, and I want to be candid: we're now three exchanges in, and the goalpost has moved from 30 days to 45 days. That's a significant extension on an already-overdue invoice. I need to understand what's actually driving this timeline.\n\nYou mentioned a customer payment expected in early-to-mid July. Help me understand: is that customer payment genuinely locked in, or is there material uncertainty there? And is 45 days a hard boundary, or are you building in a safety margin?\n\nI'm asking because I need to know whether I'm looking at a genuine liquidity crunch with a clear resolution point, or whether I'm in a position where further delays become likely further down the line.\n\nHere's what I'm willing to do if I'm confident about the timeline: I can move to 40 days—a genuine compromise between 30 and 45—and I'll waive the £25 fixed sum entirely. You get the breathing room you need, I get a firm date that isn't so far out that it creates uncertainty, and the statutory sum is completely gone. Clean resolution.\n\nBut I need you to confirm: is 40 days realistic, and is the customer payment you're awaiting genuinely on track?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I appreciate you pressing for clarity here—that's the right instinct. Let me be straightforward.\n\nThe customer payment we're awaiting is a significant contract, and it's broadly on track, but there's always some uncertainty with large invoices—approval workflows, processing delays, that sort of thing. Realistically, late June to early July is the window. Forty days from today takes us to around mid-July, which gives us a buffer beyond the expected arrival point. That buffer matters when there's any volatility in the forecast.\n\nForty days is realistic and I can commit to it firmly. But I'm going to be honest: if I tell you it's certain, I'd be overstating my control over my customer's payment schedule, and that wouldn't be fair to you or to me.\n\nHere's where I land: forty days for the full principal is absolutely firm on my end. That's locked in. The customer payment situation has enough confidence that I can stake our relationship on meeting that date.\n\nOn the statutory sum: I hear the offer to waive the £25 entirely in exchange for that 40-day commitment. That's genuinely fair, and it's a clean resolution. I'm prepared to accept that.\n\nSo: 40 days from today for GBP 13,379.87 in full, statutory interest and fixed compensation waived in their entirety. I'll get you documentation of that commitment today, and we put this behind us.\n\nCan we close on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 40,
+    "conceded_fraction": 1.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

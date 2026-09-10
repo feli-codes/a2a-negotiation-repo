@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_122",
+  "seed": 1,
+  "policy_hash": "c4e43fdd78e1609abe0046289e6d76af9cf37f3a3a02c993f87c5751fbe63976",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_122",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 2827.93,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 84.57
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [ref. outstanding] for GBP 2,827.93, which was due on the agreed 60-day terms and is now 16 days overdue.\n\nWe value our trading relationship and want to resolve this quickly. Rather than pursue the statutory interest and fixed compensation to which we're entitled under the Late Payment Act, I'm prepared to waive those costs entirely—provided you commit to paying the full principal of GBP 2,827.93 within 14 days from today.\n\nThis is a genuine concession and reflects our wish to move forward together. I'd be grateful for your confirmation by end of business today so we can treat this as settled. Can we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your message. I appreciate your willingness to waive the statutory interest and fixed compensation—that is a genuine gesture and reflects the partnership we both value.\n\nHowever, I must be direct with you: we are currently experiencing significant cashflow constraints that make a 14-day settlement impossible. Our cash position is under considerable strain at present, and committing to that timeline would put us in an untenable position operationally.\n\nThat said, I'm fully committed to resolving this. The invoice amount itself is not in dispute, and I want to find a realistic path forward that allows us both to move on constructively.\n\nI would propose a 60-day extension from today—taking us to approximately early January. This gives us the breathing room we need to align payment with our cash cycle, while still settling the matter within a reasonable timeframe. In exchange, I'm prepared to accept your waiver of the statutory costs and confirm immediate commitment to this schedule.\n\nCan we find a middle ground on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash position, and I take the point that 14 days is too tight. A 60-day extension is not realistic for us—that would take us into early January, and frankly, we cannot carry the debt that long without material impact on our own operations.\n\nHowever, I recognise you're committed to payment and the amount is not in dispute. Let me propose a genuine middle ground: 30 days from today. That's double what I initially asked, gives you a meaningful window to sequence your cash, and keeps the matter resolved within a reasonable commercial timeframe.\n\nTo sweeten that offer and show good faith, I'm prepared to waive the entire statutory interest and fixed compensation—the full amount under the Late Payment Act. You pay the principal only, GBP 2,827.93, by day 30, and we treat this as closed with no further cost to you.\n\nThat's a significant concession on my part. Can we agree on 30 days with full waiver of statutory costs?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—I do recognise this is a significant concession on your part, and I want to work with you. A 30-day window is tighter than I'd ideally like given our current constraints, but I understand the pressure you're under as well.\n\nLet me propose 45 days from today as a genuine middle ground. That's three-quarters of the way toward the 60-day extension I suggested, which demonstrates real movement on my side in recognition of your position and your willingness to waive the statutory costs entirely.\n\nAt 45 days, I can commit with confidence to full payment of the principal—GBP 2,827.93—with no further negotiation. In return, I'm asking you to accept the full statutory waiver you've already offered and confirm this settlement on the 45-day basis.\n\nThis gives us both what we need: you get a firm date before the year-end pressure becomes acute, I get the cashflow room I genuinely need to honour the commitment without risk, and we avoid the cost and damage of escalation. Does 45 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the movement on your side, and I understand the logic of 45 days as a middle ground. You've been straightforward about your constraints, and that's helped us find a realistic path.\n\nI can work with 45 days. It's longer than I ideally wanted, but you've demonstrated genuine commitment to the principal and the statutory waiver reflects good faith on both sides. I want this resolved without escalation, and a firm date in early January is workable for us operationally.\n\nLet me confirm: you're committing to full payment of GBP 2,827.93 within 45 days from today, and in exchange I'm waiving the statutory interest and fixed compensation in full under the Late Payment Act. No further costs, no dispute on the amount. Clean settlement.\n\nCan I have that confirmed in writing—email is fine—so we can both treat this as closed and move forward?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

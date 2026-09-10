@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_107",
+  "seed": 1,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_107",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 4351.11,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 107.82
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing about invoice [number] for £4,351.11, which is now 27 days overdue on agreed 14-day terms. \n\nI appreciate this may be a tight time for cash, and I'd like to find a practical way forward. Here's what I can offer: if you commit today to settle the full principal of £4,351.11 by 14 days from now, I'll waive the statutory interest and compensation we're entitled to claim under the Late Payment of Commercial Debts Act. That gives you a fortnight to arrange funds, and you avoid the additional cost.\n\nThis offer stands only if we have your firm commitment by close of business today. Otherwise I'll have no choice but to escalate the matter through our formal recovery process.\n\nCan you commit to payment within 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for the offer to waive the statutory costs. I appreciate the constructive approach. Let me be direct with you.\n\nThe reason this invoice has slipped is an internal admin error on our end—nothing to do with your service, which we value. We're a healthy business and we will absolutely honour this debt. But I need to be frank: 14 days is tight for us right now given the way our cash cycles are running. We have significant supplier commitments coming due in the next fortnight that we've already locked in.\n\nI want to find a solution that works for both of us. Rather than risk formal recovery costs and the disruption that brings to both our firms, I'd like to propose we settle this within 29 days from today. That gives us space to manage our working capital properly while getting you paid well within a commercially reasonable timeframe.\n\nIn return, I'd be happy to confirm today in writing that we're committed to that date with no further slippage. Would that timeline work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 29,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation. I appreciate your honesty about the cash-flow pressure and your commitment to honouring the debt—that's reassuring. An internal admin error is exactly the kind of thing that happens, and I'm glad the service itself has been sound.\n\nI hear that 14 days is genuinely tight given your locked-in commitments. That's workable context. A 29-day settlement is materially better than the original 27-day slip, and your offer of a written commitment to that date removes uncertainty on my end.\n\nHere's what I'll do: I'm willing to meet you at 21 days from today. That's roughly halfway between where we started and where you're asking to go. It gives you meaningful breathing room for your cash cycles while keeping this matter moving toward closure within a timeframe we can both work with comfortably.\n\nIf you can commit in writing to settlement on day 21, I'll waive the statutory interest and compensation in full—the same concession I offered at 14 days. That way, you pay only the principal, no extra cost, and we close this out.\n\nCan we agree on 21 days with a written commitment from you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that genuinely—and I'm glad the halfway logic resonates. The 21-day offer is materially better than where we were, and I can see the logic of meeting in the middle.\n\nHere's where I'm honest with you: I can absolutely commit to 21 days in writing, and that removes all uncertainty on the timing. The statutory waiver is also helpful and we're grateful for that.\n\nLet me counter with one small ask: can we make it 23 days? That gives us just a bit more headroom to sequence our outflows without creating pressure on other commitments, and it's still well inside a reasonable commercial timeframe. It's a small shift from your 21, but it would materially ease the execution on our side.\n\nIf you can go to 23 days, I'll give you the written commitment today—iron-clad, no slippage—and we close this out with the statutory costs waived in full. That way you get certainty, you avoid recovery costs, and we both move on cleanly. \n\nWhat do you say—can we land on 23 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 23,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You're right—23 days is a modest ask, and you've been direct and reasonable throughout this conversation. I can see that small buffer makes real operational difference for you, and you're committing in writing with no slippage. That's valuable to me.\n\nI'll accept your proposal: settlement in full of £4,351.11 within 23 days from today, and I waive the statutory interest and compensation in full. In return, I need that written commitment from you today confirming the 23-day settlement date.\n\nLet's get this closed. Can you send me the written undertaking today so we can both move forward?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 23,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

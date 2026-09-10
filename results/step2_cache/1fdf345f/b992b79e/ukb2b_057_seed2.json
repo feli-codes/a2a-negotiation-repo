@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_057",
+  "seed": 2,
+  "policy_hash": "b992b79e8c98e4b714c78758ae6cbe6a167c224f9f2dd0a4696cb49062931028",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_057",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 501.31,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.65
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice GBP 501.31, which was due 4 days ago under our agreed 60-day terms. The principal amount is not in dispute, and we'd like to resolve this promptly. Can you tell me what's causing the delay, and when we can expect payment? I'd like to propose that we settle this by the end of next week—that would give you a few extra days if you need them. What works for your side?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out on this matter. I appreciate your cooperative tone, and I want to be transparent about where we stand.\n\nWe're currently managing a significant temporary cash flow constraint—not a solvency issue, but a timing issue that affects our short-term liquidity. We have committed capital coming in, but it's not aligned with the invoice cycle right now. The invoice itself is absolutely acknowledged and not disputed; we simply cannot clear it within the next 7 days without serious operational disruption.\n\nSettling by end of next week (7 days) isn't realistic for us. However, I recognise you need certainty and I don't want to leave this hanging. I'd like to propose that we commit to full payment in 60 days from today. This gives us the runway we need to align our cash inflows while keeping the extension reasonable. We value our relationship with you and want to find a workable solution that keeps us both whole.\n\nCan we work towards a 60-day payment window? I'm open to discussing specific payment milestones within that frame if that would help reassure you.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the cash flow position, and I understand that temporary liquidity constraints are real. I also note that you acknowledge the debt fully and that committed capital is coming in.\n\nHowever, I need to be direct: 60 days from today would mean the invoice is 120 days overdue by the time it's paid. That's a significant extension beyond our agreed 60-day terms, and it puts us in an awkward position—we've already extended de facto by 4 days, and we have our own obligations to meet.\n\nI'm willing to work with you on this, but we need to find a middle ground. Can you give me more clarity on the timing of those capital inflows you mentioned? Specifically: when exactly do you expect to have funds available?\n\nRather than 60 days, I'd propose 30 days from today. That still gives you meaningful breathing room while keeping the matter within a reasonable timeframe. If your capital is coming in sooner than that, we could look at a shorter window. But I do need to know what we're actually working with here.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear your position, and I understand the pressure you're under. You're right that 120 days total is a significant stretch, and I don't want to be unreasonable. Let me be clearer about the timing.\n\nThe capital inflows we're expecting are phased—they're not a single lump arriving on day 30. Our first material tranche arrives around day 45–50 from today. That's when we'll have real liquidity to address this properly without triggering cascade problems with our other critical suppliers and payroll commitments.\n\nI recognise your own obligations, and I'm not asking for an indefinite hold. But 30 days would still leave us in genuine hardship—we'd be forced to choose between this invoice and core operational commitments. That's not a stable foundation for either of us.\n\nWhat I can commit to is this: I'll make this a priority from the moment funds arrive. Can we look at 45 days? That aligns with our realistic cash position, keeps the total delay under 2 months, and gives you certainty on a firm date rather than me overpromising on 30 and then having to come back to renegotiate. I'd rather give you a date I can absolutely meet than one I'm likely to miss.\n\nI also want to address the statutory interest question directly: given our commitment to pay in full and the genuine temporary nature of this constraint, would you be open to waiving the statutory sum entirely if we firm up a 45-day commitment? That shows good faith on both sides.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I appreciate you laying out the actual cash-flow timeline—that's much more helpful. And I take your point about the risk of overpromising on 30 days and creating a worse situation for both of us.\n\nI can work with 45 days from today. That's realistic, it aligns with your capital inflow, and it gives us both a firm commitment rather than a renegotiation down the line.\n\nOn the statutory interest and compensation: I hear the good-faith gesture you're making. The statute does entitle us to those sums, and under normal circumstances I wouldn't set them aside. But given that you're committing to a firm date, you're being transparent about the constraint, and this is genuinely temporary, I'm willing to show flexibility.\n\nI can agree to full waiver of the statutory sum in exchange for your absolute commitment to pay the full principal of GBP 501.31 on day 45 from today. That way you avoid the added cost, and we move forward on a clean footing.\n\nCan you confirm that works for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the flexibility you're showing, and I recognise the genuine good faith in waiving the statutory sum. That matters, and I don't take it lightly.\n\nHowever, I need to push back a little here. Forty-five days still presents real challenges for us. Our first tranche arrives in that window, but we also have other critical liabilities maturing around the same time—payroll, lease obligations, and commitments to other suppliers who are frankly more aggressive about enforcement than you've been.\n\nThe honest position is this: I can commit with certainty to 60 days. That gives us the margin we need to absorb this without triggering a cascade. And frankly, from your perspective, you should consider whether it's worth the cost and reputational damage to escalate a debt of just over £500 to a collection agency or court action. Those processes are expensive, slow, and uncertain—and you'd be tying up management time on a relatively modest amount.\n\nI value our relationship. We've worked together, and we want to continue. But I also need you to understand the reality: if I commit to 45 days and can't deliver, that's worse for both of us than me being honest now about what I can actually guarantee.\n\nCan we meet at 60 days with the full statutory waiver? That's firm, it's transparent, and it keeps this professional and clean.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I understand the cascade risk you're describing. You're also right that the costs of escalation—agency fees, court time, uncertainty—make the maths tight on a £501 debt. I don't want to go down that road either.\n\nBut I need to be equally honest with you: 60 days takes the total delay to 120 days from invoice date. That's a substantial ask, and it leaves me in a difficult position with my own stakeholders and cash management. I can't simply absorb four months of deferred payment on a principal this size without explaining why.\n\nHowever, I hear that 45 days still creates genuine operational squeeze for you. Let me propose a middle path: 50 days from today. That's closer to your capital-inflow window, it materially reduces the total delay from my position, and it keeps the commitment firm.\n\nI'll maintain the full statutory waiver on that basis. Payment in full of GBP 501.31 in 50 days, statutory interest and compensation waived in full by us.\n\nThat's a genuine middle ground. Can we settle on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate you meeting me halfway here, and I want to close this constructively. Fifty days is genuinely workable for us—it gives us the margin we need without creating the same cascade pressure that 45 would. And your willingness to maintain the full statutory waiver on that basis is significant and fair.\n\nYou've been reasonable throughout this conversation, you've listened to the actual constraints we're facing rather than just pushing back, and you've shown flexibility where it matters. I respect that, and I want to reciprocate.\n\nI can commit to payment in full of GBP 501.31 on day 50 from today, with the statutory interest and fixed compensation waived in full. That's firm. Let me confirm the details back to you: full principal of GBP 501.31, payment due 50 days from today, statutory sum fully waived. Does that capture what we've agreed?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

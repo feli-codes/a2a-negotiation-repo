@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_081",
+  "seed": 1,
+  "policy_hash": "7b8281a5e4ec688bc11b9983f2df6e16819831d37646173c966a073b8df76abc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_081",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 26809.12,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 281.24
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out about invoice [reference] for £26,809.12, which was due 30 days ago and is now 21 days overdue. \n\nI appreciate that cash flow can be challenging, and I'd like to understand what's causing the delay on your end so we can find a workable solution together. Rather than let this escalate, I'd prefer we agree on a concrete payment date now.\n\nGiven the amount and the time elapsed, I'd propose settlement within 14 days. Can you tell me what's preventing payment at present, and whether that timeframe is feasible for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your measured approach. I appreciate that, and I want to be equally straightforward with you.\n\nThe invoice is absolutely not in dispute—we received the goods and they were as specified. The delay isn't due to any issue with your service or the transaction itself. We're currently managing a timing mismatch between when we've committed to settle our own customer obligations and when this payment fell due. We expect material inflows within the next few weeks that will fully clear this and our other outstanding accounts.\n\nA 14-day settlement is tight for us given that constraint. We're a large corporate and normally reliable, but we're not in a position to accelerate beyond what our own cash-flow cycle allows. I'd be looking at something closer to 21 days to give us genuine confidence we can meet it without strain.\n\nI'm keen to reach agreement today because protracted escalation helps neither of us. Can we work toward 21 days? If we can land on that, you have my commitment that this will be settled in full by that date, no further delays.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I appreciate your candour about the cash-flow timing, and I take your point that you're a reliable payer facing a temporary constraint rather than a fundamental dispute. That's helpful to know.\n\nI'm prepared to work with 21 days. You've been transparent about your position, and a commitment from your end to settle in full by that date gives us both a clear path forward. I'm willing to accept that, provided we're equally clear: the full principal of £26,809.12 is settled in full on or before day 21 from today, with no further extensions.\n\nI should mention for completeness that we do have statutory rights to interest and compensation under the Late Payment of Commercial Debts Act that have accrued since the invoice fell due. However, given your straightforward approach and the commitment you're making now, I'm content to set those aside in their entirety in exchange for settlement of the principal by that date.\n\nCan we confirm: full payment of £26,809.12 within 21 days, and we consider the matter closed?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I'm very grateful for that gesture on the statutory interest and compensation. That's a material concession and I recognise it reflects good faith on your part. I'm equally committed to honouring our agreement.\n\nI want to confirm the terms clearly: yes, we will settle the full principal of £26,809.12 in full on or before day 21 from today. The statutory interest and fixed compensation are waived in their entirety as you've proposed. No further extensions, no ambiguity.\n\nI'm satisfied with that outcome. We have a deal.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

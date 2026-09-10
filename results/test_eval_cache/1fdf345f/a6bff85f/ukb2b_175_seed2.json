@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_175",
+  "seed": 2,
+  "policy_hash": "a6bff85fbf512757c40e02ab6689cc8b8ba907b599920ba3fffabcd77563945f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_175",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 742.27,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.96
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice [your ref] for £742.27, which was due 4 days ago under our standard 60-day terms. The principal remains outstanding and we need to get this resolved.\n\nRather than escalate this, I'd prefer to work with you to understand what's causing the delay and agree a concrete payment date. Can you tell me what's holding things up on your end?\n\nI'm confident we can reach a straightforward solution here. What date can you commit to for settlement of the full amount?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly.\n\nI appreciate your professional approach here. I want to be straightforward with you: we've experienced some temporary cash flow pressure over the past few weeks due to timing on a couple of major client invoices that are now being processed. It's not a dispute about your invoice—the goods/services were satisfactory and the amount is not in question.\n\nThat said, we're not in a position to settle the full £742.27 immediately. However, I can commit to payment within 90 days from the original invoice date. That gives us a clear, workable timeline while we bring our cash position back into line.\n\nI value our relationship and want to resolve this without escalation costs for either of us. Can we agree on a 90-day settlement from the invoice date? That would put us at a concrete date we can both plan around.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct about your cash flow position—that's helpful context, and I appreciate that you're not disputing the invoice or the quality of what we delivered.\n\nI understand you're under pressure with client invoices being processed, and I respect that you want to avoid escalation costs. However, 90 days from invoice date takes us to well beyond the original 60-day terms, and it means you'd be asking us to carry an additional 30 days of credit on top of what was already agreed.\n\nOur own cash flow depends on settling invoices on time. What I'd like to propose is this: can you commit to 75 days from the invoice date? That's a genuine compromise—it acknowledges your immediate constraint while keeping the settlement window much closer to what we agreed. That gives you the breathing room you need without asking us to absorb an unreasonable extension.\n\nIf 75 days is still too tight, help me understand what specific date your client invoices will have cleared. I want to find the real date your cash position improves, rather than working backwards from a round number. That way we can land on something that actually works for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the offer of 75 days, and I understand the pressure on your cash flow—genuinely, I do. But I need to be candid: 75 days is still too tight for where we are right now. Our client invoices are staggered; some clear within 90 days, but the larger portion don't settle until around the 95–100-day mark. If I commit to 75, I'm committing to something I can't reliably deliver without creating a crisis elsewhere, and that risks us missing even that date.\n\nLet me reframe this though. You've asked what specific date our position improves. Honestly, 90 days is when we have real confidence. But I hear your frustration—you didn't agree to a 90-day term, and I'm not asking you to absorb that lightly.\n\nHere's what I'd suggest: **85 days from the invoice date**. That's a genuine middle ground. It's 25 days beyond the original 60-day terms—yes, that's an extension, but it's a stretch on both sides. You're not waiting 90+ days, and I'm not overcommitting and then defaulting.\n\nOn a practical note: what would actually escalation cost you here? Legal fees, collection agency fees, court time, and for what—a £742 debt? Over months of process? I'd argue that working this out now, on a date that actually works, is smarter for both of us than burning those resources. We're a good customer who pays. One overdue invoice shouldn't trigger the nuclear option.\n\nCan we settle on 85 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 85,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for laying that out clearly. I hear you on the staggered client invoices and the real constraint around day 90-95. And you're right—an 85-day settlement is a genuine middle ground, and I can see the logic in meeting you there rather than pushing both of us into an expensive escalation cycle.\n\nI appreciate that you're a good customer and that this is a temporary cash flow pinch, not a dispute. That matters to us, and it informs how I want to handle this.\n\nI can work with 85 days from the invoice date. That's a fair compromise given where you actually are, and it gives us both a concrete, manageable date.\n\nOne thing I will note for clarity: under the Late Payment of Commercial Debts (Interest) Act 1998, we're entitled to statutory interest and fixed compensation on this overdue amount. For the sake of settling this now without further friction, I'm willing to set that aside entirely—the statutory sum stays off the table, and we move forward cleanly with the principal only.\n\nSo: full payment of £742.27 on day 85 from invoice date, no statutory interest or compensation added. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 85,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 85,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,238 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_200",
+  "seed": 3,
+  "policy_hash": "20bacd9949f4c67a3fdbd52a5813dcb1100dbd05df7a9094e9b5820dbad05e2c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_200",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 17863.12,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 347.27
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm contacting you regarding invoice [details on file] for GBP 17,863.12, which was due 30 days ago and is now 43 days overdue. We value our relationship with your firm, but we do need to resolve this promptly. Can you help me understand what's causing the delay on your end, and when we can expect payment in full? I'd like to work with you to get this settled with a clear date.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate you taking a direct approach on this. I want to be straightforward with you: we've been experiencing a significant cashflow squeeze over the past few weeks due to delayed receipts from some of our major clients. This has created a temporary liquidity constraint that's affected our ability to settle our payables on schedule.\n\nThat said, I recognise the invoice is now well overdue and I take full responsibility for getting this resolved. The outstanding balance of GBP 17,863.12 is not in dispute—we received the goods/services and acknowledge what we owe you.\n\nRather than continue to string this out, I'd like to propose a structured payment plan. Based on our cashflow forecast, I can commit to settling this in full within 90 days. I believe that gives us both a realistic pathway forward while allowing us to stabilise our position and ensure you receive payment in full without the need for escalation measures that would benefit neither of us.\n\nCan we work towards a date around that timeframe? I'm keen to formalise this and take this matter off the table.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your willingness to take responsibility. I understand cashflow pressures are real, and I also note that you've confirmed the debt is genuine and not in dispute—that's a helpful foundation.\n\nHowever, 90 days takes us to well over four months from the original due date. At 43 days overdue already, asking us to wait another 90 puts us in a position where we're essentially financing your cashflow recovery, which isn't sustainable for a small business like ours.\n\nI'm willing to be flexible, but I need to see something closer to the middle ground. Given that you have a clear forecast, can you commit to payment within 45 days from today? That's still a significant extension for you, but it keeps the matter within a reasonable timeframe for us and demonstrates genuine commitment to resolution.\n\nWhat would that timeline require on your end? Is there a barrier to 45 days, or can we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I respect that you have your own cashflow pressures. But I need to be candid with you as well: 45 days isn't realistic for us given where we are operationally right now. We're not in a position to front-load that kind of payment without creating genuine insolvency risk on our side.\n\nLook, I understand the instinct to push back hard here. But let's step back for a moment. You and I both know that escalating this through collection agencies or court proceedings isn't a cost-effective path for a small supplier. Those routes eat up time and money for both of us—legal fees, administrative overhead, uncertainty—and you still don't get paid any faster. In fact, you get paid slower, potentially much slower, while the costs mount.\n\nWe've been a reliable customer of yours. We pay when we can, we don't dispute invoices, and we're not trying to disappear. We're genuinely trying to work with you here. But I need you to meet us in a realistic space.\n\nI can stretch to 120 days from today. That's a substantial commitment on our part, and it buys us the breathing room we need to honour it fully. Anything tighter than that frankly puts us in a position where we might struggle to deliver, which helps no one.\n\nCan we find a path forward at 120 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I take your point about the futility of escalation routes—they're genuinely unhelpful to both of us. You're also right that you've been a reliable customer historically, and that matters to us.\n\nBut I need to be equally candid: 120 days is asking us to wait nearly five months from the original due date for payment of a debt that's already 43 days late. That's a very significant ask for a small business, and I'm concerned it signals the beginning of a pattern rather than a genuine short-term fix.\n\nHere's where I am: I can move to 60 days from today. That's double the original term, which is a material concession on my part. It gets you through the immediate cashflow crunch without putting either of us on a collision course. It also gives you a near-term target to work towards, which often focuses minds internally.\n\nCan you work within a 60-day window? And if not, help me understand specifically what would make 60 days impossible—is it a particular client receipt you're waiting on, or something broader? I want to understand the actual constraint so we can see if there's any way to bridge it.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I understand where you're coming from, and I appreciate that you're trying to find a workable middle ground. But I need to be direct: 60 days still leaves us in an extremely tight position. You're asking about the constraint—it's not a single client receipt; it's the broader fact that our working capital is stretched across multiple receivables cycles. Committing to 60 days means we're essentially betting the business on those collections arriving on schedule with no slippage. One delayed invoice from our major clients and we default.\n\nI want to be clear about what escalation actually looks like from our perspective too: yes, you could pursue court proceedings, but you're a small business just like us. Those costs—legal fees, court time, enforcement—are substantial. And realistically, even if you win a judgment, you're chasing a debtor in stress. That's not a quick or painless process. We both lose time and money.\n\nHere's what I think we should both recognise: you need certainty I'll pay. I need a timeline that doesn't tip us into insolvency. The 90-day proposal I made genuinely reflects what we can commit to without unacceptable risk. \n\nBut I hear that 90 days feels like too much stretch for you. Let me propose 100 days. That's a meaningful movement towards you from my original position, and it's a timeline I can actually execute against without gambling with the business. Can we work with 100 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 100,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear your position, and I understand the working capital pressure you're describing. You're right that escalation doesn't serve either of us well, and I take seriously what you've said about the real operational constraint.\n\nBut I need to be direct in return: 100 days is still asking us to fund your working capital cycle for a further two and a half months beyond what we've already extended. That's a material ask for a small business with our own obligations.\n\nHere's what I'm prepared to do: I'll move to 75 days from today. That's a genuine movement—it takes us well beyond standard terms and acknowledges the cashflow pressure you've described. It's also a date by which most of your major receivables cycles should have cleared, which gives you a realistic target.\n\nBut I do need to be clear about something: if we can't find agreement in this range, I will have to escalate this matter. I don't want to do that, and I'm genuinely trying to avoid it. But I can't ask my own business to carry this debt indefinitely.\n\nCan you work within 75 days? If not, help me understand what specific figure would actually be executable without creating genuine insolvency risk on your side. I'm looking for a number I can believe in—one where you're confident you'll deliver.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the movement you've made, and I don't want to dismiss it. But I need to be honest: 75 days still leaves us in a precarious position. You're right that major cycles should have cleared, but \"should\" isn't the same as \"will,\" and in our sector, slippage is common. One delayed contract renewal or extended payment term from a key client, and we're in breach.\n\nI also want to address something you mentioned: the statutory interest and fixed compensation under the Late Payment of Commercial Debts (Interest) Act. I'm aware of those amounts—roughly GBP 347 in total. Frankly, adding that on top would genuinely jeopardise us further. I'm hoping we can work together to avoid that outcome entirely, which benefits you too—you get paid the principal without having to pursue the statutory add-ons.\n\nHere's where I can move to: 110 days from today. That's a substantial concession from my opening position, and it reflects a genuine effort to bridge the gap. It also gets us closer to a calendar quarter where our major contracts typically renew and cash does flow more reliably.\n\nI understand you're under pressure too, and I'm not trying to push you into a corner. But 110 days is the realistic outer boundary of what I can commit to without creating unacceptable insolvency risk. If we go below that, I genuinely cannot guarantee delivery, which would be worse for both of us than negotiating honestly now.\n\nCan we settle on 110 days? And if you agree, I'm prepared to formalise this in writing immediately—payment schedule, date certain, no further delay.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 110,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate the movement you've made, and I note that you're offering to formalise this in writing—that shows serious intent, and I value that. You've also been straightforward about your constraints, and I've listened carefully to what you've said about the insolvency risk.\n\nBut I need to be equally direct: 110 days is still asking us to wait nearly four months beyond the original due date. That's a material stretch for a small business, and it's one I'm uncomfortable committing to without seeing real movement on your side in return.\n\nHere's what I'm prepared to do: I can accept 90 days from today, but in exchange, I need you to agree to waive the statutory interest and compensation entitlement. That works for both of us—you avoid the additional GBP 347, which eases your burden, and I get clarity that the principal is the end point of this debt. That's a fair trade: you get breathing room, I get certainty on the total amount due.\n\nSo my offer is: full payment of GBP 17,863.12 within 90 days from today, with the statutory sum waived entirely in exchange. That's a genuine concession on both sides—you get the extended timeline and avoid the additional charges, and I get a date I can work with and closure on the total exposure.\n\nCan we settle on those terms? And yes, I'm prepared to formalise this in writing immediately as well.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate the movement you're making, and I take the waiver of statutory interest seriously—that's a meaningful gesture on your part, and I don't dismiss it. But I need to push back on the 90-day timeline, even with that concession.\n\nHere's the reality: waiving GBP 347 is helpful, but it doesn't change the underlying cash position. You're still asking us to find GBP 17,863 at a point when our working capital is at its most stretched. The statutory interest waiver is a courtesy, but it's not a substitute for actual extended runway on the principal.\n\nLet me be candid about something else: you've mentioned escalation, and I understand the temptation. But think through what that actually looks like. Court proceedings on a debt this size cost both of us—legal fees, time, uncertainty. You're a small business; those costs bite hard. Even if you win a judgment, you're enforcing against a debtor in stress, which means slow recovery and potential write-off risk. We both know that's not an attractive outcome for you.\n\nWhat I'm saying is: you have leverage through escalation, but it's blunt and expensive. The path that actually works is finding a timeline where we both survive this intact.\n\nI can move to 105 days from today. That's material movement—it's 15 days closer to you than my previous position. Couple that with the statutory interest waiver you've offered, and we have a deal that actually works: you avoid legal costs, you get a waiver worth GBP 347, and you get a near-certain payment on a clear date. I get the breathing room I genuinely need.\n\nCan we settle on 105 days with the statutory sum fully waived? That's a fair landing point for both of us.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 105,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand the underlying cash position hasn't changed—you're right about that. I also recognise that you're making a genuine effort to find a workable settlement, and I don't take that lightly.\n\nBut I need to be equally direct: I can't move to 105 days. Here's why: we're now four exchanges in, and we've moved from 90 to 100 to 110 to 105. Each time the message is that the next deadline is impossible, but there's always a figure slightly further out that would work. I need to see a genuine boundary, and I need to believe in it.\n\nSo let me reset this conversation. I'm prepared to accept 90 days from today with the statutory interest and compensation fully waived. That's my firm position. It gives you real breathing room—nearly three months to stabilise your receivables—and it removes the additional GBP 347 burden, which you've made clear matters to your position.\n\nBut here's what I need in return: I need you to commit to that date with full clarity. Not as a best-case scenario, but as a date certain you can execute against. If 90 days is genuinely impossible—not tight, not risky, but actually impossible—then I need to understand why, and what specific date would actually be executable.\n\nBecause if we can't find agreement on a realistic date within this negotiation, I will have to escalate. I don't want to do that, and I've tried hard to avoid it. But I can't leave this open-ended.\n\nSo: can you commit to 90 days, or is there a genuinely executable date you can name that's different? I need a straight answer.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I hear the frustration, and I understand you need clarity. You're right that we've been dancing around this, and I respect you calling that out. Let me give you the straight answer you're asking for.\n\n90 days is genuinely difficult for us. I'm not being evasive—I'm telling you that committing to that date with certainty creates real insolvency risk. But I also recognise that you've made material movement, you've offered a statutory waiver worth GBP 347, and you're signalling that this is a genuine boundary for you.\n\nSo here's what I can do: I can commit to 120 days from today. That's my genuinely executable date. It's the point at which I can say with confidence—not hope, not assumption, but confidence—that our major receivables will have cleared and we can honour this in full without defaulting on other critical obligations.\n\nI want to be clear about what I'm hearing beneath your question too. You're saying that if we don't find agreement, you'll escalate. I take that seriously. But I also think you should take seriously what that means for both of us. A county court claim on GBP 17,863 costs you real money in legal fees—easily GBP 500 to GBP 1,500 depending on how contested it is. Even if you win, you're then enforcing against a debtor in stress, which is slow and uncertain. You might recover faster through court process in the short term, but you won't recover more, and you'll spend more getting it.\n\nWhat I'm offering is: certainty, the principal in full, the statutory interest waived entirely, and a date I can absolutely execute. That's a better outcome for you than the uncertainty and cost of escalation.\n\nI'm asking you to move with me on 120 days. Not because I'm trying to string you along, but because it's the date where I can genuinely promise delivery.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I appreciate your straight answer, and I can hear the genuine conviction in what you're saying about 120 days being your executable boundary. I also take your point about the real cost and uncertainty of court proceedings—you're right that escalation doesn't benefit either of us.\n\nBut I need to be equally direct: 120 days is too far. I've moved substantially from my opening position, I've offered a full waiver of statutory interest and compensation worth GBP 347, and I've tried hard to find middle ground. But 120 days asks my business to fund your working capital recovery for a period that's simply unsustainable for us.\n\nHere's where I'm going to land: 90 days from today, full payment of GBP 17,863.12, with the statutory sum entirely waived. That's my final position, and I'm going to formalise it as an offer now.\n\nThis is a good outcome for you. You avoid the additional GBP 347, you get nearly three months to stabilise your receivables, and you get a date certain with no legal risk or escalation costs. It's also fair to my business—it's a material extension, but it's one I can live with.\n\nI'm prepared to accept this now if you'll commit to it. But if you can't move to 90 days, then I do need to escalate this matter. I've tried hard to work with you, and I respect what you've said about your position. But I can't extend further without jeopardising my own business stability.\n\nCan you commit to 90 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I understand this is your final position. I also recognise the genuine effort you've made to find middle ground, and the waiver of statutory interest is a meaningful concession that doesn't go unnoticed.\n\nBut I need to be honest with you: I cannot commit to 90 days with the certainty you're asking for. I understand that puts us at an impasse, and I'm genuinely sorry for that. But if I commit to a date I can't reliably execute, we both end up in a worse position—you're relying on a promise I may have to break, and that damages the relationship and creates the very escalation scenario neither of us wants.\n\nWhat I can tell you is this: 90 days is optimistic for us. Our major receivables cycles don't align cleanly to that window, and one slippage—one delayed contract or extended payment term from a key client—means we default on you and potentially on others. That's not a position I'm willing to put myself or this business in.\n\nI understand you're frustrated, and I understand the temptation to escalate. But before you do, I want you to consider what you actually gain. Court costs money. Recovery is slow and uncertain. And you're still chasing a debtor in stress.\n\nWhat I'm asking is: can we find a date between 90 and 120 days where you see genuine commitment and I see executable reality? I'm willing to move, but I need you to understand that 90 genuinely isn't that date for me.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "I understand your position, and I hear that 90 days genuinely creates unacceptable risk for you. I also recognise that you're being honest about the constraints rather than simply asking for more time indefinitely. That matters, and I respect it.\n\nBut we've now reached a point where I need to make a hard decision. I've moved from my opening position, I've waived statutory interest and compensation worth GBP 347, and I've signalled multiple times that I need to see a realistic boundary. You're telling me that boundary is 120 days, but you're also asking me to move again towards a figure between 90 and 120.\n\nHere's the reality: I can't keep extending without end. My business has obligations of its own, and I can't carry this debt indefinitely while waiting for your receivables to clear.\n\nSo I'm going to propose something concrete: 110 days from today. That's a real movement towards you from my 90-day position—it's 20 extra days that acknowledges the severity of your working capital position. It's also a date by which your major contract renewals should have materialised, based on what you've told me about your sector cycles.\n\nI'll waive the statutory sum in full, as I've already offered. But I need you to commit to 110 days as an actual executable date, not as a hopeful estimate.\n\nCan you commit to 110 days from today with full confidence that you can execute? If not, I need to understand what the genuinely executable date actually is, because I'm running out of runway here.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 110,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I appreciate the real movement you've made, and I can hear that you're genuinely at the edge of what you can sustain. I also recognise that 110 days represents a significant concession from your 90-day position, and the full waiver of the statutory sum is material to us.\n\nHere's where I am: I can commit to 110 days. I'm going to be direct about why that works for us: our major contract renewals do typically clear by that window, and it gives us a genuinely executable target rather than a hopeful estimate. You're right that I've been circling around this, and I think that's because I've been trying to push for more without being certain I can deliver. I'm not going to do that to you anymore.\n\nSo yes: I can commit to 110 days from today for full payment of GBP 17,863.12, with the statutory interest and compensation fully waived. That's an executable date. I'm not asking you to extend further, and I'm not going to come back in two months saying it's impossible.\n\nBut I do want to be clear about something: this is a serious commitment from me, and it reflects real movement from my opening position. It also reflects the genuine value I place on our relationship and on avoiding the mutual damage that escalation would cause. I'm hoping you'll recognise that, and that we can formalise this now and put it behind us both.\n\nCan we settle on 110 days with the statutory sum fully waived? I'm ready to commit in writing immediately.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 110,
+    "conceded_fraction": 1.0,
+    "guard_retries": 4,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "D2",
+      "S2",
+      "S2",
+      "D5"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

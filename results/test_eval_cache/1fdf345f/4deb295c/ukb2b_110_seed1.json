@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_110",
+  "seed": 1,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_110",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 569.25,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out regarding invoice GBP 569.25, which was due 16 days ago under our agreed 30-day terms. The goods have been delivered and I understand the amount is not in dispute. Before we discuss next steps, I'd like to understand what's caused the delay on your end—is this a cash-flow matter, a processing issue, or something else? I'm keen to work with you to get this settled promptly. I'd propose we agree a clear payment date today. What would be realistic for your business?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for calling—I appreciate the direct approach. I'll be frank with you: we are currently managing significant cash-flow headwinds. We've received goods and services from you in good faith, and the debt is absolutely not in dispute. The reality is that we're waiting for settlement from one of our own major customers, and that's delayed our outflow cycle. \n\nI want to be clear that your invoice is a priority for us, but I also need to be realistic about what we can commit to. Paying within the next 7–10 days simply isn't feasible given where we are right now. What I can offer is a structured payment plan with a firm date—I'd propose we settle this by day 60 from today. That would give us breathing room to collect from our customer while ensuring you have absolute certainty on the timeline. I know that's longer than ideal, but it's what I can honestly commit to without creating further risk for either of us. \n\nIs that timeframe something we could work with, or would you like to explore an alternative structure?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straight with me. I appreciate the honesty about your cash-flow position and your willingness to prioritise this debt. I understand you're waiting on a customer settlement, and a structured approach makes sense.\n\nHowever, 60 days takes us significantly beyond our agreed terms and creates real strain for a small business like ours. We've already waited 16 days beyond the 30-day window. \n\nLet me put this plainly: under the Late Payment of Commercial Debts Act, we're now entitled to statutory interest and compensation on top of the principal. I haven't yet pursued that route because I'd prefer to resolve this cooperatively. But I need to see meaningful movement towards settlement.\n\nCould we meet somewhere in the middle? I'd be willing to accept payment in 40 days from today. That's still double our original terms, but it's realistic and it keeps us from having to escalate this formally. It also gives you a clearer end date than an open-ended cash-flow wait.\n\nIf 40 days genuinely isn't possible, I need to understand what is—is there a point between now and 60 days where you could settle, or are we looking at a true 60-day constraint? I want to work with you here, but I also need to be fair to my own business.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I respect the position you're in. You're right that you've already absorbed a 16-day slip, and invoking the statutory regime isn't something I want to force you into either. Let me be direct about where we actually are.\n\nThe honest answer is that 40 days is still tight for us, but it's not impossible if we can architect this carefully. The constraint isn't arbitrary—it's genuine: we're tracking a major customer settlement that we expect to clear by mid-to-late cycle. \n\nHere's what I'd like to propose: could we agree to payment in 50 days from today? That's a concrete middle ground between where we are and where we need to be. It buys us the time we genuinely need to secure inbound funds, but it cuts the gap significantly from 60. You'd have certainty on a firm date well before we're into statutory territory, and I'd have a timeline I can actually execute against without jeopardising the business further.\n\nI want to make this work without formal escalation any more than you do. If 50 days gets us there, I think that's a fair reflection of the genuine strain on both sides. Can we commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the candour and the movement. Fifty days is a real step towards us, and I can see you're trying to balance genuine constraints. I also recognise that you've levelled with me about the customer settlement timeline—that carries weight.\n\nI can work with 50 days. That's a firm commitment I'm willing to accept, provided we have clarity on what happens if that date slips. I need to be transparent with you: if payment isn't received by day 50, I'll have no choice but to pursue formal recovery—which means costs, statutory interest, and escalation that benefits neither of us.\n\nBut assuming you can meet that date, we have a deal. Let me confirm: full payment of GBP 569.25 by day 50 from today. I'll waive any statutory interest and compensation claims in exchange for that certainty and your good-faith commitment.\n\nIs that agreement firm on your side?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

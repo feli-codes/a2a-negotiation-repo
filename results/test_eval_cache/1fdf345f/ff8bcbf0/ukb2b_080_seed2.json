@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_080",
+  "seed": 2,
+  "policy_hash": "ff8bcbf053a80d70a4483b7bf4ed343b79056935aa1a9c2d325bee7eaab30342",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_080",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1179.01,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 104.16
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello,\n\nThank you for taking my call. I'm reaching out regarding invoice [reference] for GBP 1,179.01, which was due on agreed 60-day terms and is now 90 days overdue.\n\nI appreciate that cash flow can be challenging, and I'd like to understand what's caused the delay so we can find a way forward together. We've delivered the goods/services in full and on time, and we need to settle this outstanding amount.\n\nRather than let this escalate, I'd prefer to agree a clear payment date with you now. What would work for your business – could you commit to payment within the next 14 days? Or if there are constraints, what timeframe would you realistically be able to meet?\n\nI should mention that under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and compensation on overdue invoices, but my preference is to resolve this cooperatively without going down that route.\n\nWhat's the situation on your end?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your constructive tone. You're right that we need to resolve this, and I want to be straightforward with you.\n\nWe have received the goods/services and the invoice amount is not in dispute. However, we've been managing some complex cash flow timing issues across our business over the past quarter – a combination of delayed client payments and working capital constraints that have created temporary pressures. I recognise this has put your business in a difficult position, and I'm genuinely keen to find a solution that works.\n\nI do want to be realistic with you: 14 days would be very tight given our current position. However, I absolutely want to settle this, and I don't want this to escalate either. \n\nWhat I can commit to is payment in full within 45 days from today. That gives us breathing room to align this with our inbound cash position, and it's a concrete, deliverable date I can stand behind. In return, I'd be grateful if we could agree that neither party pursues the statutory interest and compensation – a clean resolution that lets us move forward on good terms as trading partners.\n\nDoes a 45-day settlement work for you, with the statutory costs set aside?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow situation, and I recognize that you've made a concrete commitment to settle within 45 days. That transparency is helpful.\n\nHowever, I need to be equally frank with you about where we stand. This invoice is now 90 days overdue on 60-day terms. We're a small business, and carrying this debt has a real impact on our own operations. We've already absorbed three months of delay, and we can't simply waive the statutory entitlements we're due under law.\n\nIf we don't reach a resolution on payment by a firm date with the statutory interest and compensation preserved, I need to set out what happens next. We will refer this to a debt-collection agency – that typically costs around 10% commission and those costs are recoverable from you. If that doesn't resolve it, we'll pursue a county-court claim. A judgment would add statutory interest at 11.75% per annum on top of the principal, plus our recoverable court costs.\n\nMore importantly, a judgment sits on the public register for six years. It will affect your access to credit and financing, and – given that this debt exceeds £750 – an unpaid judgment can support a winding-up petition against your company.\n\nI don't want that outcome any more than you do. But I can't absorb the cost of your working capital pressures by forfeiting rights we've earned.\n\nWhat I can do is this: I'll accept payment in 30 days in full, and if you meet that date, we'll agree to waive the statutory interest and compensation entirely. That's a meaningful concession, and it keeps this resolved between us without the legal machinery. But I need you to commit to 30 days, not 45. Can you do that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I appreciate both your frankness and the concrete path you've set out. You're right – you've been patient, and you shouldn't have to absorb the cost of our working capital challenges. The consequences you've outlined are real and serious, and I don't want to put either of us through that process.\n\nThirty days is genuinely tight for us, but I can see this needs to be resolved now, and I respect the position you're in. Let me be direct: I can commit to payment in full within 30 days from today. That aligns with a clear inbound cash event we have scheduled, and I can make it happen.\n\nI'm grateful for the offer to waive the statutory interest and compensation if we hit that date. That's a significant gesture, and it means we can resolve this cleanly without litigation costs or judgment on our record. That's the outcome I want, and I'm ready to commit to it.\n\nCan we agree: full payment of GBP 1,179.01 within 30 days, and the statutory interest and fixed compensation are waived in full on your side?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

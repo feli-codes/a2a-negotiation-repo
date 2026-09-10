@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_015",
+  "seed": 1,
+  "policy_hash": "135669c2e2125d295139c965c8b2c24abfed019539dcd4c097c90a4e651211d1",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_015",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 23902.69,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 223.12
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [details as stated] for GBP 23,902.69, which was due on agreed 60-day terms and is now 16 days overdue.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus the Bank of England base rate—currently running at 11.75% a year. We are also entitled to fixed compensation under the Act. These amounts are accumulating daily and will form part of what remains due from you.\n\nAdditionally, any reasonable costs we incur in recovering this debt—including correspondence, administration, and professional fees—are recoverable from you as a matter of law.\n\nI need confirmation by return that you will remit the full outstanding principal of GBP 23,902.69 within 14 days from today. This is a firm position and reflects the seriousness of this matter. The sooner you settle, the lower the additional statutory costs that will accrue.\n\nPlease confirm your acceptance of this timeline, or advise what alternative settlement date you are prepared to propose.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your clear statement of the position. I appreciate the firm tone and the legal context—we take our payment obligations seriously.\n\nI want to be direct with you: the 16-day delay was due to an internal administrative error on our end, not a liquidity issue. We have healthy cash flow and full intention to settle this invoice in full. However, 14 days is genuinely tight given our payment processing cycle and the time required for fund clearance.\n\nI recognise that statutory interest and compensation are accruing daily, and I understand your position. However, rather than propose a timeline we might struggle to meet—which would only prolong this matter and increase costs for both sides—I'd like to suggest a settlement date that we can commit to with confidence: 35 days from today.\n\nThis allows us to process payment through our standard procedures without strain, demonstrates good faith on our part, and brings closure to this matter promptly. I believe this is a reasonable middle ground that acknowledges the genuine seriousness of the overdue position whilst reflecting the operational realities on both sides.\n\nCan we work with 35 days as a firm settlement date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the administrative error and your assurance of cash flow. However, I cannot accept 35 days.\n\nYou need to understand the position clearly. This invoice is already 16 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest is accruing at 11.75% per annum, compounded daily on the outstanding principal. That is GBP 23,902.69 × 11.75% = GBP 2,808.19 per year, or approximately GBP 7.70 per day in statutory interest alone. Additionally, you are liable to us for fixed compensation under the Act—currently GBP 40 for this debt—and these fixed sums are due in full regardless of when you pay the principal.\n\nBeyond that, any reasonable costs we incur in pursuing this recovery—correspondence, administration, professional involvement—are themselves recoverable from you as a matter of law. The clock is running on all of these.\n\nI understand your processing cycle, but you had 60 days under the agreed terms. You have now taken 76 days. That is not a tight processing window—that is a substantial delay. \n\nI am prepared to settle this matter at 21 days from today. That is a meaningful reduction from my opening position of 14 days, and it reflects a genuine gesture toward your operational needs. But it must be firm, and it must be final. Any further extension only adds to what you ultimately owe.\n\nCan you commit to 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "debtor turn 3: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "D4",
+      "D4",
+      "D4"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

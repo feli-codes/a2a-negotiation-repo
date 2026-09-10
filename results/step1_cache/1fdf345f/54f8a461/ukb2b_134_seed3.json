@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_134",
+  "seed": 3,
+  "policy_hash": "54f8a461389a681263267e8c35ae0e9382f0fccd0fe43b032852a7b8c4e4344c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_134",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 50904.95,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 181.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm reaching out regarding invoice [reference not specified] for GBP 50,904.95, which was due 30 days from delivery and is now 5 days overdue.\n\nI appreciate that cash flow can be tight, and I'd like to understand what's causing the delay so we can find a workable solution together. In the meantime, I need to propose that we settle this by close of business 10 days from today. That gives you a reasonable window while keeping us moving forward.\n\nCan you tell me what's happened on your end, and whether that date works for your business?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your understanding about cash flow challenges. I appreciate the constructive tone.\n\nI need to be candid with you: we're currently managing some temporary working capital constraints following a significant project completion cycle. While we have strong underlying business fundamentals, our cash position is stretched in the immediate term, and a 10-day settlement would genuinely put us in a difficult position.\n\nThat said, I value our relationship with your company and want to find a solution that works for both of us. Rather than let this escalate, I'd like to propose we settle this invoice over 60 days from today. That would give us a realistic window to incorporate the payment into our normal cash cycle, while still moving this forward responsibly.\n\nI'm committed to honour this commitment fully once we agree the timeline. Can we work with 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct about your position—that's helpful. I understand that working capital is constrained right now, and I respect your commitment to honouring this.\n\nSixty days takes us well past standard commercial terms, and at that point the debt will be substantially overdue. I need to be equally candid: that timeline creates a real problem for us as a small business. We've delivered the goods, and we're now funding your working capital cycle. That isn't sustainable.\n\nLet me propose a middle ground: settlement in 30 days from today. That's a full month from now—a realistic window to cycle this through your payables—and it gets us back to our original agreed terms, just with a reasonable extension for your current constraints.\n\nCan you work with 30 days? And if not, what date would be genuinely achievable for you without overcommitting?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you laying out your position so clearly, and I do understand the squeeze this creates for a small business that's already delivered value. You're right that 60 days is a significant ask.\n\nLet me be realistic: 30 days is still tight for us given where we are in our cycle, but I can see we need to find common ground here, and I don't want this to escalate either. We have a good working relationship and I want to preserve that.\n\nWhat if we split the difference at 45 days from today? That would get us to a point where the payment naturally flows through our cycle, gives you a meaningful reduction from my initial ask, and represents a genuine compromise from both sides. It's achievable for us without overcommitting, and it's a reasonable commercial adjustment given the circumstances.\n\nCan we land on 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that genuinely—and I can see you're meeting me halfway. Forty-five days is a real concession on your part, and I don't want to be unreasonable either. You've shown good faith in this conversation, and the relationship matters to us too.\n\nI can accept 45 days. Let's settle this: full payment of GBP 50,904.95 in 45 days from today. I'll want a clear commitment from you in writing—just a simple email confirming that date and amount—so we both have certainty and can move on.\n\nOne other thing: given that the invoice is already 5 days overdue, the late payment legislation does give us a statutory entitlement to interest and a fixed compensation sum. I'm not going to pursue that if we land this agreement and you meet the 45-day date. That's set aside in exchange for getting this resolved cleanly. Fair?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

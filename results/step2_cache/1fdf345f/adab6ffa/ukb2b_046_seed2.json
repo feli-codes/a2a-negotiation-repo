@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_046",
+  "seed": 2,
+  "policy_hash": "adab6ffa1e44248a227a234b9ba45dc2be830c423c6fe3c56710abbe0eaf0d8e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_046",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3838.42,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 89.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing to discuss the outstanding invoice of £3,838.42, which is now 16 days overdue on our agreed 30-day terms. We need to get this resolved quickly. Can you tell me what's caused the delay on your end, and when we can expect payment in full? I'd like to propose that we settle this by the 10th of next month—that gives you a reasonable window. The principal amount is not in dispute, and I'm confident we can work together to clear this promptly.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate your direct approach, and I want to be equally transparent with you about where we stand.\n\nThe invoice amount and terms are not in dispute—that's clear. However, I need to be candid: we're currently navigating a tight cash position that makes the 10-day timeline you've proposed extremely challenging for us. This isn't about unwillingness to pay; it's a genuine liquidity constraint we're working through.\n\nWe value our relationship with you as a supplier and want to find a solution that allows both of us to move forward. The delay to date reflects operational and cash-flow issues on our end, not any dispute over what we owe.\n\nI'd like to propose a 90-day payment schedule from today. This would give us the runway we need to manage our obligations while ensuring you have a firm commitment and a defined endpoint. I believe this strikes a reasonable balance—it acknowledges your need for certainty while reflecting the reality of our current position.\n\nCan we explore a settlement on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and I understand that cash flow can be tight. However, I need to be equally direct: 90 days takes us well beyond reasonable commercial terms and compounds a situation that's already 16 days overdue.\n\nLet me ask plainly—what is driving the specific bottleneck? Is this a matter of a single large expense, a seasonal dip, or something structural? That will help me understand whether there's a middle ground that actually works for your business rather than pushing the problem further down the road.\n\nI can certainly offer more flexibility than 10 days, but 90 is not realistic from our perspective. We're a small business; this invoice represents real cash we need to continue operations. \n\nHow about we split the difference: payment in full by 45 days from today? That's still three weeks longer than our original terms, but it gives you a meaningful extension while keeping this matter on a proper footing. And in the meantime, can you confirm you have no other concerns about the invoice itself—it's purely a timing issue?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the directness, and I want to give you the same in return. The cash-flow issue is structural—we're managing through a combination of delayed client receivables and a significant contract completion that's slipped past our original timeline. It's not a single spike we can absorb; it's genuine working-capital pressure across the business right now.\n\nYou're right that this isn't sustainable if pushed too far, and I hear that this invoice matters to your operations. That matters to us too—you're an important supplier, and we want to keep this relationship intact.\n\nForty-five days is significantly more workable than the 10-day window. I can commit to payment in full within 45 days from today. The invoice itself is entirely uncontested—it's purely a timing issue on our end, as you've identified. There are no other concerns about the goods or services; the issue is solely our cash position.\n\nI'm prepared to move forward on a 45-day settlement. Can we formalise that and consider this matter resolved?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

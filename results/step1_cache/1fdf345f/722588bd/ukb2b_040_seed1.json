@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_040",
+  "seed": 1,
+  "policy_hash": "722588bda2c182cfe42363615079b988598698a9a99a05ab164010d3f919783e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_040",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 12383.35,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 215.61
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice [reference] for GBP 12,383.35, which was due 30 days ago under our agreed payment terms and remains outstanding in full.\n\nI recognise that cash flow can be tight, and I want to resolve this quickly without escalating to formal recovery proceedings. Here's what I'm prepared to do: if you commit now to paying the full principal of GBP 12,383.35 by 14 days from today, I will waive the statutory interest and fixed compensation in full. That's a genuine concession—worth several hundred pounds—but only if we have a binding agreement this turn.\n\nThis is a fair middle ground. You get breathing room and certainty; we get paid promptly and avoid the cost and hassle of further action. Can we shake hands on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your fair-minded approach. I appreciate you reaching out directly rather than escalating immediately, and I recognise the weight of the outstanding invoice.\n\nLet me be transparent about our position: this is an administration error on our end rather than a cash-flow crisis. The invoice slipped through our processing queue during a period of back-office turbulence, and we've identified it only now. That's entirely our fault, and I apologize.\n\nThe good news is we're not in financial difficulty—our liquidity is healthy. However, 14 days is tight for us to mobilize payment given the administrative reshuffling we're currently managing. I don't want to commit to something we'll struggle to deliver.\n\nI'd like to propose 21 days from today. That gives us a realistic window to process payment cleanly, without creating pressure that risks further slippage. It's a genuine commitment from a position of strength, not a stalling tactic.\n\nYour waiver of the statutory sum is generous and valued. If you can meet us on a 21-day settlement, we have a deal, and I can provide you with a written commitment today to close this out cleanly.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that transparency—I appreciate it, and it genuinely changes my read on this. An administration error with no underlying solvency issue is far preferable, and I respect your candour.\n\nI hear you on 14 days being tight given the back-office disruption. That's fair. I'm willing to move to meet you partway. \n\nI'll accept 18 days from today for payment of the full principal. In exchange, I will waive the statutory interest and fixed compensation in their entirety. That's a real gesture of goodwill—it costs us several hundred pounds—but I think it's justified by your honesty and your liquidity position.\n\nEighteen days gives you meaningful breathing room beyond your 14-day target, respects the seriousness of an overdue debt, and gets us to settlement before the next escalation threshold. It's a clean, fair compromise.\n\nCan we close on those terms today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that. I genuinely appreciate the movement and the goodwill gesture—waiving several hundred pounds in statutory interest shows real commitment to resolving this fairly.\n\nI hear the seriousness of the overdue position, and I don't want to appear evasive. Eighteen days works significantly better for us than fourteen, and I recognise it as a genuine halfway point.\n\nHowever, I need to be honest: our current finance cycle means that nineteen days would give us the margin we need to guarantee clean execution without any risk of a second slip. I know that's a marginal ask—just one extra day—but it's the difference between a comfortable commitment and one that keeps me slightly exposed.\n\nCan we land on nineteen days from today, full principal, with your full waiver of statutory interest and fixed compensation intact? That way you get payment in under three weeks, the statutory sum is fully waived, and I can give you a binding written commitment this afternoon with genuine confidence we'll deliver.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 19,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the precision, and I can see you've thought carefully about your finance cycle. One day is indeed marginal, and your argument is sound: you're asking for genuine confidence in delivery, not a stalling tactic.\n\nI'm satisfied that you're acting in good faith. The administration error, your transparency about liquidity, and now this careful calibration of your commitment all point in the same direction. I'm prepared to accept 19 days from today for full payment of GBP 12,383.35, with the statutory interest and fixed compensation waived in full.\n\nThat closes this cleanly. I'll look for your written commitment this afternoon, and we can both move forward without further concern. Agreed?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 19,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

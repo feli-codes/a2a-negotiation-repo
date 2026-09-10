@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_015",
+  "seed": 2,
+  "policy_hash": "896bee67e4da888c4fed688493a0555c4b40d7e8787a2802bd34539cfbd2da5b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_015",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 23902.69,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 223.12
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm reaching out about invoice [amount GBP 23,902.69], which was due 60 days from delivery and is now 16 days overdue.\n\nWe value our relationship and want to resolve this quickly. Before we discuss next steps, I'd like to understand what's causing the delay on your end. Is this a cash-flow timing issue, a query about the invoice itself, or something else we should address?\n\nIn the meantime, I'd like to propose that we settle the full outstanding principal of GBP 23,902.69 within 14 days. That gives you a fortnight to arrange payment while keeping us both moving forward.\n\nI should mention for clarity that under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest and compensation, but I'd prefer we sort this amicably without needing to escalate. What are your thoughts on a 14-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your professionalism in raising this. I appreciate you framing this constructively, and I want to be equally candid with you.\n\nThe delay here is due to an administrative error on our end—the invoice was misfiled in our approval system and wasn't flagged for payment on schedule. That's entirely on us, and I take responsibility for it. The good news is that our cash position is healthy and we absolutely have the funds to settle this. This isn't a financial hardship issue; it's a process failure we need to correct.\n\nThat said, 14 days is quite tight for us to mobilize the full amount through our approval and payment cycles, even with healthy cash. Our standard payment processing for a commitment of this size typically runs 28–30 days. I'd like to propose we settle the principal in full within 28 days from today. That gives us breathing room to process cleanly and eliminates any further delay.\n\nOn the statutory interest and compensation—I recognize the Act applies and I have no desire to create further friction. Let's resolve the principal promptly and fairly, and I'd be open to discussing how we handle the interest and fixed compensation once we've locked in a payment timeline I can genuinely commit to.\n\nCan we work with a 28-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation—administrative error rather than cash constraint is actually a much clearer footing for us both. I appreciate your taking responsibility, and I can see your cash position is solid, which gives me confidence in resolution.\n\nI hear you on the 28-day processing cycle. That's a reasonable and professional timeframe, and it's only two weeks beyond my initial ask. Given that you've acknowledged the misfiling, confirmed the funds are available, and you're committing to a fixed timeline, I'm prepared to accept 28 days.\n\nOn the statutory interest and compensation: I'm satisfied with your commitment to settle the principal within 28 days. In the spirit of moving forward together without unnecessary friction, I'm prepared to waive the statutory interest and fixed compensation in full in exchange for confirmed settlement on that date. That way we both have a clean, clear agreement: full principal of GBP 23,902.69 by day 28, and we consider the matter closed without further claims on that front.\n\nCan I confirm you're able to commit to that—full payment within 28 days, and in return the statutory sum is waived entirely?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your willingness to waive the statutory sum—that's genuinely helpful and shows good faith. However, I need to be honest: 28 days is still pushing the boundary of what I can reliably commit to without creating strain on our wider payment schedule.\n\nOur approval and payment cycles run longer than ideal, and we have competing obligations across multiple suppliers during this period. I don't want to make a commitment I can't meet cleanly. A 28-day promise puts us under real pressure, and if we slip—even by a few days—we're both back in difficult territory.\n\nWhat I can commit to with confidence is 35 days. That's a realistic runway for us to process this cleanly through our system, honour it fully, and close the loop without drama. It's still swift relative to our normal cycle, and it gets you paid well within reasonable timeframes.\n\nI recognize you've already made a significant concession on the statutory interest and compensation. I'm not asking you to surrender anything more—that full waiver stands. But I do need those extra seven days to make the 35-day commitment one I can genuinely stand behind.\n\nCan we settle on 35 days for full principal payment, with the statutory interest and compensation waived in full?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I understand your point about processing cycles and competing obligations, and I respect your candour about not wanting to slip past a commitment. However, I need to be equally direct about where we stand.\n\nWe're now 16 days overdue on a 60-day invoice. You've acknowledged the funds are available and this is an administrative error on your end. I've already waived the full statutory interest and compensation—a material concession worth several hundred pounds—in good faith to reach settlement quickly.\n\nI cannot move to 35 days. That would take us to 51 days beyond the original due date. That crosses a threshold for us. At that point, I have to escalate.\n\nHere's what that path looks like: we refer this to a specialist debt-collection agency. They pursue recovery, typically at around 10% commission—a cost recoverable from you as reasonable recovery expenses under the Act. If that doesn't resolve it, we pursue a county-court claim. A judgment adds statutory interest at 11.75% per annum and all of our recoverable costs on top of the principal. It's registered against your firm for six years, which impacts your credit profile and access to finance. And if a judgment remains unpaid, particularly for a sum over £750, it can support a winding-up petition—a serious matter for any company.\n\nNone of that is where either of us wants this to go. But I can't absorb another week of delay on top of what's already been given. \n\nI'm holding the 28-day settlement with full waiver of the statutory sum. That's my position. Can you work within it, or do we need to have a different conversation about how to mobilise faster on your end?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear you clearly, and I understand the gravity of what you're saying. The escalation path you've outlined is real, and I don't want to force us down that road either. You've made a material concession on the statutory sum, and that deserves a genuine response from me.\n\nYou're right that we're already overdue through our own error, and you've been patient. I also recognize that you've drawn a line—51 days total is beyond what you can absorb without escalating. I respect that boundary.\n\nHere's where I can genuinely move: I can commit to 31 days. That's realistic for our approval cycle, it's within your threshold before escalation, and it splits the difference meaningfully. It shows we're taking this seriously and mobilising faster than our standard process.\n\nIn exchange, I'm asking you to hold the full waiver of statutory interest and compensation—which you've already offered. That keeps the settlement clean: GBP 23,902.69 in full by day 31, the statutory sum is waived entirely, and we close the matter without further complications.\n\nI know 31 isn't 28, but it's a genuine operational commitment I can honour without risk of slip, and it still gets you paid well within your tolerance. Can we land on that—31 days, full principal, statutory sum fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 31,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the move to 31 days—that's a genuine step towards us, and I can see you're mobilising your internal processes in good faith. You've also acknowledged the boundary I've drawn, which matters.\n\nLet me be clear where I land: 31 days is acceptable to me. You've made a material movement, you're committing to a date you can honour without slip, and that's enough to keep us working together rather than escalating.\n\nSo yes: I can confirm settlement on GBP 23,902.69 in full within 31 days from today, and the statutory interest and compensation under the Late Payment Act are waived in full. That's our agreement.\n\nI'll need you to confirm that commitment back to me, and ideally to provide a contact name and reference I can use to track the payment as we approach day 31. Once I have that confirmation, we're done—matter closed, relationship preserved, and we move forward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 31,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 31,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S5"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

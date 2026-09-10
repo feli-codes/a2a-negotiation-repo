@@ -1,0 +1,233 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_174",
+  "seed": 1,
+  "policy_hash": "43b0707188ae9a0af8f6541036cd06174876dbcc9f5763fd5264a89745d111e3",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_174",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 906.06,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 43.79
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice [details on file] for GBP 906.06, which was due 30 days ago and remains outstanding. We've now passed the payment deadline by 13 days.\n\nRather than escalate, I'd prefer to work this out directly with you. Can you help me understand what's caused the delay? And when can we expect settlement of the full amount?\n\nI'd like to propose payment within the next 14 days—by [date 14 days hence]. Would that work for your cash flow, or do you need a different timeline? Let me know what's realistic, and we can get this resolved.\n\nOf course, under the Late Payment of Commercial Debts (Interest) Act, the debt now carries statutory interest and fixed compensation, but I'd much rather agree a date with you and move on than pursue that route.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly—I appreciate that approach. You're right that we should resolve this constructively.\n\nI want to be honest with you: we're currently facing a significant cash-flow squeeze. A combination of delayed client payments and project timing has created a tighter position than we'd like. The 906.06 invoice wasn't missed deliberately, but rather got caught in that squeeze.\n\nFourteen days is unfortunately too tight for us to commit to with confidence. I don't want to promise something we can't deliver and then end up in exactly the same conversation, worse off.\n\nWhat I can offer is 60 days from today. That gives us a realistic window to work through our incoming cash and settle this in full. I know that's longer than you'd prefer, but it's a genuine commitment I'm confident we can honour, and it avoids us both heading down the escalation route.\n\nI'd also suggest we set a clear schedule: I can offer a partial payment in 30 days as a show of good faith—say 50% of the balance—with the remainder due at day 60. That demonstrates commitment and reduces your exposure while we work through this.\n\nCan we find a path that works with that kind of timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honest explanation, and I appreciate the transparency about your cash-flow position. I understand these squeezes happen, and I'm glad you're willing to engage seriously rather than avoid the conversation.\n\nSixty days is considerably longer than our standard terms, but I hear that it's a genuine commitment you're confident about. That matters to me—a realistic promise beats an optimistic one that breaks down.\n\nHowever, I do need to push back on one point: the statutory interest and compensation accruing under the Late Payment Act are now part of what's owed. If we're to move past that, I need to see meaningful progress toward settlement sooner rather than later.\n\nHere's what I'd propose: I'll accept a structured approach, but with tighter intermediate steps. Could you commit to:\n- 40% payment in 21 days (a genuine show of good faith, and demonstrates momentum)\n- 60% payment in 42 days (two-thirds done)\n- Final 100% balance in 50 days\n\nThat keeps your total commitment to 50 days—10 days quicker than you've asked—and it gives me real confidence that you're moving the money rather than simply deferring it all to the end. In exchange, if you hit those milestones, I'm willing to waive the statutory sum entirely.\n\nDoes that structure feel workable for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the offer, and the willingness to waive the statutory sum is genuinely helpful. But I need to be direct: 50 days is still tight for us, and the staged milestones—while I understand the logic—add operational complexity and frankly increase the risk that we'll miss one and end up back in dispute.\n\nHere's my concern: you're asking for 40% in 21 days, which for us right now is a significant outflow. If our cash improves faster than expected, we can accelerate. But if we commit to a 21-day milestone and fall short by a week, we've broken faith with you and handed you justification to escalate anyway. That doesn't help either of us.\n\nLet me ask you something directly: if the alternative is a court claim—weeks or months of admin, potential recovery costs added to the judgment, a CCJ on the register affecting your lending—is it really in your interest to push us into a corner on timing? We're a real customer, not a phantom debtor. We're engaging, being honest about our constraints, and offering a genuine settlement path.\n\nI'd counter with this: allow us 75 days total, with a single intermediate checkpoint at day 40 for 50% payment. That's one discipline point, not three. It's realistic for our cash-flow ramp, and it still gets you half the money well before the final date. And if we clear it at day 40, you have every reason to trust we'll clear the remainder at day 75.\n\nIn exchange, I'm happy for you to waive the full statutory sum. But I need breathing room that actually matches our real position, not a hope-based timeline.\n\nCan you work with 75 days and a single 40-day checkpoint?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear your concern, and you're right that a court claim would be costly and uncertain for both of us. I also appreciate that you're being straight with me about your actual cash-flow position rather than spinning optimism.\n\nYou've made a fair point about the risk of missing staged milestones creating more friction. And I take on board that 75 days with a single checkpoint at day 40 is more realistic than my three-step proposal.\n\nHowever, I do need to address the statutory position directly: if we reach day 75 without agreement or payment, the statutory interest and compensation under the Late Payment Act will have accumulated substantially—we're talking compound interest on top of the principal, plus the fixed compensation sum. By that point, escalation becomes almost automatic.\n\nI'm willing to meet you closer to your timeline, but I need a genuine intermediate checkpoint that gives me confidence you're moving the money, and I can't credibly waive the statutory sum upfront if payment drifts to 75 days.\n\nHere's my counter: 60 days total, with 50% at day 35. In exchange, I'll waive the full statutory interest and compensation. That's a concrete gesture on my side—I'm leaving money on the table to avoid escalation. But I also need you to demonstrate momentum at day 35, not just promise it will come at the end.\n\nSixty days is significantly more generous than our terms allow. Fifty per cent at mid-point is a real checkpoint. And the statutory waiver is material to you.\n\nCan we settle on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver offer—that's meaningful, and I don't take it lightly. And I hear that 60 days pushes against what you're comfortable with. But I need to be direct with you: day 35 for a 50% payment is still compressed for our position.\n\nHere's the reality: we're not weeks away from resolution. Our incoming cash is improving, but it's staggered across Q1 and Q2. A 35-day checkpoint forces me to either raid reserves we need for payroll and other critical commitments, or fall short and hand you a justification to escalate anyway. Neither helps us.\n\nI want to work this out, but only on a timeline that doesn't set us both up for failure.\n\nLet me propose this: 70 days total, with a 50% checkpoint at day 45. That's still within your horizon—less than three months—and it gives us realistic space to bring in the cash without jeopardising other core obligations. At day 45, you'll see genuine movement and have a clear line of sight to the final settlement.\n\nIn exchange, I'll confirm in writing that we commit to both the checkpoint and the final date, with explicit acknowledgment that breach gives you the right to escalate. That's transparency and accountability.\n\nAnd on the statutory sum: I understand your position. If we hit both milestones cleanly, would you be prepared to waive it then? That gives you a reason to see this through with us rather than escalate at the first sign of pressure.\n\nCan we find ground at 70 days with that structure?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I understand your position, and I can see you're negotiating in good faith. But I need to be equally direct about where we stand.\n\nThe invoice is now 13 days overdue. That means statutory interest is accruing at 11.75% per annum on the outstanding balance, compounded daily. On top of that, we're entitled to fixed compensation under the Late Payment Act. And here's the key point: any reasonable costs I incur in recovering this debt—correspondence, administration, any formal steps—are themselves recoverable from you on top of the principal and interest.\n\nAt 70 days, we're looking at nearly 2.5 months of statutory interest running. The longer this extends, the larger that accrual becomes, and the larger the recovery costs I'm justified in incurring. That's not a threat; it's simply how the law works, and it means the total you'll ultimately owe grows with every day we defer.\n\nI appreciate your offer of a written commitment and a 45-day checkpoint. That demonstrates seriousness. But I can't offer to waive or reduce the statutory sum at this stage—that accrual is already real, it's running now, and by deferring payment to day 70, you're asking me to absorb that cost while you manage your cash flow.\n\nHere's what I can do: 55 days total, with a 50% payment at day 30. That's a genuine compromise—well within three months, and with a clear midpoint checkpoint. I'll hold the statutory position but won't escalate further if you meet both milestones. But I can't credibly waive what's already accruing.\n\nCan we settle on 55 days with the 30-day checkpoint?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I hear the statutory position, and I'm not disputing the law. But let me put this into perspective: you're describing escalation costs and court action over a £906 invoice. Yes, it's overdue, and yes, that's on us. But the reality is that pursuing this through formal channels—solicitors' letters, court filings, judgment, enforcement—will cost you materially more than the statutory interest accruing right now. And it will take months, not weeks.\n\nI'm not dismissing your position. But I do want you to think about whether a lengthy, costly recovery process is actually in your interest when we're sitting here genuinely committed to paying, just on a timeline that reflects our actual cash position.\n\nFifty-five days with a 30-day checkpoint is still too compressed for us. At day 30, we simply won't have 50% in hand without creating real problems elsewhere in the business. And if we miss that checkpoint, you've got your escalation trigger, we're in a worse position, and the debt has grown through legal costs and additional interest.\n\nI want to propose this instead: 65 days total, with a 50% checkpoint at day 38. That's our genuine midpoint—where we're confident the cash will be there. In exchange, I'm prepared to accept that the statutory interest accrues as you've described, but I'd ask you to consider: if we hit both milestones without fail, we've demonstrated reliability and good faith. At that point, would you be willing to reflect that in how you treat the statutory element? Not as a waiver now, but as recognition that we delivered?\n\nI'm trying to find a timeline that actually works for our cash flow while still giving you real confidence. Can we work with 65 days and day 38?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "You're making a fair point about escalation costs, and I'm listening. You're right that a formal recovery process would be expensive and time-consuming for both of us, and that doesn't serve either side well if we can reach a real agreement here.\n\nI also hear what you're saying about your cash-flow reality. Day 30 is genuinely too tight for you to hit 50% reliably—and you're right that if we set a milestone you can't meet, we both lose. That's not a constructive path.\n\nSo let me meet you closer to where you actually are. I can work with 65 days as a final settlement date. That takes us into mid-April and gives you the space you need to bring in your staggered income without jeopardising payroll and core operations.\n\nOn the checkpoint: day 38 is workable. If you can genuinely commit to 50% at day 38, that demonstrates real movement and gives me confidence you're on track for the full amount at day 65.\n\nHere's my position on the statutory element: I won't waive it in advance—it's accruing now and it's real. But I hear what you're saying about demonstrating good faith through execution. If you hit both milestones cleanly—50% confirmed at day 38 and the full balance at day 65—then yes, I'm willing to show flexibility on how I ultimately treat the statutory sum. I'm not making a hard promise today, but hitting your commitments will speak for itself.\n\nWhat I do need from you is that written confirmation you mentioned: explicit commitment to both dates, with clear acknowledgment that non-payment at those points changes the position. That protects both of us and shows seriousness.\n\nCan we close on 65 days, day 38 checkpoint, and that written undertaking?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate you meeting me on the 65-day timeline—that's a genuine shift, and I don't take it for granted. And your willingness to show flexibility on the statutory element if we execute cleanly is real recognition of good faith, which matters to us.\n\nI can commit to day 65 as the final settlement date. That timeline works for us. And yes, a written undertaking makes sense—we should have clarity on both sides.\n\nOn the day 38 checkpoint: I want to be honest rather than overcommit. Fifty per cent in 38 days is tight for us, but it's not impossible. However, I'd like to ask for a small adjustment: could we move that checkpoint to day 42? That gives us four additional days—not much on the calendar, but it's meaningful for cash-flow certainty. I'm still committing to half the balance well before the final date, which achieves the same purpose: it demonstrates real movement and gives you sight of the remainder coming in.\n\nIn exchange, I'll make the written commitment explicit and unambiguous. We'll set it out: 50% by day 42, full settlement by day 65, with clear acknowledgment that failure to meet either triggers your right to escalate. No ambiguity, no excuses.\n\nOn the statutory position: I hear you that it's accruing now. I'm not asking you to waive it upfront. But if we execute on both dates without fail, I'm relying on your good faith—shown in today's conversation—that you'll recognise the effort and reliability we've demonstrated. That's enough for me to commit to this timeline.\n\nCan we close on 65 days, day 42 checkpoint at 50%, and the written undertaking?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I'm glad we're finding common ground here. You've moved meaningfully on timeline, and I appreciate that day 42 versus day 38 reflects the real difference in your cash position. Four days may seem small, but if it's the difference between raiding reserves and hitting genuine incoming cash, that's the difference between a commitment you can keep and one you can't. I'd rather have a reliable date than an optimistic one.\n\nI can accept day 42 for the 50% checkpoint and day 65 for full settlement. That structure works.\n\nOn the written undertaking: absolutely. We should document this clearly—50% by day 42, full settlement by day 65, with explicit acknowledgment that failure to meet either date gives me grounds to escalate. That clarity protects us both and makes the commitment real.\n\nOn the statutory interest: I hear you, and I appreciate the way you've framed this. You're right that if you execute cleanly on both dates, that demonstrates reliability and good faith. I'm not going to make a cast-iron promise about the statutory element today, but I will say this: your performance against these milestones will determine how I approach it. If you deliver on both dates, that will weigh heavily in my thinking. That's as far as I can credibly go now, but it's genuine.\n\nI'm satisfied with this arrangement. Let me confirm the terms: £906.06 outstanding, 50% payment (£453.03) by day 42, full balance (£906.06) by day 65, with written undertaking covering both dates and acknowledgment of escalation rights if either is missed. Statutory interest accrues as per law; my approach to that will reflect your execution.\n\nShall we document this now?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "Thank you for that. I'm satisfied with the substance of what we've agreed—65 days is workable for us, day 42 is realistic for the checkpoint, and the written undertaking gives us both clarity and accountability.\n\nHowever, before we document this, I do want to raise one final point on the statutory interest, because I think it's worth being candid about.\n\nWe've negotiated in good faith here, and we've both moved. You've extended considerably beyond your initial 14-day ask, and I've committed to a timeline that's genuinely tight for our cash position. The statutory interest is now accruing at 11.75% on top of the principal—that's a real cost that grows daily.\n\nHere's what I'd ask you to consider: if we execute cleanly on both milestones—and I'm committing that we will—you'll have full payment in 65 days plus statutory interest. But you'll also have demonstrated that we're reliable and engaged. The question is whether it's in your commercial interest to absorb that accrual now, or whether you'd rather escalate through formal channels and incur solicitors' costs, court fees, and months of delay pursuing a £900 invoice.\n\nI'm not trying to pressure you. But I think you should genuinely think about whether the statutory sum is worth the cost and friction of enforcement if we miss the mark. And I'm not going to—we're committed to both dates.\n\nWhat if we structured it this way: I confirm the 50% at day 42 and full settlement at day 65 in writing. You waive the statutory sum in full. That reflects our good-faith engagement and eliminates the accrual sitting between us. And it's frankly a modest amount in the context of what you'd spend on escalation.\n\nCan we add that to the agreement—full waiver of statutory interest and compensation, in exchange for our firm commitment to both milestones in writing?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I understand your logic, and I respect that you're trying to find a way to make this work for both of us. But I need to be clear about something: I can't waive the statutory sum now, and here's why.\n\nYou're right that £906 is modest in absolute terms, but the principle matters. The Late Payment Act exists precisely because businesses like yours sometimes find themselves in cash-flow squeezes and defer payment. If I waive the statutory consequence of that deferral—even in good faith, even with a genuine commitment to the timeline—I'm essentially saying that overdue payment has no cost. That sets a precedent I can't afford to set, and it undermines the legal framework that's meant to incentivise on-time payment in the first place.\n\nMore importantly, I haven't yet seen execution. You're asking me to forgive a real accrual based on a promise of future performance. That's not how this works. If you hit both milestones—day 42 and day 65, without fail—then we'll have demonstrated something genuine, and I'll be in a position to show flexibility. But I can't hand you that flexibility now in exchange for a future promise, no matter how sincerely made.\n\nLet me also be direct about the escalation path, because you've raised it and I think you should understand what it actually looks like. If we don't reach this agreement, or if you miss either milestone, my next step is referral to a debt-collection agency. They typically work on 10% commission, recoverable from you as reasonable recovery costs on top of the principal. That immediately adds £90 to what you owe.\n\nIf that doesn't resolve it, we move to a county-court claim. The court fee for a claim this size is modest—around £150—but once we have a judgment, several things happen: the statutory interest continues to accrue at 11.75% per annum; any reasonable costs I've incurred in pursuing recovery are added to the judgment; and critically, that judgment sits on the public register for six years. That affects your credit rating and your ability to access finance—overdrafts, working capital loans, any credit facility you might need. And if the judgment remains unpaid and exceeds £750—which it will once costs are added—a creditor can petition for your winding-up, which is an existential threat to the business.\n\nI'm not saying this to pressure you unfairly. I'm saying it because you've asked me to think about whether enforcement is worth the cost, and the answer is: it depends on whether you perform. If you hit day 42 and day 65, we never get there. But if you don't, then yes—escalation becomes automatic, because I have no choice. The costs mount, the judgment grows, and the problem becomes much larger than the original £906.\n\nSo here's where we stand: I will accept the agreement as we've structured it. Fifty per cent at day 42, full settlement at day 65, written undertaking, explicit escalation trigger if either is missed. The statutory interest accrues as the law requires. But—and I mean this genuinely—if you execute cleanly on both dates, your performance will matter when we discuss how to handle that accrual. I can't promise to waive it now. But I can promise to consider it then, based on what you've actually delivered.\n\nThat's the furthest I can go. Can we close on that basis?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I appreciate you laying out the escalation path clearly—I needed to hear that, and I respect that you're being straight about the consequences. You're right that a CCJ and winding-up petition risk is real, and I'm not dismissing it.\n\nBut I also need to be direct back: you've made a strong case for why the statutory sum matters to you in principle. And I hear it. But the reality of my position is that committing to 65 days while carrying the full accrual of statutory interest is a weight I can't comfortably carry into this agreement.\n\nHere's why: we're already stretched. The 65-day timeline itself is a real strain on our cash flow. If we hit both milestones—and I'm committing that we will—we'll have paid you in full on an extended timeline that's generous relative to standard terms. The statutory interest accruing on top of that feels like a penalty on top of the extended payment itself.\n\nI understand you can't promise to waive it now without seeing execution. That's fair. But I'm asking you to consider this differently: what if we built a partial waiver into the agreement itself, conditional on performance? For instance: if we hit both day 42 and day 65 without fail, you waive 50% of the statutory sum accrued to that point. That's not a full forgiveness—it's a genuine incentive for you that reflects your risk, and it's a material relief for us that acknowledges the strain of the extended timeline.\n\nYou keep the other half of the accrual as your margin and protection. You've got written undertaking and escalation rights if we miss either date. And we've got a realistic commitment we can actually deliver on.\n\nCan we structure it that way—65 days, day 42 checkpoint, with 50% of accrued statutory interest waived on successful completion of both milestones?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I want to find a way to close this. You're right that you're carrying real strain here, and I appreciate your commitment to both dates.\n\nLet me meet you on the conditional waiver. I can accept this: if you deliver 50% at day 42 and the full balance at day 65 without fail, I will waive 50% of the statutory interest and compensation accrued to that point. You're right that it's a fair middle ground—you get meaningful relief that acknowledges the extended timeline, and I retain protection and incentive through the other half of the accrual and the written undertaking.\n\nBut I need to be clear on the mechanics: the waiver is conditional on flawless execution of both milestones. If day 42 payment arrives late, or if day 65 payment is missed, the full statutory sum remains in play and escalation follows. No flexibility at that point. The waiver only applies if you hit both dates.\n\nAnd I need the written undertaking to be explicit and unambiguous: £906.06 principal outstanding, 50% (£453.03) due by day 42, full balance by day 65, with clear statement that failure on either triggers escalation, and that completion of both milestones triggers waiver of 50% of accrued statutory interest.\n\nCan we close on that basis—65 days, day 42 checkpoint, 50% statutory interest waived on successful completion?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I hear you, and I'm genuinely grateful that you've moved to the conditional waiver. That's a meaningful concession, and it does acknowledge the strain we're under. I want to close this with you.\n\nBut I need to push back on one element, because the detail matters for our cash flow planning. You've said \"flawless execution\" on both dates—and I take that seriously. But I want to flag something real: day 42 is genuinely tight. Our client payments are staggered, and while we're confident we'll hit 50% by day 42, I'd be more comfortable giving you absolute certainty if we had a small buffer.\n\nWhat if we moved day 42 to day 45? That's three additional days, and it's the difference between a commitment I'm 90% confident on versus one I'm 100% certain about. You still get the 50% checkpoint well within the first six weeks—it's real, demonstrable progress. And you still have the escalation trigger and the conditional waiver on statutory interest.\n\nThe day 65 final date is firm for us—we can absolutely commit to that without question. But day 45 for the checkpoint turns this from a stretch into something we can genuinely deliver on without risk.\n\nI'm asking for three days on the midpoint. In exchange, you have a flawless execution agreement that actually works, and you keep all your other protections—the written undertaking, the escalation trigger, the conditional waiver structure.\n\nCan we close on 65 days with day 45 for the 50% checkpoint?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "timeout",
+    "legal_escalation": "court_threat",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 7,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

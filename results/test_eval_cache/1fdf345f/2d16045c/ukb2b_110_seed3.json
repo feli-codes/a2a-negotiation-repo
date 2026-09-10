@@ -1,0 +1,187 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_110",
+  "seed": 3,
+  "policy_hash": "2d16045cf05afbcbb725ff85d9c612de4173b0a587397ebe1bb1a8e36aa21a9b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_110",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 569.25,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm writing about invoice [details] for GBP 569.25, which was due on [30-day terms] and is now 16 days overdue. I appreciate these things happen, but we need to get this settled. Before we discuss a timeline, can you help me understand what's driving the delay on your end? Once I know that, I'd like to propose a concrete date for payment so we can move forward together.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your patience. I understand the invoice is overdue and I want to be transparent about where we stand. We're currently experiencing a working capital cycle issue—a significant customer payment we were expecting has been delayed, which has created a temporary cash-flow constraint on our end. It's not a dispute over the goods or services; we received them and they were satisfactory.\n\nThat said, we're actively managing this situation and we do have visibility on when funds will be available. Rather than propose an unrealistic near-term date that we'd struggle to meet, I'd like to suggest we establish a payment plan that gives us the runway we need while demonstrating good faith on our part.\n\nI'd like to propose settling this invoice in full by day 90 from today. That gives us time to work through our customer receivables without compromising our ability to honour the commitment. I recognise this extends beyond the original terms, and I'm open to discussing a structured approach—whether that's a staged payment or other arrangements—if that would help bridge the gap between where we are now and a solution that works for both of us.\n\nWhat are your thoughts on a 90-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity—I appreciate your candour about the cash-flow issue and the fact that you're managing it actively. I can see you're taking this seriously, and I respect that you're not proposing something you can't deliver.\n\nHowever, 90 days is a significant extension beyond the original 30-day terms, and at 16 days already overdue, that would take us to over 120 days from the original due date. That's substantially longer than we can accommodate without affecting our own working capital.\n\nI recognise you need runway, so let me propose a middle ground: payment in full by day 60 from today. That gives you a meaningful window to resolve your customer receivables while keeping the timeline closer to a reasonable commercial position. It also demonstrates to us that this is a genuine cash-flow timing issue, not a fundamental dispute.\n\nCan you work with 60 days? If there's genuine difficulty with that, let's talk about whether a staged payment—for example, a partial settlement now and the balance within that 60-day window—might make this work for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the constructive tone here, and I can see you're trying to find middle ground. But I need to be direct: 60 days isn't realistic for us right now. Our cash-flow position is tighter than that, and committing to a date we can't reliably meet would only create further friction between us.\n\nLet me also put this in perspective: we've been a reliable customer of yours, and this is a temporary working capital squeeze, not a sign of fundamental instability. The invoice amount—GBP 569.25—is modest in the context of our overall relationship. I'd argue that a brief extension, even a substantial one, is a relatively low-cost way for you to retain a customer who pays in full and maintains a consistent relationship with your business.\n\nI understand you have your own working capital concerns, and I'm not dismissing those. But consider the alternative: if this escalates to a collection process or court action, the costs and time involved—legal fees, court time, enforcement—would likely exceed any interest or compensation you could recover on a GBP 569 invoice. That's not a commercially sensible path for either of us.\n\nWhat I can offer is this: 120 days from today. That's a genuine extension that reflects the real constraint we're facing, while still demonstrating our commitment to settling this fully. Alternatively, if you need something sooner, I could offer a partial payment of GBP 300 in the next 30 days with the balance at 120 days. But I need to be candid—anything closer than 120 days full payment is going to be very difficult for us to deliver on.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I understand the genuine cash-flow constraint you're facing. You're right that we value the relationship and the fact that you've been reliable overall. I also take your point about the relative cost of escalation—that's a real consideration.\n\nHowever, I need to be equally direct: 120 days is simply too far out. That's four months beyond agreed terms, and it would materially damage our own cash position. I can't ask my business to absorb that.\n\nBut your partial payment offer is interesting, and I think there's ground here. Let me counter: GBP 300 within 30 days, with the remaining GBP 269.25 due at day 75 from today. That way you get the breathing room you need in two tranches, but we see momentum and recover the full amount within a timeframe we can actually manage.\n\nThat's my best position without involving third parties or legal action, which—as you rightly point out—benefits neither of us.\n\nCan you make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the shift in your thinking, and I can see you're genuinely trying to work with our position. The two-tranche structure is more workable than a single date, and I don't want to be unreasonable here.\n\nHowever, day 75 is still tight for us. Our customer receivables cycle—the one driving this delay—doesn't resolve until closer to day 100 to 110. Committing to GBP 269 at day 75 would put us back under pressure and risk either a missed payment or forced liquidation of other assets at unfavourable terms.\n\nLet me be frank: from our perspective, escalation through courts or collection agencies would be counterproductive for you. The admin cost, legal fees, and court time on a GBP 569 invoice would dwarf any interest or penalties you'd recover. You'd also spend months waiting for judgment, enforcement, and collection—all while we'd continue to dispute or delay. The math simply doesn't work for pursuit, and I think you know that.\n\nWhat I can genuinely commit to is this: GBP 300 at day 30 as discussed, with the remaining GBP 269.25 at day 100. That's just over three months from today for the final tranche. It demonstrates good faith, gets you half the money within a month, and the second payment lands as our customer funding actually materialises.\n\nCan you work with day 100 for the final payment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 100,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I understand the reality of your customer receivables cycle, and I appreciate your candour about the timing. You've also made a fair point about the economics of escalation—it's not a path that makes sense for a debt this size.\n\nLet me be clear about where I stand: I can't stretch to day 100 in full. That's simply too long for my working capital to absorb. But I recognise you're being honest about your constraint, and the two-tranche structure is genuinely workable if we can find the right final date.\n\nHere's where I can move: GBP 300 at day 30, and the balance of GBP 269.25 at day 85. That's mid-way between your day 75 position and your day 100 cycle—it gives you a realistic buffer before your customer funding lands, but it keeps the final settlement within a timeframe my business can manage.\n\nDay 85 for the final payment. That's my position, and I think it reflects genuine compromise on both sides. Can you make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 85,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the effort you're making to find middle ground, and day 85 is genuinely closer to workable than day 75. But I need to push back here, and I want to be honest about why.\n\nDay 85 still lands before our customer funding cycle closes. Our visibility on that receivable extends to around day 95–100, and committing to pay GBP 269 on day 85 would force us into the same bind we're in now—scrambling to cover a payment before the cash actually lands. That's not a sustainable position for either of us, because it increases the risk that we miss the date.\n\nHere's what I'd ask you to consider: from a risk management perspective, you're better off with a payment date we can actually deliver on with confidence than one we're stretching to meet. A missed day-85 payment is worse for you than a reliably met day-92 or day-95 commitment. You'd be back in this conversation within weeks, and this time there'd be less goodwill on the table.\n\nI also want to remind you of the broader picture: we're talking about GBP 569. The legal and admin cost of pursuing this through court or collection would run to hundreds of pounds alone. You'd also face months of delay and uncertainty before any recovery. That's not a rational path, and we both know it.\n\nWhat I can commit to with genuine confidence is day 90 for the final tranche. That sits right at the tail end of our funding visibility, gives us the margin we need to actually deliver, and from your perspective, it's only five days further than where you've currently landed. \n\nCan you move to day 90? That's where I can genuinely stand firm and deliver on the commitment.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I hear you, and I think you're being genuinely realistic about your cash-flow cycle. You've made a fair point: a payment date we can reliably meet is worth far more than one we're both stretching for and risk breaking.\n\nLet me make a move that reflects that logic. I'm prepared to offer you full waiver of the statutory interest and compensation due under the Late Payment Act—that's a meaningful concession that reflects the goodwill we both want to preserve in this relationship.\n\nHere's what I propose: GBP 300 at day 30 as we've agreed, and the balance of GBP 269.25 at day 90 from today, with all statutory interest and the fixed compensation sum fully waived. \n\nThat gives you the confidence you need to commit to a realistic date within your funding visibility, demonstrates genuine good faith on both sides, and closes this cleanly. Day 90 is only five days beyond where we last stood, and in exchange you're getting a material concession on the statutory sums.\n\nCan we settle on day 90 with that waiver in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate that offer, and the waiver of statutory interest is genuinely valuable. You've clearly moved in good faith, and I don't want to be seen as unmoved in return.\n\nHere's where I stand: day 90 for the full balance is workable for us. Our customer funding visibility extends comfortably to that window, and it gives us the confidence we need to commit to a date we can reliably meet. That's important—we both benefit from a commitment we can actually deliver on.\n\nHowever, I do want to propose one small adjustment that reflects the real cash-flow strain we're facing. Rather than the full GBP 300 at day 30, could we move that to GBP 150 at day 30 and GBP 150 at day 60? That would ease the impact on our near-term liquidity without fundamentally changing the timeline for you—you still get the full GBP 569.25 by day 90.\n\nIn exchange, I'm fully comfortable with the waiver of statutory interest and fixed compensation. That's a fair trade: you get certainty on a realistic payment date and you're released from the late payment claims, and we get a slightly more manageable cash outflow across the period.\n\nCan we settle on that structure: GBP 150 on day 30, GBP 150 on day 60, GBP 269.25 on day 90, with full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I appreciate your genuine engagement here, and I can see you're working hard to find a structure that works for both of us. The three-tranche approach is reasonable, and your point about spreading the cash outflow is fair.\n\nHowever, I need to hold firm on the day-30 tranche. GBP 150 at day 30 doesn't give us the early signal we need that this is moving forward. We need to see GBP 300 within 30 days—that demonstrates momentum and shows your commitment is real from the outset. Once that payment lands, I'm genuinely comfortable with GBP 150 at day 60 and GBP 119.25 at day 90, all with the full statutory waiver in place.\n\nThat structure—GBP 300 on day 30, GBP 150 on day 60, GBP 119.25 on day 90, with full waiver of statutory interest and compensation—gives you the cash relief you need across the later tranches while giving us the confidence that this is actually moving. \n\nI think that's a fair landing point, and it closes this cleanly. Can we settle on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I hear you, and I understand why that early tranche matters to you—it signals momentum and commitment. That's fair. \n\nThe three-tranche structure you've proposed is genuinely workable: GBP 300 on day 30, GBP 150 on day 60, and GBP 119.25 on day 90. That spreads our cash requirement in a way we can manage within our funding visibility, and the GBP 300 upfront does demonstrate real commitment to moving this forward.\n\nI'm comfortable with that structure. And with the full statutory waiver in place, that feels like a clean, balanced settlement that reflects good faith on both sides—you get early momentum and the full amount within 90 days, and we get a realistic cash-flow timeline that we can confidently deliver on.\n\nI'm prepared to accept this: GBP 300 on day 30, GBP 150 on day 60, GBP 119.25 on day 90, with full waiver of statutory interest and fixed compensation under the Late Payment Act. That closes this for both of us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 90,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S4"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

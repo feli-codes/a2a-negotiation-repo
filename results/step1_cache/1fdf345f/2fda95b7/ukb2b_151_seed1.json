@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_151",
+  "seed": 1,
+  "policy_hash": "2fda95b7849cecaa03ddb656fe709d46777bf274bd25d049e0b761a95d692c67",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_151",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 30511.47,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 325.91
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm contacting you about invoice GBP 30,511.47, which was due 30 days from delivery and is now 23 days overdue. I appreciate that cash flow can be tight, and I'd like to understand what's causing the delay so we can work together on a solution. Can you tell me what's holding up payment, and when you'd be able to clear this? I'm proposing settlement within 14 days—by [date 14 days hence]—so we can put this behind us. The principal amount is not in dispute, and I'm keen to resolve this without further steps.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out constructively. I appreciate your understanding and willingness to work together. \n\nWe have received the goods and are satisfied with them. The delay in payment isn't due to a dispute over quality or services—the principal is indeed not in question. However, we're currently managing some working capital timing challenges. Several significant customer invoices we were expecting in have been delayed, which has created a temporary cash flow constraint that we're actively working through.\n\nFourteen days is simply too tight for us to commit to at present. We're not in a position to accelerate payment that quickly without creating serious operational difficulties. However, I want to be clear that we're committed to settling this; we're not avoiding the obligation.\n\nWe can realistically clear the full amount within 60 days. That gives us enough runway to bring in the expected receipts and settle properly, rather than struggling to find cash we don't currently have available. I'm confident we can meet a 60-day timeline, and I'd prefer to do this in one go rather than partial payments.\n\nCan we work with 60 days? That's a realistic commitment I can stand behind.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straightforward about the position. I understand working capital timing can be genuinely difficult, and I appreciate that you've received the goods satisfactorily and are committed to settlement. That's a solid foundation to work from.\n\nSixty days, though, takes us to nearly 90 days from the original due date. That's a significant extension, and by that point the statutory interest and compensation under the Late Payment of Commercial Debts Act would have accrued substantially. \n\nI want to find a middle ground that works for both of us. What if we settle on 30 days? That gives you breathing room beyond the original terms to bring in your expected receivables, but it's realistic and keeps this within a reasonable window. At 30 days, I can also set aside the statutory sum in full—meaning you'd pay just the principal of GBP 30,511.47 with no interest or compensation added on top, even though the debt is now overdue.\n\nThat's a genuine concession on my part, and it reflects my confidence that you'll honour the commitment. Can we agree on 30 days with the statutory sum waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the gesture on the statutory sum—that's meaningful and shows real goodwill. And I understand your position on the timeline; the accrual of interest and compensation is a genuine cost to you the longer this sits.\n\nThe challenge is that 30 days still leaves us in a difficult position given the current state of our receivables. We have committed customer money coming in, but the timing is patchy and I don't want to make a promise I can't keep. That would only make things worse for both of us. \n\nLet me be realistic with you: I can commit to 45 days with confidence. That gives us a genuine window to consolidate the expected inflows and pay in full without strain. It's a meaningful extension beyond the original terms, but it's one I can stand behind without risk of default.\n\nI'd like to propose 45 days on the principal of GBP 30,511.47, and I'd ask you to waive the statutory sum in full as you've offered. That reflects a genuine middle ground: you get payment within a defined and reasonable timeframe with no interest or compensation added, and I get the breathing room I genuinely need to honour the commitment properly.\n\nCan we settle on 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty and your commitment to pay in full. You're right that 45 days is a meaningful middle ground, and I can see you're being realistic about what you can actually deliver on rather than overpromising.\n\nI'm willing to work with 45 days. That's a fair compromise given your cash flow position, and it keeps this matter resolved between us without further escalation. I'll waive the statutory sum in full as discussed—so you'll pay the principal of GBP 30,511.47 in full on day 45, with no interest or compensation added.\n\nLet me confirm the terms: full payment of GBP 30,511.47 within 45 days from today, statutory sum waived in full, and the matter is closed. Can you confirm that works for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

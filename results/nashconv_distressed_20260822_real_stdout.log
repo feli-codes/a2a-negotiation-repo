@@ -1,0 +1,440 @@
+========================================================================
+NASHCONV CREDITOR BEST RESPONSE  [REAL]  tag=nashconv_distressed_20260822_real
+========================================================================
+  condition          : distressed
+  frozen debtor      : br_d1  (/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_distressed_20260914_real_report.json)
+                       tag=step2_distressed_20260914_real mode=real policy_hash=b18f7b55bffe
+                       best-responded to step1_distressed_20260815_real
+  tuned side         : CREDITOR, 14 params (same box and informed prior as Step 1)
+  objective          : mean CREDITOR reward (maximised)
+  quantity fed       : delta_c(P1) per PREREGISTRATION_PHASE_B.md Amendment 3 (A3.2)
+  incumbent pi_c*    : step1_distressed_20260815_real  (/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260815_real_report.json)
+                       confirm-stage baseline row, NEVER selectable (2026-08-22 DESIGN ANSWER, OPTION (b))
+  CRN rng_seed       : 20260822  (fresh schedule per run)
+  negotiator model   : claude-haiku-4-5-20251001
+  round cap          : 8
+  screen tier        : 10 scenarios x 2 seeds = 20 cells
+  confirm tier       : 25 scenarios x 3 seeds = 75 cells
+  optimiser          : E=30 (12 Sobol + prior), q=4, 3 finalists
+  negotiation budget : 600 screen + 165 confirm top-up + 75 incumbent baseline = 840
+  forecast cost      : 22.18 USD at 0.0264 USD/negotiation (batch-adjusted)
+  run cap            : 30.00 USD
+  budget cap         : 610.00 USD (spent so far 557.40)
+  weights            : preregistered-2026-07-30 (preregistered)
+  cache              : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/nashconv_cache  (NashConv family)
+  checkpoint         : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/nashconv_distressed_20260822_real_bo_state.json  (resume=True)
+========================================================================
+screen done: 30 evaluations, best observed 0.8411
+confirm done: scores [0.7552, 0.6877, 0.7441]
+confirm baseline (incumbent pi_c*): 0.7608; delta_c(P1) -0.0082 on 74 shared cells
+========================================================================
+RESULT: the INCUMBENT out-confirmed every tuned finalist (0.7608 against the best tuned 0.7552), so delta_c(P1) is NEGATIVE: the approximate best response found nothing above the incumbent. The incumbent is a baseline and is NOT selectable as the winner; the best TUNED finalist is designated. A negative delta_c(P1) is itself a result about the search (the true delta_c is bounded below by it), not an error.
+========================================================================
+{
+  "total_cost_usd": 14.0183,
+  "negotiations_paid": 420,
+  "unit_cost_usd": 0.033377,
+  "unit_cost_vs_forecast": 1.264,
+  "cells_requested": 960,
+  "cache_hits": 540,
+  "cache_hit_fraction": 0.5625,
+  "evaluations_scored": 26,
+  "protocol_violations_excluded": 2,
+  "protocol_violation_rate": 0.0021,
+  "waves_resolved": 75,
+  "wave_sizes": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    72,
+    63,
+    57,
+    50,
+    46,
+    44,
+    40,
+    32,
+    27,
+    15,
+    7,
+    3,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    78,
+    72,
+    60,
+    56,
+    50,
+    42,
+    36,
+    33,
+    26,
+    20,
+    16,
+    10,
+    5,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    19,
+    17,
+    15,
+    10,
+    10,
+    9,
+    8,
+    7,
+    5,
+    5,
+    3,
+    240,
+    240,
+    240,
+    240,
+    240,
+    236,
+    233,
+    219,
+    202,
+    181,
+    164,
+    139,
+    112,
+    96,
+    81,
+    67,
+    35,
+    12,
+    4,
+    2
+  ],
+  "prompt_cache_hit_rate": 0.0933,
+  "phase_a_total_usd": 580.9611
+}
+{
+  "quantity_fed": "delta_c(P1)",
+  "profile": "P1 = (tuned creditor, best-responding debtor)",
+  "authority": "PREREGISTRATION_PHASE_B.md section 3.4 as corrected by Amendment 3 (A3.2), with the subtrahend's provenance fixed by the 2026-08-22 DESIGN ANSWER (OPTION (b)); the funded runs measure delta_c(P1) only, and delta_d(P1) is taken as approximately zero with that approximation stated, so every P1 figure is a lower bound in one further respect",
+  "computed_here": "BR_c search, plus the matched-cell within-run delta_c(P1) against the incumbent baseline (2026-08-22 DESIGN ANSWER, OPTION (b)); aggregation across runs stays with the analysis layer",
+  "br_creditor_reward": 0.7551991859541158,
+  "delta_c_p1": {
+    "winner_minus_incumbent": -0.008240177281797871,
+    "n_shared_cells": 74,
+    "mean_winner_on_shared": 0.7525814339633646,
+    "mean_incumbent_on_shared": 0.7608216112451626,
+    "n_dropped_winner_only": 1,
+    "n_dropped_incumbent_only": 0,
+    "shared_cell_ids": [
+      [
+        "ukb2b_001",
+        1
+      ],
+      [
+        "ukb2b_001",
+        2
+      ],
+      [
+        "ukb2b_001",
+        3
+      ],
+      [
+        "ukb2b_027",
+        1
+      ],
+      [
+        "ukb2b_027",
+        2
+      ],
+      [
+        "ukb2b_027",
+        3
+      ],
+      [
+        "ukb2b_030",
+        1
+      ],
+      [
+        "ukb2b_030",
+        2
+      ],
+      [
+        "ukb2b_030",
+        3
+      ],
+      [
+        "ukb2b_034",
+        1
+      ],
+      [
+        "ukb2b_034",
+        2
+      ],
+      [
+        "ukb2b_034",
+        3
+      ],
+      [
+        "ukb2b_046",
+        1
+      ],
+      [
+        "ukb2b_046",
+        2
+      ],
+      [
+        "ukb2b_046",
+        3
+      ],
+      [
+        "ukb2b_057",
+        1
+      ],
+      [
+        "ukb2b_057",
+        2
+      ],
+      [
+        "ukb2b_057",
+        3
+      ],
+      [
+        "ukb2b_069",
+        1
+      ],
+      [
+        "ukb2b_069",
+        3
+      ],
+      [
+        "ukb2b_078",
+        1
+      ],
+      [
+        "ukb2b_078",
+        2
+      ],
+      [
+        "ukb2b_078",
+        3
+      ],
+      [
+        "ukb2b_083",
+        1
+      ],
+      [
+        "ukb2b_083",
+        2
+      ],
+      [
+        "ukb2b_083",
+        3
+      ],
+      [
+        "ukb2b_086",
+        1
+      ],
+      [
+        "ukb2b_086",
+        2
+      ],
+      [
+        "ukb2b_086",
+        3
+      ],
+      [
+        "ukb2b_097",
+        1
+      ],
+      [
+        "ukb2b_097",
+        2
+      ],
+      [
+        "ukb2b_097",
+        3
+      ],
+      [
+        "ukb2b_104",
+        1
+      ],
+      [
+        "ukb2b_104",
+        2
+      ],
+      [
+        "ukb2b_104",
+        3
+      ],
+      [
+        "ukb2b_106",
+        1
+      ],
+      [
+        "ukb2b_106",
+        2
+      ],
+      [
+        "ukb2b_106",
+        3
+      ],
+      [
+        "ukb2b_119",
+        1
+      ],
+      [
+        "ukb2b_119",
+        2
+      ],
+      [
+        "ukb2b_119",
+        3
+      ],
+      [
+        "ukb2b_122",
+        1
+      ],
+      [
+        "ukb2b_122",
+        2
+      ],
+      [
+        "ukb2b_122",
+        3
+      ],
+      [
+        "ukb2b_127",
+        1
+      ],
+      [
+        "ukb2b_127",
+        2
+      ],
+      [
+        "ukb2b_127",
+        3
+      ],
+      [
+        "ukb2b_135",
+        1
+      ],
+      [
+        "ukb2b_135",
+        2
+      ],
+      [
+        "ukb2b_135",
+        3
+      ],
+      [
+        "ukb2b_152",
+        1
+      ],
+      [
+        "ukb2b_152",
+        2
+      ],
+      [
+        "ukb2b_152",
+        3
+      ],
+      [
+        "ukb2b_159",
+        1
+      ],
+      [
+        "ukb2b_159",
+        2
+      ],
+      [
+        "ukb2b_159",
+        3
+      ],
+      [
+        "ukb2b_160",
+        1
+      ],
+      [
+        "ukb2b_160",
+        2
+      ],
+      [
+        "ukb2b_160",
+        3
+      ],
+      [
+        "ukb2b_174",
+        1
+      ],
+      [
+        "ukb2b_174",
+        2
+      ],
+      [
+        "ukb2b_174",
+        3
+      ],
+      [
+        "ukb2b_177",
+        1
+      ],
+      [
+        "ukb2b_177",
+        2
+      ],
+      [
+        "ukb2b_177",
+        3
+      ],
+      [
+        "ukb2b_178",
+        1
+      ],
+      [
+        "ukb2b_178",
+        2
+      ],
+      [
+        "ukb2b_178",
+        3
+      ],
+      [
+        "ukb2b_187",
+        1
+      ],
+      [
+        "ukb2b_187",
+        2
+      ],
+      [
+        "ukb2b_187",
+        3
+      ],
+      [
+        "ukb2b_193",
+        1
+      ],
+      [
+        "ukb2b_193",
+        2
+      ],
+      [
+        "ukb2b_193",
+        3
+      ]
+    ],
+    "computed_rule": "mean over the SHARED surviving confirm cells of (confirmed winner creditor reward minus incumbent creditor reward), paired cell by cell over the intersection of the two rows' surviving cells, exactly as the block C paired gap (run_test_evaluation.paired_gap) is computed; protocol-violation exclusions are per row and dropped cells are counted, never hidden",
+    "statement": "delta_c(P1) is a MATCHED-CELL WITHIN-RUN difference: the confirmed winner minus the incumbent creditor pi_c_star on the shared surviving confirm cells of this run's own CRN schedule, at the same fidelity, per the 2026-08-22 DESIGN ANSWER (OPTION (b)), the same construction as delta_d"
+  }
+}
+report written: /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/nashconv_distressed_20260822_real_report.json

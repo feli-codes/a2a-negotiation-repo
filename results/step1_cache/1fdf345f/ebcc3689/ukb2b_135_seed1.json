@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_135",
+  "seed": 1,
+  "policy_hash": "ebcc36891f66415429cc9dee8ad3bbe028874379daa6b4ffd2bab7ec74800554",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_135",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 1358.61,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.69
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm reaching out about invoice [reference: GBP 1358.61], which was due 60 days ago and is now 13 days overdue. I want to work with you to resolve this promptly. Can you help me understand what's caused the delay on your end? Once I understand the position, I'd like to agree a concrete payment date so we can clear this quickly.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate your constructive approach.\n\nI want to be transparent with you: we have encountered a dispute regarding the goods/services covered by this invoice. Upon receipt, we identified quality issues that did not align with our agreed specifications, which is why payment has been held pending resolution. This is not a liquidity issue on our side—it's a genuine concern about the product delivered that we need to address before we can in good conscience settle the account.\n\nThat said, I recognise you as an important supplier and I want to find a pragmatic way forward. We value our relationship. Rather than let this escalate into formal proceedings, I'd like to propose we agree a payment plan that gives us time to either resolve the quality dispute constructively or reach a settlement we're both comfortable with.\n\nGiven the circumstances, I'd propose we settle this invoice in full within 90 days from today. This gives us a reasonable runway to either remedy the situation or reach a commercial agreement, while demonstrating good faith on both sides.\n\nCan we work towards that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and I understand you have concerns about the goods. However, I need to be equally clear: regardless of any quality dispute, the principal debt of GBP 1358.61 remains due and payable under your agreed 60-day terms. That invoice is now 13 days overdue.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, and you are liable for the fixed compensation due under that Act. My reasonable costs of recovery are themselves recoverable from you as well.\n\nI recognize you value this relationship, and I'm willing to work pragmatically—but 90 days is too long. The longer this remains unresolved, the larger the statutory sum grows, and the more costly this becomes for both of us.\n\nI'm prepared to settle this if you can commit to payment within 30 days. That gives you time to resolve your quality concerns or work toward a commercial settlement on those issues separately, but it stops the statutory interest clock and demonstrates genuine good faith.\n\nCan you meet me at 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the clarity on the statutory position. You're right that prolonging this will only add costs for both of us. I want to work with you constructively.\n\nThirty days is tight given our current cash position, but I recognise the legal reality and your point about the statutory interest accumulating. That said, we are in genuine financial strain at the moment, and thirty days would put real pressure on us.\n\nCould we meet somewhere in the middle? I'd propose 60 days from today. That's still well within reasonable commercial practice, it gives us a meaningful window to manage our cash flow, and it demonstrates we're taking this seriously. It also stops the statutory interest from your perspective, which should be acceptable.\n\nCan we agree on 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate you being direct about cash flow constraints. That's helpful context. However, I need to be honest: 60 days takes us back to the original terms, and we're already 13 days past that point. Accepting 60 days now would mean waiting another 47 days from today—that's over four months total from the invoice date, and the statutory interest continues to accrue throughout.\n\nI understand you're under financial strain, but I also have my own obligations to meet. Let me propose 45 days from today. That's a genuine compromise: it gives you meaningful breathing room beyond the original terms to manage your cash position, but it also demonstrates to me that you're treating this as a priority and moving toward resolution, not simply deferring the problem.\n\nOn the quality dispute you mentioned: I'm open to discussing that separately and in good faith. But it shouldn't hold up payment of a debt that is already contractually due. Can we separate those two issues—agree the payment date now, and work through the quality concerns in parallel?\n\nWhat do you think of 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the sense in your proposal, and I'm genuinely glad we're finding common ground. You're right—separating the payment obligation from the quality dispute is the mature way forward. That makes sense to me.\n\nForty-five days is workable. It's tight on our cash position, but we can make it happen, and it's a fair compromise that addresses both your need to stop the clock on statutory interest and our genuine constraints. More importantly, it shows we're both committed to keeping this relationship intact.\n\nI'm happy to accept 45 days from today for full payment of GBP 1358.61. Once we've agreed this, I'd like to schedule a separate conversation to discuss the quality concerns in parallel—because I do want to resolve those properly with you, and I think we both benefit from moving forward positively.\n\nDoes 45 days work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

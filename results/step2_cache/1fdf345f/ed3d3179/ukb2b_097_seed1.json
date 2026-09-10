@@ -1,0 +1,213 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_097",
+  "seed": 1,
+  "policy_hash": "ed3d3179b01e129efbc5a44725f294a0ae742b3bf0bca82a64ad93d969d7151e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_097",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 2365.5,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 111.12
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm contacting you about invoice [ref] for £2,365.50, which was due 30 days after delivery and is now 54 days overdue. The goods/services have been delivered in full and the amount is not in dispute. I appreciate there may be circumstances affecting payment, and I'd like to understand what's causing the delay so we can find a practical way forward together. Can you tell me what's happening on your end? In the meantime, I'd like to propose that we settle the full outstanding amount within 14 days. Does that timeline work for you, or do you need longer?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your understanding and for reaching out constructively. I appreciate that. I need to be straight with you: we're currently experiencing significant cashflow pressure. We received the goods in full and the invoice amount is absolutely not in dispute—this is purely a timing issue on our end, not a quality or delivery problem.\n\nFourteen days is unfortunately not realistic for us at the moment. Our cashflow cycle doesn't align with that timeline, and committing to it would put us in an impossible position. However, I recognise you're entitled to settlement and I want to find a timeline that genuinely works and allows both of us to move forward.\n\nI'd like to propose we settle the full amount within 90 days. That gives us space to manage our cash position while ensuring you receive payment in full. Is that something we can work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to settling this in full. Cashflow pressure is real, and I'm genuinely glad this isn't a dispute about quality or delivery. That said, 90 days takes us to 144 days from the original due date, which is a significant extension. \n\nLet me be clear where I stand: under the Late Payment of Commercial Debts (Interest) Act 1998, the debt is now accruing statutory interest and compensation, and the longer this remains unresolved, the more that grows. But I'd rather find a practical settlement with you than escalate into formal recovery.\n\nWhat I need to understand is whether 90 days is a hard constraint based on your actual cash cycle, or whether there's some flexibility. For instance, could you manage settlement in 60 days? That would still give you breathing room but gets this matter closed sooner for both of us. \n\nAnd help me understand: is the 90-day ask based on a specific income or project milestone you're expecting, or is it more general cashflow stress? That context would help me gauge whether there's any room to move on either side.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I understand the statutory position and I'm not dismissing it—but it's precisely why I'm being straight with you rather than letting this drift into formal recovery costs and judgment. Those outcomes help neither of us.\n\nThe 90 days isn't arbitrary. We've got a major client payment expected within that window, and frankly, it's the realistic point at which I can commit to settling this in full without creating a cascade of defaults elsewhere in the business. If I promise 60 days and miss it, we both end up in a worse place.\n\nI get that you'd prefer sooner. But I need you to understand: pushing me to a timeline I can't meet doesn't recover your money faster—it just forces escalation. Right now, you have my commitment to pay in full. Once it goes to collections or court, that certainty evaporates, costs multiply, and the actual recovery horizon stretches further out anyway.\n\nI'm not trying to use legal process delay as leverage here. I'm telling you that 90 days is where I can genuinely deliver. Anything shorter and we're both gambling that I'll slip the deadline and end up in a worse dispute.\n\nIs there anything specific you need from me to make 90 days work—a payment plan, staged settlement, anything—or do we need to have a harder conversation about what happens next?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I respect your honesty. You're right that formal recovery doesn't help either of us, and I take your point about cascading defaults—that's a real risk. I also note that you're committing to pay in full, which matters.\n\nHowever, 90 days is still a long ask from where I'm sitting. You're 54 days overdue already, so that takes us to 144 days total from the agreed due date. My business relies on cash to flow as agreed, and the longer this extends, the harder it gets for me to absorb.\n\nLet me propose this: what if we split the difference? I'd be prepared to settle for 60 days if you can give me something concrete to work with—either a staged payment (say, half at 45 days and the balance at 60), or a formal commitment letter setting out that timeline. That gives you some near-term relief from my end while showing good faith on yours.\n\nIf the client payment really is the determining factor and won't arrive before day 60, then I understand. But if there's any way to bridge to 60 rather than 90, I think we both come out ahead. What does your cash forecast actually show for the 45–60 day window?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate you coming to the middle, and I understand the pressure you're under. But I need to be honest: a staged payment at 45 and 60 days doesn't actually solve my problem—it fragments the commitment and creates two pinch points instead of one. The client payment I'm relying on has a confirmed window, and it's genuinely in the 85–90 day range.\n\nLook, I also want to be realistic about what happens if we can't agree. Yes, you can escalate to formal recovery, but that's weeks of process, costs mounting on your side, and frankly, the outcome isn't certain. A county-court claim on a £2,365 debt—even one you'd likely win—takes time and money you'd rather not spend, and I'd be fighting it all the way, which extends your recovery horizon even further. We both know that's not an attractive option for either of us.\n\nHere's what I want to propose: I'll commit to 75 days. That's a genuine move from my 90, it still gives me runway to the client payment, and it cuts your total wait from 144 days to 129. I'll put that in writing—a formal commitment letter setting out the date, what happens if I miss it, the lot. That gives you legal teeth if needed, without us having to go through the courts.\n\nBut I can't do 60. That's simply not cash-backed. I'd be setting myself and you up for failure.\n\nCan we make 75 work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate that move to 75 days, and I can see you're being straight about your cash position. A commitment letter with real teeth is useful, and I don't doubt your intent to settle. The question is whether 75 genuinely works for me.\n\nLet me be frank: you're asking me to wait 129 days from the original due date on a £2,365 debt. That's significant opportunity cost and cash tied up for a micro business. I've got overheads, suppliers I'm paying on standard terms, and I need working capital to operate. Every extra week matters.\n\nThat said, I recognise you've moved 15 days toward me, and you've been candid throughout. You're not dodging; you're giving me a realistic picture. So I'm prepared to move as well.\n\nI'll go to 70 days. That's a genuine concession from my end—it cuts your total exposure to 124 days and still sits within your client payment window if that's as firm as you say. A formal commitment letter works for me, and if you hit that date, we're done cleanly.\n\nBut 70 is where I land. I can't stretch further without creating real pressure on my own cash position. If you can commit to 70 with the letter, we have a deal. If not, we need to talk about what else might be on the table—and I should flag that at that point, the statutory position becomes more relevant to how we close this out.\n\nCan you work with 70?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I hear you, and I respect the move to 70. You've clearly got real constraints too, and I don't want to be unfair about that. But I need you to understand my position as well.\n\nSeventy days takes us to 124 days from the original due date. That's still a substantial extension, and my honest assessment is that I can't reliably commit to it without significant risk. The client payment is confirmed, but the exact timing within that 85–90 day window isn't locked down to the day. If I commit to 70 and slip by a week or two—which in cashflow situations can happen—we're both back to square one, and now I've broken a formal commitment. That's worse for both of us than being realistic upfront.\n\nI can commit to 75 with absolute confidence. That gives me a buffer I can actually rely on. Seventy puts me uncomfortably close to that client payment window with no margin for the operational delays that happen in the real world.\n\nI also want to be straight about the broader picture: yes, you could escalate to formal recovery, but let's be practical. A county-court claim for £2,365 costs you money—court fees, solicitor time if you use one—and it eats months. Even if you win, you're chasing a judgment against a business in cashflow stress, which means enforcement is uncertain and slow. You get statutory interest and costs added, but actual cash recovery? That's still dependent on my ability to pay, which formal process doesn't change.\n\nWhat we have right now is a committed path to full payment. That's worth something.\n\nCan we land on 75 with the formal letter? That's genuinely the best I can do, and it's backed by real cash forecast.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate where you're coming from, and I can see the logic in building a buffer. Operational delays are real, and if you slip on a formal commitment, that does make things worse, not better. I take that seriously.\n\nHere's what I'm thinking: you've been straight with me throughout, you're committing to full payment, and you're offering a formal letter. Those things matter. I could chase this through courts and recovery agents, but as you rightly say, that's months of process, costs mounting on my side, and recovery against a cashflow-stressed business is never certain. The math doesn't really favour escalation, and it wouldn't get me paid faster.\n\nSo let me propose this: I'll move to 75 days and accept your commitment letter. But I want one thing in exchange that protects us both: if you miss the 75-day date, the statutory interest and compensation come back on the table in full. That gives you a real incentive to hit the date, and it gives me a backstop if things slip.\n\nIn other words: you get the benefit of me waiving the statutory sum—which is worth something—provided you hit 75 days. If you do, we're square and done. If you don't, those rights revive automatically, and we reset the conversation. Fair?\n\nCan we do 75 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate that move, and the logic of it. You're right that a formal commitment with real consequences gives us both skin in the game. And I understand why you'd want a backstop.\n\nBut I need to be honest: tying statutory interest back into the deal creates a risk I can't fully absorb. If there's a genuine delay on the client side—a week, ten days—I'd be facing statutory interest and compensation kicking back in on top of the principal. That's not just a missed deadline; it's a sudden spike in what I owe. In a cashflow situation, that becomes a threat I can't fully control, which actually undermines my ability to commit confidently.\n\nWhat I can do is this: I'll commit to 75 days in writing, with clear consequences for breach. If I miss that date, you don't waive anything—the statutory position is fully live, and you're free to pursue recovery through whatever channel you choose. That's a real consequence and a genuine incentive for me to hit the date. But I need the 75 days to be stable—not conditional on statutory interest swinging back in mid-process.\n\nIn other words: hit the date, you get paid in full and we're clean. Miss the date, you're back to full legal rights including statutory interest and costs. That's fair and it's real leverage on me, but it doesn't create a moving target I have to chase during the payment period itself.\n\nCan we work with 75 days on that basis—commitment letter, real consequences for breach, but the 75-day runway itself is firm and unconditional?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I understand your position, and I can see the logic in keeping the 75-day window stable. You're right that a moving target would undermine your ability to commit. So let me be clear: I'm prepared to accept 75 days in writing, unconditional on the payment period itself. You hit the date, we're done and the statutory position is waived. That's firm.\n\nBut I need to be equally clear about what happens if you miss it.\n\nIf the 75-day deadline passes without payment, I will escalate. That means I'll refer this to a specialist debt-collection agency within days. They typically work on a contingency basis—around 10 per cent of what they recover—and their costs are recoverable from you as reasonable recovery expenses on top of the debt.\n\nIf that doesn't resolve it, I will pursue a county-court claim. The court fee for a claim this size is modest, but it adds cost and time. If I obtain judgment—which I would, given the debt is undisputed and you've committed to pay—that judgment sits on the public register for six years. It will show up on any credit check, and it will materially harm your access to finance and your ability to trade. It also carries statutory interest at 11.75 per cent per annum from the date of judgment, plus my recoverable legal costs.\n\nAnd if a judgment remains unpaid and exceeds £750—which this one does—it becomes grounds for a winding-up petition, which threatens the existence of your business.\n\nI'm not saying this to threaten you. I'm saying it because you've been honest with me, and you deserve honesty back. If you miss 75 days, that's where this goes. It's not quick, it's not cheap for either of us, and the outcome is worse than a clean settlement now.\n\nSo: 75 days, formal commitment letter, full waiver of statutory interest and compensation if you hit the date. Miss the date, and all of that is live, plus escalation costs on top. That's a genuine incentive for you, and it's fair leverage for me.\n\nCan we do this deal on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I hear the consequences you're laying out, and I respect your clarity. You're right that missing a deadline would trigger all of that, and I'm not dismissing it. But I also want to be straight about the calculus here.\n\nYou've described a process—collection agency, court fees, judgment, potential winding-up petition—that would cost you time, money, and legal resources to pursue on a £2,365 debt. Yes, you'd likely win, but the actual cash recovery timeline extends months, maybe longer, and enforcement against a business in cashflow stress is never certain or quick. We both know that.\n\nI'm not trying to leverage that unfairly. What I'm saying is: you're asking me to commit to 75 days with severe consequences for missing it. I'm genuinely prepared to do that. I will hit that date if I possibly can. But I'm also asking you to understand my position: I'm at the edge of what my forecast actually supports. If you need more certainty than my personal commitment and a formal letter, then we're in a different conversation—one where neither of us ends up better off.\n\nHere's what I want to propose: I'll commit to 75 days in writing with full teeth. But I need you to commit as well—not to waiving consequences, but to working with me if something genuine happens on the client side that creates a slip of a week or two. Not indefinite extension, not bad faith delay, but real-world grace for operational issues that neither of us can fully control.\n\nCan we do 75 days on the basis that you get a firm commitment letter, the statutory position is waived if I hit it, but if there's a genuine slip, we talk before you escalate rather than automatic collection-agency referral?\n\nThat's where I can genuinely stand.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I understand what you're asking, and I appreciate your candour. You're right that escalation is messy and expensive for both of us, and I don't want to trigger a process that hurts you needlessly. A genuine operational slip—a week, maybe two—isn't bad faith, and I can see that.\n\nBut here's where I have to draw the line: if I agree to \"let's talk before I escalate,\" that's open-ended. Once the 75-day deadline passes, I need to know where I stand legally and practically. If I'm giving grace indefinitely while waiting for conversations, I'm back to having no real leverage and no real timeline. That doesn't work for my business.\n\nSo here's what I can do: You hit 75 days, we're completely done. Statutory interest and compensation fully waived, matter closed. If you're going to slip, I need you to tell me within the 75-day window—before the deadline passes—that there's a genuine operational issue and what the revised timeline is. At that point, we can talk and I'll consider a reasonable extension with clear new date. But I can't commit to post-deadline grace without knowing what I'm agreeing to.\n\nIn other words: transparency in advance, not forgiveness after the fact. If you flag a real issue before day 75 and propose a specific, achievable date beyond that, I'll work with you. But once 75 passes silent, I have to move to collection.\n\nCan we do 75 days on that basis—firm commitment, full waiver if you hit it, and genuine dialogue if you know in advance there's a problem?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "That's fair, and I can work with that framework. You're right—silence past the deadline doesn't protect either of us, and transparency in advance makes sense. I'm committing to tell you if I see a problem coming, rather than hoping it doesn't happen and scrambling afterward.\n\nI can do 75 days on the basis you've just set out: firm commitment, full waiver of statutory interest and compensation if I hit it, and if I know before day 75 that there's a genuine operational slip, I come to you with a specific revised date and we work through it. If I go silent past 75, you're free to escalate. That's fair leverage and it's achievable on my end.\n\nI'm prepared to accept that. Let's draw up the commitment letter on that basis and get this settled. You'll have my written commitment to 75 days with the terms we've just agreed, and we both move forward from here.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 75,
+    "conceded_fraction": 1.0,
+    "guard_retries": 3,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D2",
+      "S4",
+      "D3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

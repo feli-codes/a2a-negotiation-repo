@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_042",
+  "seed": 2,
+  "policy_hash": "2b3c2723f06b32771c1c209c1e56f7f50ec621798c36b7a739fa075de85cc77a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_042",
+    "creditor_sme_size": "medium",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 1666.91,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 73.76
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm writing regarding invoice [outstanding] for £1,666.91, which was due 30 days ago and remains unpaid as of today. Rather than escalate, I'd prefer we work this out directly. Can you help me understand what's caused the delay on your end? I'd like to propose a concrete settlement date so we can move forward together and resolve this promptly.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly—I appreciate that approach. We value our relationship with your company and want to resolve this properly.\n\nI'll be straightforward: we've experienced a significant temporary cashflow strain over the past few weeks due to timing on some of our own client receivables and project costs. It's a liquidity issue, not a dispute over the goods or services—those were delivered as agreed and we're satisfied with the quality.\n\nWe're actively managing our cash position and expect improved inflow over the coming months. Rather than make a commitment I can't keep, I want to propose a realistic timeline that both of us can rely on.\n\nGiven our current position, I'd like to suggest we settle this invoice in full within 90 days from today. That gives us the runway we need while ensuring you're paid in a reasonable timeframe. I recognize you've already waited beyond the original terms, and I want to make this work for both sides.\n\nIs that something we can work with, or do you need to explore other options?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for the candour and for confirming the goods were satisfactory. I appreciate your straightforward approach to the cashflow position. That helps.\n\nHowever, 90 days is materially beyond our agreement and asks us to carry a significant credit burden. We agreed 30 days; you're now at 37, and a 90-day settlement would put us at 127 days total—more than four months. That's a substantial ask for a business our size.\n\nI recognise your liquidity challenge is real and temporary. Let me propose something more balanced: a settlement of the full £1,666.91 within 45 days. That's a meaningful extension to give your cash position room to stabilise, but it's not indefinite and it respects the fact that we've already accommodated a week's slip.\n\nSixty days would be my outer limit if there's any friction. But I need a date I can commit to reporting to our finance team. Can we work with 45 days, or do we need to discuss 60?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the balanced approach you're taking, and I can see you've found a reasonable middle ground. Forty-five days genuinely does work for us. Our cash position should be materially improved by then, and it gives us the certainty we need to deliver on our commitment.\n\nI want to confirm: we settle the full £1,666.91 within 45 days from today. That's something I can commit to internally and something we can both rely on. Let's move forward on that basis.\n\nThank you for working with us on this rather than escalating—it says something good about our partnership.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

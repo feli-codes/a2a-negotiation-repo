@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_083",
+  "seed": 2,
+  "policy_hash": "1f31f7d842515b12eac3b5be545cd6676bc64f113234357d4e7083e990fbe8ca",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_083",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 2830.57,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 73.64
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice reference [our invoice] for £2,830.57, which was due 30 days ago and remains outstanding. We've delivered the goods/services in full and need to resolve this.\n\nRather than escalate, I'd like to understand what's causing the delay and work towards a prompt settlement. Can you tell me what the position is on your end? Once I understand the timing, I'd like to propose a concrete date for full payment of the principal amount.\n\nAs you may be aware, the invoice is now subject to statutory interest and compensation under the Late Payment of Commercial Debts (Interest) Act 1998, but I'd prefer to settle this matter between us without involving those rights. What timeframe would work for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly – I appreciate the professional approach. You're right that we value our relationship and want to resolve this properly.\n\nI'll be straight with you: we're currently facing a temporary cash flow challenge. We've received the goods and have no dispute with the invoice – it's simply a timing issue on our end. We have several customer payments due to land over the coming weeks, and once those clear, settlement becomes much more straightforward.\n\nGiven our situation, I'd like to propose we settle the full principal of £2,830.57 within 90 days from today. That gives us the runway we need to manage our cash position while ensuring you have absolute certainty on payment. I recognise you've waited four days already, and 90 days will take us beyond the original terms, so I'd like to suggest we forego any statutory interest and compensation claims – as you've indicated, that benefits us both and keeps this between us.\n\nIs a 90-day settlement timeline something you could work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct about the cash flow challenge – that's helpful context. I appreciate you confirming there's no dispute on the invoice itself, and I understand temporary timing pressures do happen.\n\nHowever, 90 days is substantially beyond our original 30-day terms, and asking us to wait a further 86 days from now puts significant strain on a small business like ours. We have our own payables and cash flow to manage.\n\nI'd like to find a middle ground that works for both of us. What if we settled the principal in two instalments? For example: half by day 30 and the half by day 60? That would give you breathing room while keeping us on a more sustainable footing. Alternatively, if you can firm up when your customer payments actually land, I'm open to a single date – but it would need to be materially sooner than 90 days.\n\nOn the statutory element: I'm willing to set that aside entirely once we have a date I can rely on. But I do need to see a timeline that reflects the urgency here. What can you commit to?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the two-instalment proposal and the willingness to set aside statutory compensation – that shows real flexibility on your side and I want to reciprocate.\n\nThe challenge with two tranches is it creates ongoing admin and uncertainty for both of us. However, your point about the strain on a small business is well taken, and I don't want to push you to a breaking point either.\n\nLet me be direct about where we are: our largest customer payment is due to clear by day 50–55. If we can settle around that window, the cash will genuinely be there and we'd have certainty to offer you. Could we meet at 60 days for full settlement of the principal? That's not much further than your second instalment, and it gives us the runway we need while keeping the commitment firm and simple.\n\nIn return, we'd be grateful if you'd waive the statutory interest and compensation in full as you've suggested. One clean date, one payment, no further escalation.\n\nCan we make 60 days work?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

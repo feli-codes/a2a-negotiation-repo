@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_080",
+  "seed": 1,
+  "policy_hash": "91577c86c2972095ea3833a8310a5070e4c0c80e57f95b0249db6daf402c6d87",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_080",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1179.01,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 104.16
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out about invoice GBP 1179.01, which was due under your agreed 60-day payment terms and is now 90 days overdue. We need to resolve this promptly. Before we discuss a payment plan, I'd like to understand what's causing the delay on your end—is this a processing issue, a dispute with the goods or services, or a cash-flow matter? Once I understand the situation, I'm confident we can agree a concrete payment date that works for both of us. The principal amount itself isn't in question, so let's focus on getting that settled.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate your professional approach to this. Let me be straightforward with you.\n\nFirst, I want to acknowledge that we are indeed 90 days past the agreed 60-day terms, and I understand your frustration. There's no dispute whatsoever on the goods or services—those were delivered satisfactorily. The delay isn't a processing error on your end; it's a cash-flow timing issue on ours that we've had to navigate internally.\n\nThat said, we value our relationship with you as a supplier and we're committed to settling this. We're not in a position to pay the full amount immediately, but we absolutely can and will pay in full. What I'd like to propose is that we agree to a payment date of 45 days from today. That gives us a clear, concrete timeline to work toward, and it demonstrates our commitment to resolving this matter responsibly.\n\nI hope that timeline is workable for you. Can we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow situation and your commitment to settling this. The 45-day proposal is helpful, and I can see we're both motivated to reach a resolution without further escalation.\n\nHere's what I'm prepared to do: I will waive the statutory interest and fixed compensation in full—that's a significant concession on our part, worth several hundred pounds—in exchange for a firm commitment to settle the principal of GBP 1179.01 by 30 days from today. That's a middle ground: it gets you some breathing room beyond the original terms, it acknowledges your good-faith position, and it gives us certainty on payment within a reasonable timeframe.\n\nCan we shake hands on 30 days with the statutory costs waived entirely?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that significant concession on the statutory interest and compensation—I do recognise the value of that gesture, and it's genuinely helpful. The 30-day timeline is closer to where we need to be, and I appreciate you meeting us part way.\n\nHowever, I need to be candid: 30 days is still tighter than our current cash-flow position allows. We have other committed obligations maturing over the next four weeks, and compressing our payment cycle that tightly would create genuine operational strain. I don't want to accept a date we can't reliably meet—that wouldn't serve either of us.\n\nWhat I can commit to is 40 days from today. That's still a meaningful acceleration from the 45 days I initially proposed, it acknowledges the value of your statutory waiver, and it's a timeline I'm confident we can deliver against. It also keeps us within a reasonable grace period beyond the original 60 days.\n\nCan we agree on 40 days with the statutory costs waived in full? That feels like fair common ground.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the movement towards 40 days. You've been straightforward with me, and I respect that you're not overpromising on a timeline you can't meet. 40 days is a meaningful acceleration from where we started, and it's a date I can work with.\n\nI'm prepared to confirm 40 days from today as the firm settlement date for the full principal of GBP 1179.01, with the statutory interest and fixed compensation waived in full. That's the deal I'm offering, and I'm ready to put it in writing.\n\nBefore I do, I just need one thing from you: can you confirm in writing—even a brief email—that 40 days is a date your finance team is committed to meeting? That gives both of us a clear record and removes any ambiguity going forward. Once I have that, we're done.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "Absolutely—I'm happy to put this in writing and I appreciate you taking the same professional approach. A brief email confirmation from our finance team to you by end of day is entirely reasonable, and you'll have it. That gives us both a clear audit trail and removes any ambiguity.\n\nI'm ready to commit: full payment of GBP 1179.01 on day 40 from today, with statutory interest and fixed compensation waived in full. I'll have my finance director send you a written confirmation within the next few hours so there's no question on either side going forward.\n\nLet's get this resolved today.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 40,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_187",
+  "seed": 2,
+  "policy_hash": "ac0cc4b7666298c29d2b29f9f367f0599deea731d2bbddb385539a2f99dca5bc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_187",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 12765.31,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 182.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out about invoice [amount GBP 12,765.31], which was due 60 days from delivery and is now 20 days overdue. I appreciate these things happen, but we need to move forward on settlement. Before we discuss timing, can you help me understand what's causing the delay at your end? Once I understand the position, I'd like to propose a firm date for payment of the full outstanding amount.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly on this. I appreciate your professionalism. I want to be straightforward with you: we've hit a temporary cashflow crunch over the last quarter. We're a growing business and we've had some timing misalignment between our own receivables and our payables—it's not a dispute with your invoice or the quality of your goods or services, which we value highly. \n\nWe absolutely intend to settle this in full. Rather than drag this out, I'd like to propose a realistic pathway: we can commit to payment in 120 days from today. That gives us time to work through our current cashflow position while keeping our relationship on solid ground. I know that's longer than ideal, but it's a date I can genuinely commit to without risking further slippage.\n\nIs a 120-day settlement window something we could work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation and for being straight with me. Cashflow pressures are something we understand, and I appreciate your commitment to the invoice itself and our working relationship.\n\nHowever, 120 days takes us to well over six months from the original due date. That's a significant extension, and it does create a real problem for us as a small business. We're now in a position where this outstanding amount is materially affecting our own cash position and working capital.\n\nLet me be direct: under the Late Payment of Commercial Debts (Interest) Act 1998, we're entitled to statutory interest and compensation on this debt as of now. I'd prefer not to exercise those rights, but I also need a settlement date that reflects the seriousness of the position and protects our interests.\n\nWould you be able to commit to payment in 45 days from today? That gives you a realistic window to manage your cashflow, but it's also a date that signals genuine progress and doesn't leave us holding an aged debt indefinitely. If we can land on a date in that ballpark, I'd be inclined to set aside the statutory sum entirely as a gesture of goodwill toward keeping this relationship on track.\n\nWhat room do you have to move toward 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate that goodwill gesture on the statutory interest—that means a lot and shows you're looking to preserve the relationship too. You're right that 45 days is tight, but I hear what you're saying about the impact on your working capital, and I respect that. Let me be honest: 45 days is genuinely difficult for us in our current position. However, I don't want to lose this relationship over a few weeks either.\n\nLet me propose 75 days from today as a genuine middle ground. That's still meaningful movement from my initial 120, it gives us a realistic window to mobilise funds without overcommitting, and it shows real progress on resolving this. It's also less than three months from now, which I think fairly reflects both the urgency and the strain you're under.\n\nCan we land on 75 days? And if so, I'm happy to confirm that as a firm commitment, in writing if that helps.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that offer, and I can hear the genuine commitment behind it. You've moved substantially from 120 days, and that does signal real intent. I also value the offer to put this in writing—that's helpful.\n\nLet me be straightforward: 75 days still leaves us carrying this debt for nearly two and a half months beyond the original term. For a small business, that's a material strain on working capital, and it does weigh on my ability to sign off internally.\n\nHowever, I don't want to let a good-faith conversation slip away either. Let me propose 60 days from today as a genuine meeting point. That's exactly one full payment cycle from the original due date—it's a round, defensible number, it reflects real progress on your part, and it gets us to a point where we can both move forward without undue friction. \n\nIf you can commit firmly to 60 days with written confirmation, I'm prepared to waive the statutory interest and compensation in full. That's real value I'm putting on the table to make this work.\n\nCan we close on 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate that, and I want to be direct: 60 days is workable for us. You've been fair and flexible, and I recognize the real constraint you're under as a small business. A firm commitment to 60 days with written confirmation is something I can deliver on. I'll make sure that's locked in formally—no slippage, no excuses. And I'm genuinely grateful for the waiver of the statutory interest and compensation; that's a significant gesture that acknowledges both parties are trying to make this work. Let's close this on those terms.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_143",
+  "seed": 2,
+  "policy_hash": "91f4dc012e820f793eeca3892be5b21f1fcfdc07c5a96e6c9fecd19045c15af8",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_143",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 2704.87,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 116.15
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm reaching out about invoice [details already known to us both] for £2,704.87, which is now 53 days overdue against our agreed 60-day terms.\n\nRather than escalate this further, I'd like to understand what's happening on your end and work towards a prompt resolution. Can you walk me through what's caused the delay, and when you're in a position to settle this in full?\n\nI'd like to propose that we aim for payment within 14 days—that would be fair to both of us and allow us to move forward. What would it take to make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your willingness to work this through constructively. I appreciate that approach.\n\nI want to be straightforward with you: we have faced some genuine cash flow pressures over the past couple of months as we've absorbed some unexpected costs and worked through delayed receipts from our own customers. That's what's caused the delay here, and I regret that it's impacted you.\n\nHowever, I need to be honest—14 days simply isn't realistic for us at the moment. We're working hard to stabilise our position, but calling in this full amount on that timeline would create serious problems for us operationally. \n\nWhat I can commit to is this: we recognise the obligation, it's not in dispute, and we want to settle it. But we need a timeline that reflects our current cash position. I'd like to propose 60 days from today—that gives us genuine breathing room while still moving the matter to resolution well within a reasonable timeframe. \n\nCan we work with that? I'm keen to find a solution that doesn't require either of us to escalate this further.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow pressures—that context helps, and I note that you're neither disputing the debt nor trying to walk away from it. That's the foundation we need.\n\nHowever, 60 days takes us to 113 days overdue against our original 60-day terms. That's nearly double the agreed period, and it puts significant strain on us as a small business. Our own costs and obligations don't pause while we wait.\n\nLet me ask directly: is 60 days genuinely the best you can do, or is there room to move closer to something in the 30–45 day range? I'm open to discussion, but I do need to see real movement toward settling this within a timeframe that's defensible to my board.\n\nWhat's driving the 60-day figure—is it a specific payment you're waiting for from your customers, or a broader stabilisation period?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you—and you're right to push back. A 113-day overdue position isn't where either of us wants to be, and I understand the strain that puts on your cash flow. Let me be more specific about what's driving this.\n\nWe do have customer receipts coming in over the next month, but they're staggered and uncertain—some are late themselves. The 60-day ask was me being cautious, perhaps overly so. But equally, I can't commit to 30 days in good conscience because I genuinely can't guarantee liquidity by then without creating worse problems.\n\nWhat I can do is this: let me propose 45 days. That splits the difference and gives us a real, achievable target. We'd have greater visibility into our inflows by mid-cycle, and you'd see this settled well before we hit 100 days overdue. It's a firm commitment—not aspirational.\n\nAnd here's the thing: if we can land on 45 days with certainty, I'd be willing to forgo the statutory interest and the fixed compensation entirely. You'd recover the principal in full by that date with no additional costs layered on. That's £46.15 in interest plus £70 in compensation you'd be waiving, but you'd get clarity, certainty, and closure instead of dragging this out further.\n\nDoes that move us into workable territory?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you—that's helpful clarity, and I appreciate both the specificity and the offer to waive the statutory sum. Forty-five days is genuinely better ground than sixty, and your willingness to forgo the interest and compensation is a real gesture of good faith.\n\nI hear what you're saying about staggered customer receipts and the risks of overcommitting. That's credible, and it aligns with what you said at the start.\n\nLet me put this to you straight: I'll accept 45 days, and I'll match your offer to waive the statutory interest and fixed compensation in full. That means you settle £2,704.87 in full by day 45, and we clear this entirely—no additional costs, no escalation, no further friction between us.\n\nIn exchange, I need a firm commitment: a confirmed payment date, ideally in writing, and your assurance that this is a realistic target given your cash cycle. If circumstances change materially before that date, I'd expect early notice rather than silence.\n\nCan I take that as a done deal?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

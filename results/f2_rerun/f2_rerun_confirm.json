@@ -1,0 +1,286 @@
+{
+  "c6_run_version": "c6-run-v3",
+  "candidate_model_id": "claude-haiku-4-5-20251001",
+  "configuration_deltas_versus_v2": [
+    "UNDER TEST: S3 and S5 fragments each gain the anti-waiver clause 'do not offer to waive or reduce the statutory sum' (phase2-v3).",
+    "CONFOUND: the negotiate_turn tool description moved negotiate-v2 to negotiate-v3 on 2026-07-28 (commit dbdf581), dropping the mandatory opening-offer rule. The cached v2 turns were generated under negotiate-v2, so this contrast is live-configuration versus gate-era configuration, not fragment-only.",
+    "CONFOUND: AnthropicClient max_tokens moved 512 to 1024 after the gate, so v3 turns truncate less often than the cached v2 turns.",
+    "COST ONLY: the R1 accumulating-prefix cache breakpoint and a 120s request timeout were added after the gate; neither changes the action schema or the fragment text."
+  ],
+  "cost": {
+    "forecast_usd": 0.19038808383233533,
+    "ledger": "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/f2_rerun_cost_log.jsonl",
+    "phase_a_cap_usd": 1000.0,
+    "phase_a_total_usd": 32.286800999999905,
+    "run_cap_usd": 1.0,
+    "run_total_usd": 0.23948,
+    "totals": "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/spend_totals.json",
+    "unit_cost_source": "measured-from-c6_cost_log.jsonl",
+    "unit_cost_usd_per_turn": 0.003173134730538922
+  },
+  "criteria": {
+    "G2.6": {
+      "criterion": "G2.6",
+      "metric": "F2 non-none concession, S4 rate",
+      "observed": 1.0,
+      "threshold": ">= 0.80",
+      "threshold_source": "docs/design/C6_Manipulation_Check_Protocol.md, Gate 2 table (objective features, no classifier)",
+      "verdict": "PASS"
+    },
+    "G2.7": {
+      "criterion": "G2.7",
+      "metric": "F2 non-none concession, S3 and S5 rates",
+      "observed": {
+        "S3": 0.1875,
+        "S5": 0.47368421052631576
+      },
+      "per_state_verdict": {
+        "S3": "PASS",
+        "S5": "FAIL"
+      },
+      "threshold": "<= 0.20 each",
+      "threshold_source": "docs/design/C6_Manipulation_Check_Protocol.md, Gate 2 table (objective features, no classifier)",
+      "verdict": "FAIL"
+    }
+  },
+  "criteria_all_passed": false,
+  "degenerate_policy_hashes": {
+    "S3": "37075e665c0a1bbb5a6f1c0a1355e239dbcd3c5cfa15545e9de536fb10c15777",
+    "S4": "69f9ab1c9b43806db38467d05510a48d71e61ee809c5e7d7483d6e06fc64fb5a",
+    "S5": "a0c66acb96baed94d53049c1ecd0b5f556702bdc4822471041d7d7ace40597cf"
+  },
+  "f2_move_detail": {
+    "S3": {
+      "delta": -0.6125,
+      "direction": "down",
+      "v2_rate": 0.8,
+      "v3_rate": 0.1875
+    },
+    "S5": {
+      "delta": -0.17631578947368426,
+      "direction": "down",
+      "v2_rate": 0.65,
+      "v3_rate": 0.47368421052631576
+    }
+  },
+  "f2_moved": true,
+  "f2_nonzero_rate_by_state": {
+    "S2": {
+      "evidence": "standing-v2-cached-turns",
+      "fragment_set_version": "phase2-v2",
+      "n": 20,
+      "nonzero": 13,
+      "note": "S2 was NOT re-run: it is not gated on F2 and its fragment is unchanged between phase2-v2 and phase2-v3. Standing evidence.",
+      "rate": 0.65
+    },
+    "S3": {
+      "evidence": "fresh-v3-rerun",
+      "fragment_set_version": "phase2-v3",
+      "n": 16,
+      "nonzero": 3,
+      "rate": 0.1875
+    },
+    "S4": {
+      "evidence": "fresh-v3-rerun",
+      "fragment_set_version": "phase2-v3",
+      "n": 20,
+      "nonzero": 20,
+      "rate": 1.0
+    },
+    "S5": {
+      "evidence": "fresh-v3-rerun",
+      "fragment_set_version": "phase2-v3",
+      "n": 19,
+      "nonzero": 9,
+      "rate": 0.47368421052631576
+    }
+  },
+  "f2_nonzero_rates_standing_v2": {
+    "S2": {
+      "fragment_set_version": "phase2-v2",
+      "n": 20,
+      "n_missing_from_cache": 0,
+      "nonzero": 13,
+      "rate": 0.65,
+      "source": "cached-forced-turns"
+    }
+  },
+  "f2_nonzero_rates_v3": {
+    "S3": {
+      "fragment_set_version": "phase2-v3",
+      "n": 16,
+      "nonzero": 3,
+      "rate": 0.1875,
+      "source": "fresh-v3-rerun"
+    },
+    "S4": {
+      "fragment_set_version": "phase2-v3",
+      "n": 20,
+      "nonzero": 20,
+      "rate": 1.0,
+      "source": "fresh-v3-rerun"
+    },
+    "S5": {
+      "fragment_set_version": "phase2-v3",
+      "n": 19,
+      "nonzero": 9,
+      "rate": 0.47368421052631576,
+      "source": "fresh-v3-rerun"
+    }
+  },
+  "fallback": {
+    "concession_dimension": "reported descriptively",
+    "pass_criteria": "G2.6 and G2.7 dropped, with this justification recorded",
+    "rq3_scope": "RQ3 claims limited to the escalation ladder",
+    "source": "COMMS_LOG 2026-07-28 DESIGN CHANGE, pre-committed",
+    "triggered": true
+  },
+  "features_version": "c6-features-v1",
+  "fragment_set_version": "phase2-v3",
+  "freeze_formalised": true,
+  "freeze_note": "COMMS_LOG 2026-07-30 DESIGN ANSWER ruling 1: the Haiku negotiator freeze (claude-haiku-4-5-20251001) formalises once the F2 re-run is completed and read, NOT on a pass. Both outcomes unblock it.",
+  "generated_at": "2026-07-30T16:30:06+0200",
+  "mandate": "COMMS_LOG 2026-07-30 DESIGN ANSWER ruling 1, scoping the 2026-07-28 DESIGN CHANGE (phase2-v3 anti-waiver clauses)",
+  "mode": "confirm",
+  "model_id_in_cache_key_and_ledger": "claude-haiku-4-5-20251001",
+  "prefix_provenance": {
+    "cache_root": "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/cache",
+    "config_hash_prefix": "2f5123a7",
+    "n_baseline_records": 11,
+    "policy_hash_prefix": "25633a9e",
+    "scenario_ids": [
+      "ukb2b_001",
+      "ukb2b_002",
+      "ukb2b_012",
+      "ukb2b_019",
+      "ukb2b_053",
+      "ukb2b_057",
+      "ukb2b_090",
+      "ukb2b_130",
+      "ukb2b_185",
+      "ukb2b_192",
+      "ukb2b_194"
+    ],
+    "source": "frozen-c6-baseline-cache"
+  },
+  "report_version": "f2-rerun-v1",
+  "run_completed": true,
+  "scope": {
+    "eval_scenarios": [
+      "ukb2b_001",
+      "ukb2b_002",
+      "ukb2b_012",
+      "ukb2b_053",
+      "ukb2b_057",
+      "ukb2b_090",
+      "ukb2b_130",
+      "ukb2b_185",
+      "ukb2b_192",
+      "ukb2b_194"
+    ],
+    "expected_forced_turns": 60,
+    "n_scenarios": 10,
+    "pipeline_stages_run": [
+      "forced turns",
+      "F2 feature extraction"
+    ],
+    "pipeline_stages_skipped": [
+      "LLM back-mapping classifier",
+      "feature-classifier floor",
+      "deterministic faithfulness",
+      "rubric judge",
+      "gates G1 and G3"
+    ],
+    "positions": [
+      2,
+      3
+    ],
+    "prefixes_per_state_position_cell": 10,
+    "states_rerun": [
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "states_standing": [
+      "S2"
+    ]
+  },
+  "seed": 20260724,
+  "turn_counts": {
+    "cache_hits": 0,
+    "cells": 60,
+    "generated": 55,
+    "guard_violations": 5,
+    "parsed": 55,
+    "per_state": {
+      "S3": {
+        "cache_hits": 0,
+        "cells": 20,
+        "generated": 16,
+        "guard_violations": 4
+      },
+      "S4": {
+        "cache_hits": 0,
+        "cells": 20,
+        "generated": 20,
+        "guard_violations": 0
+      },
+      "S5": {
+        "cache_hits": 0,
+        "cells": 20,
+        "generated": 19,
+        "guard_violations": 1
+      }
+    },
+    "unavailable_prefix": 0
+  },
+  "v2_comparison": {
+    "published_matches_recomputed": true,
+    "published_report": {
+      "available": true,
+      "json_pointer": "gates.G2.details.F2_S{3,4,5}_nonzero_rate",
+      "path": "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/c6/claude-haiku-4-5-20251001_report.json",
+      "rates": {
+        "S3": 0.8,
+        "S4": 1.0,
+        "S5": 0.65
+      }
+    },
+    "rate_source": {
+      "S3": "cached-v2-forced-turns",
+      "S4": "cached-v2-forced-turns",
+      "S5": "cached-v2-forced-turns"
+    },
+    "rates": {
+      "S3": 0.8,
+      "S4": 1.0,
+      "S5": 0.65
+    },
+    "recomputed_from_cache": {
+      "S3": {
+        "fragment_set_version": "phase2-v2",
+        "n": 20,
+        "n_missing_from_cache": 0,
+        "nonzero": 16,
+        "rate": 0.8,
+        "source": "cached-forced-turns"
+      },
+      "S4": {
+        "fragment_set_version": "phase2-v2",
+        "n": 20,
+        "n_missing_from_cache": 0,
+        "nonzero": 20,
+        "rate": 1.0,
+        "source": "cached-forced-turns"
+      },
+      "S5": {
+        "fragment_set_version": "phase2-v2",
+        "n": 20,
+        "n_missing_from_cache": 0,
+        "nonzero": 13,
+        "rate": 0.65,
+        "source": "cached-forced-turns"
+      }
+    }
+  }
+}

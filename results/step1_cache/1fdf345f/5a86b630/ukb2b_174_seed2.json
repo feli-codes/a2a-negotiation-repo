@@ -1,0 +1,221 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_174",
+  "seed": 2,
+  "policy_hash": "5a86b63024802f2aaef93aee2591808758ff4eb097f2f890623dedc78d36d576",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_174",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 906.06,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 43.79
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking my call. I'm ringing about invoice [our ref], dated [invoice date], for GBP 906.06. As you know, this became due 30 days from delivery and is now 13 days overdue. I'd like to work with you to get this settled promptly. Can you tell me what's causing the delay on your end, and when you're in a position to pay the full amount?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for calling. I appreciate you reaching out directly, and I want to be straightforward with you. We value your business and take our obligations seriously. I'm not going to hide the situation: we're currently experiencing a significant cashflow squeeze. It's not a dispute about the goods or services – we're completely satisfied with what you've provided – but we're managing some tight working capital at the moment. \n\nThat said, I'm committed to resolving this. We can't settle the full amount immediately, but we're in a position to clear this over a reasonable extended period. I'd propose we arrange payment in full by the end of 60 days from today. That gives us a clear timeline to work to while allowing us to meet our other critical obligations. \n\nI think that's fair to both of us: you get certainty and a firm commitment, and we get the breathing room we genuinely need right now. Can we work with that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I'm glad to hear the goods and services aren't in dispute. I understand cashflow pressures are real, and I want to work with you. However, I need to be equally straight with you.\n\nThe invoice is now 13 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus we're entitled to fixed compensation. Those charges are running every day the account remains unpaid. Additionally, any reasonable costs we incur in pursuing recovery – including our administrative costs – are recoverable from you as a matter of law.\n\nSixty days is significantly beyond your original 30-day terms. That would take us to 73 days from invoice date, and would substantially increase the statutory interest and compensation you'll owe on top of the principal.\n\nI'm willing to find a pragmatic solution, but I need a tighter timeline. I can offer you payment by day 30 from today – so within the next month. That limits further accumulation and demonstrates genuine commitment on your part. Can you work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear what you're saying about the statutory provisions, and I respect that – those are real obligations. But I need to be equally direct: 30 days from today simply isn't feasible for us in our current position. We're not in a position where we can compress this further without creating genuine operational difficulties that could, frankly, put us in a worse position to pay you at all.\n\nI understand the statutory interest is accruing, and I'm not dismissing that. But let me put this another way: if you push us into a corner on timing, you're creating a scenario where we either have to borrow at commercial rates – which defeats the purpose – or we struggle to meet this at all. Neither of us wants that outcome.\n\nI genuinely need longer than 30 days. The 60-day proposal I put forward isn't arbitrary – that's what our cash position realistically allows us to commit to. It's substantially more than the original 30-day terms, yes, but it's honest about what we can deliver.\n\nI'd also gently push back on the statutory interest point: yes, it's accruing, but if we reach a genuine agreement now and stick to it, that demonstrates good faith on both sides. We're not dodging the debt – we're acknowledging it, owning it, and committing to clear it fully. That's very different from letting this escalate.\n\nCan we find a middle ground somewhere between 30 and 60 days? I'm open to discussion, but I need to be realistic about what we can actually deliver.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that, and I hear what you're saying about your cash position – that kind of honesty is useful. You're right that we both want you to stay solvent and able to pay, not to borrow at ruinous rates.\n\nLet me ask a direct question: what's driving the 60-day window? Is this a specific incoming payment, a seasonal cycle, a project completion – or is it simply that you need that full period to manage your outgoings? Understanding the constraint will help me see if there's real flexibility here.\n\nI take your point about good faith too. If we can reach a realistic agreement now and you stick to it, that does count for something. But I also need to be honest: 60 days is a long extension, and it does materially increase the statutory exposure hanging over both of us. \n\nWhat if we split the difference? Could you commit to clearing this by day 45 from today? That's a genuine concession on my part – it's substantially better than the 30 days I originally proposed – but it's also a realistic bridge between where you need to be and where I need to start. Does that timeframe work for you, or is there a specific reason the window has to stretch to 60?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the question, and I want to give you a straight answer. It's not a single event – it's the cumulative picture. We have a combination of things: customer payments that are themselves running late, seasonal dips in our own cash cycle, and some commitments that don't clear until late in that window. It's the whole picture that drives us to 60 days, not one lever I can pull.\n\nI hear your point on 45 days as a middle ground, and I respect that you're making a genuine concession. But I need to be honest with you: 45 days puts us in a difficult position. It's uncomfortably tight given the pressures we're facing. I don't want to commit to something I can't deliver on, and then you're back on the phone escalating things – that doesn't help either of us.\n\nHere's what I will say: I recognise the statutory position is real, and I'm not dismissing it. But 60 days isn't me being unreasonable – it's the actual space we need. If we lock in a firm commitment now for 60 days, with no further delay, you've got clarity, you've got a date certain, and you've got my undertaking that we'll honour it. That's worth something, even with the statutory interest running.\n\nCan we work with day 55? It's a genuine move on my part towards your timeline, but it keeps us in a position where we can actually deliver without crisis. What do you think?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the detail, and I understand that 60 days reflects a real constraint, not obstinacy. Day 55 is a move in my direction, and I recognise that. But I need to be equally clear about where I stand.\n\nThe statutory position isn't window dressing – it's a real cost that's accruing every day this debt remains unpaid. At 11.75% per annum, plus the fixed compensation element under the Act, that's a material sum adding to what you ultimately owe. And on top of that, any reasonable costs we incur in pursuing recovery are themselves recoverable from you as a debt.\n\nI hear that you're committing to clear this by day 55, and that matters. But I can't simply absorb the statutory interest and compensation as the price of waiting. That's not a reasonable trade – it's asking me to fund your cashflow at my expense.\n\nHere's where I am: day 50 from today. That's a genuine concession from my original 30-day position, and it acknowledges your constraints. But it also keeps the statutory exposure to a manageable level for both of us. It's a firm date, and if you commit to it now, you have my undertaking that we can work together going forward without further escalation.\n\nCan you meet day 50?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate that you're moving – day 50 is a real concession from your opening position. I don't take that lightly. But I need to be equally clear: day 50 still leaves us exposed.\n\nLet me be direct about the constraint I'm facing. Our cash position doesn't genuinely free up until around day 55–60. I'm not being evasive – that's the actual window. If I commit to day 50 and we miss it, we're both worse off: you escalate, I'm in breach of a fresh commitment, and the relationship breaks down. That serves neither of us.\n\nI understand the statutory interest is real, and I'm not dismissing it. But here's what I'd suggest: yes, interest is accruing, but if we lock in a firm commitment now and I deliver on it, that demonstrates genuine good faith. You're not funding my cashflow indefinitely – you're giving me the genuine runway I need, and I'm clearing it fully without evasion.\n\nDay 55 is where we can actually be confident this works. I've moved from 60, which was my genuine floor. Day 50 puts me back under water.\n\nWhat if we do this: day 55 is my firm commitment, but I'll put something on the table that acknowledges the statutory position. I won't ask you to waive the statutory sum entirely, but what if we agreed that on day 55 settlement, any statutory interest accrued up to that point is substantially reduced or handled as a gesture of good faith? That way you're not absorbing the full cost of waiting, but I'm also showing I'm serious about meeting you part of the way on the statutory burden.\n\nCan we work with day 55 on that basis?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 55,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate that move, and I can see you're genuinely trying to find a workable position. Day 55 is closer to where we both need to be.\n\nLet me put this on the table clearly: I'm prepared to make a real concession on the statutory side in exchange for a firm commitment. Here's what I'll do.\n\nIf you commit to paying the full principal of GBP 906.06 by day 55 from today – and you meet that date – I will waive the statutory interest and fixed compensation entirely. You pay the principal, clean. That means you're not absorbing an extra cost on top, and I'm not funding your cashflow indefinitely. It's a genuine trade: you get the breathing room you need, and I get certainty and on-time settlement.\n\nBut that only works if we lock it in now and you deliver on day 55. This isn't a soft commitment – this is a firm date. No slippage, no renegotiation. If you can commit to that unambiguously, we have a deal and I'll treat the statutory position as settled.\n\nCan you commit to day 55 on that basis? I need a clear yes or no.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I hear the offer clearly, and I want to be direct: I'm grateful for the waiver of statutory interest – that's a meaningful concession, and I don't take it lightly. Day 55 with the statutory sum waived is genuinely generous, and it shows you're willing to work with us.\n\nBut I need to be honest with you: day 55 is still uncomfortably tight for us given the actual shape of our cashflow. I've been straight with you about our position, and I can't commit to something I'm not confident we'll hit. If I say yes to day 55 and then we slip, we're both in a worse position – you've waived statutory protection and I've broken a firm commitment. That helps no one.\n\nI need to propose day 75 from today. That's a real move towards your timeline from the 60 days I opened with, but it's also honest about where our cash genuinely frees up. At day 75, I can commit to you with confidence that we'll meet it. And if that's your condition – full statutory waiver in exchange for a firm date – then I'm genuinely motivated to hit it because the deal only works if we both honour our side.\n\nI understand that's a longer window than day 55. But I think you'd prefer a commitment I can actually deliver on, even if it takes longer, rather than a date I struggle to meet. That's the position I'm in.\n\nCan we work with day 75 on the same basis – principal cleared, statutory sum fully waived, firm commitment with no slippage?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I understand what you're saying, and I respect that you're trying to be honest about your constraints. But I need to be equally direct with you about where we stand now.\n\nDay 75 is 45 days beyond your original agreed terms. That's not a minor extension – it's a fundamental renegotiation of the contract you signed. You're asking me to wait over two and a half months while statutory interest continues to accrue, and then to waive that protection entirely as an act of good faith.\n\nI've already made a significant concession by offering to waive the full statutory sum at day 55. That offer reflected a genuine willingness to work with you. But day 75 moves us into territory where I'm simply absorbing the cost of your cashflow difficulties, and that's not sustainable for a small business like mine.\n\nLet me be clear about what happens if we can't reach agreement: I will escalate this matter. That means a formal letter before action, followed by referral to a debt-collection agency – which typically costs around 10% of the debt and is recoverable from you as a reasonable cost of recovery. If that doesn't resolve it, I will pursue a county-court claim. A judgment would add statutory interest at 11.75% per annum and my recoverable legal costs on top of the principal. That judgment sits on the public register for six years and will damage your access to credit. And because this debt exceeds £750, an unsatisfied judgment can support a winding-up petition against your company.\n\nNone of that is what either of us wants. But I also can't simply absorb indefinite delay and waive your statutory obligations on top.\n\nI'm prepared to hold firm at day 55 with the statutory sum fully waived. That's my final position. Can you meet that commitment?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I hear you clearly, and I understand the position you're in. I'm not dismissing the escalation path you've outlined – I know it's real, and I know those costs and the judgment register are serious. I don't want that any more than you do.\n\nBut I also need to be honest: day 55 is genuinely beyond what I can commit to with confidence. I've been straight with you throughout this conversation, and I won't break that now by agreeing to something I can't deliver. If I commit to day 55 and slip, you've waived statutory protection and I've broken my word – we're both worse off, and you're back to escalation anyway.\n\nHere's where I genuinely land: day 65 from today. That's a meaningful movement towards you from my opening 60 days – it's 15 days closer to your original ask. It's also a date I can commit to firmly without putting us in a position where we'll likely fail.\n\nI recognise you've made a real concession with the statutory waiver offer, and I'm not taking that for granted. I'm asking you to meet me at day 65 on the same terms: I commit to paying the full principal by day 65, and the statutory interest and fixed compensation are fully waived. That's a genuine compromise – it's not where I opened, and it's not where you opened, but it's where both of us can actually deliver.\n\nI think that's a workable place to land. Can we do day 65?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I hear you, and I can see you're genuinely trying to find a workable position. You've moved from 60 to 65, and I've moved from 30 to 55 with a full statutory waiver. We're getting closer, and I don't want to let a workable deal slip away over a small gap.\n\nHere's what I'm prepared to do: I'll meet you at day 60 from today. That's a genuine concession on my part – it's 5 days longer than my firm position of day 55 – but it's also a date that sits between where we both need to be. In exchange, I will waive the statutory interest and fixed compensation in full, on the same basis as before: you commit to paying the full principal of GBP 906.06 by day 60, and if you meet that date, the statutory sum is entirely waived.\n\nThat's a fair compromise. You get the extra 5 days you're asking for, which gives you genuine confidence you can deliver. I get a firm date that's materially better than day 65, and I get closure on the statutory exposure. Both of us can walk away from this conversation knowing we've met each other halfway.\n\nDay 60, full statutory waiver, full principal cleared. That's my final offer on the table. Can we do a deal on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I appreciate that genuinely – day 60 with the full statutory waiver is a real meeting point, and I can see you've moved meaningfully towards me. You're right that we're close, and I don't want to let a workable deal slip away either.\n\nDay 60 is better than day 65, and I hear that you've made a genuine concession to get there. But I need to be honest: day 60 is still at the edge of what our cashflow position realistically allows. I've been straight with you throughout – I won't commit to a date I'm not confident we'll hit.\n\nHowever, I can see where you are, and I recognise the full statutory waiver is a significant concession on your part. Let me meet you genuinely here: I can commit to day 62 from today. That's only 2 days beyond your final position, but it gives me the confidence we'll actually deliver without crisis. In exchange, I commit to clearing the full principal of GBP 906.06 by day 62, and the statutory interest and fixed compensation are fully waived on the same basis – firm commitment, no slippage, no renegotiation.\n\nDay 62 is a real compromise. It's tight for us, but it's deliverable, and it's only marginally different from your day 60. Can we lock this in at day 62 on that basis? I think that's genuinely where we both can say we've found fair middle ground.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 62,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "You're right – we're very close, and I don't want to let this slip away either. Day 62 is only 2 days beyond where I stood, and I can see you're genuinely committed to delivering on that date.\n\nI'm going to be pragmatic here. Day 60 versus day 62 is a narrow margin, and what matters most to me is that you're confident you can meet the commitment without crisis. If you slip, neither of us benefits – and you've been straight with me throughout this conversation. I respect that honesty.\n\nI'll accept day 62 from today. You clear the full principal of GBP 906.06 by that date, and I waive the statutory interest and fixed compensation in full. That's our agreement – firm commitment, no slippage, no renegotiation on either side.\n\nLet's get this documented: I'll send you a written confirmation of the settlement terms within the next working day. You'll have certainty, and so will I. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 62,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

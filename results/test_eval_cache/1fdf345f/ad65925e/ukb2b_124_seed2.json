@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_124",
+  "seed": 2,
+  "policy_hash": "ad65925e7345c29e6eb726da5aa37cffed4db3f2a4fa0a5e12fe94cd57c03265",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_124",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1762.24,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 86.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [amount GBP 1762.24], which is now 29 days overdue and remains outstanding in full. \n\nI appreciate this may be a cash-flow moment for you, so I'd like to move toward a resolution directly rather than escalate. Here's what I'm proposing:\n\nIf you commit today to paying the full principal of GBP 1762.24 by the end of next week—that is, within 7 days—I'm willing to waive the statutory interest and fixed compensation that this debt has accrued under the Late Payment of Commercial Debts Act.\n\nThis is a genuine offer and conditional on agreement this turn. In return, I need your confirmation that the money will clear by that date. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for the direct approach. I appreciate you bringing this to the table constructively.\n\nI want to be straight with you: the invoice remains outstanding due to an administrative error in our payment processing on this end—not a cash-flow issue. We've identified and corrected the problem, and I'm committed to resolving this without escalation.\n\nThat said, seven days is genuinely tight for us given our current payment cycle timing. Our next scheduled settlement run is in the coming week, but committing to seven days risks bouncing the payment or forcing an emergency cash transfer that would strain us unnecessarily.\n\nI can commit to paying the full outstanding principal of GBP 1762.24 within 14 days—by the middle of next week. That gives us a realistic window, clears the debt well before any further accrual, and demonstrates our good faith.\n\nYour offer to waive the statutory interest and fixed compensation is genuinely appreciated and makes this a fair resolution on both sides. Can we work with a 14-day timeline on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for the clarity. An administrative processing error rather than a cash shortage is genuinely helpful to understand, and I appreciate your straightforwardness.\n\nFourteen days is reasonable. You've demonstrated good intent by identifying the problem and committing to clear it within your normal payment cycle. That's a workable timeline for us both, and it keeps this matter resolved without further complication.\n\nI'm prepared to accept your proposal: full payment of GBP 1762.24 within 14 days, with the statutory interest and fixed compensation waived in full. That's fair on both sides and keeps us moving forward as trading partners.\n\nCan I confirm: payment in full clears by [14 days from today]? Once you confirm that date works, we're agreed.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 14,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

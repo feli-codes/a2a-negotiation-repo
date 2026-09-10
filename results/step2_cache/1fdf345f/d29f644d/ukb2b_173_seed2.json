@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_173",
+  "seed": 2,
+  "policy_hash": "d29f644d556cd182345e27227eff93e604ae415d96c4ca876e6c2637e39b38f7",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_173",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 10608.46,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 202.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm reaching out about invoice [reference] for £10,608.46, which was due 90 days ago and remains outstanding by 30 days. \n\nWe value our relationship and want to resolve this quickly without escalating to formal recovery proceedings. Here's what I'm proposing:\n\nIf you commit today to paying the full principal of £10,608.46 within 14 days, we will waive all statutory interest and compensation entitlements under the Late Payment of Commercial Debts Act—a gesture worth several hundred pounds to you. This is a genuine commercial offer and conditional on your agreement to this date today.\n\nWe've already incurred costs and delay, but we're willing to set those aside if we can move forward now with certainty. Can you commit to 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your call and for being direct. I appreciate the offer to waive the statutory interest—that's a constructive gesture. However, I need to be equally straightforward with you: 14 days is simply not workable for us right now.\n\nOur cash position is stretched at the moment due to a combination of client payment delays and project timing issues on our end. I recognize that the invoice is overdue and I take full responsibility for that—it's been a difficult period, but that's not your problem to solve.\n\nWhat I can commit to is a structured settlement. I can realistically pay £4,000 within 14 days as a good-faith gesture, with the balance of £6,608.46 settled within 60 days from today. That gives us breathing room while demonstrating our commitment to resolving this.\n\nAlternatively, if you need a single payment date, I could stretch to 45 days for the full amount, though that would be genuinely tight for us.\n\nI value the supply relationship too, and I'd rather we find a path forward together than have this escalate. What would work for you?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candour—I appreciate it, and I hear that your cash position is under pressure. That's genuinely useful context. However, I need to be equally clear: the principal of £10,608.46 is not negotiable, and a split payment or staged approach won't work for us. We're a micro business ourselves, and we've already extended credit for 120 days. We can't absorb further fragmentation of the debt.\n\nThat said, I want to find a realistic path with you. When you say 45 days is tight but possible—is that a genuine ceiling, or could you stretch further if we structured it differently? And what's driving the client payment delays you mentioned? Are we talking weeks or months before their money hits your account?\n\nHere's what I'm prepared to consider: if you can commit to the full £10,608.46 within 30 days, I'll waive all statutory interest and compensation in full. That's a material concession on top of the existing goodwill. If 30 days is still too tight, tell me the absolute best date you can genuinely commit to, and we'll work from there. But it has to be a single date for the full amount.\n\nWhat can you realistically deliver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "You're right to push back, and I respect the position you're in—a micro business waiting 120 days is genuinely difficult. I hear that, and I don't want to make this worse by fragmenting the debt.\n\nLet me be equally straight with you: 30 days is tight, but I can make it work. I can commit to paying the full £10,608.46 in full within 30 days from today. Your offer to waive the statutory interest and compensation entirely is fair, and I accept that as part of this settlement.\n\nI want to be honest about the client delays—they're looking at 6 to 8 weeks before funds clear to us, which is why 30 days requires genuine commitment on our end. But you've shown good faith by waiving the statutory amounts, and that's earned you that commitment from me.\n\nCan we close this on those terms: full principal of £10,608.46 within 30 days, statutory interest and compensation waived in full?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

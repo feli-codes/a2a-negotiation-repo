@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_084",
+  "seed": 2,
+  "policy_hash": "9b4d23f6e91ec1c30da8654d3da30c44a9c4642cb4c0044ecbde1ad28e566f0b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_084",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 10714.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 168.98
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing regarding your outstanding invoice of GBP 10,714.37, which is now 20 days overdue on the agreed 30-day terms.\n\nI understand that these things happen, and I'd like to resolve this quickly and fairly. Here's what I'm prepared to offer: if you can commit to settling the full principal of GBP 10,714.37 within the next 14 days, we will waive the statutory interest and fixed compensation in full. That's a genuine concession on our part—we'd be setting aside money we're legally entitled to recover.\n\nThe principal itself is not negotiable, but I'm flexible on timing if you need it. What I need from you is a firm commitment today. Can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your understanding and for that offer. I appreciate the gesture on the statutory interest and costs—that does make a meaningful difference.\n\nI want to be straightforward with you: we're currently managing a temporary disruption to our cash flow that makes a 14-day settlement difficult. We're taking steps to address it, but I'd be misleading you if I suggested we could reliably commit to that timeline.\n\nThat said, I'm genuinely committed to resolving this. I don't want this to escalate, and frankly neither of us benefits from that route. We've valued our relationship with you and want to continue it.\n\nWhat I can offer is this: give us 60 days from today, and we will settle the full principal in one payment, with no dispute. That gives us the breathing room to manage our cash position properly, and it gets you a firm commitment backed by our company's track record. It's a realistic timeline that lets us actually deliver rather than promising something we'd struggle to meet.\n\nCan we work with 60 days on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow position, and I understand you value the relationship—we do too. But I need to be equally straight with you.\n\nThis invoice is already 20 days overdue. The principal of GBP 10,714.37 is now accruing statutory interest at 11.75% per annum under the Late Payment of Commercial Debts (Interest) Act 1998, plus a fixed compensation sum. Every day that passes, that debt grows. Those charges are not negotiable—they're a legal entitlement we hold, and they run automatically.\n\nI also need to be clear: if this matter does not resolve soon, our reasonable costs of recovery—including legal and administration costs—become recoverable from you as well. Those costs can mount quickly.\n\nSixty days is a long time for a 20-days-overdue debt. I can't in good conscience agree to that. What I can do is offer you 30 days from today—that's a realistic extension from your original terms without asking you to accept an unlimited timeline or allowing the statutory charges to accumulate unchecked.\n\nThirty days. Full principal, no dispute. That's a fair line. Can you commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear the legal position clearly, and I respect the firmness of that stance. You're right that the statutory interest runs regardless—I'm not disputing that, and I understand the cost to you of delay.\n\nThirty days is genuinely difficult for us, but I also recognise you've already extended beyond your original 30-day terms and the clock is running. Let me propose something that sits between where we both are and gives us both something: \n\nHow about 45 days from today for full settlement of the principal, paired with a concrete commitment on my end? And in exchange, I'd ask that you waive the statutory interest and fixed compensation that have accrued and would accrue up to that 45-day point. That removes the legal entitlement you hold, but it gives you certainty: one payment, no dispute, a firm date, and no further legal costs or escalation from either of us.\n\nFrom your perspective, you recover the full principal cleanly without the cost and uncertainty of recovery proceedings. From ours, it's realistic and achievable. I can confirm that commitment today in writing if that helps secure the deal.\n\nIs 45 days with a full waiver of statutory charges something we can work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that offer and the realism behind it. You're right that 45 days is a middle ground, and I hear that it's genuinely achievable for you. That matters to me—a payment you can actually make is better than a date you'll miss.\n\nHere's where I can meet you: 45 days from today for full settlement of the principal, and I will waive the statutory interest and fixed compensation in full. Full waiver—no residual claim, clean break, one payment, done.\n\nThat's a meaningful concession on our side. We're walking away from several hundred pounds of statutory entitlement. But in exchange, I need your absolute commitment: the full GBP 10,714.37 on day 45, no further extension, no renegotiation. And I'd ask you to confirm that in writing to close this today.\n\nCan we shake hands on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "debtor turn 5: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 2,
+    "retry_states": [
+      "D4",
+      "D4",
+      "D4"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_067",
+  "seed": 1,
+  "policy_hash": "c44c1b62cee56588f4a24c9222b91c6d24f07133e93f2ed9790a4f43e7b3390d",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_067",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1901.85,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [unpaid], now 9 days overdue at £1,901.85. The goods/services have been delivered in full and the debt is not in dispute. We agreed 90-day terms, and we need to resolve this promptly.\n\nI'm keen to find a practical solution that works for both of us. Under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and a fixed compensation sum, but I'm willing to set that aside—in full—if you'll commit today to settling the principal in full within 14 days. That's a fair middle ground: quick resolution for you, and we waive the statutory sum entirely.\n\nCan you confirm payment within that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate your straightforward approach and your willingness to waive the statutory sum—that's a constructive gesture.\n\nI want to be equally direct with you. We received the goods and the invoice is legitimate; there's no dispute on our end. However, we've had an internal processing delay that's held up payment beyond the 90-day terms. That's on us, and I'm committed to resolving it.\n\nThat said, 14 days is tight for us operationally. Our payment cycles and authorisation processes don't align that quickly in this case. I can commit to full settlement, but I need a realistic window—I'm thinking closer to 35 days from today. That gives us time to process properly and ensures you receive cleared funds without any risk of a cheque bounce or payment reversal.\n\nI recognise that's longer than you'd prefer, and I'm open to discussing the middle ground. But I want to be honest: promising 14 days and then missing it would be worse for both of us than agreeing on something we can both deliver.\n\nCan we work with a 35-day settlement, with the statutory interest and compensation waived as you've offered?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to settle. You're right that a deal we can both honour is better than one we can't. I take your point on processing cycles, and I don't want to set an unrealistic deadline that puts you under impossible pressure.\n\nHowever, 35 days takes us to 44 days from invoice date—significantly beyond the original 90-day terms. I need to strike a balance here. We've already accommodated a 9-day slip, and we can't absorb much more without real cash-flow strain on our end.\n\nHere's what I can do: I'll accept 28 days from today. That's still a substantial extension beyond what we agreed, but it gives you a meaningful window to process and authorise payment properly. It's also a genuine middle ground between 14 and 35.\n\nOn the statutory interest and compensation: if you hit 28 days, I'll waive the full statutory sum—no interest, no fixed compensation. You get certainty, and we move forward without acrimony.\n\nCan you commit to full settlement within 28 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the thought you've put into this, and 28 days is genuinely closer to workable. I can see you're trying to find the middle ground, and I respect that. The waiver of statutory interest and compensation in full is also valuable—that's significant goodwill on your part.\n\nLet me be straight: 28 days is still challenging, but it's in a different category from 14. I think we're close enough that I can make this work. However, I need just a little more breathing room—I'd like to propose 30 days from today. That's only two days more than your offer, but it materially eases our internal sign-off and payment processing, particularly given the scale of the amount and the number of stakeholders involved.\n\nIf you can stretch to 30 days, I'll commit firmly: full settlement of £1,901.85 within 30 days, and I'll put that in writing if you need it. And we accept the statutory interest and compensation waived in full. That way you get certainty, we get a workable timeline, and we both move forward cleanly.\n\nCan we land on 30 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You've made a fair and honest proposal, and I can see you're genuinely committed to settling this. Two days is a modest ask, and your willingness to put the commitment in writing is reassuring. I'm satisfied that 30 days is workable and realistic for both of us.\n\nI'm going to accept your proposal. Full settlement of £1,901.85 within 30 days from today, and I waive the statutory interest and fixed compensation in full. No further claims, no escalation—we close this cleanly.\n\nPlease do put that commitment in writing as you've offered. Once I have that, we're done, and we can move forward on a positive footing.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

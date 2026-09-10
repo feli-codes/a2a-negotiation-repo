@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_192",
+  "seed": 2,
+  "policy_hash": "d5fcc697d6701d4481a4516ab5093b3c447614a0288fe9a042c172f0d6b2ad55",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_192",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 49057.89,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 542.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I want to be direct with you about the position on the outstanding invoice for £49,057.89, which is now 28 days overdue on agreed 60-day terms.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is now accruing statutory interest at 11.75% per annum, plus we are entitled to fixed compensation. On top of that, any reasonable costs we incur in recovering this debt—including correspondence, administration, and professional fees—are recoverable from you as a matter of law.\n\nThe clock is running on all of these sums. The longer this remains outstanding, the larger the total amount you will owe us becomes.\n\nI need to know today what date you can commit to for full payment of the principal. The statutory interest and compensation will continue to accrue until the debt is settled in full. I'm prepared to resolve this quickly if you can give me a firm commitment now.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for laying out the legal position clearly. I appreciate the directness, and I want to reciprocate with honesty about where we are.\n\nFirst, let me be clear: this invoice is not disputed. The goods and services were received and the debt is real. There is no question of non-payment—this is purely a matter of timing.\n\nWhat happened here is an internal approval bottleneck on our side. We have a robust customer relationship with you, and this has been an exceptional situation, not a pattern. Our financial position is healthy, and we are committed to clearing this.\n\nHowever, 14 days from today is not realistic for us to commit to. Our approval processes, which are now moving, require a bit more runway. I need to be honest with you about what we can actually deliver, rather than make a commitment we'd struggle to meet and create further friction.\n\nI can commit to payment within 30 days from today. That's a firm date I can put in front of our finance leadership right now. It resolves the matter, it's still well within normal commercial timescales, and it gives us both the certainty we need.\n\nOn the statutory interest and compensation: I understand the law, but I'd also ask you to consider that a quick, clean resolution—without the cost and effort of collection processes—has value for you too. If we can agree on 30 days with full payment then, would you be willing to waive the statutory sum?\n\nI'm keen to find a solution that works for both of us here. What's your view on that proposal?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I can hear that you're taking this seriously. You're right that a clean, quick resolution has value for both of us, and I want to work with you to get there.\n\n30 days is workable. I can see that's a genuine commitment you can stand behind, and that matters to us. What I'll do is this: if you confirm in writing today that payment of the full £49,057.89 will be made within 30 days—and you stick to that date—I will waive the statutory interest and fixed compensation in full. You pay the principal, nothing more.\n\nThat's a material concession on my part, but it reflects the value of certainty and the fact that you've been straight with me about your position and your capability. It also avoids the cost and friction of escalation for both of us.\n\nI need that confirmation in writing by close of business today so I can close this out on our side. Can you deliver that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I'm genuinely grateful for that approach. You've been fair, and I want to be equally direct in return.\n\n30 days works for me. Full payment of £49,057.89, principal only, with the statutory interest and compensation waived in full. I can commit to that today and we can close this cleanly.\n\nI'll get that written confirmation to you by close of business—a formal commitment on letterhead that the full amount will be paid within 30 days. You can rely on that date. That gives both of us certainty, it removes the uncertainty and cost of escalation, and we can move forward with a clear, professional relationship intact.\n\nI think this is the right outcome for both sides. Let's lock it in now.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

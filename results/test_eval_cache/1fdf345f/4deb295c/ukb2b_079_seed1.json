@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_079",
+  "seed": 1,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_079",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 16729.75,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 164.63
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out regarding invoice [details as per our records] for GBP 16,729.75, which was due 12 days ago under our agreed 60-day terms.\n\nThe principal amount remains outstanding and, as you know, we've now moved past the agreed payment date. Rather than let this escalate, I'd like to understand what's happening on your end and work toward a straightforward resolution.\n\nCan you help me understand what's caused the delay? And more importantly, when can we expect payment in full? I'd like to propose we settle this by the end of next week—that would be 7 days from now. Does that work for you, or do you need a different timeline?\n\nI should mention that under the Late Payment of Commercial Debts (Interest) Act, we are entitled to statutory interest and compensation on this debt, but I'd prefer to resolve this cooperatively without having to pursue that route.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for handling this directly. I appreciate you reaching out constructively. Let me be straightforward with you.\n\nWe received and have fully processed the goods/services covered by this invoice—there's no dispute on the principal. The delay on our end has been driven by some near-term cash flow timing issues we're working through, not by any problem with your service or the invoice itself. We value your partnership and want to resolve this properly.\n\nI understand the 7-day proposal, but realistically, given our current position, that timeline is too tight for us to commit to with confidence. I don't want to make a promise I can't keep. What I can offer is a structured settlement over a longer window that gives us certainty and you predictability.\n\nI'd propose we settle this in full by day 45 from today. That's a realistic commitment we can stand behind, and it still represents meaningful acceleration of the original terms. It also avoids the statutory interest and fixed compensation route, which neither of us needs.\n\nCan we work with a 45-day timeline, or do you need to move closer to the 7-day mark? I'm open to discussion if there's a middle ground that addresses your cash position while keeping our commitment realistic.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct, and I appreciate the honesty about your cash flow position. You're right—a realistic commitment is far better than one that falls through. I take your point on that.\n\n45 days does represent meaningful movement from where we stand, and I'm genuinely encouraged that you've processed the goods and see no dispute on the principal. That matters to us, and it signals we can work together.\n\nHowever, 45 days takes us to 78 days from the original invoice date—nearly three weeks beyond what we agreed at outset. Given the statutory framework that now applies, I need to propose something closer. \n\nWhat if we split the difference? I'd propose payment in full by day 30 from today. That's a realistic tightening from your 45-day offer, and it keeps us both within a reasonable window. It also sits well clear of the point where statutory interest and fixed compensation become an active issue—which frankly, neither of us wants to manage.\n\nCan we land on 30 days? If your cash flow really won't support that, I'd want to understand better where the pinch point is. But I'd like to test whether 30 is achievable before we discuss anything further.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that genuine give-and-take. I can see you've met us more than halfway, and I respect that approach. You're right that 30 days is materially tighter than 45, but you've also made a fair case for it.\n\nLet me be candid: I'm going to work hard to make 30 days work for us. It's tight, but your partnership matters to us, and you've shown real reasonableness here. Rather than stall or ask for more time, I think the right move is to commit to it.\n\nI can confirm payment in full of GBP 16,729.75 by day 30 from today. That's our commitment, and we'll execute it.\n\nI think we should also agree that the statutory interest and fixed compensation don't apply—this is a good-faith settlement between two parties who value the relationship. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

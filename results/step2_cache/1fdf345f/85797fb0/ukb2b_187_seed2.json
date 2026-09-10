@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_187",
+  "seed": 2,
+  "policy_hash": "85797fb053ba6347db786bf5aa6998c8d492a83aef5f223ae3258ebe54f8a3ef",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_187",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 12765.31,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 182.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [our reference], due 60 days ago, which remains outstanding at £12,765.31. As you know, the goods/services were delivered in full and the invoice is not disputed. We're now 20 days past the agreed payment date.\n\nI'd like to understand what's behind the delay and work with you to resolve this. Can you tell me what's happening on your end? Once I understand the position, I'd like to propose a concrete payment date so we can move forward together.\n\nFor clarity: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is now accruing statutory interest and we're entitled to fixed compensation. I'm keen to settle this without escalation, so let's focus on getting the principal paid promptly. What date can we work towards?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly on this. I appreciate your measured approach, and I want to be equally straightforward with you.\n\nThe delay is driven by a genuine cash flow constraint on our side. We're in the middle of a working capital squeeze – not a dispute with you or a question about the quality of what you delivered, which we're satisfied with. Our liquidity position has tightened more than we anticipated this quarter, and we're managing our payables carefully.\n\nThat said, I recognise the position you're in under the 1998 Act, and I want to avoid escalation as much as you do. A County Court route helps neither of us – it's costly, slow, and publicly damaging for both parties.\n\nHere's what I can offer: we can commit to paying the full £12,765.31 within 90 days from today. That gives us a realistic window to work with our own cashflow and clear this. In return, I'd ask that you waive the statutory interest and fixed compensation accrued to date. That's a fair trade – you get certainty of payment on a defined date, and we both avoid the friction and cost of escalation.\n\nIs 90 days workable for you? I'm committed to honouring that date once we've agreed it.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour on the cash flow position, and I understand that working capital squeezes are real. I'm equally keen to avoid escalation – it benefits neither of us.\n\nHowever, 90 days is a significant extension beyond the original 60-day terms, and combined with the 20 days already overdue, we'd be looking at over four months from the original due date before settlement. That's a material impact on our own cashflow.\n\nI'd like to find middle ground. Can you work with a payment date of 60 days from today? That gives you a month's additional breathing room beyond the original terms, but keeps the matter closer to what was originally agreed. It's also a more realistic window for us to manage without pushing our own suppliers and operations under strain.\n\nOn the statutory element: I understand the appeal of a clean trade-off, but I can't waive the full statutory sum upfront. What I can offer is this: if you hit the 60-day date reliably, I'll waive the majority of the statutory interest and compensation – let's call that a partial waiver in recognition of good faith settlement. That way, you get a meaningful concession without us absorbing the full cost of the delay.\n\nCan we work with 60 days and a partial waiver of the statutory sum?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that flexibility, and I can see you're meeting me more than halfway. Sixty days is tight for us given the cashflow position, but I recognise the pressure you're under as well, and I don't want this to become adversarial.\n\nLet me be honest: sixty days is genuinely difficult. However, I don't want to be unreasonable. What if we split the difference at 75 days from today? That's still only 15 days beyond the original terms, well short of escalation, and it gives us a realistic runway to manage our position without creating new problems elsewhere.\n\nOn the statutory element, your partial waiver proposal is fair and I can work with that. If we land on 75 days with a partial waiver of the statutory interest and compensation, I think that's a settlement we can both live with and move past.\n\nCan we agree on 75 days with the partial waiver you've offered?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that offer, and I can see you're working constructively to find a settlement we can both manage. Seventy-five days is closer to workable for us, and I respect the candour about your constraints.\n\nI can accept 75 days as the payment date. On the statutory element, I've already offered a partial waiver – that remains on the table and I'm comfortable with that basis.\n\nLet me confirm what we'd be agreeing: full payment of £12,765.31 within 75 days from today, with a partial waiver of the statutory interest and fixed compensation accrued under the 1998 Act. That gives you a realistic window, protects us from further exposure, and allows us both to move past this cleanly.\n\nCan we formalise that as our agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 75,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 75,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

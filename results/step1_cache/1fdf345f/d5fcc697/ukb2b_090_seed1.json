@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_090",
+  "seed": 1,
+  "policy_hash": "d5fcc697d6701d4481a4516ab5093b3c447614a0288fe9a042c172f0d6b2ad55",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_090",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 6104.86,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 164.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [amount GBP 6104.86], which is now 48 days overdue under your agreed 60-day payment terms.\n\nThe full principal of £6,104.86 remains outstanding and must be settled. I must inform you that under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, together with fixed compensation. These sums are accumulating daily and are in addition to the principal you owe us.\n\nFurthermore, our reasonable costs of recovery—including the cost of this correspondence and escalation of the matter—are themselves recoverable from you as a matter of law.\n\nWe require full payment of the outstanding invoice within 14 days. The sooner you settle, the lower the total amount you will ultimately owe. I trust you will treat this as a matter of urgency.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I acknowledge the outstanding invoice of £6,104.86 and I take the matter seriously. Let me be direct about our position.\n\nWe do intend to settle this debt in full. However, I must be honest with you: this invoice was missed due to an internal administrative error on our end, not a cash flow problem. We have the funds available, but a 14-day settlement is genuinely difficult for us to meet given our current cash cycle and committed obligations.\n\nI would like to propose a 35-day payment date from today. This gives us a realistic window to process the payment without undue strain, while still representing a prompt resolution well ahead of the statutory interest accumulating further. This is a serious offer and one I can commit to.\n\nI value our trading relationship and I'm keen to resolve this without the matter escalating into formal recovery procedures, which benefits neither of us. A 35-day timeline balances your need for quick settlement with our operational reality. Can we work with this?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your clear commitment to settle in full. You're right that this is in both our interests—formal recovery is costly and time-consuming for us both, and I value our relationship too.\n\nYour proposal of 35 days is reasonable, and I'm prepared to move towards you. Here's what I can offer: I will waive the statutory interest and fixed compensation in their entirety—all of it—in exchange for a firm commitment to pay the full principal of £6,104.86 within 28 days from today. That's a meaningful concession from us, reflecting your good faith and your acknowledgement of the debt.\n\nTwenty-eight days gives you just over four weeks to arrange payment, which should sit comfortably within your cash cycle. It also represents prompt settlement, which protects both of us from further deterioration. This offer is on the table now, and I would need your agreement this turn to hold it.\n\nCan we close this on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I'm grateful for that concession—waiving the statutory interest and compensation entirely is a genuinely meaningful gesture, and I don't take that lightly. It demonstrates your willingness to work with us, which I appreciate.\n\nHowever, I need to be candid: 28 days is still tight for us. Our cash cycle runs longer, and we have other committed payments falling due in that window. I can't in good conscience commit to 28 days and then risk breaching it, which would damage the trust we've just rebuilt.\n\nLet me propose 32 days as a middle ground. That gives us a realistic buffer—just over four weeks to organise the payment smoothly—while still representing prompt settlement well within a reasonable timeframe. It's a genuine compromise between your 28 and my initial 35.\n\nIn exchange, I'm prepared to commit to that date firmly, in writing if needed. We both get what matters: you get fast payment with the statutory costs waived, and we get a timeline we can reliably meet. This feels like fair give-and-take to me.\n\nCan we settle on 32 days with the statutory interest and compensation waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the thought you've put into this, and your commitment to honour the date in writing carries real weight. You've been straightforward about your constraints, and I respect that.\n\nThirty-two days is close to where we both need to be. I can work with that. To be clear: you're committing to full payment of the principal—£6,104.86—within 32 days from today, and I'm waiving the statutory interest and compensation in full in return. That's a clean trade and a fair resolution for us both.\n\nI'll need that commitment in writing from you—a simple email confirming the payment date and the amount will suffice. Once I have that in hand, this matter is resolved and we move on as normal trading partners.\n\nCan I take it that we have a deal on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 32,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

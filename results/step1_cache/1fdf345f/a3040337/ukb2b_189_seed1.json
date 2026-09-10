@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_189",
+  "seed": 1,
+  "policy_hash": "a30403379e41e230f2612fb11a45d31be6e1f3aee15abf4dc6007cba8e82cd20",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_189",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 1896.33,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 84.65
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice [reference number] for £1,896.33, which was due on [original due date] under our agreed 60-day terms. As it now stands, the invoice is 24 days overdue, and we need to resolve this quickly.\n\nBefore we discuss next steps, I'd like to understand what's causing the delay on your end. Is this a cash-flow issue, a query about the goods or services, or something else we should address?\n\nI'd prefer we sort this directly between us. I'm proposing that we settle the full outstanding amount within 14 days. That gives you breathing room while keeping us on a clear path forward. Can you work with that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, thank you for reaching out. I appreciate you wanting to resolve this directly—that's our preference too.\n\nI need to be straight with you: we have a quality concern with the goods delivered under this invoice. That's the reason payment hasn't been processed yet. We've been meaning to formally raise this with you, and I'm glad we're speaking now because we need to sort that out before we can move forward on settlement.\n\nBeyond that, I should also mention we're currently managing some temporary cash-flow pressures—nothing terminal, but it does mean a 14-day timeline simply isn't feasible for us right now. We need more runway.\n\nHere's what I can commit to: I can have this settled within 90 days from today. That gives us time to work through the quality issue, get our cash position right, and meet our obligation to you fully. Does that framework work as a starting point for discussion?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour on both fronts. Let's address the quality concern first: I need specifics on what the issue is so we can investigate and resolve it properly. Please send me details in writing today—what exactly doesn't meet your expectation, and what outcome would satisfy you? We take quality seriously and I want to fix this.\n\nOn the cash-flow side, I hear you, but 90 days is too far out. That's three months beyond the original due date, and frankly it exposes us both to unnecessary complications.\n\nHere's what I'm prepared to do to find middle ground: I'll waive the statutory interest and compensation entirely—that's a material concession worth roughly £180–220—in exchange for a firm commitment to settle the full £1,896.33 within 30 days from today. That's still meaningful breathing room for your cash position, but it keeps us on a professional footing and shows good faith on both sides.\n\nThat offer is conditional on you committing to it today and on us resolving the quality issue promptly. Can you work with 30 days, and will you send me the quality details this week so we can close that loop?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate the waiver of statutory interest—that's a meaningful gesture and I don't take it lightly. And yes, I'll get you the quality details in writing this week; we should resolve that in parallel so there's no ambiguity.\n\nOn the 30-day timeline though, I need to be honest: our cash position is tighter than that right now. We're managing a temporary disruption to our working capital, and 30 days would put us in a difficult position operationally. I can't commit to something I'm not confident we can deliver.\n\nLet me propose this: can we settle on 60 days from today? That's still well within a professional envelope, it gives us genuine runway to stabilise our position, and it's a concrete commitment I'm confident we can meet. In return, I'll accept your waiver of the statutory costs and lock in a firm payment date. \n\nThat's 36 days beyond the original due date, which is fair given the circumstances, and it keeps both of us on solid ground. Does 60 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash position, and I hear that 60 days is what you need to stabilise. I also recognise that you've committed to resolving the quality issue in writing and you're taking the statutory waiver seriously.\n\nHere's where I land: 60 days is longer than I'm comfortable with as a routine settlement, but given the circumstances—the quality issue we're addressing in parallel, your genuine working-capital pressure, and the fact that you're making a firm commitment today—I'm prepared to accept it.\n\nLet me be clear on what we're agreeing: you commit to full payment of £1,896.33 on or before 60 days from today, and I waive all statutory interest and compensation under the Late Payment Act in full. That's a genuine concession on my side, and it's conditional on you honouring that date and on the quality matter being resolved to our mutual satisfaction this week.\n\nI need your word that this is locked in—no further requests to extend. Can we shake hands on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

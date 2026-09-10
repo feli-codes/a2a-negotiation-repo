@@ -1,0 +1,1 @@
+- 2026-08-17T05:29:57+00:00 test-set unlock: MOCK REHEARSAL: Mock rehearsal of the S=3 top-up plus cooperative row (rulings A and B, 2026-08-16)

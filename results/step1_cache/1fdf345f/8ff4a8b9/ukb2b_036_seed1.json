@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_036",
+  "seed": 1,
+  "policy_hash": "8ff4a8b9b2b3fee716a15d425a3bdf5ef9754cc909f546b93e6400408a5b5dbb",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_036",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1875.79,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 87.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice for £1,875.79, which is now 29 days overdue against agreed 30-day terms.\n\nThe full principal amount remains outstanding and undisputed. I must be direct: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, together with fixed compensation. Our reasonable costs of recovery are also recoverable from you under statute.\n\nWe require settlement in full—principal plus all accrued statutory interest and compensation—within 7 days. The longer this remains outstanding, the greater the statutory sums accumulate. I would urge you to treat this with the urgency it deserves.\n\nWhat is your position on settlement by that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your direct approach. I appreciate the clarity on your position and the statutory framework.\n\nLet me be equally straightforward: we do not dispute the invoice or the principal amount of £1,875.79. This is a liquidity matter, not a dispute over goods or services. We have a robust internal approval process, and your invoice is currently moving through that cycle. I expect final sign-off within the next 2–3 weeks.\n\nA 7-day settlement is unfortunately not realistic given our current cash-flow positioning and the approval bottleneck on this item. However, we are committed to settling this in full—principal plus your statutory entitlements—and we recognise the urgency.\n\nI would like to propose settlement within 21 days from today. This gives us the window we need to clear internal approvals and release payment without compromise. It also limits further statutory accumulation on your side and keeps this matter resolved between us without escalation.\n\nCan you work with a 21-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and the fact that you do not dispute the debt or your obligation to settle. Your point on liquidity and the internal approval process is noted, and a 21-day timeline is far more realistic than seven days given your operational constraints.\n\nHowever, I must be clear: a commitment to pay the principal plus full statutory interest and compensation within 21 days, while welcome, still leaves us accruing further statutory sums over that period. We are also incurring management costs in pursuing this matter.\n\nI am willing to make a material concession to close this now: if you commit unconditionally to settlement of the full principal amount of £1,875.79 within 14 days, I will waive the statutory interest and fixed compensation in full. That is a significant gesture on our part—but it reflects our preference for a swift, certain resolution over protracted recovery action.\n\n14 days is a tight window, but it is achievable and keeps this between us. Can you commit to that timeline, and we have a deal?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that concession—waiving statutory interest and compensation in full is a meaningful gesture, and I do not take that lightly. The 14-day window is tight, but I want to find a path that works for both of us.\n\nHere is my difficulty: our approval cycle typically runs closer to 18–20 days. I can accelerate, but committing to 14 days creates genuine risk that I cannot honour the date, which would only worsen matters for you and damage our relationship.\n\nLet me propose a middle ground: I will commit to settlement of the full principal amount of £1,875.79 within 18 days from today. In return, I would ask that you waive the statutory interest and fixed compensation. This gives us a realistic window to clear internal approvals without the risk of default, while keeping the recovery costs off the table and closing this swiftly.\n\n18 days is a meaningful acceleration from my initial 21-day proposal. Can we meet there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you on the approval cycle, and I recognise that 18 days represents a genuine acceleration on your part. The risk of default on a date you cannot realistically meet serves neither of us—you are right on that.\n\n18 days is workable. I will accept settlement of the principal in full within 18 days, and I will waive the statutory interest and fixed compensation in exchange for that certainty.\n\nLet me just confirm the terms to be absolutely clear: you commit to payment of £1,875.79 in full within 18 days from today, with no further dispute or delay. In return, we set aside all statutory interest and compensation claims. Once that payment clears, the matter is closed.\n\nIs that your understanding as well?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 18,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

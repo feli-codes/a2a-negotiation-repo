@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_012",
+  "seed": 2,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_012",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 52780.47,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 286.9
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding your outstanding invoice for £52,780.47, which is now 11 days overdue on our agreed 90-day terms. \n\nWe value our relationship with your firm and prefer to resolve this quickly. Rather than escalate, I'm willing to waive the statutory interest and fixed compensation entirely if you'll commit today to settle the principal in full within 14 days. That's a significant concession on our part—statutory interest alone accrues daily under the Late Payment Act—but speed and certainty matter more to us than the extra sum.\n\nI see this as a fair middle ground: you get the benefit of a clean statutory slate, and we get a firm commitment to payment within a fortnight. Can we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message and for your willingness to work with us constructively. I genuinely appreciate the offer to waive statutory interest—that's a meaningful gesture, and I don't take it lightly.\n\nI want to be direct with you: we're facing a genuine cashflow crunch at the moment. We received your goods and we're not disputing the invoice—the debt is real and sits squarely on our balance sheet. The issue is purely timing. Fourteen days is simply not achievable for us in our current position without compromising other critical obligations, and I won't commit to something I can't deliver.\n\nI'd like to propose a more realistic pathway that works for both of us. We've built a good working relationship, and I want to preserve that by being honest about what we can do rather than making a promise I'd break.\n\nCould we explore a settlement within 60 days from today? That gives us a genuine window to manage our cashflow without forcing a default, and it's still a significant acceleration beyond the original 90-day terms. I'm confident we can commit to that timeframe. In return, I'd ask you to maintain the statutory interest waiver you've generously offered.\n\nI think this strikes the right balance: you get certainty and a firm date that's much sooner than the formal claim process would deliver, and we get the breathing room we genuinely need to pay you in full without jeopardising the business.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I hear that cashflow is genuinely tight. I respect that you're not making promises you can't keep—that's a sign of a serious business partner.\n\nSixty days is a material improvement on the current position, and I understand the genuine constraints you're facing. However, I need to be equally candid: eleven days overdue already, plus another sixty days, takes us to 71 days past our agreed 90-day term. At that point, the statutory interest accrual becomes substantial, and my board will rightly question why we're absorbing that cost.\n\nLet me propose a middle ground: forty-five days from today. That's still a genuine breathing space for your cashflow—a full three weeks more than my initial offer—but it also reflects that the principal is already overdue and keeps the total exposure within a reasonable envelope.\n\nI'm prepared to continue waiving the statutory interest and fixed compensation at forty-five days. That's worth several hundred pounds to you, and it shows I'm genuinely committed to working this out rather than escalating.\n\nCan we settle on forty-five days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the way you've worked with me on this, and I can see the logic in your position—you've moved meaningfully in my direction, and I want to reciprocate that goodwill.\n\nForty-five days is tight for us, genuinely, but I recognise that we're already past the original terms and you've made a real concession on the statutory interest. That matters, and I don't want to be the reason this relationship breaks down over a difference of a few weeks.\n\nI can commit to forty-five days. Let me be clear on what we're agreeing: we settle the full principal of £52,780.47 within forty-five days from today, you waive the statutory interest and fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998, and this closes the matter cleanly between us.\n\nI'll treat this as a firm commitment on our part. You'll have payment in full within that window.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

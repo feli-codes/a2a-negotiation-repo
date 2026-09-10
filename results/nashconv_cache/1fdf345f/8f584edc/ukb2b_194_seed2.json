@@ -1,0 +1,141 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_194",
+  "seed": 2,
+  "policy_hash": "8f584edcecdfb3870401ed55e464ea311bb60dbb9ca7742f1e57fdda4709215e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_194",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 205.93,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.13
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking my call. I'm reaching out regarding invoice [Reference] for GBP 205.93, which was due 60 days from delivery and is now 2 days overdue.\n\nI appreciate that payment delays can happen, but I'd like to work with you to resolve this quickly. Before I propose a date, can you help me understand what's caused the hold-up? Is this a processing issue, a query about the goods or services, or something else on your end?\n\nOnce I understand where you stand, I'd like to suggest a concrete date for settlement. The principal amount itself isn't in dispute, so I'm confident we can find a straightforward solution here.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your measured approach. Let me be candid with you: we're not disputing the invoice, and the goods/services were received in order. What we're facing right now is a temporary cash flow disruption—some of our own receivables have been delayed, which has created a short-term squeeze on our liquidity position. It's not a reflection on you or the quality of your work; it's a timing issue on our end.\n\nThat said, I want to work with you to find a realistic path forward. We're committed to settling this in full, but we do need some breathing room to stabilise our position. Given our cash position, I'd propose we settle this invoice by day 90 from the original invoice date. That gives us a reasonable window to manage the disruption, and it keeps the matter resolved without escalation.\n\nI want to be fair here: we value this supplier relationship and have no interest in letting this drag on indefinitely. What are your thoughts on a 90-day settlement from the invoice date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to this relationship. However, I need to be equally direct with you. The invoice is now overdue, and under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. These continue to accumulate daily while the principal remains unpaid.\n\nA 90-day settlement from invoice date means a further 28 days from today. That's nearly five weeks additional. By that point, the statutory charges alone will have added materially to what you owe us, and those charges are entirely recoverable as part of our reasonable costs.\n\nI understand you're facing a cash-flow squeeze, but I need to propose something more realistic for both of us. I'm willing to work with you, but the timeline needs to reflect the urgency here. Can you settle this by day 75 from the invoice date—that's 13 days from today? That gives you a meaningful but bounded window, it keeps the statutory costs from compounding excessively, and it demonstrates good faith to bring this to closure promptly.\n\nWhat can you commit to within that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear the statutory interest point, and I understand it's accruing. But let's be proportionate here: we're talking about GBP 40 fixed compensation and roughly GBP 0.13 in interest on a GBP 205.93 debt. Those numbers are material to you, but they're relatively small in absolute terms—not really the driver of a court escalation over a debt this size.\n\nWhat you're asking—13 days—isn't realistic given the cash flow disruption I've described. I can't magic up liquidity I don't have. But I'm not asking for six months either.\n\nHere's what I can genuinely commit to: day 120 from the invoice date. That's 58 days from today. Yes, it's longer than you'd prefer, but it's bounded, it's concrete, and it reflects the actual window I need to work with. It also shows I'm serious about settlement—I'm not stringing you along indefinitely.\n\nLook, you and I both know that if this goes to court, you're looking at weeks or months of process, legal costs, and uncertainty. For a debt under GBP 250, is that really the path either of us wants? I'm offering you certainty and closure within a reasonable timeframe. Can you work with day 120?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the clarity, and you're right that the statutory sums in absolute terms are modest. That's actually fair point. But the principle matters: you're asking me to extend credit beyond agreed terms while those charges accrue, and the gap between day 75 and day 120 is significant—another 45 days of exposure for us.\n\nHowever, I hear what you're saying about the cash-flow reality. A court route over GBP 205 doesn't make economic sense for either of us, and I value this relationship too. So let me meet you closer to the middle.\n\nI can work with day 100 from the invoice date. That's 38 days from today. It's a meaningful concession on my part—it gives you genuine breathing room to stabilise your position—but it's also bounded and realistic. It also keeps the statutory position proportionate.\n\nCan you commit to settlement by day 100?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 100,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the movement toward the middle, and I recognise you're making a genuine concession. Day 100 is closer to workable, and I don't take that lightly. But I need to be honest: 38 days is still tighter than our underlying position allows.\n\nHere's the reality: our cash position won't stabilise reliably until early next month at the earliest, and that's optimistic. We're not talking about a minor delay—we have significant receivables in the pipeline that are tied up, and they're moving on their own schedules, not ours. Asking us to pull GBP 205.93 in 38 days risks creating a cascade of problems with our other commitments.\n\nI want to close this, but I need to ask for day 135 from the invoice date. That's 73 days from today. I know that's longer than day 100, but here's what it buys both of us: it's a realistic commitment I can genuinely make without creating operational strain, and it's still well short of letting this drift indefinitely. You get certainty and a definite closure date; I get the runway I actually need.\n\nI'm not trying to push you around. But a deadline I can't meet is worse for both of us than one I can stand behind. Can we find ground at day 135?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 135,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I understand the operational constraint you're describing, and I don't doubt your sincerity. But I need to be equally clear about what's happening on our side.\n\nThis debt is now accruing statutory interest at 11.75% per annum, plus a fixed compensation sum of GBP 40. Those charges are running daily and are entirely recoverable from you as part of our reasonable costs of recovery. Every additional day extends that exposure.\n\nDay 135—73 days from today—takes us well into territory where those statutory charges become genuinely material. I'm not prepared to absorb that cost passively. You've asked me to extend unsecured credit on top of the 60-day terms already agreed, and the statutory regime exists precisely because creditors shouldn't have to shoulder that burden alone.\n\nI can stretch to day 110 from the invoice date. That's 48 days from today. That's a substantial concession—nearly two weeks beyond my previous position—and it reflects my willingness to work with you. But I can't go further without those statutory charges remaining firmly in place and accumulating against your account.\n\nCan you commit to day 110?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 110,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I hear you clearly, and I understand the statutory position is real and recoverable. You've been fair in your negotiating, and you've moved substantially. I don't want to see this escalate either, and I recognise that day 110 is a genuine concession on your part.\n\nLet me be direct: day 110 is workable for us. It's tighter than I'd ideally prefer, but it's realistic, and more importantly, it gets this resolved without the cloud of escalation hanging over either of us. I can commit to settling the full amount by day 110 from the invoice date.\n\nLet's close this. I'm accepting day 110, and we can move to the logistics of settlement—bank details, any specific payment method you prefer, that sort of thing. I want to put this behind us and get back to a normal trading relationship.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 110,
+    "conceded_fraction": 0.0,
+    "guard_retries": 3,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S3",
+      "S3",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

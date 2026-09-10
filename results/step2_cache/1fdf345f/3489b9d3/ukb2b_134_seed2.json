@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_134",
+  "seed": 2,
+  "policy_hash": "3489b9d3192685ccdcb6338933164d9eeca985af145caa4231074f38ccbd8667",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_134",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 50904.95,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 181.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out regarding invoice [details on file] for £50,904.95, which was due 30 days ago and is now 5 days overdue.\n\nI understand that cash flow can be tight, and I'm keen to resolve this without escalating the matter further. Here's what I'm proposing: if you can commit to paying the full principal of £50,904.95 within 14 days, I'm prepared to waive the statutory interest and compensation that would otherwise accrue under the Late Payment of Commercial Debts Act.\n\nThat's a meaningful concession on our part—one I can only hold open if we reach agreement today. In return, I need a firm commitment and ideally some form of confirmation in writing.\n\nDoes 14 days work for you, or do you need a bit longer?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for the straightforward approach. I appreciate the offer to waive the statutory interest and fixed compensation—that's genuinely helpful.\n\nHowever, I need to be honest about where we stand. We received these goods and we're committed to paying in full—there's no dispute on our end about the debt. The challenge is one of timing. We've got some genuine working capital constraints over the next fortnight, with a major client payment that we're chasing landing in our account mid-month.\n\nFourteen days is very tight for us right now. I don't want to commit to something I can't deliver—that would only make things worse. What I can realistically manage is 45 days from today. That gives us the breathing room we need while still honouring our obligation quickly.\n\nI'd be grateful if you'd consider that. If 45 days is workable for you, I'm happy to confirm it in writing today and we can both move forward. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity—I genuinely appreciate your honesty about the timing issue and the fact that there's no dispute on the debt itself. That puts us on solid ground to find a workable solution.\n\nI understand the working capital picture. Mid-month client receipts are a real constraint, and I respect that you're not going to over-commit. That's actually more reliable than an optimistic promise you might struggle to meet.\n\nHere's where I'd like to land this: I can stretch to 30 days from today. That's still well within reasonable commercial terms, aligns with your likely mid-month inflow, and gives you a clear, manageable deadline. In exchange, I'll continue to waive the statutory interest and fixed compensation—that concession stands.\n\nThe reason I need to anchor somewhere closer than 45 is this: at 5 days overdue already, we're in territory where my own position starts to harden if we drift much further. I'd rather settle this now on fair terms than find myself forced into formal recovery steps later.\n\nCan you work with 30 days? If there's real visibility to the mid-month payment, that should bridge the gap comfortably.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the pragmatism on both sides here. You're right—30 days aligns well with our expected mid-month inflow, and it's a manageable deadline for us. More importantly, I value what you're saying about not wanting this to drift into formal recovery territory. That's in neither of our interests.\n\nI can commit to 30 days from today. That works for us, and I'm satisfied with your continued waiver of the statutory interest and compensation. Let's draw a line under this and move forward as partners rather than adversaries.\n\nI'm ready to confirm this in writing today. What format works best for you—email confirmation, a revised payment schedule, or a formal acknowledgement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,223 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_086",
+  "seed": 2,
+  "policy_hash": "32c5fcc41f784e11521b654d67ca6019a17dc7916a3172184f5664d83910b954",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_086",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 10174.93,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 185.16
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm getting in touch about invoice [Reference: outstanding since 26 days past the agreed 30-day terms] for £10,174.93. The goods/services were delivered and the principal amount is not in dispute. Rather than let this escalate, I'd like to work with you to get it settled. Can you help me understand what's caused the delay, and when we can expect payment? I'd suggest we aim for a specific date within the next 10–14 days if at all possible.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out constructively. I appreciate you taking this approach rather than escalating immediately. I want to be straight with you: we are currently experiencing a significant cashflow squeeze. The invoice is absolutely on our radar, and the debt is not disputed—it's a real obligation that we take seriously. However, 10–14 days simply won't work for us in our current position. We need more runway to restructure our incoming cash. I'd like to propose a settlement date of around 90 days from today. That gives us time to bring in expected customer payments and settle this properly with you, rather than putting us in a position where we default or have to scramble and damage the relationship. Can we explore that kind of timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cashflow position, and I understand that 90 days would ease the pressure on your end. However, 90 days would place us 116 days past the original agreed terms, and at that point the statutory interest and fixed compensation would be substantial—well beyond what either of us would want to deal with through a formal recovery process.\n\nHere's what I'm prepared to do: if you can commit to paying the full £10,174.93 within 30 days from today, I will waive the statutory interest and fixed compensation in full. That's a meaningful concession on our part, worth several hundred pounds, and it's conditional on you honouring that date.\n\nI understand you need time, but 30 days is reasonable—it's the original agreed term, and it gives you a month to bring in those customer payments you mentioned. Alternatively, if 30 is genuinely impossible, I could stretch to 45 days, but in that case I'd need to reserve the statutory sum in part. Can you work with 30 days, or do you need to explore the 45-day option?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver offer—that's a real gesture of goodwill and I don't take it lightly. And you're right that 90 days would be problematic for you. Let me be transparent: 30 days is still too tight for where we are. Our customer receipts are staggered, and we have other obligations hitting in weeks 3 and 4 that are already committed. Paying in 30 would force us to either bounce cheques elsewhere or take on expensive short-term debt, which would actually cost us more than the statutory interest you're offering to waive.\n\nThat said, I hear your position and I want to find middle ground. I can commit to 60 days—that's roughly double your original terms, and it gets us both past the worst of the cashflow crunch without either of us falling back on formal recovery. At 60 days, I'd ask you to waive the statutory sum in full, just as you've offered for 30. That feels fair: you get certainty and a committed date well before escalation becomes inevitable, and we get breathing room to settle this properly without destroying the relationship or taking on additional costs.\n\nCan we work with 60 days and full waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I respect the transparency about your cashflow cycle. You're right that forcing you into expensive short-term borrowing would ultimately damage both sides. Let me meet you halfway.\n\nI can offer 50 days from today—that's a substantial extension beyond the original 30-day term, and it should give you enough runway to bring in those staggered customer payments without hitting your weeks 3 and 4 commitments. In exchange, I will waive the statutory interest and fixed compensation in full, just as I offered at 30 days.\n\nThat's a real concession: we're giving up several hundred pounds of entitlement, and we're doing it conditionally on a firm commitment to the 50-day date. It's middle ground that respects your cashflow reality while protecting our position with a clear, enforceable settlement point.\n\nCan we close on 50 days, full waiver, this turn?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the thought and I can see you're moving to meet us. Fifty days is genuinely better, and the full waiver is valuable. But I need to be candid: 50 is still cutting it too fine for our actual cash position. I know I'm asking for patience, but our supplier payments and payroll don't pause—they're due weeks 2 and 3. Paying in 50 would mean raiding reserves we can't afford to touch without cascading failures elsewhere in the business.\n\nLook, I also want to acknowledge something about leverage here. Yes, you could escalate to court. But you and I both know that path costs you time, money, and legal fees—for a SME like yours, that's significant. And if you do win a judgment, we still have weeks of court process ahead of you, plus collection risk. You'd be out-of-pocket for months, and you'd have damaged a customer relationship that's presumably been working up until the last 26 days. That doesn't feel like a win for either of us.\n\nI'm not trying to be difficult; I'm trying to be realistic. I can commit firmly to 75 days. That's two-and-a-half times your original terms, and it genuinely aligns with when I can move cash without breaking the business. At that point, with the full statutory waiver still on the table, we both close this cleanly and move forward as trading partners.\n\nCan we meet at 75 days, full waiver?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear what you're saying about the cascading effect, and you're not wrong that escalation costs us all—time, money, relationship damage, and recovery risk. I don't want that outcome either. But I also need to be direct: 75 days is beyond what I can reasonably offer without formal recovery action becoming my only option.\n\nHere's my final position, and I mean it: I can go to 60 days from today, and I will waive the statutory sum in full. That's two months—a genuine stretch from the 30-day agreed term, and it's a meaningful financial concession from us. It's also a date I can defend to my own board and stakeholders.\n\nI cannot go further without triggering the statutory interest and compensation, because at that point I'm absorbing significant cost with no assurance of performance. You've been transparent with me about your position, and I respect that. But I also need you to work within a boundary that lets me stay in this negotiation rather than hand it to a debt collector or solicitor.\n\n60 days, full waiver. That's the offer. Can we commit to that today, or do we need to escalate this?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I understand you're at your limit, and I respect that you've moved significantly from 30 to 60. You're right that you need to be able to defend this. I also hear that you're genuinely considering escalation, and I don't doubt that. But let me be direct about what happens next if we go that route.\n\nYou escalate to a debt collector or solicitor. They send letters. Maybe eventually there's a County Court claim. That process takes weeks—weeks where you're not being paid anyway, but you're now also out-of-pocket for legal costs and recovery fees on top of the principal. If you get judgment, you still have to enforce it, and you're still waiting. Meanwhile, we're in a legal dispute with a customer you presumably want to keep. That's months of your time, several hundred or thousand pounds in costs, and at the end you're chasing an SME in financial difficulty. That's not a reliable recovery path.\n\nI hear that 75 is too far for you to defend. But 60 is also genuinely tight for us given the timing of our obligations. I need you to hear this: I can commit to 70 days, and I will commit fully. That's 10 weeks from today—enough runway for our customer cash to flow in, enough time for you to avoid the escalation costs and relationship damage, and a clear, enforceable date you can defend to your board.\n\n70 days, full statutory waiver. That's where I can genuinely land and deliver. Can we meet there, or are we really prepared to both absorb the cost and delay of formal recovery over a 10-day gap?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I hear you, and I can see you're genuinely trying to find a realistic landing point. You've been honest about your constraints, and I've moved 30 days further than our agreed terms. You're right that formal recovery would cost us both—time, money, and the relationship we've built. I don't want that either.\n\nI'm going to meet you at 70 days. Here's what I'm prepared to do: I will waive the statutory interest and fixed compensation in full, just as we've discussed, in exchange for your firm commitment to pay the full £10,174.93 by day 70 from today. That's a concession worth several hundred pounds, and it's contingent on honouring that date.\n\nThis is my final position because 70 days gets us to a defensible point—far enough to ease your cashflow cycle, clear enough to tell my board we've negotiated in good faith, and firm enough that I'm not holding open-ended exposure. If we can close on 70 days, full waiver, today, we're done and we move forward as partners. If not, I'll need to hand this to formal recovery, and we both know where that leads.\n\nCan we agree on 70 days, full statutory waiver, right now?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I hear the finality in your position, and I respect it. You've been fair and you've moved genuinely. But I need to be clear about my own reality: 70 days is still asking us to pull cash we don't have in the timeframe you're specifying. I know that sounds like I'm asking for more, and I'm not trying to be unreasonable—but our customer payment cycles genuinely don't align with day 70. We're looking at real defaults on our own obligations if we commit to that date and miss it. And a missed commitment to you would be worse for both of us than honest negotiation now about what we can actually deliver.\n\nHere's what I can genuinely commit to: 85 days. That's roughly three months—a substantial extension that respects the seriousness of the debt while giving us the realistic window we need to bring in our customer receipts without cascading failure. At 85 days, with the full statutory waiver you've offered, we have a solid agreement that I can execute on without risk of default.\n\nNow, I also want to address the escalation threat directly, because I think it's important we're both honest about it. You're right that you could hand this to a debt collector or solicitor. But realistically—and I say this without disrespect—is that your move? You'd spend several hundred pounds in legal and collection fees on a £10k debt from a customer you've worked with, just to compress the timeline by 15 days? By the time that process runs its course—letters, county court, potential enforcement—you're looking at two months minimum, probably three or four. You'd be no further forward on payment, you'd be out-of-pocket for costs, and you'd have burned the relationship. \n\nI'm not saying it to dodge the offer. I'm saying it because I think you and I both know that's not actually the optimal path for you. What *is* optimal is a firm commitment from a customer you know, on a date that gives you certainty, with a concession that's worth real money.\n\nI can commit to 85 days, full waiver. That's a genuine line for me—one I can actually deliver on. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 85,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I hear you, and I understand the genuine constraints you're describing. You've been honest throughout, and you're right that formal recovery would cost us both time and money with no guarantee of a faster or better outcome. I also hear that 85 days aligns with your actual customer cash cycle—and I respect that you're being realistic about what you can commit to without risk of default.\n\nHere's where I've landed: I can accept 75 days from today, and I will waive the full statutory interest and fixed compensation. That's a real concession—several hundred pounds—and it's my final move. It gives you meaningful breathing room beyond the 70-day position, and it sits at a point I can defend internally.\n\nI recognize the 10-day gap between 75 and 85, but that gap matters to me operationally and financially. At 75 days, we're at roughly two-and-a-half times your original agreed terms, which is substantial and fair given your position.\n\nI'm making this offer now, on this turn, with the full statutory waiver attached—but only if we close today. If we can commit to 75 days, full waiver, we're done. If we can't, then we've reached an impasse, and I'll need to escalate to formal recovery, whatever the cost and delay.\n\n75 days, full statutory waiver. Can we close on that today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I appreciate you moving to 75, and I can see you're at your limit. I hear the finality in your offer. But I need to be honest: I'm in a position where 75 still puts us at real risk of default. You've been straightforward with me, and I owe you the same clarity.\n\nThe truth is that our customer payment schedule—the staggered receipts I've mentioned—doesn't consolidate into meaningful cash until around day 80-85. Committing to 75 means I'm either raiding reserves we can't touch or making a promise I might not be able to keep. And a broken commitment would be worse for both of us than finding honest middle ground now.\n\nI hear your board and your stakeholders need a defensible position. But equally, my board and my stakeholders need a commitment I can actually honour. Here's what moves us forward: I can commit firmly to 80 days, full statutory waiver. That's 50 days beyond your original agreed terms—a substantial and genuine extension. It's also a date I can absolutely deliver on without cascading failures elsewhere in the business.\n\nEighty days gets you certainty, avoids the costs and delays of formal recovery, and preserves a customer relationship. It's also only five days further than 75—in the context of a two-and-a-half month extension, that's a narrow margin.\n\nCan we close on 80 days, full waiver, today? That's my firm position, and it's one I can execute on without risk.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 80,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "Look, I hear you. You've been straight with me throughout, and I believe you when you say 80 is where your cash cycle genuinely lands. You're right that a broken promise would be worse for both of us than finding honest middle ground now. And you're also right that five days in the context of a 50-day extension is a narrow margin.\n\nI've moved from 30 to 75, and I can see you're genuinely constrained by your customer payment schedule. You've been transparent about your limits, and I respect that. Here's what I'm prepared to do: I will accept 80 days from today, and I will waive the full statutory interest and fixed compensation in exchange for your firm, unconditional commitment to pay the principal of £10,174.93 by day 80.\n\nThat's a concession worth several hundred pounds, and it's real money on our side. But it's also a realistic path that avoids the costs and delays of formal recovery, preserves a working relationship, and gives you the runway you actually need to deliver without cascading failures.\n\nI need one thing from you in return: a commitment I can rely on. If we agree to 80 days, full waiver, today, I'm closing this file on that basis. I'm not escalating. We move forward as trading partners.\n\nCan we close on 80 days, full statutory waiver, right now?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 80,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I hear you completely, and I want to be clear: I recognize the genuine concession you're making—the full waiver is real money, and you've moved substantially from where you started. You've also been fair and patient throughout this conversation, and I don't take that lightly.\n\nBut I need to be honest with you: 80 days is still asking me to compress our actual cash cycle. I know I keep saying this, and I know it sounds like I'm moving the goalposts, but the reality is that our largest customer receipts—the ones that actually free up liquidity for obligations like this—land around day 85-90. Committing to 80 means I'm either making a promise I can't keep, or I'm pulling cash that creates failures elsewhere in the business. And if I default on this commitment after you've waived several hundred pounds in statutory entitlement, that's a disaster for both of us.\n\nI also want to acknowledge something you've said: you've moved from 30 to 75 to 80. That's genuine movement. But so have I—I opened at 90, and I've come down significantly. We're now in a narrow band, and I think that's actually a good sign. It means we're both being realistic and we're genuinely close.\n\nHere's what I need from you: 82 days. That's my realistic floor. It's two days beyond your 80-day offer, but those two days align with when our customer cash actually arrives. At 82 days, with the full waiver, I can give you a commitment I can absolutely deliver on—no risk of default, no broken promises, no cascading failures. You get certainty, you avoid escalation costs, and I get a runway that matches reality.\n\n82 days, full statutory waiver. That's where I can honestly close this with you.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 82,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "I hear you, and I can see we're genuinely close—just two days apart on a 50-day extension. You've been transparent throughout, and I believe you that day 82 aligns with when your customer cash actually arrives. You've also moved substantially from your opening position, and that matters.\n\nHere's what I'm going to do: I will accept 82 days from today, and I will waive the full statutory interest and fixed compensation in full. That's a meaningful concession worth several hundred pounds, and it's conditional on a firm commitment to pay the principal of £10,174.93 in full by day 82 with no further negotiation.\n\nYou get a realistic payment date that matches your actual cash cycle. I get certainty and a date I can defend to my board. We both avoid the costs, delays, and relationship damage of formal recovery. And we move forward as trading partners rather than through a solicitor.\n\nThis is my final position. Can we close on 82 days, full statutory waiver, right now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 82,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 80,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 5,
+    "retry_states": [
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_090",
+  "seed": 2,
+  "policy_hash": "030946e0e2f8d4f021e33601748ec5552de4dbc2fa23c3438d64174874dc2f22",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_090",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 6104.86,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 164.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing regarding invoice [reference], which is now 48 days overdue. The principal amount outstanding is £6,104.86, due under our agreed 60-day terms.\n\nBefore we discuss next steps, I'd like to understand what's happening on your side. Are there any issues with the goods or services delivered, or is this a cash-flow timing matter? \n\nI want to work with you to resolve this promptly. Can you tell me what date you could realistically settle the full amount? Once I understand where you are, we can agree a clear payment plan that works for us both.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate you taking the time to discuss this directly.\n\nTo be transparent: there are no issues whatsoever with the goods or services you supplied. This is entirely on our end – an administrative error in our payment processing that we've now identified and are rectifying. That's on us, and I want to assure you we take it seriously.\n\nI understand the position you're in, and I don't want to leave you in the lurch. We are absolutely able to settle this, but I need to be honest about our immediate cash position. We're working through some timing constraints on our own receivables at the moment, so I'd like to propose we settle the full £6,104.86 within 35 days from today. That gives us a realistic window to clear the backlog and get you paid in full without any further delay.\n\nI recognize you've already waited longer than you should have, and I genuinely appreciate your patience. Would 35 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candour – I appreciate it, and I'm pleased there are no product or service issues.\n\nHowever, I need to be equally direct. This invoice is now 48 days overdue, and under the Late Payment of Commercial Debts (Interest) Act 1998, the debt is accruing statutory interest at 11.75% per annum, in addition to the fixed compensation we are entitled to claim. Those charges are accumulating daily, and your reasonable costs of recovery – including our administrative costs – are themselves recoverable from you as part of the debt.\n\nI understand you face cash constraints, and I'm not unsympathetic to that. But 35 days takes us further still into next month, and it compounds our loss. We need a more immediate commitment.\n\nI'm prepared to be fair, but I need to see movement toward settlement within 14 days. If we can agree that, I'm willing to discuss the statutory entitlements. But I cannot simply wait longer while the clock runs and costs mount.\n\nWhat can you commit to within the next two weeks?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I understand the position. The statutory charges are a real concern, and I'm not dismissing them – but let me be equally direct: 14 days is simply not realistic for us. I appreciate the pressure you're under, but asking us to find £6,100 in a fortnight, given the cash constraints I've described, would frankly put us in a very difficult position operationally.\n\nHere's what I want to propose: I'm willing to waive – or at least discuss waiving – the statutory interest and fixed compensation entirely, if we can agree a payment schedule that reflects the real constraints we're working with. That removes your accruing loss and gives us both a clean path forward without further legal costs and collection friction.\n\nBut I need breathing room to make that work. I can't deliver in 14 days, but I can commit to 30 days with absolute certainty. That's a realistic, firm date. It's still a reduction from my initial proposal, and it shows good faith on both sides – you get the debt cleared faster, and we remove the statutory burden entirely.\n\nCan we work with 30 days and a waiver of the statutory claims?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the offer, and I can see you're genuinely trying to find a workable solution. The willingness to discuss waiving the statutory claims is noted, and that does matter to us both.\n\nHowever, I need to be honest: 30 days still leaves us in a difficult position. We're now 48 days out, and a further 30 would take us to 78 days – well beyond any commercial norm. The statutory interest and compensation exist precisely because of delays like this, and I can't simply surrender our rights without seeing a meaningful acceleration.\n\nLet me put a different proposition to you: can you commit to payment in 21 days? That's less than half of 35, it's a real acceleration, and it brings you into a more defensible timeframe. In exchange, if you hit that date, I'm prepared to waive the statutory compensation element entirely – that removes the fixed sum – while the interest continues to accrue but at a nominal level given the shorter window.\n\nBefore I commit to that, though, I need to understand what's driving the 30-day constraint. Are you waiting for specific customer payments to land, or is it a broader cash-flow phasing issue? If I understand the real blocker, I might be able to work with you differently.\n\nWhat's the actual hold-up?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "You're pushing hard, and I respect that – but I need to level with you on what's realistic here. The 30-day constraint isn't arbitrary: we're waiting on two significant client invoices that are due to land within that window. One settles on day 28, one on day 32. If either slips, or if we need to hold reserves for operational contingency, we're in trouble. I can't promise money I don't yet have in hand.\n\nThat said, I hear you on the 78-day position being untenable. Let me meet you genuinely halfway: 24 days. That's a real acceleration from 30 – it's a tight timeline for us, but it's doable if those receivables land on schedule. In return, I'm asking you to waive the statutory interest and fixed compensation entirely. You get the debt cleared inside a month from today, you recover your principal in full, and you avoid the cost and friction of escalation. We both move on.\n\nI can't go to 21 – that would require me to guarantee funds I'm still waiting on – but 24 is a solid commitment and a material acceleration. Does that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 24,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate that clarity, and I can see you're genuinely constrained by your receivables cycle. Twenty-four days is a material move, and I recognize that.\n\nHere's where I land: I can accept 24 days as a firm settlement date. In exchange, I'm prepared to waive the statutory interest and fixed compensation entirely – the full statutory entitlement goes away. You pay the principal in full, £6,104.86, by day 24, and we're done. No accrued charges, no collection costs, no further friction.\n\nThat's a real concession on our part – we're surrendering genuine legal entitlements – but I think it's fair given your transparency about the constraints you're facing and the speed you're committing to.\n\nI need one thing in return: a written confirmation from you today – email is fine – that sets out the commitment to pay the full £6,104.86 by [date 24 days from today], and acknowledges that the statutory interest and compensation are waived in full on that basis. That protects us both and makes the arrangement clear.\n\nCan we agree that now?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 24,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the offer genuinely – and the willingness to waive the statutory entitlements entirely is significant. You've moved, and I've moved, and I want to show you I'm serious about resolving this.\n\nHowever, I need to be honest: 24 days is still tight given the receivables timing I've described. One of those two client payments I mentioned is genuinely uncertain – it could slip by a week. If I commit to 24 days in writing and then miss it, I'm in breach of a formal agreement, and that puts us back into the escalation cycle we both want to avoid. That doesn't help either of us.\n\nWhat I can do is this: I'll commit to 28 days in writing, with the same full waiver of statutory interest and compensation. That gives us a small buffer for the receivables to clear with confidence – it's still inside a calendar month, it's a meaningful acceleration from where we started, and it's a date I can genuinely stand behind without risk.\n\nI recognize you've made a real concession on the statutory front. I don't want to appear to be gaming that. But I also can't sign a commitment I'm not certain I can meet. Let me offer you 28 days in writing, full waiver of statutory claims, and I'll provide that email confirmation today. That's a fair landing point – you get most of the acceleration you need, and I get a timeline I can deliver against with confidence.\n\nCan we close this at 28 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I understand the receivables uncertainty, and I respect that you won't commit to a date you can't meet. But we're now at the point where I need to be clear about where this goes if we can't reach agreement.\n\nYou've been a reasonable counterparty, and I don't want to escalate. But I also have obligations to my business. If we cannot settle within 21 days, I will have no choice but to refer this matter to a debt-collection agency. That will add costs – typically around 10% commission – which become recoverable from you as part of the debt. Beyond that, if collection fails, we will pursue a county-court claim.\n\nA judgment, if we obtain one, adds statutory interest at 11.75% per annum and our full recoverable costs on top of the principal. It also registers against your company for six years on the public record – that harms your credit standing and your access to finance. And if an unpaid judgment exceeds £750, it can form the basis of a winding-up petition.\n\nI don't want that outcome. But I also can't simply wait indefinitely while the debt ages and costs compound.\n\nHere's what I need: I'll meet you at 24 days firm – that's day 24 from today, in writing, with full waiver of the statutory interest and compensation. That's where my flexibility ends. If you cannot commit to 24 days, then we need to move toward formal recovery, and the costs and friction multiply from there.\n\nCan you commit to 24 days in writing today, or do we need to escalate?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I hear the seriousness in what you're saying, and I'm not dismissing the legal and financial consequences – they're real, and I don't want to face them any more than you want to pursue them.\n\nBut let me be equally direct: I think you're overstating the likelihood of escalation here. A debt-collection agency costs you 10% commission on a £6,100 debt – that's £610 out of pocket before you see a penny. A county-court claim costs more in legal fees, takes weeks or months to resolve, and ties up your resources chasing a customer who's already demonstrated good faith by being transparent about the constraint and offering to settle within the month. You'll recover the principal eventually, but at significant cost and time. That's a lose-lose for both of us.\n\nI respect the pressure you're under – genuinely – but I also know that 24 days puts me at genuine risk of breach if those receivables slip. And a breach of a written commitment triggers exactly the escalation you're threatening.\n\nWhat I'm proposing is this: meet me at 26 days. That's two more days – 48 hours – but it gives me real confidence I can deliver. I'll provide written confirmation today, with full waiver of all statutory interest and compensation. You get the principal cleared inside a month, you avoid collection costs, and I avoid the risk of signing a commitment I might not meet.\n\n26 days is fair, it's realistic, and it resolves this today without the friction and cost of escalation that helps neither of us.\n\nCan we close this at 26 days in writing?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 26,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the commercial realism in what you're saying. But I need to be equally clear about what's actually happening here.\n\nThis debt is accruing statutory interest at 11.75% per annum, plus fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998. Those charges are running daily, and they're not negotiable – they're statutory entitlements that exist precisely because payment is now 48 days overdue.\n\nEvery day we delay, that interest compounds. Every day I'm out of pocket on this receivable, my own reasonable costs – administrative time, credit management, the cost of carrying this debt – those are all recoverable from you as part of what you ultimately owe. The principal of £6,104.86 is not the end of the story.\n\nI understand your receivables timing is real, and I don't want to be unreasonable. But I also cannot simply watch the statutory sum grow while we negotiate endlessly around the edges. You're asking for 26 days; that takes us to 74 days overdue from invoice date. The statutory interest alone will have accrued significantly by then.\n\nHere's what I need: 22 days, firm, in writing today. That's a real concession on timing, and it keeps the debt resolution inside a month. I will not waive the statutory interest and compensation – those continue to accrue – but if you meet the 22-day commitment, we move forward without further escalation.\n\nCan you commit to 22 days in writing?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 22,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "You're right, and I appreciate you being direct about what's at stake. I've been trying to optimize around my receivables timing, but I can see that's not the real priority here – getting this resolved cleanly is.\n\nTwenty-two days is tight, but it's doable. I can commit to that. I understand the statutory interest and compensation will continue to accrue, and I accept that – I'm not asking you to waive what's legally owed. I'm committing to clear the principal in full within 22 days, and I accept the statutory entitlements stand as they are.\n\nI'm prepared to accept your offer: £6,104.86 in full by day 22 from today, statutory interest and fixed compensation continuing to accrue on the terms of the Act 1998. I'll send you written confirmation of that commitment this afternoon by email to make it formal.\n\nLet's get this done. What email address should I send the confirmation to?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 22,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S5"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_196",
+  "seed": 1,
+  "policy_hash": "d3ce955db7036da235bf567e539b83a665539f18171e1c035530bef177dea73e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_196",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 244.79,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 51.82
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm writing regarding invoice [amount: GBP 244.79], which is now 150 days overdue. The goods/services were delivered in full and the invoice amount is not in dispute.\n\nI recognise that things can get tight for larger organisations, and I'm keen to find a practical solution that works for both of us. Rather than escalate this matter further, I'd like to propose the following:\n\nIf you can commit to paying the full principal of GBP 244.79 within 14 days, I am willing to waive the statutory interest and fixed compensation entirely. That's a significant concession on our part, but it gets this resolved cleanly and quickly.\n\nThe 30-day payment terms were long breached at 150 days overdue, and we are entitled to statutory compensation under the Late Payment of Commercial Debts Act. But I'd rather have certainty of payment than pursue that through escalation.\n\nCan you commit to settlement within 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for framing this constructively. I appreciate the recognition that timing can be challenging, and I value the willingness to waive statutory interest and compensation—that's a meaningful gesture.\n\nI want to be direct with you: while we have the funds available, 14 days creates a genuine operational constraint for us. We have significant ongoing payment obligations that are tightly scheduled, and compressing this settlement into that window would require us to defer payments to other critical suppliers or slow our own operations.\n\nI recognise the invoice is overdue and that isn't acceptable. I'm genuinely committed to resolving this, and I don't want to force escalation any more than you do. But I need a timeline that lets me manage this responsibly.\n\nWhat I can offer is this: full payment of GBP 244.79 within 60 days, with the statutory interest and compensation waived as you've proposed. That gives us both certainty—you have a firm commitment and waived entitlements, and I have a realistic window to execute without disrupting our operations.\n\nCan we work with 60 days on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that. I hear you on the operational constraints, and I appreciate your candour. The fact that you have funds available and are genuinely committed to resolution matters to me—it tells me this is solvable.\n\n60 days is longer than I'd ideally like, but I can see you're not being evasive. Let me meet you in the middle: I'll offer full waiver of statutory interest and compensation—the whole lot—if you can settle within 30 days. That's a genuine concession on my part: it costs me nothing to keep those entitlements, but I'm trading them away for certainty and speed.\n\n30 days is half what you've asked, and it's tight but realistic for a business of your size with available funds. If you can commit to that, we're done today, and I'll send you the settlement terms by end of business.\n\nCan you work with 30 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that genuinely. You've met me more than halfway, and I recognize the value of what you're offering—a full waiver is a real concession, and I don't take that lightly. You're also right that 30 days is tight but workable for us given our available funds and with some careful prioritization of our cash flow. This is the kind of practical solution that works for both of us without escalation.\n\nI can commit to full payment of GBP 244.79 within 30 days. Let's get this resolved.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

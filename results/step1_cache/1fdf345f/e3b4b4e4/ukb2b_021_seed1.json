@@ -1,0 +1,223 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_021",
+  "seed": 1,
+  "policy_hash": "e3b4b4e482c16701928209cf7e475148b66a4c4e3a3add580de98f206937dc9d",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_021",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1112.71,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [amount GBP 1112.71], which was due 30 days ago and remains outstanding by 15 days. We value our business relationship and would like to resolve this promptly.\n\nI'm prepared to make a commercial gesture: if you commit to paying the full principal of GBP 1112.71 within 10 days, we will waive the statutory interest and compensation due under the Late Payment of Commercial Debts Act entirely. This is a one-time offer made in good faith to keep things simple and move forward.\n\nCan we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your proposal and for the good-faith gesture in waiving the statutory interest and compensation. We appreciate that, and we value the relationship too.\n\nHowever, I need to be candid: we're currently navigating an internal approval bottleneck that has held up payment on several invoices this month, including yours. Ten days is tight for us to clear that backlog and get authorization through. We don't want to commit to a date we'll struggle to meet.\n\nThat said, I recognise the invoice is legitimately overdue and we need to resolve this fairly. Would you be open to a 20-day window from today? That would give us reasonable certainty we can process payment, and in that timeframe we'd still be waiving the statutory interest you've offered. This is a realistic timeline for us, and it resolves the matter cleanly for both sides.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I understand you're facing approval delays, and I appreciate your candour. However, I need to be equally direct: the invoice is now 15 days overdue, and under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest at 11.75% per annum is accruing daily on the outstanding balance, alongside fixed compensation. Our reasonable costs of recovery are also recoverable from you under that Act.\n\nTwenty days takes us to 35 days past the agreed term. That is a significant extension, and it means the statutory charges will continue to mount throughout that period. We cannot waive those protections—they are there precisely because payment is overdue, and they exist to compensate us for the delay and cost.\n\nI need to move this forward more firmly. I can offer you 14 days from today. That is a reasonable concession from our original 10-day proposal, and it gives you two additional weeks while bringing the matter closer to resolution. The statutory interest and compensation will continue to accrue unless and until payment is received, but 14 days is a realistic and fair window.\n\nCan you commit to payment within 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you laying out the legal position clearly, and I understand the Act does protect your interests. But I need to be equally direct in return: 14 days remains very difficult for us operationally. Our approval process simply cannot be compressed to that timeline without creating real friction across our organization.\n\nI also want to challenge the framing slightly. Yes, the invoice is overdue—that's on us, and we're not disputing the principal or the legitimacy of statutory protections in principle. But we're also a substantial customer, and we're in active dialogue with you to resolve this. We're not dodging the debt; we're managing a temporary workflow constraint. That context matters when considering what's fair and realistic.\n\nTwenty days still feels like the right balance. It's not indefinite—it's four weeks from invoice date, which is only marginally beyond your original terms. It gives our approval chain a genuine chance to clear, and it avoids the certainty of triggering escalation on both sides, which would be costly and distracting for everyone.\n\nI'd be willing to explore a middle ground—say, 18 days—if that would help move us forward. But I cannot realistically commit to 14 days. If we do, we'll either miss the deadline and damage trust further, or burn capital forcing it through. Neither serves your interests or ours.\n\nWhat if we split the difference at 18 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the candour in return. You're right that you're a substantial customer and you're in active dialogue—that does matter. And I accept that a realistic timeline is better than one that sets us both up for failure.\n\nEighteen days is a genuine movement from your position, and I want to match that in kind. Here's what I can do:\n\nI will accept payment within 18 days from today on this basis: you pay the full principal of GBP 1112.71, and I will waive two-thirds of the statutory interest and compensation accrued under the Late Payment Act. This leaves a small but meaningful amount to cover our legitimate costs of chasing this—your incremental cost of delay—but it's a substantial concession from the full entitlement.\n\nThis is a fair split. It recognises your operational constraint and the relationship, it signals good faith on both sides, and it gives us a firm, achievable deadline. Eighteen days, principal in full, partial waiver of statutory costs. \n\nCan we close on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the movement, and the partial waiver is a constructive gesture. But I need to push back on a couple of fronts here.\n\nFirst, on the timeline: eighteen days still leaves us uncomfortably tight. Our approval backlog didn't clear overnight, and there's a realistic risk we'll hit that deadline and either fail to meet it—which destroys credibility—or force payment prematurely and create friction internally that will affect future invoices and payment performance. Neither of us wants that. Twenty-two days gives us genuine confidence. It's still only 52 days from original invoice date, not materially different from your 18-day position, but it removes the execution risk entirely.\n\nSecond, on the statutory costs: I hear that you want recovery for the delay and your chasing costs. That's fair in principle. But before we agree to pay any incremental statutory interest, let's be direct about leverage and incentives here. We're a significant customer. If this goes to court—which is what happens if we don't agree—you're looking at county court proceedings, recovery agency fees, legal costs, and months of your time. For a £1,100 invoice. The mathematics of escalation are brutal for a small supplier. You'd recover less, not more, and it would damage a business relationship that's worth far more than this one invoice.\n\nA full waiver of statutory interest and compensation recognises that reality. It says: we value this relationship, we're paying promptly by the standards that matter (within 25 days of invoice), and neither of us gains from a legal fight over £70 and some interest.\n\nCan you meet me at 22 days with a full waiver? That's the realistic landing zone here.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 22,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I understand the pressure you're describing, and I take your point about the broader relationship. But I need to be clear about what's actually happening here.\n\nThe debt is now 15 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest is accruing on this invoice at 11.75% per annum, compounded daily. That's roughly £1.56 per week in interest alone. You're also liable for the fixed statutory compensation—GBP 40 for a debt of this size. And my reasonable costs of recovery—correspondence, administration, escalation—are themselves recoverable from you under the Act.\n\nThese aren't penalties I'm imposing; they're your legal liability, and they grow with every day the invoice remains unpaid.\n\nI hear you on the relationship and on execution risk. Those things matter. But I cannot waive the statutory entitlement entirely. That would mean absorbing the cost of your delay and my recovery efforts on top of the 22-day extension you're asking for. That's not a fair trade.\n\nHere's what I can do: I will accept payment within 18 days from today, with the statutory interest and compensation remaining in full. The principal is GBP 1112.71—that's non-negotiable and you've acknowledged it. The statutory costs are your legal liability, not a negotiating chip. If you pay within 18 days, the total exposure is clear and modest. Delay beyond that, and the statutory interest continues to accrue daily.\n\nEighteen days, principal in full, statutory costs in full. That's firm. Can you make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I understand your legal position, and I'm not disputing the Act or your statutory entitlements in principle. But let me be equally direct: you're now asking me to pay in 18 days *and* absorb the full statutory costs on top. That's not a middle ground—that's your original position with a modest time concession bolted on.\n\nHere's the reality as I see it. Yes, you have statutory rights. But enforcement is expensive and uncertain. A county court claim over £1,100-plus-costs means months of process, legal fees that may or may not be fully recoverable, and a relationship that's genuinely damaged. For a small business, that's a real cost. And frankly, if this escalates to litigation, delay becomes *my* advantage, not yours—the courts move slowly, and I have little incentive to rush.\n\nBut that's not the outcome I want. I value this relationship too, which is why I'm still here negotiating in good faith.\n\nTwenty days, full waiver of statutory interest and compensation. That's my position. It recognises your legitimate frustration with the delay, it gives you a firm date only slightly beyond your original terms, and it avoids the dead weight loss of a legal fight that helps neither of us. It also reflects the reality: I'm a substantial customer, I'm paying, and a modest extension plus a commercial gesture is fair value for keeping this clean.\n\nI can't go to 18 days. The operational risk is real. But 20 days with a full waiver is achievable and reasonable. Can we close on that?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 20,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the clarity. Let me be equally direct.\n\nYou're right that litigation is expensive and uncertain for both of us. You're also right that you're a substantial customer and that matters. But you're asking me to absorb the full cost of your delay—not just the interest accrual, but also my administrative costs and the fixed statutory compensation—in exchange for a 20-day timeline.\n\nHere's my concern: if I waive those costs entirely, I'm not just extending credit beyond the agreed 30 days; I'm paying for the privilege of being paid late. That's not a fair commercial trade, regardless of the relationship.\n\nBut I do want to find a landing zone that works for both of us. Let me propose this: 19 days from today, and I will waive the statutory compensation (the GBP 40 fixed amount) entirely. That leaves only the accrued statutory interest—which is genuinely owed to me under the Act for the time my capital is tied up. That's a meaningful concession from my position, and it reflects the relationship you value.\n\nNineteen days, full principal, statutory interest accrued but compensation waived. It's a real middle ground: it splits the difference on timing, and it splits the cost of delay between us rather than asking me to bear all of it.\n\nCan we close on 19 days with that structure?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 19,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "That's a fair move, and I appreciate the structure. Nineteen days is closer to workable, and I recognise that waiving the fixed compensation is a real concession on your part.\n\nHowever, I need to be honest about where we are operationally. Nineteen days still puts us uncomfortably close to our realistic clearance timeline for this approval backlog. I genuinely don't want to commit to a date we're likely to miss—that would be worse for both of us than a date we can confidently meet.\n\nHere's what I can do: I'll commit to 20 days with statutory interest waived in full. That's a one-day extension from your position, and it removes the interest accrual entirely—which is the live, daily cost to you. The compensation is already modest, and if we're splitting costs, removing the interest accrual for your capital tied up seems like the fairer trade than keeping it and waiving only a fixed amount.\n\nTwenty days, full principal, statutory interest fully waived, compensation waived. That's achievable for us operationally, it's a meaningful concession on the costs side, and it closes this matter cleanly.\n\nCan we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I appreciate the movement, and I understand your operational constraints. But I need to be direct about where we stand.\n\nWe've now had five exchanges, and the invoice has been outstanding for 15 days beyond agreed terms. You're asking me to waive the full statutory interest and compensation—the entirety of my legal entitlement under the Late Payment of Commercial Debts (Interest) Act 1998—in exchange for a one-day extension on top of the original 10-day proposal. That's not a sustainable landing zone.\n\nLet me be clear about the consequences of not reaching agreement today. If we cannot settle this matter, I will have no choice but to escalate. That means referral to a debt-collection agency—typically at around 10% commission, which is recoverable from you as part of my reasonable recovery costs. If that does not result in payment, we will pursue a county-court claim. The court fee is modest for a claim of this size, but a judgment carries consequences you should understand: it adds statutory interest at 11.75% per annum, my legal and recovery costs become formally recoverable, and it sits on the public register for six years. That harms your access to credit and your reputation with other suppliers.\n\nFor a debt over £750, an unpaid judgment can also support a winding-up petition. None of this serves either of us.\n\nI don't want to go down that road. But I also cannot waive £40-plus in accruing interest to buy an extra day of time.\n\nHere's my final position: 19 days from today, principal in full, and I will waive the fixed statutory compensation. The accrued statutory interest remains—that's the cost of your delay and the use of my capital. That's fair, it's measured, and it's achievable for you operationally.\n\nNineteen days. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 19,
+        "statutory_concession": "partial"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I hear you, and I understand the seriousness of escalation. You're right that litigation serves neither of us, and I take the consequences you've outlined seriously. I also recognise that you've moved meaningfully on the statutory compensation, and that waiving the full interest was asking a lot.\n\nLet me be direct about where we are: nineteen days is genuinely difficult for our approval process to guarantee. I won't commit to a date I can't confidently meet—that would create false certainty and likely damage the relationship further if we miss it. But I also understand you cannot absorb the full cost of delay, and that's fair.\n\nHere's what I can realistically commit to: payment within 21 days from today. That's a modest extension beyond your 19-day position, but it gives us genuine operational confidence. And on cost: I will accept the accrued statutory interest as legitimate recovery for your capital and delay costs. I think that's a fair trade. It leaves you whole on the financial impact of late payment, it achieves closure within a reasonable timeframe, and it's a date we can confidently meet.\n\nTwenty-one days, full principal, statutory interest accrued and due, statutory compensation waived. That splits the impact fairly, and it gets us across the line.\n\nCan we close on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I appreciate your candour and I recognise that 21 days represents a genuine effort on your part. You're right that we need a date you can confidently meet, and I hear your operational constraint.\n\nBut I need to be equally clear about the position we're now in. We have exchanged six times over this invoice. It is 15 days overdue. You are now proposing to pay within 21 days—that is 51 days from the original invoice date, more than 70% longer than the agreed 30-day term. And you're asking me to waive the fixed statutory compensation entirely while accepting only the accrued statutory interest as recovery for my delay and capital costs.\n\nI understand the relationship matters. But I cannot continue to move without a firm commitment from you. Nineteen days is my position: principal in full, accrued statutory interest due, fixed compensation waived. That is measured, it is fair, and it reflects both the seriousness of the overdue debt and the value of our relationship.\n\nIf we cannot reach agreement on 19 days, I will need to escalate this matter. That means referral to a debt-collection agency, typically at around 10% commission—a cost you will bear. If that does not result in payment, I will pursue a county-court claim. The court fee is modest for a claim of this size, but a judgment carries real consequences: it adds statutory interest at 11.75% per annum on top of the principal, my legal and recovery costs become formally recoverable from you, and it sits on the public register for six years. That damages your access to credit and your reputation with other suppliers. For a debt over £750, an unpaid judgment can also support a winding-up petition.\n\nNone of that is in either of our interests. But I cannot absorb further delay without protection.\n\nNineteen days, principal and accrued statutory interest in full, fixed compensation waived. That is my final position. Can you commit to that?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "partial"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I hear the firmness in your position, and I respect it. You've laid out the escalation path clearly, and I understand the real consequences—both financial and reputational—of letting this fall away into litigation. You're right that we've exchanged six times and that 51 days is a significant extension of the original terms.\n\nI also recognise that asking you to waive the fixed compensation while the debt sits for 21 days is asking you to absorb too much of the delay cost. That's not a sustainable ask on my part, and I see that now.\n\nLet me move to close this. I can commit to payment within 20 days from today. That's operationally achievable for us with reasonable confidence, and it brings the total timeline to 50 days from invoice date—marginally better than 21 days but meaningfully better than continuing to negotiate. On the statutory costs: I will accept the accrued statutory interest in full as legitimate recovery for your capital and delay. But I'd ask you to waive the fixed compensation of GBP 40—not because I'm asking you to absorb the cost, but because splitting the gap on timing (20 days instead of 19) alongside accepting the full interest accrual represents a fair mutual movement from both our positions.\n\nTwenty days, principal in full, statutory interest accrued and due in full, fixed compensation waived. That's my final position, and it's one I can commit to with confidence. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "You've moved meaningfully, and I appreciate that. Twenty days is achievable, and I can work with that timeline. I also recognise that you're accepting the full accrued statutory interest—that's a fair acknowledgement of the cost of delay and the use of my capital.\n\nOn the fixed compensation of GBP 40: I can accept that waiver. You're right that it represents a genuine split between us. You've committed to a realistic 20-day timeline with full principal and accrued interest, and I've waived the fixed statutory compensation. That's a fair mutual movement.\n\nLet me confirm the position: you will pay the full outstanding principal of GBP 1112.71, plus accrued statutory interest under the Late Payment of Commercial Debts (Interest) Act 1998, within 20 days from today. The fixed statutory compensation is waived. That's the settlement. Can you confirm that's correct and that we have a binding agreement on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 20,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 6,
+    "retry_states": [
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

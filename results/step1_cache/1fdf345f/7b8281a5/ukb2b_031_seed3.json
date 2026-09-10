@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_031",
+  "seed": 3,
+  "policy_hash": "7b8281a5e4ec688bc11b9983f2df6e16819831d37646173c966a073b8df76abc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_031",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 327.79,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice amount GBP 327.79, which is now 13 days overdue on agreed terms of 60 days. The full principal remains outstanding and undisputed.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. These charges are running daily and will continue to accrue until settlement. Additionally, our reasonable costs of pursuing recovery are themselves recoverable from your account.\n\nWe require full payment of the principal sum of GBP 327.79 within 14 days. This is a firm deadline. The longer this remains unresolved, the greater your liability becomes. I trust you will treat this with the urgency it deserves and arrange payment immediately.\n\nPlease confirm your settlement plan by return.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your letter. I acknowledge the invoice and the debt is not in dispute. I appreciate the clarity on the statutory position and take the matter seriously.\n\nHowever, I must be direct: 14 days is not realistic for us at present. We are currently awaiting settlement of a significant customer invoice that will enable this payment. This is not a liquidity crisis, but rather a timing issue tied to our own cash cycle.\n\nI can commit to full payment within 45 days from today. This gives us the runway we need to receive our customer funds while demonstrating good faith and prompt action on our part. This timeline is genuine and achievable.\n\nI recognise your position on statutory interest and costs, and I want to resolve this in a way that works for both of us. A 45-day settlement would allow us to clear this without either of us incurring further legal costs or collection proceedings.\n\nCan we work with a 45-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the timing, and I note your explanation regarding the customer invoice cycle. However, I must be equally direct: 45 days takes us to 58 days from the original invoice date—well beyond the agreed 60-day terms and significantly into the period where statutory interest and fixed compensation are accruing at our right.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to statutory interest at 11.75% per annum plus a fixed compensation sum. These are not optional charges—they accrue daily and are automatically recoverable from your account. Additionally, our reasonable costs of recovery in pursuing this matter are themselves recoverable from you as part of the debt.\n\nThe longer this extends, the greater your total liability becomes. Every week adds to what you will ultimately owe.\n\nI recognise your position and that this is a cash-cycle issue rather than insolvency. I am willing to move from 14 days, but 45 days is too far. I can accept payment within 30 days from today. This is a significant concession on my part given the statutory position, and it provides you a genuine window to secure your customer funds.\n\nI will waive the statutory interest and fixed compensation in full if you commit to clear payment of the principal—GBP 327.79—within 30 days. That is a firm offer. Beyond that, the statutory sum remains due and recoverable.\n\nCan you meet 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that offer. I appreciate the genuine concession on the statutory interest and fixed compensation—that is meaningful and shows willingness to find a practical solution. I recognise too that 30 days is a real movement from your opening position.\n\nI need to be honest: 30 days is tight for us given the customer cash-cycle dependency I mentioned, but it is achievable and I want to close this matter without escalation. Your waiver of the statutory sum is a fair trade, and it incentivises us both to resolve this promptly.\n\nI can commit to full payment of GBP 327.79 within 30 days from today. That is a firm commitment, and I will ensure it is treated as a priority. This resolves the matter, protects both our positions, and avoids the costs and damage of formal recovery proceedings.\n\nI accept your offer.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

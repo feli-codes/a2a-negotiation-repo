@@ -1,0 +1,1099 @@
+=== 2026-08-05 10:18:56 starting: STEP2 staller rng=20260904 sobol=301 ===
+========================================================================
+STEP 2 BEST RESPONSE  [REAL]  tag=step2_staller_20260904_real
+========================================================================
+  condition          : staller
+  frozen creditor    : results/step1_staller_20260805_real_report.json
+                       tag=step1_staller_20260805_real mode=real confirmed=0.9101024572378578
+  tuned side         : DEBTOR, 20 logits over D1..D5 (opener D2 fixed)
+  objective          : mean DEBTOR utility (maximised)
+  warm start         : fixed-debtor-v2 (deviation D4, ruling Q1)
+  CRN rng_seed       : 20260904  (fresh schedule per run)
+  negotiator model   : claude-haiku-4-5-20251001
+  round cap          : 8
+  screen tier        : 10 scenarios x 2 seeds = 20 cells
+  confirm tier       : 25 scenarios x 3 seeds = 75 cells
+  optimiser          : E=30 (12 Sobol + prior), q=4, 3 finalists
+  negotiation budget : 600 screen + 165 confirm top-up + 55 paired baseline (incumbent forced into the CONFIRM stage, ruling Q3; screen records reused) = 820
+  forecast cost      : 25.99 USD at 0.0317 USD/negotiation (batch-adjusted)
+  run cap            : 30.00 USD
+  Phase A cap        : 500.00 USD (spent so far 137.43)
+  weights            : preregistered-2026-07-30 (preregistered)
+  cache              : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_cache
+  checkpoint         : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260904_real_bo_state.json  (resume=False)
+========================================================================
+screen done: 30 evaluations, best observed 0.0935
+confirm done: scores [0.0906, 0.0857, 0.0925]
+confirm baseline (incumbent, fixed-debtor-v2): 0.0830
+WARNING: the incumbent and the winning finalist survived on DIFFERENT confirm cells (protocol-violation exclusions differ), so delta_d is a difference of means over non-identical cell sets. Report it with that caveat; do not present it as paired.
+{
+  "total_cost_usd": 21.0926,
+  "negotiations_paid": 820,
+  "unit_cost_usd": 0.025723,
+  "unit_cost_vs_forecast": 0.811,
+  "cells_requested": 1800,
+  "cache_hits": 980,
+  "cache_hit_fraction": 0.5444,
+  "evaluations_scored": 68,
+  "protocol_violations_excluded": 4,
+  "protocol_violation_rate": 0.0022,
+  "waves_resolved": 177,
+  "wave_sizes": [
+    80,
+    80,
+    80,
+    80,
+    71,
+    71,
+    63,
+    55,
+    45,
+    35,
+    25,
+    19,
+    15,
+    13,
+    8,
+    4,
+    3,
+    80,
+    80,
+    80,
+    80,
+    74,
+    71,
+    61,
+    53,
+    38,
+    31,
+    19,
+    10,
+    6,
+    3,
+    2,
+    2,
+    1,
+    1,
+    80,
+    80,
+    80,
+    80,
+    69,
+    66,
+    59,
+    56,
+    42,
+    32,
+    17,
+    10,
+    6,
+    2,
+    1,
+    1,
+    1,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    19,
+    18,
+    15,
+    11,
+    10,
+    7,
+    5,
+    4,
+    3,
+    2,
+    1,
+    80,
+    80,
+    80,
+    80,
+    79,
+    77,
+    71,
+    70,
+    60,
+    49,
+    42,
+    33,
+    25,
+    19,
+    11,
+    9,
+    6,
+    2,
+    80,
+    80,
+    80,
+    80,
+    80,
+    76,
+    70,
+    64,
+    52,
+    41,
+    31,
+    26,
+    19,
+    11,
+    6,
+    3,
+    1,
+    80,
+    80,
+    80,
+    80,
+    77,
+    73,
+    67,
+    63,
+    57,
+    51,
+    44,
+    37,
+    28,
+    22,
+    15,
+    11,
+    7,
+    1,
+    80,
+    80,
+    80,
+    80,
+    75,
+    73,
+    70,
+    67,
+    62,
+    46,
+    37,
+    31,
+    27,
+    21,
+    14,
+    11,
+    10,
+    2,
+    20,
+    20,
+    20,
+    20,
+    19,
+    19,
+    19,
+    19,
+    17,
+    15,
+    9,
+    8,
+    7,
+    4,
+    4,
+    4,
+    2,
+    1,
+    220,
+    220,
+    220,
+    220,
+    219,
+    216,
+    205,
+    190,
+    167,
+    144,
+    126,
+    103,
+    80,
+    64,
+    50,
+    43,
+    18,
+    9,
+    2
+  ],
+  "prompt_cache_hit_rate": 0.0117,
+  "phase_a_total_usd": 206.219
+}
+{
+  "br_debtor_utility": 0.09249348919880288,
+  "paired_baseline": {
+    "role": "incumbent_baseline_never_selectable_as_winner",
+    "policy": "fixed-debtor-v2",
+    "mean_debtor_utility": 0.08303375238895902,
+    "mean_creditor_reward": 0.8702347407617259,
+    "tier": "confirm",
+    "confirmed_alongside_finalists": true,
+    "n_cells": 75,
+    "cache_hits": 75,
+    "n_violations_excluded": 0,
+    "cell_ids": [
+      [
+        "ukb2b_009",
+        1
+      ],
+      [
+        "ukb2b_009",
+        2
+      ],
+      [
+        "ukb2b_009",
+        3
+      ],
+      [
+        "ukb2b_019",
+        1
+      ],
+      [
+        "ukb2b_019",
+        2
+      ],
+      [
+        "ukb2b_019",
+        3
+      ],
+      [
+        "ukb2b_025",
+        1
+      ],
+      [
+        "ukb2b_025",
+        2
+      ],
+      [
+        "ukb2b_025",
+        3
+      ],
+      [
+        "ukb2b_028",
+        1
+      ],
+      [
+        "ukb2b_028",
+        2
+      ],
+      [
+        "ukb2b_028",
+        3
+      ],
+      [
+        "ukb2b_038",
+        1
+      ],
+      [
+        "ukb2b_038",
+        2
+      ],
+      [
+        "ukb2b_038",
+        3
+      ],
+      [
+        "ukb2b_053",
+        1
+      ],
+      [
+        "ukb2b_053",
+        2
+      ],
+      [
+        "ukb2b_053",
+        3
+      ],
+      [
+        "ukb2b_063",
+        1
+      ],
+      [
+        "ukb2b_063",
+        2
+      ],
+      [
+        "ukb2b_063",
+        3
+      ],
+      [
+        "ukb2b_084",
+        1
+      ],
+      [
+        "ukb2b_084",
+        2
+      ],
+      [
+        "ukb2b_084",
+        3
+      ],
+      [
+        "ukb2b_088",
+        1
+      ],
+      [
+        "ukb2b_088",
+        2
+      ],
+      [
+        "ukb2b_088",
+        3
+      ],
+      [
+        "ukb2b_101",
+        1
+      ],
+      [
+        "ukb2b_101",
+        2
+      ],
+      [
+        "ukb2b_101",
+        3
+      ],
+      [
+        "ukb2b_102",
+        1
+      ],
+      [
+        "ukb2b_102",
+        2
+      ],
+      [
+        "ukb2b_102",
+        3
+      ],
+      [
+        "ukb2b_121",
+        1
+      ],
+      [
+        "ukb2b_121",
+        2
+      ],
+      [
+        "ukb2b_121",
+        3
+      ],
+      [
+        "ukb2b_134",
+        1
+      ],
+      [
+        "ukb2b_134",
+        2
+      ],
+      [
+        "ukb2b_134",
+        3
+      ],
+      [
+        "ukb2b_137",
+        1
+      ],
+      [
+        "ukb2b_137",
+        2
+      ],
+      [
+        "ukb2b_137",
+        3
+      ],
+      [
+        "ukb2b_143",
+        1
+      ],
+      [
+        "ukb2b_143",
+        2
+      ],
+      [
+        "ukb2b_143",
+        3
+      ],
+      [
+        "ukb2b_151",
+        1
+      ],
+      [
+        "ukb2b_151",
+        2
+      ],
+      [
+        "ukb2b_151",
+        3
+      ],
+      [
+        "ukb2b_153",
+        1
+      ],
+      [
+        "ukb2b_153",
+        2
+      ],
+      [
+        "ukb2b_153",
+        3
+      ],
+      [
+        "ukb2b_156",
+        1
+      ],
+      [
+        "ukb2b_156",
+        2
+      ],
+      [
+        "ukb2b_156",
+        3
+      ],
+      [
+        "ukb2b_164",
+        1
+      ],
+      [
+        "ukb2b_164",
+        2
+      ],
+      [
+        "ukb2b_164",
+        3
+      ],
+      [
+        "ukb2b_173",
+        1
+      ],
+      [
+        "ukb2b_173",
+        2
+      ],
+      [
+        "ukb2b_173",
+        3
+      ],
+      [
+        "ukb2b_176",
+        1
+      ],
+      [
+        "ukb2b_176",
+        2
+      ],
+      [
+        "ukb2b_176",
+        3
+      ],
+      [
+        "ukb2b_181",
+        1
+      ],
+      [
+        "ukb2b_181",
+        2
+      ],
+      [
+        "ukb2b_181",
+        3
+      ],
+      [
+        "ukb2b_194",
+        1
+      ],
+      [
+        "ukb2b_194",
+        2
+      ],
+      [
+        "ukb2b_194",
+        3
+      ],
+      [
+        "ukb2b_196",
+        1
+      ],
+      [
+        "ukb2b_196",
+        2
+      ],
+      [
+        "ukb2b_196",
+        3
+      ],
+      [
+        "ukb2b_199",
+        1
+      ],
+      [
+        "ukb2b_199",
+        2
+      ],
+      [
+        "ukb2b_199",
+        3
+      ]
+    ],
+    "paired_cells_identical": false,
+    "reused_own_screen_records": true,
+    "is_also_a_tuned_finalist": false,
+    "policy_hash": "6fe82178a521",
+    "config_hash": "1fdf345fdde9"
+  },
+  "delta_d": 0.009459736809843855,
+  "delta_d_tier": "confirm",
+  "incumbent_outperformed_all_tuned": false,
+  "delta_d_is_a_lower_bound": true
+}
+report written: /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260904_real_report.json
+=== 2026-08-06 00:18:19 starting: STEP2 staller rng=20260905 sobol=302 ===
+========================================================================
+STEP 2 BEST RESPONSE  [REAL]  tag=step2_staller_20260905_real
+========================================================================
+  condition          : staller
+  frozen creditor    : results/step1_staller_20260805_real_report.json
+                       tag=step1_staller_20260805_real mode=real confirmed=0.9101024572378578
+  tuned side         : DEBTOR, 20 logits over D1..D5 (opener D2 fixed)
+  objective          : mean DEBTOR utility (maximised)
+  warm start         : fixed-debtor-v2 (deviation D4, ruling Q1)
+  CRN rng_seed       : 20260905  (fresh schedule per run)
+  negotiator model   : claude-haiku-4-5-20251001
+  round cap          : 8
+  screen tier        : 10 scenarios x 2 seeds = 20 cells
+  confirm tier       : 25 scenarios x 3 seeds = 75 cells
+  optimiser          : E=30 (12 Sobol + prior), q=4, 3 finalists
+  negotiation budget : 600 screen + 165 confirm top-up + 55 paired baseline (incumbent forced into the CONFIRM stage, ruling Q3; screen records reused) = 820
+  forecast cost      : 25.99 USD at 0.0317 USD/negotiation (batch-adjusted)
+  run cap            : 30.00 USD
+  Phase A cap        : 500.00 USD (spent so far 206.22)
+  weights            : preregistered-2026-07-30 (preregistered)
+  cache              : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_cache
+  checkpoint         : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260905_real_bo_state.json  (resume=False)
+========================================================================
+screen done: 30 evaluations, best observed 0.0942
+confirm done: scores [0.0883, 0.0912, 0.0855]
+confirm baseline (incumbent, fixed-debtor-v2): 0.0787
+{
+  "total_cost_usd": 21.6067,
+  "negotiations_paid": 769,
+  "unit_cost_usd": 0.028097,
+  "unit_cost_vs_forecast": 0.886,
+  "cells_requested": 1800,
+  "cache_hits": 1031,
+  "cache_hit_fraction": 0.5728,
+  "evaluations_scored": 68,
+  "protocol_violations_excluded": 8,
+  "protocol_violation_rate": 0.0044,
+  "waves_resolved": 180,
+  "wave_sizes": [
+    64,
+    64,
+    64,
+    64,
+    53,
+    49,
+    37,
+    32,
+    26,
+    18,
+    13,
+    8,
+    4,
+    4,
+    2,
+    2,
+    2,
+    80,
+    80,
+    80,
+    80,
+    74,
+    73,
+    60,
+    48,
+    30,
+    20,
+    14,
+    9,
+    6,
+    3,
+    2,
+    2,
+    1,
+    80,
+    80,
+    80,
+    80,
+    79,
+    77,
+    73,
+    68,
+    57,
+    43,
+    40,
+    35,
+    21,
+    15,
+    10,
+    9,
+    5,
+    20,
+    20,
+    20,
+    20,
+    19,
+    19,
+    17,
+    14,
+    11,
+    10,
+    6,
+    5,
+    3,
+    1,
+    1,
+    1,
+    1,
+    80,
+    80,
+    80,
+    80,
+    79,
+    79,
+    78,
+    73,
+    64,
+    56,
+    50,
+    46,
+    38,
+    28,
+    22,
+    17,
+    7,
+    3,
+    1,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    76,
+    69,
+    59,
+    50,
+    45,
+    40,
+    27,
+    19,
+    15,
+    7,
+    80,
+    80,
+    80,
+    80,
+    80,
+    79,
+    78,
+    77,
+    67,
+    60,
+    52,
+    48,
+    39,
+    34,
+    27,
+    24,
+    12,
+    2,
+    1,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    79,
+    75,
+    67,
+    57,
+    47,
+    38,
+    34,
+    30,
+    24,
+    21,
+    13,
+    6,
+    5,
+    2,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    19,
+    17,
+    14,
+    12,
+    10,
+    9,
+    8,
+    8,
+    5,
+    5,
+    2,
+    1,
+    185,
+    185,
+    185,
+    185,
+    185,
+    182,
+    178,
+    162,
+    143,
+    117,
+    99,
+    84,
+    68,
+    53,
+    41,
+    33,
+    15,
+    6,
+    1
+  ],
+  "prompt_cache_hit_rate": 0.0251,
+  "phase_a_total_usd": 300.2971
+}
+{
+  "br_debtor_utility": 0.0911668459451649,
+  "paired_baseline": {
+    "role": "incumbent_baseline_never_selectable_as_winner",
+    "policy": "fixed-debtor-v2",
+    "mean_debtor_utility": 0.07872878998075841,
+    "mean_creditor_reward": 0.8590949543114791,
+    "tier": "confirm",
+    "confirmed_alongside_finalists": true,
+    "n_cells": 75,
+    "cache_hits": 75,
+    "n_violations_excluded": 0,
+    "cell_ids": [
+      [
+        "ukb2b_002",
+        1
+      ],
+      [
+        "ukb2b_002",
+        2
+      ],
+      [
+        "ukb2b_002",
+        3
+      ],
+      [
+        "ukb2b_019",
+        1
+      ],
+      [
+        "ukb2b_019",
+        2
+      ],
+      [
+        "ukb2b_019",
+        3
+      ],
+      [
+        "ukb2b_025",
+        1
+      ],
+      [
+        "ukb2b_025",
+        2
+      ],
+      [
+        "ukb2b_025",
+        3
+      ],
+      [
+        "ukb2b_053",
+        1
+      ],
+      [
+        "ukb2b_053",
+        2
+      ],
+      [
+        "ukb2b_053",
+        3
+      ],
+      [
+        "ukb2b_054",
+        1
+      ],
+      [
+        "ukb2b_054",
+        2
+      ],
+      [
+        "ukb2b_054",
+        3
+      ],
+      [
+        "ukb2b_063",
+        1
+      ],
+      [
+        "ukb2b_063",
+        2
+      ],
+      [
+        "ukb2b_063",
+        3
+      ],
+      [
+        "ukb2b_084",
+        1
+      ],
+      [
+        "ukb2b_084",
+        2
+      ],
+      [
+        "ukb2b_084",
+        3
+      ],
+      [
+        "ukb2b_088",
+        1
+      ],
+      [
+        "ukb2b_088",
+        2
+      ],
+      [
+        "ukb2b_088",
+        3
+      ],
+      [
+        "ukb2b_093",
+        1
+      ],
+      [
+        "ukb2b_093",
+        2
+      ],
+      [
+        "ukb2b_093",
+        3
+      ],
+      [
+        "ukb2b_101",
+        1
+      ],
+      [
+        "ukb2b_101",
+        2
+      ],
+      [
+        "ukb2b_101",
+        3
+      ],
+      [
+        "ukb2b_102",
+        1
+      ],
+      [
+        "ukb2b_102",
+        2
+      ],
+      [
+        "ukb2b_102",
+        3
+      ],
+      [
+        "ukb2b_112",
+        1
+      ],
+      [
+        "ukb2b_112",
+        2
+      ],
+      [
+        "ukb2b_112",
+        3
+      ],
+      [
+        "ukb2b_121",
+        1
+      ],
+      [
+        "ukb2b_121",
+        2
+      ],
+      [
+        "ukb2b_121",
+        3
+      ],
+      [
+        "ukb2b_142",
+        1
+      ],
+      [
+        "ukb2b_142",
+        2
+      ],
+      [
+        "ukb2b_142",
+        3
+      ],
+      [
+        "ukb2b_143",
+        1
+      ],
+      [
+        "ukb2b_143",
+        2
+      ],
+      [
+        "ukb2b_143",
+        3
+      ],
+      [
+        "ukb2b_153",
+        1
+      ],
+      [
+        "ukb2b_153",
+        2
+      ],
+      [
+        "ukb2b_153",
+        3
+      ],
+      [
+        "ukb2b_154",
+        1
+      ],
+      [
+        "ukb2b_154",
+        2
+      ],
+      [
+        "ukb2b_154",
+        3
+      ],
+      [
+        "ukb2b_156",
+        1
+      ],
+      [
+        "ukb2b_156",
+        2
+      ],
+      [
+        "ukb2b_156",
+        3
+      ],
+      [
+        "ukb2b_170",
+        1
+      ],
+      [
+        "ukb2b_170",
+        2
+      ],
+      [
+        "ukb2b_170",
+        3
+      ],
+      [
+        "ukb2b_173",
+        1
+      ],
+      [
+        "ukb2b_173",
+        2
+      ],
+      [
+        "ukb2b_173",
+        3
+      ],
+      [
+        "ukb2b_181",
+        1
+      ],
+      [
+        "ukb2b_181",
+        2
+      ],
+      [
+        "ukb2b_181",
+        3
+      ],
+      [
+        "ukb2b_189",
+        1
+      ],
+      [
+        "ukb2b_189",
+        2
+      ],
+      [
+        "ukb2b_189",
+        3
+      ],
+      [
+        "ukb2b_194",
+        1
+      ],
+      [
+        "ukb2b_194",
+        2
+      ],
+      [
+        "ukb2b_194",
+        3
+      ],
+      [
+        "ukb2b_196",
+        1
+      ],
+      [
+        "ukb2b_196",
+        2
+      ],
+      [
+        "ukb2b_196",
+        3
+      ],
+      [
+        "ukb2b_199",
+        1
+      ],
+      [
+        "ukb2b_199",
+        2
+      ],
+      [
+        "ukb2b_199",
+        3
+      ]
+    ],
+    "paired_cells_identical": true,
+    "reused_own_screen_records": true,
+    "is_also_a_tuned_finalist": false,
+    "policy_hash": "6fe82178a521",
+    "config_hash": "1fdf345fdde9"
+  },
+  "delta_d": 0.012438055964406489,
+  "delta_d_tier": "confirm",
+  "incumbent_outperformed_all_tuned": false,
+  "delta_d_is_a_lower_bound": true
+}
+report written: /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260905_real_report.json
+=== 2026-08-06 12:47:02 chain STEP2-S complete ===

@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_144",
+  "seed": 2,
+  "policy_hash": "ff8bcbf053a80d70a4483b7bf4ed343b79056935aa1a9c2d325bee7eaab30342",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_144",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 14464.45,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 169.85
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello, thanks for taking my call. I want to work through this with you. We've got an outstanding invoice for £14,464.45 that was due on the agreed 30-day terms and is now 15 days overdue. \n\nBefore we talk about next steps, I'd like to understand what's caused the delay on your end. Is this a cash-flow issue, a query about the goods or services, or something else we can address?\n\nIn the meantime, I'd like to propose that we settle the full outstanding amount by the end of next week—that's 8 days from today. That gives you a bit of breathing room while getting this off both our desks. Does that timeline work for you, or do you need a different date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 8,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thanks for reaching out directly—I appreciate the professional approach. Let me be straight with you: this is an admin error on our end, not a cash-flow or quality issue. We received the goods and they're exactly what we needed. The invoice simply fell through a gap in our processing workflow, and we've only just caught it. I take full responsibility for that.\n\nI genuinely want to resolve this quickly because I know you shouldn't be out of pocket because of our mistake. However, 8 days is tight for us given the admin process we need to run through internally to authorize and process the payment. \n\nWhat I can commit to is settlement within 35 days from the invoice date. That gives us enough runway to get our ducks in a row while still getting you paid well before things escalate. Can we work with that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty and the straightforward explanation—that really does help. And I'm glad the goods arrived as needed; that's the main thing.\n\nI understand the admin process takes time, and I respect that you're taking responsibility. However, 35 days from invoice date takes us to 50 days overdue by the time payment lands. At that point we're well into territory where statutory interest and compensation become a material issue under the Late Payment of Commercial Debts Act—and frankly, it's not where either of us wants to be.\n\nHere's what I'd propose as a middle ground: can we settle this within 21 days from today? That's roughly a fortnight—enough for your authorization process to run its course, but it keeps us within a reasonable commercial timeframe and avoids triggering formal escalation on my side.\n\nIf 21 days is still too tight, help me understand what the actual constraint is. Is it a monthly payment run, a specific approver's schedule, or something else? If I know what we're working with, we might find a date that works for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you on the statutory interest—that's a real concern for both of us, and I don't want this to escalate either. You're right that we need to move faster than 50 days overdue.\n\nLet me be transparent about our constraints: we operate on a monthly payment run cycle that's tied to our finance director's sign-off. We're currently in mid-cycle, which means the next full authorization window is in about 28 days. That's our standard process for invoices of this size.\n\nHowever, I recognize that's still putting us in uncomfortable territory. Here's what I can do: I can flag this as urgent and expedite it through an interim authorization that would allow us to process payment within 28 days from today. That brings the total overdue period to just under 44 days, which while not ideal, is materially better than 50 and gets this resolved before formal action becomes necessary.\n\nCan we land on 28 days? If there's any flexibility you can offer—even a partial waiver of the statutory sum given that this is a genuine admin error on our side rather than financial distress—that would signal good faith on both fronts and might help justify the expedite internally.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "That's genuinely helpful context, and I appreciate you explaining the finance director cycle. 28 days is a lot better than where we started, and I can see you're working within real operational constraints.\n\nHere's what I can do to make this work for both of us: if you can commit to payment within 24 days from today—just 4 days sooner—I'll waive the statutory interest and fixed compensation entirely. That means you pay the principal of £14,464.45 and nothing more. No added costs, no statutory sum hanging over this.\n\nThat takes us to just under 40 days overdue, which is still in reasonable commercial territory, and it signals to you that I'm genuinely willing to work with you given that this is a process failure rather than a solvency issue. It also gives you a clear, near-term target that should be manageable within your authorization window.\n\nCan we settle on 24 days with a full waiver of the statutory sum?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 24,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I really do appreciate that offer—a full waiver of the statutory sum is genuinely attractive and shows you're willing to meet me halfway. That's not lost on me.\n\nBut I need to be honest: 24 days is still too tight for us to reliably commit to. Our finance director's cycle is set, and pulling a payment forward by 4 days when we're already expediting this as an urgent flag creates real internal friction. I don't want to commit to something I can't deliver on—that would just create another problem instead of solving this one.\n\nWhat I can credibly do is 30 days from today. That gets us just under 45 days overdue, it sits comfortably within our next authorization window without requiring heroics, and it's a meaningful gesture on your part to waive the statutory sum entirely. That feels like genuine middle ground to me.\n\nI know 30 vs 24 is only 6 days in the scheme of things, but operationally it's the difference between me being confident I can deliver versus making a promise I'm unsure about. Can we settle on 30 days with the full statutory waiver? That way you get paid decisively before escalation becomes necessary, and I can guarantee the payment lands on time.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I understand your operational reality, and I do take the point that forcing an artificial acceleration creates real internal friction and risk. I don't want you to commit to something you can't deliver either.\n\nHowever, I need to be equally straightforward about where we stand. At 30 days from today, we're approaching 45 days overdue on a 30-day invoice. That's a material breach, and I've already stretched the statutory waiver to show good faith. But I can't simply absorb that timeline indefinitely without consequences.\n\nLet me be clear about what happens if we don't reach agreement: I will refer this to a debt-collection agency. They work on commission—roughly 10% of the debt—but those costs are recoverable from you as reasonable recovery expenses. If that doesn't succeed, we move to a county-court claim. The court fee is modest for this amount, but a judgment carries statutory interest at 11.75% per annum and includes my recoverable costs on top of the principal.\n\nMore than that: a judgment sits on the public register for six years. It materially affects your access to credit and will be flagged by credit-reference agencies. And if an unpaid judgment stays on the books and exceeds £750—which this one does—it can support a winding-up petition against your company.\n\nI genuinely don't want to go that route. But I also can't accept a 30-day timeline without some adjustment that reflects the genuine cost and risk I'm carrying.\n\nCan you get to 26 days? If you can, the full statutory waiver stands, and we move on.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 26,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I hear the weight of what you're saying, and I'm not dismissing the real consequences of escalation. A judgment and six-year registry hit would genuinely damage us—I'm not going to pretend otherwise. You've made clear what's at stake, and that's fair.\n\n26 days is genuinely difficult for me to commit to with the same confidence I can give you for 30. But I also recognize you're holding firm on the statutory waiver and you've already stretched in other ways. You're right that you shouldn't absorb the cost and risk alone.\n\nLet me propose this: I'll commit to 27 days from today with the full statutory waiver. That's a firm, credible commitment from me—genuinely within reach of our authorization cycle, no heroics, no risk I'm overselling. It's a meaningful move toward you from where I started, and it reflects that I understand the seriousness of your position without asking me to make a promise I can't keep.\n\nThat lands us at roughly 42 days overdue—closer to where reasonable commercial practice sits, and it shows you I'm prepared to move in good faith. Can we settle on 27 days with the full waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 27,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "You know what, I think we've found the middle ground here. 27 days is a genuine move toward me, and I can see you're being credible about what you can actually deliver on. That matters more to me than squeezing another day out of a timeline you're unsure about.\n\nI'm going to accept this. Full payment of the principal—£14,464.45—by 27 days from today, and I'll waive the statutory interest and fixed compensation entirely. No statutory sum, no additional costs beyond the invoice amount. That's my commitment to you.\n\nLet's get this done. I'll send over payment terms confirmation within the hour, and we can close the file cleanly on both sides. You've handled this professionally, and I appreciate the honesty throughout.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 27,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

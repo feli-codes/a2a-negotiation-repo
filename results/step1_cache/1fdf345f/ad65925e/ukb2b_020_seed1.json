@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_020",
+  "seed": 1,
+  "policy_hash": "ad65925e7345c29e6eb726da5aa37cffed4db3f2a4fa0a5e12fe94cd57c03265",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_020",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 751.45,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 59.84
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for speaking with me today. I'm reaching out regarding invoice [details from situation] for £751.45, which was due 30 days ago and remains outstanding at 82 days overdue.\n\nI understand that cash flow can be tight, particularly for larger organisations managing many suppliers. Rather than escalate this through formal debt recovery—which would add legal costs and statutory interest to what you owe—I'd like to find a practical solution that works for both of us.\n\nHere's what I'm proposing: if you can commit to settling the full principal of £751.45 within the next 14 days, I'm prepared to waive the statutory interest and fixed compensation accrued under the Late Payment of Commercial Debts Act entirely. That's a meaningful concession on our part, and it would resolve this cleanly without the need for further action.\n\nCan you work with a 14-day timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your constructive approach and the offer to waive the statutory interest and compensation. That's a gesture we don't take lightly.\n\nI want to be frank: the 82-day delay stems from an administrative oversight on our end rather than any cash flow crisis. We have the capacity to settle this, but I need to be realistic about our payment processing cycle. Fourteen days is very tight given the approvals and batch processing we need to navigate internally—we process supplier payments in cycles, and hitting that window would require exceptional handling.\n\nI can commit to settling the full £751.45 within 30 days from today. That's a meaningful tightening from where we are now, and it's a timeline I'm confident we can meet without placing strain on our operation. Given that this is our error and you've already been patient, I'd ask if you'd consider holding the statutory interest waiver at that timeline—it's a fair position for both of us, and it gets this resolved decisively.\n\nCan we work with 30 days and your full waiver of the statutory amounts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your acknowledgement that this stems from your side rather than dispute over the invoice itself. That's helpful context, and I can see you're genuinely committed to resolving it.\n\nThe 30-day timeline is workable, and I recognise the reality of your payment cycles. However, I do need to push back a little on the statutory waiver at that point. You've had the use of this money for 82 days already beyond agreed terms. While I'm willing to show flexibility on the payment date itself, asking me to waive the full statutory interest and compensation on top of that extended delay—when we could have escalated formally weeks ago—leaves us bearing the entire cost of the delay.\n\nHere's what I'm prepared to do: I'll accept settlement in full within 30 days from today, but I'd ask you to meet me halfway on the statutory sum. I'm willing to waive the fixed compensation (£40 under the Act) and reduce the accrued statutory interest by half. That's a genuine concession—you save money, I acknowledge your willingness to tighten the timeline—and it's a fair split of the impact of the delay.\n\nCan you accept 30 days with a partial waiver of the statutory amounts on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I genuinely appreciate the logic of your position. You've been patient, and asking you to absorb the full cost of delay on top of the extended timeline isn't reasonable. Your halfway offer on the statutory amounts—waiving the £40 fixed fee and cutting the interest in half—is fair and shows real good faith.\n\nI can accept that split. Thirty days plus a partial waiver on the statutory sums strikes a genuine balance: we're tightening our cycle meaningfully, you're getting substantive recovery of the Act amounts rather than nothing, and we both move past this without escalation.\n\nI can confirm: full principal of £751.45 settled within 30 days from today, with the fixed compensation waived and statutory interest reduced by half. That works for us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.5,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

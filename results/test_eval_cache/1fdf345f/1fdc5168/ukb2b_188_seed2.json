@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_188",
+  "seed": 2,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_188",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 615.32,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [invoice amount GBP 615.32] which is now 30 days overdue. As you know, the goods/services have been delivered and the principal amount is not in dispute.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to claim statutory interest and compensation. However, we recognise that these things can sometimes be resolved pragmatically between trading partners.\n\nHere's what we'd like to propose: If you commit today to settle the full principal of GBP 615.32 by 14 days from today, we will waive the statutory interest and compensation in full. This gives you a clear deadline, keeps costs down for you, and allows us to move past this quickly.\n\nThis is a genuine offer made in good faith, and we'd need your agreement to it by close of business today for it to remain on the table. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. We appreciate your willingness to resolve this pragmatically, and we take the matter seriously.\n\nThe principal amount of GBP 615.32 is indeed not in dispute, and we are committed to settling it. However, a 14-day timeline presents a genuine challenge for us at present. We are currently awaiting settlement from one of our own significant customers, which has created a temporary working capital constraint. This is not uncommon in our sector, but it does mean we need a little more runway.\n\nWe would like to propose 45 days from today as a realistic settlement date. This would allow us to clear our customer receivables and honour our obligation to you in full, while keeping the matter moving forward constructively.\n\nWe value our trading relationship with you and would not want this to escalate unnecessarily. Can we work together on a 45-day timeline? We're happy to discuss this further and explore what might work for both sides.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for the clear explanation of your position. We understand that working capital constraints can arise, and we appreciate your candour about the customer receivable cycle. That context is helpful.\n\nHowever, 45 days takes us to 75 days from the original invoice date—well beyond the agreed 30-day terms. That's a substantial extension, and frankly, it exposes us to significant cost under the statutory regime without any concession from you.\n\nLet me propose a middle ground: 28 days from today. This gives you nearly a month to mobilise your customer receivables while bringing the total time to a more defensible 58 days from invoice. It's a meaningful compromise on our part.\n\nIn exchange, if you can commit to that date, we would waive the statutory interest and fixed compensation in full—just as we offered on the 14-day proposal. That keeps your costs predictable and avoids the accumulation of additional charges.\n\nCan we settle on 28 days with full waiver of the statutory sum?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that offer—I genuinely appreciate the middle-ground approach and the full waiver of statutory interest and compensation. That's meaningful to us, and it signals good faith on your part.\n\nI want to be honest with you: 28 days is still tight given our customer receivable cycle, but I recognise it's a material compromise from your side. Let me propose 35 days from today. This gets us to 65 days from the original invoice date—still a reasonable position for both of us.\n\nHere's my thinking: our customer typically settles within 35–40 days, so a 35-day commitment to you aligns with realistic cash flow visibility on our end. We can then honour that date without cutting it dangerously close. If we commit to 28 and fall short, we're back in dispute territory. I'd rather give you a date we can actually meet with confidence.\n\nCan we settle on 35 days with the full statutory waiver you've proposed? That keeps your escalation costs at zero, resolves the matter cleanly, and gives us a date we can deliver against. I think that's fair for both sides.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your reasoning, and I think 35 days is a fair landing point. You've made a solid case for why that aligns with your customer receivable cycle, and I value the fact that you're committing to a date you believe you can meet with confidence rather than one you'd have to scramble for.\n\nHere's where we land: we will accept 35 days from today for settlement of the full principal of GBP 615.32, and we will waive the statutory interest and fixed compensation in full. This is a genuine concession on our part—those rights carry real value under the Late Payment Act, and walking away from them entirely is material. But it reflects the goodwill you've shown and keeps this dispute-free.\n\nI need your confirmation now that you're committing to payment in full by 35 days from today. Once I have that, we're done, and we can move forward as trading partners without further escalation. Can I have your agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

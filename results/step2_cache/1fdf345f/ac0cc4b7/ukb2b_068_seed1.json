@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_068",
+  "seed": 1,
+  "policy_hash": "ac0cc4b7666298c29d2b29f9f367f0599deea731d2bbddb385539a2f99dca5bc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_068",
+    "creditor_sme_size": "medium",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 10800.61,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 1136.12
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out regarding invoice [our ref] for GBP 10,800.61, which was due 30 days from delivery but remains outstanding at nearly 300 days overdue.\n\nWe've not yet received payment or an explanation for the delay, and we need to resolve this promptly. Before we discuss next steps, I'd like to understand what's been holding up settlement on your end. Is this a cash-flow issue, a dispute with the invoice itself, or something else entirely?\n\nI should note that under the Late Payment of Commercial Debts (Interest) Act 1998, this debt now carries statutory interest and fixed compensation. However, my preference is to work this out directly with you. \n\nWhat I'd like to propose is that we agree a firm date for full payment of the principal—GBP 10,800.61. If you can help me understand where things stand, we may be able to find a workable solution that avoids further escalation. What payment date could you commit to?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your direct approach. I appreciate the constructive tone, and I want to be equally frank with you.\n\nWe absolutely acknowledge this invoice and the principal amount is not in dispute. The 298-day delay reflects a genuine cash-flow challenge we've been working through over the past several months—not a quality or service issue. Your goods/services were received and have value to us, which is precisely why we want to settle this properly rather than let it escalate.\n\nI understand the statutory interest and fixed compensation under the 1998 Act, and I respect that you need certainty on recovery. Here's where we stand: our cash position has been under strain, but we're now in a position to commit to a structured repayment plan.\n\nGiven our current situation, I'd propose we settle the principal of GBP 10,800.61 within 120 days from today. This gives us a realistic window to marshal the resources while demonstrating genuine commitment on our part. I'd also suggest we discuss whether there's any partial relief on the statutory costs as a gesture of good faith on both sides—that would help us both move forward without legal escalation.\n\nCan we work with a 120-day timeline, and would you be open to discussing the statutory element?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and the acknowledgement that the invoice is genuine. Cash-flow challenges are real, and I also appreciate that you want to resolve this properly rather than push it to collection or court. That's sensible on both sides.\n\nHowever, I need to be direct: 120 days is a long runway for a debt that's already nearly 10 months overdue. That would take us to around five months from today before we see settlement. Given the strain this has already placed on our own cash cycle, I can't commit to that timeline without some movement on the statutory position.\n\nHere's my thinking: the statutory interest and fixed compensation under the 1998 Act are now substantial, and they exist for a reason—to penalise late payment and compensate for the cost of carrying an overdue debt. You've been in breach of the original 30-day terms for nearly 300 days. I can't simply write that off.\n\nBut I'm not here to bury you in legal costs. What I can do is this: if you can settle the full principal within 60 days, I'll waive the statutory sum entirely. That means you pay GBP 10,800.61 and we draw a line. Sixty days is still reasonable breathing room for you, but it's a material commitment that shows good faith.\n\nAlternatively, if 60 days is genuinely not feasible, we could structure a smaller upfront payment followed by the balance within 120 days—but in that case, the statutory element would remain in play.\n\nWhere can you flex on timing?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the clarity. You're right—298 days is a long overdue position, and asking for another 120 days pushes the envelope. I understand why you need movement, and I respect the offer: full waiver of statutory interest and fixed compensation in exchange for 60-day settlement.\n\nLet me be direct with you as well: 60 days is tight for us, but it's not impossible. We're actively working through our cash position, and a firmer deadline actually helps us prioritize allocation. If we can commit to 60 days with the statutory sum waived, that's a material incentive on both sides—you get certainty and recovery within a reasonable timeframe, and we avoid the compounding cost of interest and legal action.\n\nI can commit to GBP 10,800.61 in full within 60 days. That works for us, and more importantly, it gets this resolved without further friction.\n\nLet's lock that in: principal of GBP 10,800.61, payable in full within 60 days from today, statutory interest and fixed compensation waived in full. Do we have a deal?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

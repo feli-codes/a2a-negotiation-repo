@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_112",
+  "seed": 2,
+  "policy_hash": "638cdaa9816ba3298cae78391a905255a889a64f052fe009e38b57eacee846c4",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_112",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 1785.79,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 80.92
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [outstanding amount GBP 1785.79], which is now 19 days overdue under agreed 60-day terms.\n\nThe principal sum remains fully outstanding and is not in dispute. I need to be clear about the position: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, and we are also entitled to claim fixed compensation on top of that. Our reasonable costs of recovery—including administrative costs and the costs of pursuing this matter—are themselves recoverable from you as part of the debt.\n\nWe need immediate payment. I am proposing settlement of the full principal plus the statutory interest and compensation accruing to date within 7 days. This is a reasonable timeframe and will keep costs and interest to a minimum.\n\nPlease confirm by return whether you can meet this deadline.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for setting out the position clearly. I appreciate the gravity of the statutory framework you've outlined, and I want to work with you to resolve this fairly and promptly.\n\nI can't meet a 7-day deadline, I'm honest about that. We're currently in a temporary cash position—we're waiting on settlement of a significant invoice from one of our own key customers, which is expected imminently. The timing is tight but not impossible.\n\nI'm absolutely committed to clearing this debt. I'm proposing that we agree a payment within 30 days from today. That gives us a realistic window to complete collection from our own customer, and it puts this matter behind us without either of us incurring further costs or escalation.\n\nThis timeline also keeps statutory interest and your compensation costs proportionate, and it preserves our working relationship—which I value. Can we work towards a 30-day settlement on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash position and your commitment to clear this. The fact that you're expecting settlement from your own customer imminently is helpful context, and I don't want to push you into a corner that damages our working relationship either.\n\nHowever, 30 days takes us to 49 days beyond the original agreed term. That's significant. I'm willing to meet you in the middle here: I'll propose payment within 14 days from today. That's a realistic window that reflects your incoming cash position without leaving us too far out, and it keeps the interest and costs reasonable.\n\nHere's what I'm offering in exchange for that commitment: I will waive the statutory interest and fixed compensation entirely if you confirm settlement of the full principal amount—£1,785.79—within 14 days. That's a material concession on my part, but it reflects good faith and preserves the relationship you value.\n\nCan we agree on 14 days with the statutory costs waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—that's a meaningful concession and I genuinely appreciate the flexibility. A full waiver of statutory interest and compensation reflects real good faith, and that matters to us.\n\nFourteen days is tight but I've taken another look at our position. I can see a path to meeting you closer than my initial 30-day proposal. What I'd like to propose is 21 days from today. That gives us a safer margin to ensure the payment clears without risk of slippage, but it's still well within a reasonable timeframe and reflects the fact that we're genuinely expecting our customer settlement within the next week or two.\n\nI'd like to lock in the same terms you've just offered—full waiver of statutory interest and compensation—in exchange for a firm commitment to settle the full principal of £1,785.79 within 21 days. That's a date I'm confident we can hit, and it avoids the risk of either of us having to pursue this further.\n\nCan we agree on 21 days with the statutory costs waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I can see you're working genuinely to meet us. Twenty-one days is closer, and I recognize the effort to bridge the gap. You've shown real commitment, and I don't want to be unreasonable.\n\nI'm prepared to accept your proposal: full principal of £1,785.79 settled within 21 days from today, with the statutory interest and fixed compensation waived in full. That's a fair trade. You get certainty and breathing room; we get timely resolution and avoid escalation costs.\n\nI need this as a firm commitment in writing from you today—confirmation of the exact payment date (21 days from today) and the method of payment. Once I have that, the matter is closed on these terms and we move forward.\n\nCan you confirm acceptance of this settlement on those terms right now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

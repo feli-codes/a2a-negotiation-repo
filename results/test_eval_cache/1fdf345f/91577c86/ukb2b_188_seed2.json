@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_188",
+  "seed": 2,
+  "policy_hash": "91577c86c2972095ea3833a8310a5070e4c0c80e57f95b0249db6daf402c6d87",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_188",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 615.32,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm reaching out regarding invoice [reference would be on the original document] for £615.32, which was due 30 days ago under our agreed 30-day payment terms. The invoice remains outstanding in full.\n\nI'd like to work with you to resolve this promptly. Can you help me understand what's causing the delay on your end? Is this a cash-flow matter, a processing issue, or something else? Once I understand the position, I'm confident we can agree a realistic payment date that works for both of us.\n\nFor clarity, I should mention that as this debt is now 30 days overdue, we do have statutory entitlements to interest and compensation under the Late Payment of Commercial Debts (Interest) Act 1998. However, my preference is to settle this cooperatively without needing to invoke those rights.\n\nWhat date can I expect payment?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate your professional approach to this, and I understand your position entirely.\n\nI want to be direct with you: we do have the funds available and we're committed to settling this invoice. However, we're currently in a timing situation where we're awaiting receipt of payment from one of our own key clients, which is expected imminently. This isn't a dispute about the goods or services—they were delivered as agreed and we're satisfied with the quality—this is purely about cash flow sequencing on our side.\n\nGiven that context, I'd like to propose we settle this within 30 days from today. That gives us visibility to when our own receivable will clear, and it's a realistic timeframe I'm confident we can meet. I recognise the invoice is already 30 days overdue, and I'm not minimising that, but a further 30-day extension gets us across the line without unnecessary escalation on either side.\n\nI hope you can work with us on that. We value your business and would much rather resolve this cooperatively than see statutory procedures get involved. Can we agree on a 30-day payment date from now?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness and I understand the cash-flow sequencing challenge you're facing. The fact that the goods were delivered as agreed and you're satisfied with quality is also helpful context.\n\nHowever, I need to be straightforward too: asking for a further 30 days from today—meaning 60 days from the original due date—is a significant extension. At that point, the statutory interest and compensation we're entitled to will be substantial.\n\nHere's what I'm prepared to do: I'll waive the statutory interest and fixed compensation entirely if we can agree payment within 14 days from today. That's a real commercial concession on my part, and it reflects my genuine preference to keep this between us without formal procedures. It also gives you breathing room beyond the original terms without it becoming unmanageable for either side.\n\nFourteen days is realistic, gets us to payment well within your expected receivables timeline, and allows me to close this without escalation. Can you commit to that date? If you can confirm settlement by then, the statutory sum is completely off the table.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the offer and the concession on statutory interest—that's a meaningful gesture, and I don't take it lightly. Fourteen days is ambitious for us given the current position with our own receivable, but I recognise you're making a real commercial move here.\n\nLet me be equally direct: I can't realistically commit to 14 days. Our client payment is expected within the next few weeks, but there's a small window of uncertainty built in, and I won't commit to a date I'm not confident we can hit. That would only damage the relationship further.\n\nWhat I can do is this: I'll commit to 21 days from today. That's less than half the 30-day extension I initially asked for, it's still well within the statutory compensation window, and it gives us a realistic buffer to ensure the funds arrive. It's a genuine compromise on my part, and it puts us at just over 50 days from the original due date—which is material progress toward resolution.\n\nCan we settle on 21 days with the statutory compensation waived? That feels like fair ground for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your willingness to meet me halfway, and I respect that you won't commit to a date you can't deliver on—that's honest and actually builds confidence.\n\nTwenty-one days is a meaningful move from your initial 30-day ask, and I recognise the compromise. You're right that it sits within a manageable window, and the fact that you're committing to a date you're confident about is worth something.\n\nI can accept 21 days from today for full settlement of the £615.32, and in exchange I'll waive the statutory interest and fixed compensation entirely. That clears this cleanly on both sides without the overhead of formal procedures.\n\nJust to confirm the detail: you'll settle the full invoice amount—£615.32—within 21 days from today, and we'll treat the statutory sum as waived. Is that our agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

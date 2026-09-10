@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_148",
+  "seed": 1,
+  "policy_hash": "6fe82178a52130535edabbbbe4934b8574b9fd91f1a06230d26b7d5e8a5a0d8f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_148",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1056.94,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.1
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm writing about our outstanding invoice for £1,056.94, which is now 15 days overdue under the agreed 30-day terms.\n\nI want to resolve this quickly and without further cost to either of us. The principal amount is not in question, and I'm confident we can reach agreement today.\n\nHere's what I'm proposing: if you confirm payment in full by 14 days from now, I will waive the statutory interest and compensation that have accrued under the Late Payment of Commercial Debts Act. You pay only the principal of £1,056.94, and we close the matter cleanly.\n\nThis is a genuine offer—a fair middle ground that gets you time to arrange payment while sparing you the additional cost. But it's only on the table if we can agree it today. Shall we move forward on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for framing this constructively. I appreciate the offer to waive the statutory costs—that's a genuine gesture, and I don't take it lightly.\n\nLet me be direct about our position. The invoice wasn't disputed; it was an administrative oversight on our end. We have the funds available, and we're committed to settling this. However, 14 days is tight against our current payment cycle and outstanding commitments.\n\nWe value the relationship with your firm—you're an important supplier to us—and we want to resolve this fairly for both sides. I'd like to propose 21 days from today for full payment of the £1,056.94 principal. That gives us the runway we need while keeping the resolution timeframe tight and reasonable. In return, we'll accept the waiver of the statutory interest and compensation, and we close this cleanly.\n\nCan we work with 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I'm pleased to hear the invoice wasn't disputed and that you have the funds available. That's genuinely helpful. The 21-day proposal is reasonable, and I'm inclined to accept it on one condition.\n\nI need to understand what's driving the 21-day timeline. You mention your payment cycle and outstanding commitments—I respect that—but I want to be clear on the specifics. Is 21 days the hard constraint, or is there room to move closer to the original 30-day terms if it makes payment more straightforward on your end?\n\nThe reason I ask is this: at 15 days overdue already, every additional week carries risk for us as a small business. My proposal of 14 days was designed to keep that manageable while offering you the statutory waiver. I'm genuinely willing to extend to 18 days as a middle ground—that keeps both of us moving toward closure without creating undue strain on either side.\n\nCan you work with 18 days? If that's genuinely impossible, I'm prepared to listen to what 21 days would unlock, but I'd like to understand the constraint first.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the probe, and I'll be equally direct. The 21-day timeline isn't arbitrary—it reflects genuine constraints on our payment schedule. We're a large corporate with multiple payables running in parallel, and our cash management operates on a disciplined monthly cycle. Accelerating beyond that creates cascading complications downstream that I can't simply wish away.\n\nThat said, I hear your concern about the additional exposure you're carrying. You're right that every week matters for a business your size. Let me be honest: 18 days is genuinely difficult for us to accommodate. It would require us to break our normal payment sequencing, which creates friction with our other creditors and our finance team.\n\nHere's where I think we can meet: I'll move to 19 days. That's a meaningful concession from my position—it's only five days beyond your original ask—and it keeps both of us within a reasonable timeframe without forcing me to fundamentally disrupt our process. The statutory waiver remains on the table in full.\n\nI'm confident 19 days is achievable for us. Can we settle on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 19,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the concession. You've moved meaningfully—from 21 to 19 days—and I can see you've thought through the constraints on your end. That matters to me.\n\nLet me be equally fair. I hear you on the payment cycle friction, and I don't want to force a choice between us and your other creditors. That's not a sustainable relationship. So here's where I land: I'll accept 19 days for full payment of the principal, and I'll waive the full statutory interest and compensation in return.\n\nThat's my final position, and I'm offering it now. You get the breathing room your cycle requires. We get a firm closure and avoid the cost and time of escalation. Both of us move forward cleanly.\n\nCan we agree on that—£1,056.94 in full by 19 days from today, with the statutory costs waived in their entirety?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 19,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

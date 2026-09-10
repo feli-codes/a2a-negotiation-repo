@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_153",
+  "seed": 3,
+  "policy_hash": "3a20f32de7ff5c6fa3ad74c13f60320facb0a2fbd753d2e0815d3829fd7ec6ed",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_153",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 8529.59,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 259.46
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good afternoon. Thank you for taking my call. I'm writing regarding invoice [ref] for £8,529.59, which was due 30 days ago and remains outstanding at 69 days overdue.\n\nWe value our trading relationship and would prefer to resolve this quickly and fairly, rather than escalate the matter. To that end, I'm prepared to make you a concrete offer.\n\nIf you commit to paying the full principal of £8,529.59 within 14 days, we will waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts (Interest) Act 1998. This represents a genuine concession on our part—one we're prepared to make now in exchange for a firm settlement date.\n\nCan we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your willingness to resolve this constructively. I genuinely appreciate the offer and the spirit in which it's made. However, I need to be candid about our current position.\n\nWe're experiencing a genuine cash flow disruption at the moment—a significant client payment that was due to us has been delayed, which is creating temporary liquidity pressure across the business. While we absolutely intend to honour this obligation, committing to 14 days puts us in an impossible position.\n\nThat said, I don't want this to become an adversarial matter either. We value your partnership and want to find a realistic path forward that acknowledges both the seriousness of the delay and the constraints we're working within.\n\nWould you be open to extending the timeline to 60 days? That would give us the breathing room we need to manage our cash flow responsibly while still settling this well before any formal escalation becomes necessary. In exchange, I'm prepared to accept the statutory concession you've offered—we won't dispute the interest and fixed compensation if you'll agree to the 60-day extension.\n\nCan we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand that cash flow disruptions are genuine challenges—especially when they stem from client delays beyond your control. That context is helpful, and I don't want to be unreasonable.\n\nHowever, I need to be direct: 60 days takes us to well over four months from the original due date. At that point, the delay will have been substantial enough that we'll have real difficulty justifying to our own stakeholders—and to our finance team—why we've extended this far without escalating through the formal channels available to us.\n\nWhat I'm hearing is that you need runway. Let me ask: is 60 days genuinely what you need to resolve the client payment issue, or is it a position you've opened with? And more practically—if that delayed client payment lands within the next 30 days, could you settle with us then?\n\nHere's what I'm willing to do: I'll move to 35 days, and I'll waive the statutory interest and fixed compensation entirely. That's a meaningful concession—we're leaving money on the table. But it needs to be matched with a realistic commitment from you. 35 days is workable for us without escalation, and it shouldn't put impossible pressure on you if the cash flow improves as expected.\n\nCan you work with 35 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "You're being fair, and I appreciate both the offer and the directness. Let me be equally straight with you: the 60 days was a starting position, yes—but it also reflected genuine uncertainty about timing. You're right to press on that.\n\nThe honest answer is that we should have clarity on the client payment within the next 3–4 weeks. If it lands on schedule, we could absolutely settle with you sooner than 60 days. The reality is that 35 days is tight but not impossible if things move as we expect them to. And frankly, given the position we've put you in, it's reasonable that we move toward your timeline rather than the other way around.\n\nI'm going to commit to this: I can give you a firm date of 35 days for full settlement of the £8,529.59. I accept your offer to waive the statutory interest and fixed compensation entirely. That's a genuine gesture on your part, and I'm not going to squander it or your goodwill by continuing to negotiate.\n\nLet's close this on those terms—35 days, full waiver of the statutory sum.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

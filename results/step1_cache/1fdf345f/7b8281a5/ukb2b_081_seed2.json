@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_081",
+  "seed": 2,
+  "policy_hash": "7b8281a5e4ec688bc11b9983f2df6e16819831d37646173c966a073b8df76abc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_081",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 26809.12,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 281.24
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing regarding invoice reference [amount GBP 26,809.12], which is now 21 days overdue against agreed 30-day terms.\n\nThe principal sum remains fully outstanding and undisputed. I need to be clear about the position: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum plus fixed compensation. These sums are accumulating daily and are, in turn, recoverable from you as reasonable costs of recovery.\n\nWe've allowed a reasonable grace period. We now need a firm commitment to settle the full principal amount. What date can you commit to for payment in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for bringing this to my attention formally. I understand your position and the statutory framework clearly. I appreciate your patience so far.\n\nLet me be direct with you. We have received the goods/services in question and recognise the debt fully—there is no dispute on principal. However, we are currently awaiting settlement from one of our major customers, which is creating a short-term cash-flow constraint. This is a timing issue, not a solvency issue.\n\nSeven days is simply not realistic for us to commit to. We have a strong working relationship and I want to preserve that, but I need to be honest about what we can deliver.\n\nI can commit to full payment within 28 days from today. That gives us the runway we need to receive our own inbound funds, and it demonstrates good faith within a commercial timeframe. I'd like to propose we settle on that basis and put this matter to rest without the need for escalation or statutory complications on either side.\n\nCan we work with 28 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your openness and your recognition of the debt. I understand you have a genuine cash-flow timing issue, and I value our working relationship too. That said, 28 days takes us to 49 days from the original invoice date—nearly seven weeks against a 30-day term. That's a material extension.\n\nHowever, I'm willing to meet you halfway. Here's what I can offer:\n\nI will **waive the statutory interest and fixed compensation in full** if you commit to settle the entire principal of GBP 26,809.12 within **21 days from today**. That's a meaningful commercial gesture—we're walking away from several hundred pounds in statutory sums to which we are legally entitled.\n\nThis gets you just one week beyond the original 30-day term, and it gets us closed without escalation. The principal remains unchanged and fully due; the statutory complications disappear entirely if you hit that date.\n\nCan you commit to 21 days? That's the middle ground I can offer.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that offer and the commercial spirit behind it. Waiving several hundred pounds in statutory entitlements is a real concession, and I don't take that lightly. You've clearly thought about preserving our working relationship, and that matters to us.\n\nHowever, 21 days puts us in a difficult position. Our inbound settlement from our customer isn't expected until around day 25-26. Committing to 21 days would require us to bridge that gap from other sources, and frankly, at this point in our month, that would mean drawing on facilities we'd rather keep available for operational headroom.\n\nI want to be realistic with you rather than commit to something I'd struggle to honour. What I can genuinely commit to is **25 days from today**. That sits us comfortably within the window when we expect our customer funds to clear, and it gives us certainty. It's still well within a reasonable commercial timeframe and avoids the statutory escalation you'd understandably prefer to avoid.\n\nI'd like to propose: full principal payment of GBP 26,809.12 within 25 days, and I'm willing to accept that your statutory interest and compensation remain on the table if we miss that date—that puts real teeth on our commitment and shows good faith on our side.\n\nCan we land on 25 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 25,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your candour and your willingness to keep the statutory position live as an incentive. That's a constructive position and shows you're taking this seriously.\n\nLet me think about this carefully. You're telling me funds are expected around day 25–26, and that 21 days would force you to use operational credit facilities. I hear that, and I understand the distinction between a timing problem and a funding problem.\n\nHere's where I land: I can work with 25 days. That's five days over the original term, and it aligns with your expected inbound settlement. That's realistic and workable.\n\nBut I want to be clear on what that means. If payment lands on or before day 25, we close this with goodwill on both sides and move forward as normal. If we miss that date, the statutory interest and fixed compensation remain fully live—they will continue to accrue, and they become recoverable as part of the overall debt.\n\nSo let me confirm: you're committing to full settlement of GBP 26,809.12 by day 25 from today, and you understand that missing that date leaves the statutory sums in play?\n\nIf that's the case, I can accept that, and we can draw a line under this.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 25,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 25,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

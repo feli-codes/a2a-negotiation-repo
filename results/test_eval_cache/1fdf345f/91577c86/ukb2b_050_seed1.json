@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_050",
+  "seed": 1,
+  "policy_hash": "91577c86c2972095ea3833a8310a5070e4c0c80e57f95b0249db6daf402c6d87",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_050",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 21300.54,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 154.86
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking the call. I'm reaching out regarding invoice [reference not specified in brief] for GBP 21,300.54, which was due 8 days ago under our agreed 120-day terms. The principal amount remains outstanding and undisputed.\n\nBefore we discuss next steps, I'd like to understand what's causing the delay on your end. Is this a processing issue, a cash-flow challenge, or something else? I'm keen to work together to resolve this promptly.\n\nIn the meantime, I'd like to propose that we settle the full outstanding amount within 14 days. That gives you a reasonable window while getting this back on track. Does that timeline work for you, or is there a date you'd suggest?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your direct approach. Let me be candid: the delay is entirely on our end—it's an internal approval bottleneck rather than a dispute or genuine cash-flow crisis. We've had the invoice sitting in our process pipeline, and I take responsibility for that. The goods were received in good order and the amount is not in question.\n\nThat said, 14 days is quite tight for us given the current state of our approval workflow. While we want to resolve this promptly, we need a realistic window to route this through our authorisation channels without compounding the problem. I'd like to propose 60 days from today—that gives us the breathing room to process this properly while staying well within reasonable commercial terms. I recognise we're already past the agreed 120-day mark, so I'm not asking for an extension beyond that; I'm asking for a manageable timeline to clear the backlog.\n\nCan we work with 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the bottleneck, and I understand that large organisations have approval workflows to navigate. I'm glad the goods are in order and the amount isn't disputed—that does simplify things.\n\nHowever, 60 days takes us to 68 days past the original due date, which puts us in difficult territory. That's well beyond what we can absorb for a firm our size without real financial strain.\n\nHere's what I'm prepared to do: I'll waive the statutory interest and fixed compensation in full—a material concession given that we're entitled to those under the Late Payment Act—in exchange for payment within 30 days. That's a significant gesture on my side, and it represents genuine give-and-take. Thirty days is tight enough to signal urgency within your approval process, but it's also realistic for a large organisation to achieve.\n\nCan we meet at 30 days with the statutory sum fully waived? If you can confirm that commitment today, we're done, and you keep the statutory costs off your bill entirely.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really do appreciate the waiver of statutory interest and compensation—that's a meaningful concession and I don't take it for granted. It signals good faith on both sides, and I want to reciprocate.\n\nHowever, I need to be honest: 30 days is genuinely difficult for us to commit to with certainty. Our approval bottleneck isn't something I can wave away with a signature—it's a process constraint that affects multiple stakeholders. Committing to 30 and then missing it would damage our relationship far more than negotiating a realistic timeline now.\n\nThat said, I absolutely hear the urgency, and I want to close the gap. Here's what I can do: I'll commit to 45 days from today. That's still well within our approval window—much tighter than the 60 I initially proposed—and it gets us past this without either of us overcommitting. And to match your gesture: I'll accept the statutory interest and compensation waiver in full, on the condition that we lock in the 45-day timeline now.\n\nSo: full payment of GBP 21,300.54 in 45 days, with statutory costs completely waived. That's a firm commitment I can make today, and it shows we're both willing to move toward each other.\n\nCan we settle on 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the realism in your answer, and I recognise that 45 days reflects a genuine commitment within your process constraints. The fact that you're willing to accept the full statutory waiver in exchange tells me you're serious about closing this.\n\nI can work with 45 days. That's a fair middle ground, and your willingness to meet me there—and to lock in the statutory waiver—demonstrates good faith on both sides. We've moved from 60 to 45, and that matters.\n\nLet me confirm: full settlement of GBP 21,300.54 on day 45 from today, with statutory interest and fixed compensation fully waived by us. Is that your understanding, and can we formalise that commitment now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

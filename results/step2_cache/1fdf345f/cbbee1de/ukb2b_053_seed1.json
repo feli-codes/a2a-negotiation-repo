@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_053",
+  "seed": 1,
+  "policy_hash": "cbbee1de9a93cb979a1cf95a905224b0923bcf0a1c04cb516250ef36a54ff8d5",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_053",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 45731.69,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 350.27
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [our ref] for £45,731.69, which is now 17 days overdue under the agreed 30-day terms. \n\nThe full amount remains outstanding and we need to resolve this promptly. Rather than escalate this matter further, I'd like to propose a straightforward settlement. We're prepared to waive the statutory interest and compensation accrued under the Late Payment of Commercial Debts Act in full—provided you commit to paying the principal in full by 14 days from today. That's a meaningful gesture on our part, and it keeps this between us without involvement of solicitors or collection agencies.\n\nI recognise that cash flow can tighten, but 14 days is a fair runway. Can we agree to that, or do you need to discuss a slightly extended date? I'm open to reasonable flexibility, but I need a firm commitment today so I can close this out.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your offer—I appreciate the willingness to waive the statutory interest and fixed compensation. That's generous, and I don't take it lightly.\n\nI want to be straightforward with you: we're facing a temporary cash flow disruption at the moment that has made it difficult to settle on our usual terms. It's a challenging period, but it's not permanent. Fourteen days is simply too tight for us to guarantee payment given our current position.\n\nI'd like to propose 60 days from today instead. That gives us a realistic window to resolve our cash position while still demonstrating serious commitment on our part. We've been a solid customer, and I'm confident this is a manageable timeline for both of us. We'll make this a priority the moment we're able.\n\nCan we work with 60 days? I'm happy to put this in writing and treat it as a formal commitment.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S2",
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_186",
+  "seed": 2,
+  "policy_hash": "eddeeab1ec2be111affc657efea04593d68681bb49b7816e40d81a9223662686",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_186",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 51805.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 266.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing regarding invoice outstanding for GBP 51,805.37, now 10 days overdue under agreed 30-day terms.\n\nThe full principal amount remains due and payable in full. I need to be clear about the position: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus the Bank of England base rate (currently 11.75% per annum), alongside a fixed compensation sum of GBP 70.00. These statutory entitlements are now running in our favour, and our reasonable costs of pursuing recovery are themselves recoverable from you as part of the debt.\n\nI expect settlement of the full outstanding amount—principal plus any accrued statutory interest and compensation—within 14 days. That will bring you to day 24 from the original invoice date and will limit further accumulation.\n\nCan you confirm your position on settlement and when we can expect payment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your letter. I understand the position and take the statutory entitlements seriously. I want to be equally direct with you.\n\nWe received your goods in good faith and the principal amount of GBP 51,805.37 is not in dispute. The reason this invoice remains outstanding is that we are currently awaiting settlement from our own customer—this is a timing issue, not a question of our ability or willingness to pay. We are a reliable customer with a good trading history, and this temporary position does not reflect our usual standard.\n\nFourteen days presents a genuine difficulty for us given our current cash-flow dependency on that incoming payment. However, I recognise that we are now in breach of your terms and that statutory interest is accruing daily.\n\nI want to reach a settlement that is fair to you and realistic for us. I propose payment in full within 30 days from today. This is a fixed commitment; it aligns broadly with the original contract terms and gives us the window we need to bring the cash in.\n\nI would also ask: are you willing to discuss a waiver or reduction of the statutory interest and fixed compensation if we settle within that 30-day window? That would reflect the good faith effort on both sides and keep the relationship intact.\n\nWhat is your view?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness and your recognition of the position. I also note your trading history and take seriously your assurance that this is a timing issue, not a solvency issue. That matters to us.\n\nHowever, 30 days from today takes us to 40 days from the original invoice date—10 days further into breach. That is a material extension, and the statutory interest will continue to accumulate daily at 11.75% per annum. I cannot simply absorb that cost on our own books.\n\nI am prepared to offer you a genuine middle ground: settlement of the full principal within 21 days, and in exchange for that commitment, I will waive the statutory interest and fixed compensation in full. That is a meaningful concession on our part—worth approximately GBP 830 to you at today's rate of accrual—but it reflects your good faith and keeps the relationship intact as you have asked.\n\nTwenty-one days gives you a realistic window without pushing us into unacceptable territory, and it removes the statutory burden entirely if you stick to the date.\n\nCan you commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That is a fair and generous offer, and I appreciate the gesture. Twenty-one days is workable for us. I can commit to settlement of the full principal amount of GBP 51,805.37 within 21 days from today. The waiver of statutory interest and fixed compensation is a meaningful concession and reflects the trust you are placing in us to deliver on time—we will not let you down on that commitment.\n\nI can confirm payment in full within 21 days. Let me propose we formalize this today: we settle in full by that date, the statutory interest and compensation are waived in their entirety, and we draw a line under this matter. That works for us and I believe it works for you as well.\n\nThank you for working with us on this.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

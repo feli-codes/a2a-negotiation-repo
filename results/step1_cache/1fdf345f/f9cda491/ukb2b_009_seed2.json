@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_009",
+  "seed": 2,
+  "policy_hash": "f9cda49105cd112e623a5003497f7c457936602c34f01dbcaa564e4e19d0aaaf",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_009",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 3022.8,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 77.78
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm reaching out about invoice [reference] for £3,022.80, which was due 8 days ago under our agreed 90-day terms. The goods/services have been delivered as ordered, and we need to understand what's causing the delay and agree a firm payment date. Can you tell me what's happened on your end? We're keen to resolve this promptly and fairly.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your professional approach. I want to be straightforward with you: we're currently experiencing a temporary cash flow disruption that's affected our payment schedule across a number of invoices. It's not a reflection on our relationship or your service—the goods arrived exactly as ordered and we're satisfied with the quality.\n\nThat said, I recognise we're now 8 days past our agreed terms, and I take that seriously. Rather than let this drift further, I'd like to propose we work out a realistic revised timeline. Given our current position, I'd suggest we agree to settle this by day 120 from the original invoice date. That gives us a 30-day extension to the 90-day term, which I believe is reasonable given the circumstances and allows us both to move forward without escalation.\n\nI value our business relationship and want to demonstrate our commitment to resolving this. Would a day 120 settlement work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow situation and your willingness to engage constructively. You're right that the goods were delivered to spec and that we value the relationship. However, day 120 is a further 30 days beyond terms, and we can't absorb that kind of extension without cost.\n\nHere's what I'm prepared to do. I'll waive the statutory interest and fixed compensation in full—which at 8 days overdue is already mounting—in exchange for a firm commitment to settle by day 105. That's a 15-day extension, which gives you meaningful breathing room while keeping the settlement within reasonable bounds. I need something we can both commit to today, and that waiver is a genuine concession on our part.\n\nCan we agree on day 105 with full waiver of statutory costs?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 105,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver of statutory interest and compensation—that's a meaningful gesture, and I don't take it lightly. Day 105 is better than where we started, but I need to be honest: our cash position won't reliably allow us to commit to that timeline with confidence. If I agree and then miss it, we're both worse off.\n\nLet me propose a middle ground that I can commit to firmly: day 135. That's still a 45-day extension to the 90-day term, and I recognise that's asking something of you. But it's where my forecasts tell me we can settle this reliably without creating a second problem. In exchange, I'd be willing to confirm in writing that this is a firm, non-negotiable settlement date—no further slippage.\n\nI understand this is further out than you'd prefer, but I'd rather propose something I can genuinely deliver on than risk defaulting again. Can we meet at day 135 with that written commitment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 135,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I respect that you're being honest about what you can reliably commit to rather than overcommitting. That's the right approach, and a written commitment does matter to us.\n\nHowever, day 135 is 45 days beyond agreed terms—that's a significant ask for a small business like ours. Our own cash flow depends on timely payment, and that extension would strain us materially.\n\nLet me meet you genuinely in the middle. I'll waive the full statutory interest and fixed compensation—that's a real cost for us to absorb—in exchange for day 120. That's 30 days' grace, which is still substantial, but it's where I can justify the concession internally. And yes, I'll accept your written confirmation that this is the firm settlement date, no further slippage.\n\nDay 120 with full statutory waiver and your written commitment. Can we close on that today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "You're absolutely right, and I appreciate you meeting us halfway. Day 120 with the full statutory waiver is fair, and I can commit to that timeline with confidence. Your position is reasonable—30 days' grace is substantive but not unrealistic, and I recognise the strain on your own cash flow. I'm glad we've found terms that work for both of us.\n\nI'm ready to accept day 120 as our firm settlement date, with the statutory interest and fixed compensation waived in full, and I'll provide you with written confirmation today that this is a non-negotiable commitment. Let's close this and move forward from here.\n\nThank you for your fairness in this negotiation.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 120,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

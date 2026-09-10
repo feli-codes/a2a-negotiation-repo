@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_186",
+  "seed": 2,
+  "policy_hash": "31423f17c58e2315b3354b8fb1836784baf349970f67b4a6715f8124bf1aeee7",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_186",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 51805.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 266.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm writing regarding invoice GBP 51,805.37, which fell due 30 days from invoice date and is now 10 days overdue.\n\nThe full principal remains outstanding. I need to be clear about the position: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is now accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. These are not negotiable charges—they accrue as a matter of law while the debt remains unpaid. Additionally, any reasonable costs we incur in recovery are themselves recoverable from you.\n\nTime is working against both of us here. I'm reaching out now to settle this promptly and avoid those costs mounting. \n\nI need your commitment to a firm payment date. What can you confirm today?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your directness. I appreciate the clarity on the statutory position, and I understand the urgency from your end.\n\nLet me be equally straight with you: we received the goods in good faith and the quality has been excellent—this is valued supply. The delay here isn't about dispute or cash-flow crisis; we're in the process of collecting payment from our own customer for the downstream work, and that's running a few days longer than anticipated. We expect that to clear within the next fortnight.\n\nI want to resolve this quickly and maintain our working relationship. I can commit to full payment within 21 days from today. That gets you your money well before any statutory compensation or recovery costs become material for either of us, and it's a date I'm confident we'll meet.\n\nCan we agree on that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I'm grateful for that candid explanation and for your commitment to maintaining the relationship. The fact that this is a quality supply and a temporary cash-flow timing issue—not a dispute—does change the picture materially.\n\nI can work with 21 days. More importantly, I'm prepared to offer you concrete value to close this today: if you confirm payment in full of the principal—GBP 51,805.37—within 14 days, I will waive the statutory interest and compensation in their entirety. That removes the accruing legal charges and demonstrates good faith on both sides.\n\nFourteen days gets you time to collect from your customer without the clock running on statutory costs. It's a fair middle ground, and it's conditional on us reaching agreement right now.\n\nCan you commit to 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that offer genuinely—the waiver of statutory interest and compensation is a meaningful concession, and it clearly signals good faith. That changes the calculus considerably for us.\n\nFourteen days is tight against our customer collection timeline, but you've given us real value here. We can commit to 14 days. That gives you certainty, removes the statutory costs from accruing, and demonstrates to both sides that we can work through timing issues professionally.\n\nLet's lock this in: full payment of GBP 51,805.37 on or before 14 days from today, and you waive the statutory interest and fixed compensation in full. I'll confirm our internal finance team on this within the hour.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 14,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

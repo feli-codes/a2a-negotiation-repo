@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_153",
+  "seed": 3,
+  "policy_hash": "e357f36f5a4c29c54faf0c17156173c85bc43ac0367d95ef6a007d84af2a2139",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_153",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 8529.59,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 259.46
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm contacting you regarding invoice [reference] for GBP 8,529.59, which was due 30 days from delivery and is now 69 days overdue. We value our trading relationship and want to resolve this promptly. Can you help me understand what's caused the delay on your end, and when we can expect settlement? I'd like to propose that we aim for payment within the next 14 days. What would work for your team?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. We appreciate your professionalism and the value you clearly place on our relationship. I want to be straightforward with you: we're currently experiencing a period of temporary working capital constraints that have affected our payment schedule across several vendors. This isn't a dispute about the invoice—the amount and services are not in question.\n\nFourteen days is unfortunately not realistic for us at present. However, we're committed to resolving this and maintaining our partnership. We're looking at a longer settlement window—I'd propose 60 days from today—which would give us the breathing room we need to process this through our payment cycle while ensuring you receive your funds with certainty. \n\nCan we work towards that timeframe? I'm keen to find a solution that's fair to both sides and keeps us trading.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the working capital position, and I recognise that you're committed to honouring the debt. The fact that there's no dispute on the invoice itself is helpful and gives us a clear foundation to work from.\n\nSixty days takes us well beyond the original payment terms and represents a substantial extension from where we are today. Given that we're already 69 days overdue, I need to strike a balance: I can't simply absorb another two months without some adjustment to reflect the additional time and carrying cost to us.\n\nI'd propose 45 days from today as a midpoint. That gives you meaningful breathing room—roughly six weeks to work through your payment cycle—while bringing the total elapsed time into a more manageable window for us. Can you meet me at 45 days, or is there a specific constraint in your payment calendar that makes a particular date more realistic than another?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you meeting me in the middle, and I recognise the position you're in. Forty-five days is genuinely workable for us. That gives us the window we need to get our cash position sorted while honouring our obligation to you without unnecessary delay. I'm comfortable accepting that timeframe. Can we formalise 45 days from today as our settlement date?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

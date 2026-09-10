@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_073",
+  "seed": 2,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_073",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 3360.78,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 99.21
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out about invoice [reference omitted] for £3,360.78, which is now 27 days overdue under our agreed 30-day terms.\n\nI recognise that cash flow can tighten, and I want to find a practical solution that works for both of us. Here's what I'm proposing: if you can commit to paying the full principal of £3,360.78 within the next 10 days, I'm prepared to waive the statutory interest and fixed compensation entirely. That's a meaningful concession on our part—we're entitled to it under the Late Payment of Commercial Debts Act, but I'd rather have certainty of payment than pursue it.\n\nCan we work with a 10-day settlement? If that's too tight, I'm open to discussing a slightly longer timeframe, but I need a firm date and your agreement today for me to set this concession aside.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your call and for approaching this constructively. I appreciate the offer to waive the statutory interest and compensation—that's genuinely helpful and I don't take it lightly.\n\nI need to be straight with you: 10 days is genuinely tight for us right now. We're a growing firm, and like many SMEs at the moment, our cash flow is constrained by the pace at which our own customers settle with us. We've got funds committed downstream that we're still waiting to receive, and pulling payment forward by that margin would create real strain.\n\nThat said, I want to find a solution that works. Rather than leave this hanging, I'd like to propose 21 days. That gives us breathing room to receive the funds we're expecting, while still getting you paid well within a reasonable timeframe and keeping your statutory interest and compensation off the table—which, as you've noted, is a genuine concession from you.\n\nCan we work with 21 days? I can commit to that today.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about cash flow—that's genuinely useful. 21 days is better ground, and I can see the logic behind it. The fact that you're waiting on funds from your own customers is a position I recognise; most growing firms are in exactly that spot right now.\n\nHowever, I need to be equally straight with you. You're asking me to move from 10 days to 21, and that matters to us. At 27 days overdue already, another three weeks takes us to 48 days past the agreed 30-day term. That's a material extension, and it leaves the principal sitting on my books for nearly seven weeks from invoice date.\n\nHere's where I'd like to land: can we split the difference at 14 days? That's a real concession on your cash flow, but it keeps the debt moving rather than becoming a longer-term burden. If you can commit to 14 days, the statutory interest and compensation remain waived in full—that's still worth a significant sum to you, and it shows good faith on both sides.\n\nIs 14 days realistic for you, or do I need to understand more about when those downstream funds are actually expected to land?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you on the timeline, and I appreciate that 48 days from invoice is a material ask. You're right to push back on that. Let me be equally straight: 14 days is genuinely difficult. Our expected receipts—and I'm fairly confident on the timing—are tracking to land around day 18 to 20 from now. Before that point, committing to payment creates a cash shortfall we'd have to bridge elsewhere, which would be costly and disruptive.\n\nBut I also recognise you've made a real concession on the statutory interest and compensation. That matters, and I don't want to leave you exposed indefinitely either.\n\nWhat if we land at 18 days? That's meaningfully closer to your request, it aligns with when I'm confident the funds will arrive, and it keeps us both moving forward. The full waiver of statutory interest and compensation stays in place. It's a genuine middle ground—I'm not asking you to move much further, but it genuinely reflects when I can deliver with confidence.\n\nCan we commit to 18 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You've made a fair case, and I can see the logic: day 18 to 20 is when you're expecting those receipts, and asking you to bridge elsewhere before that would be genuinely costly. I get it.\n\nLet me be equally direct: 18 days works for me. That's a meaningful move from our opening position, and it's based on a real understanding of your cash position. I'm satisfied that you're giving me a firm date anchored to when funds will actually land.\n\nSo here's what I'm confirming: I will waive the statutory interest and fixed compensation in full in exchange for your commitment to pay the principal of £3,360.78 in full by day 18 from today. That's a clean, straightforward deal—no hidden costs, no additional charges. You get certainty and a real financial concession. I get certainty of payment and closure.\n\nCan I take your agreement to settle on that basis? I'll need a confirmation from you today so I can close this off on our end.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 18,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

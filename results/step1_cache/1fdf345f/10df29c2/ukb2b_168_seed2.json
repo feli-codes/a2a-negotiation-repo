@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_168",
+  "seed": 2,
+  "policy_hash": "10df29c26184c3700d2a27c93c4d7c4b84113e7f3044dd75d6e17c8dc1991394",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_168",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 745.92,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.72
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call regarding the outstanding invoice for GBP 745.92, which is now three days overdue on our agreed 30-day terms.\n\nI appreciate that cash flow can be tight, and we want to reach a solution quickly without this escalating further. Here's what I'm prepared to do: if you can commit to paying the full principal of GBP 745.92 within 14 days, I will waive the statutory interest and compensation due under the Late Payment of Commercial Debts Act. That's a meaningful concession on our side—but it's conditional on you confirming that commitment to me today.\n\nThis keeps the matter simple, costs and legal fees out of the picture, and gives you a clear, manageable timeframe. Can we agree on 14 days from today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your pragmatic approach. I genuinely appreciate the offer to waive statutory interest and compensation—that's generous and I don't take that lightly.\n\nHowever, I need to be direct with you: 14 days is genuinely tight for us at present. We're currently awaiting settlement from one of our own major customers, which is directly affecting our cash position. I expect that to clear within the next few weeks, but I can't in good conscience commit to 14 days when I'm not certain we'd meet it without creating real stress.\n\nI want to honour this obligation reliably, and I'd rather propose a realistic date that I can deliver on than risk disappointing you twice. Would you be willing to extend that to 21 days? That gives us breathing room and a much higher confidence level on our end, and I can commit firmly to that timeline. We can still dispense with the statutory sums if we can agree on that basis—you get certainty and full payment without legal overhead, and we get a workable window.\n\nCan we find middle ground at 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about your cash position, and I respect that you're being realistic rather than promising something you can't deliver. That's the kind of conversation that builds trust.\n\nI understand you're awaiting settlement from a major customer—that's a legitimate constraint, and it tells me you're not ducking the debt, you're managing genuine timing. Twenty-one days is a fair compromise, and I'm willing to meet you there.\n\nHowever, I do need to be clear on one point: my offer to waive statutory interest and compensation stands only if you confirm that full payment—the principal of GBP 745.92 in full—will land with us within 21 days. I need that as a firm commitment from you. If we do agree on 21 days and you do honour it, the statutory sums are waived entirely. But the principal itself is not negotiable, and the date needs to be certain.\n\nCan I get that firm commitment from you on 21 days for the full amount?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I'm grateful for your flexibility and the trust you're extending here. I can absolutely give you that firm commitment: full payment of GBP 745.92 will reach you within 21 days from today. That's a date I can stand behind.\n\nAnd I want to confirm my understanding of what we're agreeing: on that basis, the statutory interest and the fixed compensation of GBP 40 are waived entirely. So the total settlement is the principal amount only, payable within 21 days. That's clear, manageable for both of us, and keeps this resolved without legal involvement.\n\nI'm ready to accept those terms now if you are. Shall we put this agreement in writing—even a brief email exchange—so we both have a record?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

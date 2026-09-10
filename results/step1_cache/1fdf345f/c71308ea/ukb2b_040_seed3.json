@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_040",
+  "seed": 3,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_040",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 12383.35,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 215.61
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing to settle the outstanding invoice of £12,383.35, which is now 29 days overdue under the agreed 30-day terms.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to statutory interest and fixed compensation on this debt. However, I want to find a practical solution that works for both of us.\n\nHere's what I'm proposing: if you commit to paying the full principal of £12,383.35 by 14 days from today, I'm prepared to waive the statutory interest and compensation entirely. That's a meaningful concession on our part, and it keeps things straightforward for you.\n\nThis offer is conditional on your agreement today. Can we move forward on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out on this. I appreciate your willingness to waive the statutory interest and compensation – that's a fair gesture, and I don't take it lightly.\n\nI want to be straightforward with you: the invoice is genuinely due, and we're committed to settling it. However, 14 days is quite tight for us given some admin processing delays we've had internally. We've identified the hold-up and are moving quickly to resolve it.\n\nI can commit to paying in full within 25 days from today. That gives us a clear, realistic timeline and keeps both of us moving forward without the costs and delay of escalation. Given that we value our relationship and have been a reliable customer, I'd hope that timeline works for you as well.\n\nCan we work with 25 days and keep the interest waiver in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 25,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that response – I appreciate the clarity and your commitment to settle. You're right that we have a working relationship, and I want to keep this practical.\n\nI understand there have been internal processing delays, and I'm glad you've identified the issue. That said, 25 days takes us to over 54 days from the original due date, which is considerably extended. I can move some way to meet you, but I do need to find a middle ground.\n\nLet me propose 20 days from today. That gives you a meaningful window to complete your processing while keeping the payment timeline reasonable for us. In return, I'm prepared to waive the statutory interest and compensation – so you're paying the principal only, with no additional costs.\n\nCan you work with 20 days? If there's a specific obstacle to hitting that date, I'd like to understand what it is so we can see if there's a way through it.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for moving on that – 20 days is more workable, and I genuinely appreciate the willingness to waive the statutory interest and compensation. That shows good faith on both sides.\n\nLet me be transparent: the admin delays we've hit are real, but I can see you need to move closer to the original timeline too. The core issue is cashflow sequencing on our end – some income is expected mid-month, which is why 25 felt safer. But if we're both being reasonable here, I think 22 days is genuinely achievable for us, and that's meaningful movement toward your position.\n\nAt 22 days, we clear the principal in full with no statutory costs added – that's a solid outcome for you, and it's a realistic commitment I'm confident we can meet. That takes us to just shy of 52 days from the due date, which is a stretch, but I think it reflects both of our constraints.\n\nCan we settle on 22 days with the interest waiver in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 22,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate you meeting me at 22 days – that's genuine movement, and I can see you're working within real cashflow constraints. You've been straightforward throughout, and that matters to us.\n\nLet me be equally clear: 22 days works for me. The principal of £12,383.35, paid in full within 22 days from today, with the statutory interest and compensation waived in full. That's a clean outcome and a fair resolution for both of us.\n\nLet's close this now on that basis. I'll confirm the terms in writing once we have your agreement, and we can put this behind us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 22,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

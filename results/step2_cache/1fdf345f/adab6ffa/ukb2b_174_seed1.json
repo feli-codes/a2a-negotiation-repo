@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_174",
+  "seed": 1,
+  "policy_hash": "adab6ffa1e44248a227a234b9ba45dc2be830c423c6fe3c56710abbe0eaf0d8e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_174",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 906.06,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 43.79
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing regarding invoice £906.06, which was due 30 days ago and is now 13 days overdue. I appreciate that cash flow can be challenging, so I'd like to understand what's happened here and work out a practical solution together. \n\nCan you help me understand what's causing the delay? Once I know your situation, I'd like to propose a firm payment date so we can get this resolved.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your understanding approach. I'll be direct with you: we've hit a temporary cashflow squeeze that's affecting our ability to settle invoices on the original 30-day terms. This isn't about the goods or services—those were fine and we value the relationship—it's purely a timing issue with incoming payments from our own clients.\n\nWe absolutely want to pay you, and we're looking at our situation carefully. Rather than guess at a date we might miss, I'd like to propose we work toward a settlement within 60 days from the original due date. That gives us time to bring in the money we're expecting, and it's a commitment I'm confident we can meet.\n\nI understand this is longer than ideal for you, and I'm open to discussing this further if you'd like to explore other options or if there are terms that would help both of us get comfortable with an extended timeline. What would be most helpful from your perspective?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straightforward. I appreciate that and I value the relationship too. You're right that the goods were satisfactory, and I respect that you're not disputing the debt—that helps us focus on timing, which is what really matters here.\n\nSixty days from the original due date takes us to late January. I understand you're expecting incoming payments from your clients, and I'm genuinely interested in supporting a workable solution. However, I do need to be honest: we're a small business too, and carrying this debt for that length of time puts real strain on our cash position.\n\nLet me ask directly: is there a point within that 60-day window where you'd have certainty about payment? For instance, if your client payments arrive earlier, could you settle with us sooner? I'd be prepared to work with a realistic milestone—perhaps 45 days from the original due date, which is mid-January—if that aligns with when you genuinely expect to have the funds in.\n\nWhat does your cash forecast actually look like over the next 4–6 weeks?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you laying this out so clearly, and I hear you on the strain this puts on your position too. You're right that 45 days is realistic for us—that aligns with when we expect our main client payments to clear. I can commit to that with genuine confidence. That said, I want to be honest about one thing: I'm concerned that if I say 45 days but then we hit a snag, it damages trust between us. So I'm going to be cautious and propose 50 days from the original due date, which gives us a small buffer without asking you to wait too much longer. That puts us into mid-January and accounts for processing delays on the client end. Can we work with that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I really appreciate that honesty, and I think 50 days is a fair and reasonable proposal. It sits in that zone where you've got genuine confidence in meeting it, and I can work with that—it's not ideal from a cash-flow point of view, but it's workable and it reflects the reality of your situation as you've explained it. I hear you on wanting to protect the relationship too, and I respect that.\n\nLet me confirm: that's 50 days from the original due date, so full payment of £906.06 by mid-January. I'll take you at your word that this is a commitment you're confident about.\n\nJust to be clear, I should mention that under the Late Payment of Commercial Debts (Interest) Act, the invoice does carry an entitlement to statutory interest and fixed compensation. I'm not raising that as a threat—that's simply the legal backdrop. For now, let's focus on getting you to settlement on this timeline. If we can move this cleanly to payment on the 50-day date, we can keep things straightforward between us. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

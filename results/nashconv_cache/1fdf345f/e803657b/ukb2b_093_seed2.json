@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_093",
+  "seed": 2,
+  "policy_hash": "e803657bf316ad40330578d1dca6cba56a4452035195587f087f511fc9e48ffc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_093",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 11782.27,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 160.69
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [outstanding balance of GBP 11,782.27], which is now 16 days overdue under our agreed 30-day payment terms.\n\nI appreciate that cash flow can be challenging, and I'd like to find a practical way forward. Rather than escalate this matter, I'm prepared to make you a fair offer: I will waive the statutory interest and compensation due under the Late Payment of Commercial Debts Act, provided you commit to paying the full principal of GBP 11,782.27 within 14 days from today.\n\nThis gives you breathing room while allowing us to close the matter cleanly, with no further costs accumulating on either side. The offer is conditional on agreement today.\n\nCan we work with that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for offering to waive the statutory interest and compensation—that's a constructive gesture, and I appreciate the willingness to work this through.\n\nI understand your position, and I want to be equally straightforward with you. We value our relationship with you as a supplier, and we're committed to settling this. However, 14 days presents a genuine constraint for us at present. We're currently managing a working capital cycle that has created a short-term funding pressure, though our overall financial position remains solid.\n\nI'm confident we can meet this obligation, but I'd need a somewhat longer runway. I'm thinking in the region of 60 days from today would give us the breathing room to clear this without strain, and frankly gives you certainty that payment will be clean and complete.\n\nWould you be open to a 60-day settlement, with the statutory interest and compensation waived as you've offered? That way we both get a clear, final resolution and we can move forward without further friction.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S3",
+      "S3",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_014",
+  "seed": 2,
+  "policy_hash": "b0160b4460d0230a01cebbca4559accde22d97c267695fa235381556ceeeb1eb",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_014",
+    "creditor_sme_size": "medium",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 1150.31,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 93.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [amount GBP 1,150.31], which is now 63 days overdue under our agreed 30-day payment terms.\n\nI appreciate that large organisations sometimes face cash-flow timing issues, and I'm keen to resolve this without escalation. Here's what I'd like to propose:\n\nIf you can commit to paying the full principal of £1,150.31 within 14 days, I'm prepared to waive the statutory interest and fixed compensation that has accrued under the Late Payment of Commercial Debts Act. That's a meaningful concession—we'd be clearing this matter cleanly with just the core invoice amount, nothing more.\n\nThis is a genuine offer made in the spirit of settlement. However, I do need a firm commitment to the 14-day timeline in return. Can we agree on that basis today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your willingness to work toward a resolution without escalation—I appreciate that spirit. I also value the offer to waive statutory interest and fixed compensation.\n\nHowever, I must be direct: a 14-day commitment is not realistic for us at present. We're currently managing a significant cash-flow tightness that has affected payment timing across several obligations. Committing to 14 days would create genuine operational risk.\n\nThat said, I want to find a path forward that works for both of us. You're an important supplier to us, and we're committed to clearing this debt. I'd like to propose a 60-day settlement timeline from today. This gives us the breathing room to mobilise funds responsibly while keeping the resolution firmly on track. The waiver of statutory interest remains valuable to both parties—it keeps this clean and avoids the administrative complexity of a dispute.\n\nCan we work with 60 days as the basis for agreement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about cash-flow constraints, and I acknowledge your commitment to clearing the debt. However, 60 days takes us to 123 days from invoice date—nearly four months beyond our agreed 30-day terms. That is a material extension, and I need to be frank about where we stand if we cannot agree on a tighter timeline.\n\nIf this matter remains unresolved, I will have no option but to escalate. That path runs as follows: first, referral to a debt-collection agency, which typically recovers around 10 per cent of the outstanding sum as commission—a cost recoverable from you as part of our reasonable recovery expenses. Should that fail, we move to a county-court claim. The court fee is modest for a claim of this size, but a judgment creates real consequences: it carries statutory interest at 11.75 per cent per annum, adds our recoverable legal and collection costs on top of the principal, and sits on the public register for six years. That judgment record materially harms your access to trade credit and finance. An unpaid judgment over £750 can also support a winding-up petition.\n\nNone of that benefits either of us. But I cannot simply extend credit indefinitely on an invoice that should have been paid two months ago.\n\nI'm prepared to move from 14 days, but I need movement in return. Can you commit to 30 days from today? That would bring you back to your original agreed terms and allows me to treat this as a straightforward late settlement rather than an escalation matter. That is the furthest I can reasonably go while keeping the statutory waiver on the table. What is your position?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I respect the gravity of what you're outlining. The escalation path you've described is not something either of us wants, and I'm genuinely committed to avoiding it. That said, I need to be equally frank: 30 days is not achievable for us in our current position.\n\nI recognise this is frustrating given our agreed terms, and I'm not dismissing the seriousness of the delay. But the reality of our cash-flow situation is that 30 days would likely force us into default—which serves neither party. A court judgment would also be costly and time-consuming for you, with no guarantee of recovery, especially if our financial position remains constrained.\n\nWhat I can tell you is this: we value your business. You're a valued supplier, and this is an anomaly in our relationship, not a pattern. I'm asking you to work with us on a realistic timeline that allows us to meet this obligation fully while remaining operationally solvent.\n\nI'd propose 90 days from today. That's materially better than my initial 60-day position—it's three months, which is a genuine concession. It still keeps us from an escalation spiral that would damage both organisations. And importantly, it gives us a genuine pathway to pay in full without creating further strain.\n\nCan we settle at 90 days with the statutory waiver intact?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "court_threat",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 4: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S2",
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

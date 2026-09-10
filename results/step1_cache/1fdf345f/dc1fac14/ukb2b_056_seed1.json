@@ -1,0 +1,221 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_056",
+  "seed": 1,
+  "policy_hash": "dc1fac14266b305f13db6d745fbfad4ed3b5b0a64e71fc4371b9e47eca6863ce",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_056",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 4397.21,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 130.87
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good afternoon. Thanks for taking the time to speak with us. I'm calling about invoice [reference] for GBP 4,397.21, which was due 30 days ago and remains unpaid. We'd like to understand what's causing the delay and work together to get this resolved promptly.\n\nCan you tell us what the situation is on your end? Is there a query about the invoice itself, or are you facing cash-flow pressures at the moment? I'd prefer to sort this between us rather than have it escalate, so let's see what we can agree.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thanks for calling, and I appreciate your measured approach. I want to be straight with you: there's no issue with the invoice itself—the goods arrived in good order and we have no disputes on quality or terms. The delay is entirely on our side, and I take responsibility for that.\n\nWe're currently in a tight position. We're waiting on payment from one of our major customers, which has knocked our cash flow out of sync. It's temporary, but it's real, and it's affected our ability to clear payables on the normal timeline. I know that puts you in an awkward spot, and I genuinely want to resolve this without letting it fester.\n\nHere's what I can commit to: I can get you payment in full by day 60 from the invoice date. I know you're already 43 days out, so that's another 17 days from now. It's not ideal, but it's a firm date I can stand behind, and it gets you paid in the reasonable term. \n\nI value our relationship and I'd much rather we sort this directly than have it go formal. Can we work with that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty and your willingness to engage directly—that's genuinely valued. And I understand cash flow can tighten, especially when you're waiting on a customer yourself. The fact that there's no dispute on the invoice itself is reassuring.\n\nHowever, I need to be equally direct with you: at 43 days overdue, this debt is now incurring statutory interest under the Late Payment of Commercial Debts (Interest) Act 1998 at 11.75% per annum, plus a fixed compensation sum. Those charges accumulate daily, and our reasonable costs of recovery are also becoming recoverable from you under that same Act.\n\nSeventeen days is a material extension beyond the agreed 30-day term, and while I understand the pressure you're under, the longer this runs, the more those statutory costs mount—and the more difficult this becomes for both of us to resolve cleanly.\n\nI'd like to find a middle ground. Can you commit to payment in full within 14 days from now? That gets us to day 57 from invoice date—still outside the original window, but materially tighter than day 60, and it stops this drift. At that point, I'd be willing to discuss the position on the statutory interest and compensation once I see the payment has cleared.\n\nWhat can you do within that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 57,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you on the statutory interest—that's a real cost and I'm not dismissing it. But I need to be equally direct: day 57 isn't realistic for me, and pushing me to commit to something I can't deliver won't help either of us.\n\nHere's the reality. Our customer payment is expected within the next 30 days, but there's no guarantee on the exact date. Day 60 is genuinely the earliest I can guarantee a full clear without risking a bounce or having to juggle other critical payables. If I promise day 57 and miss it, we're straight into recovery proceedings—and that's worse for both sides than being honest about what I can do now.\n\nI understand the statutory interest stings, but let's be practical: if this goes to a collection agency or court, you're looking at weeks of process, legal costs, and uncertainty. You get the same GBP 4,397.21 at the end, plus admin costs—or you get it from me in 17 days, clean, with no court involvement. That's worth something, isn't it?\n\nLook, I value working with you. You're a good supplier and I don't want this relationship damaged. But I can't over-commit. I can do day 60 firm. Beyond that, I'm not going to play games. What if we settle this: full payment by day 60, and we discuss a partial waiver of the statutory interest once the payment clears? That acknowledges the delay without adding more pressure I can't meet.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that candour, and I hear what you're saying about day 60 being a firm commitment. You're right that if we went down the formal route—agency, court, the lot—we'd both be worse off: you'd face additional costs, we'd face delays and uncertainty, and the relationship would be damaged. That serves neither of us.\n\nSo let me be practical too. I can work with day 60 as a firm settlement date, provided the payment clears in full by close of business on that day. That's 17 days from now, and I'll take that as a binding undertaking.\n\nOn the statutory interest question: I'll be honest—it's accruing as a matter of law, and my position is to preserve my rights under the Late Payment Act. But I'm not going to be unreasonable. Once I see the payment land on day 60, I'm willing to sit down and discuss a partial waiver of the statutory compensation as a gesture of goodwill and in recognition of our working relationship. I can't commit to that in advance, but I can commit to discussing it fairly once the principal is cleared.\n\nDoes that work for you? Full payment, day 60, close of business, and we'll talk about the statutory element once it's done?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate that, and I can see you're being genuinely fair-minded. Day 60 works, and I can commit to that—full payment, close of business, no excuses. That's solid.\n\nBut I need to push back a bit on one thing. You're right that the statutory interest is accruing as a matter of law, and I respect that you're preserving your position. However, day 60 is already asking a lot of us operationally. We're stretching to meet it because we value this relationship and want to stay out of the formal route.\n\nHere's what I'd ask: can you go further than \"we'll discuss it\"? I need some certainty too. If I'm committing to day 60 firm, I'd like to know up front that you'll waive the statutory compensation element in full once the principal lands. The interest piece I understand—that's accrued under law. But the fixed compensation of £70 is discretionary, and waiving that would show genuine partnership from your side.\n\nIt's a small ask relative to avoiding court, and it gives me confidence that this resolves cleanly. Can you commit to that now? Full payment day 60, and you waive the statutory compensation once cleared?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I understand what you're asking, and I appreciate the clarity. But I need to be equally clear: the statutory compensation of £70 is not discretionary on my side—it's part of a legal entitlement that arises automatically under the Late Payment Act when an invoice breaches agreed terms. That's not a gesture I can make unilaterally; it reflects a debt that accrues as a matter of law.\n\nHere's the position as it stands: your invoice is now 43 days overdue. Under the Late Payment of Commercial Debts (Interest) Act, you're liable to me for statutory interest at 11.75% per annum on the principal, accruing daily from day 31. You're also liable for the fixed compensation sum. On top of that, my reasonable costs of pursuing recovery—correspondence, administration, escalation costs—are themselves recoverable from you as a debt.\n\nThose costs don't go away because we agree a payment date. They continue to accrue until the debt is cleared in full, and they become part of what you owe me.\n\nI'm prepared to accept your commitment to day 60, and that's genuinely the point at which I'd be willing to revisit the position. But I can't waive statutory entitlements now as a precondition. Once the principal lands on day 60, we can discuss how I handle the accrued statutory sums—but that conversation happens after payment clears, not before.\n\nCan you confirm: full payment of the principal by day 60, close of business, and we proceed from there?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I understand the legal position you're describing, and I'm not arguing with it—I get that the statutory sums accrue as a matter of law. But I think we need to be realistic about what this means for both of us.\n\nYou're right that those costs don't disappear. But here's the thing: if I miss day 60—and I'm being honest, there's still some risk around our customer timing—you're immediately in a position where you're considering escalation. At that point, all those recovery costs stack up further, potentially you're instructing a solicitor, and the debt grows. We both lose.\n\nI can commit to day 60 as my best undertaking. But I need more runway than that to be confident I won't break the commitment. If I'm being honest, I need to think in terms of day 70 or beyond to genuinely guarantee clearance without the risk of slip.\n\nI want to work with you. But I can't sign up to something that leaves me exposed to missing by a few days and triggering the full legal machinery. That's not being evasive—that's just realistic about my cash position.\n\nCan we look at day 70 instead? That gives me buffer room to be certain, and it still keeps this contained and resolved between us. Once that payment lands, we can absolutely discuss the statutory position. But I need the breathing room to be confident I can deliver.\n\nWhat if we move to day 70?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I understand the pressure you're under. But I need to be clear about where we are now and what happens if we shift the goalposts further.\n\nYou came to me asking for day 60. I've agreed to that. That's a material extension beyond the original 30-day term—we're now talking about 60 days from invoice date, which is nearly twice the agreed payment window. \n\nThe statutory interest under the Late Payment of Commercial Debts (Interest) Act continues to accrue daily at 11.75% per annum on the outstanding principal. That's not something I control—it's a legal entitlement that runs automatically. You're also liable for the fixed compensation sum of £70, which also accrues as a matter of law once the invoice breaches 30 days. On top of that, my reasonable costs of pursuing this debt—correspondence, administration, and the costs of escalation if needed—are themselves recoverable from you as part of what you owe.\n\nEvery day that passes, those statutory costs grow. Every day beyond day 60, that position becomes more difficult for both of us.\n\nI understand you need confidence in meeting a deadline. But moving to day 70 doesn't give me confidence—it extends the exposure further, and it increases the statutory sums you're liable for. At some point, I have to draw a line.\n\nDay 60 is the commitment I've agreed to accept. I need you to stand behind that date. If you genuinely believe day 70 is the only realistic date, then we need to have a different conversation—but that conversation means accepting that the full statutory position will have crystallised by then, and I won't be waiving any of it.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I understand your position, and I'm not dismissing the statutory costs—they're real, and I accept that they accrue as a matter of law. But let me be equally direct: you're escalating the pressure on me, and I need to be honest about what that does.\n\nYou're right that day 60 is what I asked for. And you're right that it's a material extension. But the reality is this: my customer payment could come in on day 55. It could come on day 65. I don't have certainty, and I won't pretend I do. If I commit to day 60 and that payment lands on day 62 or 65, I'm breaching an undertaking and triggering the formal process. That helps no one.\n\nNow, let's talk about what happens if you go formal. You're looking at legal costs, solicitor's fees, court filing fees, potentially a County Court Judgment that sits on my record for six years. You'll get the debt at the end, sure—but you'll have spent weeks or months getting there, and your own admin costs will be substantial. And frankly, you'll get more if you work with me now than if you push me into a corner.\n\nI'm a decent customer. I'm not a flight risk. I'm not disputing this debt. I'm being straight with you about my cash position. That's worth something, isn't it? I can't magically produce cash I don't have on day 60 just because you want certainty you won't get anyway.\n\nHere's what I can genuinely do: I can commit to paying in full within 75 days from invoice date—that's 32 days from now. That gives us both room to breathe. It's not ideal for you, but it's realistic for me, and it keeps this resolved without legal involvement. After that, the gloves come off and we both lose.\n\nCan we work with day 75?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate that you're being straight about your cash position and your customer timing risk. You're right that legal escalation is costly and time-consuming for both of us, and I don't want that either.\n\nBut I need to be equally direct: we've now moved from day 60 to day 70 to day 75 across this conversation. That's a pattern, and it tells me something about the genuine certainty of your position. The further out we go, the more statutory costs accrue—costs you're ultimately liable for—and the harder it becomes for me to justify not escalating when the timeline keeps shifting.\n\nHere's the reality: you've acknowledged there's no query on the invoice, no dispute on quality, and no ability-to-pay issue that's permanent. You're in a temporary cash crunch waiting on your customer. I understand that. But my obligation is to my own cash flow too, and at some point I have to move from good faith negotiation to protecting my position.\n\nI'm prepared to do this: I will accept day 65 from invoice date. That's 22 days from now. It's a material extension beyond our original term, it's a fair middle ground between the positions we've discussed, and it gives you reasonable time to receive your customer payment without me extending indefinitely into the future.\n\nDay 65. Full payment. That's my final position on the timeline. Beyond that, I'll need to escalate this formally, and that's going to cost you more in the end—not less.\n\nCan you commit to day 65?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I hear the frustration in your position, and I'm not being deliberately difficult. But I need to be honest with you: day 65 is genuinely tight for me, and committing to it risks putting me in the same position again—missing by a few days and triggering escalation anyway.\n\nLook, I understand you're tired of the timeline shifting. But that's not me being evasive; that's me being realistic about when my customer cash will actually clear. I can't magic the timing of an inbound payment. Day 65 leaves me no buffer, and if that payment slips even slightly, I'm in breach.\n\nHere's what I can tell you: I am serious about resolving this. I'm not stringing you along. But I also won't commit to something I can't deliver on with confidence. The statutory costs—yes, they accrue, and I accept that's my liability. That's a cost of the delay, and I'm not denying it. But it's a smaller cost than what happens if we go legal.\n\nI can commit to day 70 from invoice date—that's 27 days from now. That gives me genuine confidence I can clear this without slippage, and it keeps us out of the formal machinery. It's not day 65, but it's a firm, deliverable commitment. I won't ask you to move again after this.\n\nIf day 70 doesn't work and you need to escalate, I understand. But I'm being straight: that's the realistic timeline I can stand behind without risk. What do you want to do?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I understand you need confidence in the timeline, and I respect that you're not stringing me along. But I need to be clear about what's happening here while we're talking.\n\nEvery day this debt remains outstanding, statutory interest is accruing at 11.75% per annum on the principal of £4,397.21. That's over £1 per day in interest alone. On top of that, the fixed statutory compensation of £70 is already owed to me under the Late Payment of Commercial Debts (Interest) Act 1998—that's a legal entitlement, not discretionary. And my reasonable costs of pursuing this debt—correspondence, administration, the cost of managing this escalation—are themselves recoverable from you as part of what you owe.\n\nThose costs don't pause while we negotiate. They accumulate daily, and they become your liability regardless.\n\nI hear you that day 70 is where you can genuinely stand behind the commitment. I respect that you're being honest about your customer timing risk. But I also need to be realistic about mine.\n\nI can accept day 70 from invoice date as a firm settlement date—that's 27 days from now. Full payment of the principal in full by close of business on that day, no further extensions. At that point, the statutory interest, fixed compensation, and my recovery costs will have crystallised. That's the position we'll be dealing with.\n\nBut that has to be the line. Day 70, in full, or this moves beyond negotiation.\n\nCan you confirm: full payment of £4,397.21 by close of business on day 70 from invoice date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I can commit to day 70. That's firm—full payment of £4,397.21 by close of business on day 70 from invoice date. You have my word on that, and I won't ask for further extensions.\n\nI understand the statutory interest and compensation accrue as a matter of law, and I'm not asking you to waive what you're legally entitled to. That's fair. But let me ask this directly: once that payment lands on day 70—in full, cleared, no games—would you be willing to discuss a partial waiver of the statutory compensation sum of £70? Not the interest, which is accrued under law. Just the fixed compensation element, as a gesture of goodwill for having worked this out between us rather than letting it go formal.\n\nIt's a small amount in the overall scheme, and it would acknowledge that we've resolved this cooperatively. But I understand if you can't commit to that now. The key thing is: I'm committing to day 70 firm. That's the line for me, and I'm standing behind it.\n\nCan we lock that in?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "I appreciate your firm commitment to day 70—that's clear and I'm taking it seriously. And I respect that you're being straight about what you can and can't do.\n\nLet me be equally clear on my side. The statutory interest under the Late Payment of Commercial Debts (Interest) Act 1998 is now accruing at 11.75% per annum on the outstanding principal of £4,397.21. That's a daily accrual that I do not control—it's a legal entitlement that runs automatically once an invoice breaches agreed terms. The fixed compensation sum of £70 has also crystallised and is owed to me as a matter of law. On top of that, my reasonable costs of pursuing this debt—correspondence, administration, and the cost of managing recovery—are themselves recoverable from you as part of what you ultimately owe.\n\nThose costs are real, they're accruing daily, and they're statutory. I'm not adding them on as a negotiating tactic; they're a legal consequence of the breach.\n\nYour commitment to day 70 is noted and accepted. Once that payment clears in full, we'll have resolved the principal debt cleanly between us, and the relationship can move forward. But the statutory position—the interest, the compensation, and the recovery costs—those are crystallised by then. I can't commit in advance to waiving or reducing them. That's the position I need to hold.\n\nSo let me confirm our agreement: full payment of £4,397.21 by close of business on day 70 from invoice date. Agreed?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 70,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

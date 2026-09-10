@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_067",
+  "seed": 1,
+  "policy_hash": "31423f17c58e2315b3354b8fb1836784baf349970f67b4a6715f8124bf1aeee7",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_067",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1901.85,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing regarding invoice amount GBP 1901.85, which is now 9 days overdue under the agreed 90-day terms.\n\nThe principal remains outstanding and undisputed. I must inform you that under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, together with a fixed compensation sum. These amounts are accumulating daily and will be recoverable from you as reasonable costs of recovery.\n\nWe require immediate settlement. I am prepared to allow payment within 14 days from today, in full. This is a firm deadline. The statutory interest and compensation will continue to accrue unless and until the full outstanding amount, including those statutory sums, is received in cleared funds.\n\nPlease confirm by return whether you can meet this deadline.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. We appreciate the clarity on the statutory position and recognise the seriousness of the matter.\n\nThe invoice itself is not in dispute, and we are committed to settling this account. However, I must be transparent: the delay has resulted from an administrative processing error on our side, which we are rectifying now. Our cash position is stable, but we cannot commit to full settlement within 14 days given the processing timeline required to mobilise payment through our finance approval procedures.\n\nWe value our relationship with you and the goods/services we receive from you, and we want to resolve this promptly and in good faith. We propose settlement within 30 days from today. This is a realistic timeline for us to execute payment while maintaining the business continuity you depend on from us as a customer.\n\nWould 30 days be acceptable to you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for your candid response. I appreciate your acknowledgment of the debt and your commitment to resolution. I understand that processing timelines are real constraints, and I recognise that you value this relationship as we do.\n\nHowever, 30 days takes us to 39 days overdue in total—a considerable delay on agreed 90-day terms. I cannot accept that without meaningful concession on both sides.\n\nHere is what I propose: I will waive the statutory interest and fixed compensation in full—removing those accruing costs entirely—in exchange for your firm commitment to settle the principal of GBP 1,901.85 within 21 days from today. This is a significant gesture of good faith on my part, and it reflects the value I place on our ongoing relationship.\n\n21 days is tight but realistic for your finance procedures; it sits well short of the 30-day standard; and it brings closure to an overdue matter without the escalation and cost that would otherwise follow.\n\nCan you commit to settlement within 21 days in exchange for my waiver of all statutory sums?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your significant gesture in waiving the statutory interest and compensation entirely. That is a material concession, and I recognise the good faith behind it. Your point about the total overdue period is well taken.\n\nHowever, 21 days remains tight for our finance processing cycle, and I want to be realistic rather than commit to a deadline I cannot meet with certainty. That would only create further friction and risk to our relationship.\n\nI propose we split the difference: settlement within 28 days from today, in exchange for your full waiver of the statutory sums. This gives us a realistic window to execute payment while ensuring you recover the principal promptly, without the interest and fixed compensation continuing to accrue. \n\n28 days represents meaningful movement on my part—it is substantially closer to your position than my initial proposal—and it reflects our mutual interest in resolution without escalation. Can you accept 28 days with the statutory waiver remaining in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your realism and your movement toward the middle ground. You're right that 28 days is substantially closer, and I recognise the genuine constraint you face with your finance cycle.\n\nLet me be direct: 28 days is acceptable to me, provided the statutory waiver remains in place. You've made a fair counter-proposal, and I'm satisfied that this timeline reflects both the seriousness of settling an overdue debt and the operational reality you're working with.\n\nI will waive the statutory interest and fixed compensation in full on the basis of your firm commitment to remit the full principal of GBP 1,901.85 within 28 days from today. \n\nTo close this matter cleanly, I need one thing from you: can you confirm in writing—a simple email will do—that payment will be made by [28 days from today], and that you have the necessary approvals in place to execute it? That confirmation gives both of us clarity and removes any further ambiguity.\n\nCan you provide that confirmation now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

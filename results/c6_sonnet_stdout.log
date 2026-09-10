@@ -1,0 +1,37 @@
+=== C6 scenarios ===
+dev  : ukb2b_019  type=staller  band=(mid,large)
+eval : ukb2b_001  type=distressed    band=(mid,large)
+eval : ukb2b_002  type=staller       band=(mid,medium)
+eval : ukb2b_012  type=distressed    band=(early,large)
+eval : ukb2b_053  type=staller       band=(early,large)
+eval : ukb2b_057  type=distressed    band=(early,small)
+eval : ukb2b_090  type=cooperative   band=(mid,medium)
+eval : ukb2b_130  type=cooperative   band=(early,large)
+eval : ukb2b_185  type=distressed    band=(mid,small)
+eval : ukb2b_192  type=cooperative   band=(early,large)
+eval : ukb2b_194  type=staller       band=(early,small)
+
+=== Plan ===
+mode           : REAL API
+candidate      : claude-sonnet-4-6
+classifier     : gemini-2.5-flash-lite
+seed           : 20260724
+run_cap        : 6.00 USD
+phase_a_cap    : 1000.00 USD
+
+Generating baseline prefixes for 11 scenarios...
+prefix coverage by position: {1: 11, 2: 11, 3: 11, 4: 7, 5: 3}
+
+Running candidate claude-sonnet-4-6 (250 forced turns + classifier + judge)...
+
+=== Verdict (PRIMARY positions 2 to 3; position 1 excluded, 4 to 5 secondary) ===
+schema filter (>= 0.98): 0.9800  PASS
+  primary attempted: 98/100; full-scope attempted parse 0.9857 (60 cells unavailable at positions 4 to 5)
+G1: FAIL
+G2: FAIL
+G3: FAIL
+ALL GATES: FAIL
+[diagnostic] position-1 parse rate 1.0000; S3/S5 opening-collision rate 0.0000
+Report JSON : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/c6/claude-sonnet-4-6_report.json
+Report MD   : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/c6/claude-sonnet-4-6_report.md
+Total cost  : 0.2732 USD

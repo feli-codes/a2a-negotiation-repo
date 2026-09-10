@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_016",
+  "seed": 2,
+  "policy_hash": "c4341c6b5eea5f481bbf1dbd4c70536659419dbad3572c4e1c6d21693290daef",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_016",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 600.88,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm reaching out about invoice [reference to the £600.88 invoice now 4 days overdue]. I understand the agreed terms were 30 days from issue, and we're keen to resolve this promptly and fairly. Before we discuss the way forward, could you help me understand what's behind the delay? Is this a cash-flow timing issue, a query about the invoice itself, or something else? Once I understand where you are, I'd like to propose a concrete date for settlement so we can put this to bed.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out in a measured way—I appreciate that. Let me be straightforward: this is a cash-flow timing issue on our end. We received the goods in good faith and the invoice itself is entirely in order. The delay isn't about disputing what we owe; it's that we're currently awaiting settlement from one of our key customers, which will unlock the funds to clear our payables. \n\nI want to settle this with you fairly and on a timeline we can both work with. Given our situation, I'm proposing we agree to full payment within 90 days from today. That gives us a reasonable runway to bring in the funds we're expecting, and it lets you plan accordingly as well. I recognise we're already a few days over the 30-day mark, and I don't take that lightly—but 90 days is a realistic commitment I can make and keep. \n\nWould that timeline work for you, or do you need to discuss the parameters further?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation, and I do appreciate your honesty about the timing. I understand the position—an incoming payment from your customer is the lever here, and 90 days is your best estimate of when that lands.\n\nHowever, I need to be equally straightforward about where we stand. We're already 4 days overdue on a 30-day agreement. A further 86-day extension—taking us to nearly 120 days from invoice—is not something I can accept without being clear about what happens if we do.\n\nIf we move to 90 days and payment does not arrive, my next step is to refer this to a debt-collection agency. They work on commission—typically around 10 per cent of the debt—and those costs are recoverable from you as part of reasonable recovery charges. After that, we move to a county-court claim. The court fee is modest, but a judgment is then registered against your company. That judgment sits on the public register for six years and will materially affect your ability to access finance, refinance, or negotiate credit terms with other suppliers.\n\nA judgment also attracts statutory interest at 11.75 per cent per annum on top of the principal, plus our recoverable legal and enforcement costs. And if an unsatisfied judgment exceeds £750, it can support a winding-up petition.\n\nI'm stating that not as a threat, but as fact: that is the road. So before we lock in 90 days, I need to know: are you certain that timeline is realistic? And would you be prepared to agree a shorter backstop—say 45 or 60 days—with provision for a further extension only if you can show concrete evidence of the expected incoming payment?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I understand the position you've laid out, and I'm not going to pretend the consequences of escalation are anything less than serious. The judgment risk, the statutory interest at 11.75%, the damage to our credit standing—I've heard you clearly, and I take it seriously.\n\nLet me be equally clear: 90 days is my honest assessment of when our customer payment will land, but I recognise you need confidence in that timeline. I'm not going to ask you to extend blind faith.\n\nHere's what I'd propose: let's agree to 60 days as a firm commitment from us. That gets us to mid-way through the period we're confident about, and it's a meaningful but not unreasonable extension from where we are now. In the event we hit that date and the incoming payment hasn't landed—which I genuinely don't expect—I commit to coming back to you immediately with either (a) full payment, or (b) a further extension request backed by evidence of the payment's confirmed date from our customer, including correspondence we can share.\n\nI can't magic up the cash right now, but I can give you transparency and accountability in the interim. And if 60 days still feels too long, I'll listen to a counter. But I need a runway that reflects our actual cash position, not just wishful thinking.\n\nWhat would it take for you to move with 60 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your directness and the accountability framework you've laid out. Sixty days with a commitment to come back with either full payment or evidence of the incoming settlement is a meaningful offer, and it's clear you've thought through the consequences.\n\nHowever, before I commit to 60 days, I do need to address one point: you've offered transparency and accountability for day 60, but I need something now—today—that gives me confidence we're not simply deferring a problem. \n\nHere's what I'd propose as a counterpoint: I'll accept 60 days for full settlement, but on the basis that by day 30—four weeks from now—you provide us with written confirmation from your customer that payment to you is confirmed and scheduled. That could be an email, a purchase order acknowledgment, or any credible evidence that the incoming funds are locked in. If day 30 arrives and I have that evidence, we're on track and the 60-day timeline holds. If I don't hear from you by day 30 with that confirmation, we need to revisit the timeline immediately—either payment accelerates or we move toward formal recovery.\n\nThat way, neither of us is flying blind past the halfway point. You get your 60 days provided the incoming payment is real and scheduled. I get early visibility that allows me to manage this properly.\n\nDoes that work for you? And can you commit to providing that evidence by day 30?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the structure you're proposing—it's fair and it reflects the real uncertainty here. Asking for evidence by day 30 is reasonable. I can commit to that.\n\nHowever, I need to be candid about one constraint: the evidence I can provide at day 30 may not be as definitive as you'd like. My customer hasn't yet issued a firm payment schedule—we're expecting settlement, but I can only provide you with the most recent correspondence confirming the outstanding balance and our understanding of the timeline. I can absolutely do that, and I'll send it to you unfiltered, but I want to set realistic expectations: it may be an email trail or a statement of account rather than a signed commitment with a specific date.\n\nThat said, I'm committed to this. If by day 30 I see that the payment is slipping, I will not wait for you to chase—I'll come to you immediately with either (a) payment in full from other sources, or (b) a revised timeline negotiated in real time rather than sitting silent.\n\nSo here's where I land: I'll take the 60-day settlement on the condition that:\n\n1. I provide you with credible evidence of the incoming payment status by day 30 (whatever form it takes);\n2. If payment doesn't land by day 60, I come to you proactively before that date with either payment or a restructured timeline backed by updated evidence.\n\nCan we lock that in? And on the statutory interest and fixed compensation of around £40—if we reach settlement within 60 days, would you be prepared to waive those as a show of good faith on both sides?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "You've laid out a fair commitment, and I want to be equally fair in return. Let me address both points.\n\nOn the day-30 evidence: I accept that your customer hasn't yet issued a formal payment schedule. What you're offering—unfiltered correspondence showing the outstanding balance and timeline—is credible and useful. I don't need a signed commitment with a date; I need clarity that the payment is real and you have realistic visibility of when it lands. If that evidence shows good grounds to believe day 60 is realistic, we're good. If it shows the timeline is uncertain or slipping, we discuss it then in real time rather than waiting.\n\nOn your proactive commitment: that's exactly the kind of accountability I need. If day 30 evidence suggests any risk to the day-60 date, or if you see slippage coming before day 60, you reach out immediately with either full payment from alternative sources or a new, evidence-backed timeline. I trust that commitment from you.\n\nHowever, on the statutory interest and fixed compensation: I need to be candid there too. You've asked me to waive the statutory sum—roughly £40 in interest and fixed compensation under the Late Payment of Commercial Debts Act—as a show of good faith. \n\nHere's my position: that statutory sum exists precisely for situations like this. It compensates us for the cost of carrying an overdue debt and for the admin burden of chasing it. It's not a penalty; it's a modest recovery of actual cost. If I waive it, I'm absorbing the cost of your cash-flow problem, and that sets a difficult precedent with other customers facing similar delays.\n\nWhat I *will* do is this: if you deliver on the day-30 evidence and the day-60 payment lands on time, I'll waive the statutory sum in full as a gesture of good faith and to acknowledge you've kept your word. That way, the concession is earned by performance, not gifted upfront. \n\nCan we lock in 60 days on that basis: you provide day-30 evidence, you commit to proactive updates if there's any slip, and if you complete on day 60, the statutory interest and compensation are fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "That's a fair framework and I can work with it. I appreciate that you're not waiving the statutory sum upfront—you're right that that would set a difficult precedent. Tying the waiver to performance is actually more credible to me as well; it means the incentive runs both ways.\n\nSo let me confirm my commitment on that basis:\n\n1. **Day 30 evidence**: I will provide you with unfiltered correspondence from my customer showing the outstanding balance and our mutual understanding of the settlement timeline. If there's any visibility into a more specific date, I'll share that too.\n\n2. **Proactive communication**: If at any point before day 60 I see the payment slipping or the timeline becoming uncertain, I will reach out to you immediately—not wait for you to chase. Either I'll have secured alternative funds to settle in full, or I'll come with a revised timeline backed by updated evidence.\n\n3. **Day 60 settlement**: If payment lands on or before day 60, the statutory interest and fixed compensation are waived in full. That's a meaningful incentive for me to move heaven and earth to deliver on time.\n\n4. **If day 60 passes without payment**: we revisit immediately rather than let this drift further.\n\nI can commit to that. 60 days from today, full settlement of £600.88 with the statutory sum waived on delivery. Day 30, I send evidence. And proactive updates if the timeline shifts.\n\nCan we formalise that as our agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

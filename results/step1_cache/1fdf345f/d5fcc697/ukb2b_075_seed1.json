@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_075",
+  "seed": 1,
+  "policy_hash": "d5fcc697d6701d4481a4516ab5093b3c447614a0288fe9a042c172f0d6b2ad55",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_075",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 735.46,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.02
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice for GBP 735.46, which is now 17 days overdue under the agreed 60-day payment terms.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. These statutory entitlements are now crystallising on your account each day the invoice remains unpaid. Additionally, our reasonable costs of recovery in pursuing this matter are recoverable from you as part of the debt.\n\nWe require full payment of the principal amount of GBP 735.46 within 14 days from today. At that point, the statutory interest and compensation will be capped at their current level, and we can bring this matter to a close.\n\nI trust you will treat this with the urgency it warrants.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I appreciate you bringing this to my attention formally. Let me be straightforward with you: this invoice has fallen through a gap in our processing system—an admin error on our part—and we take full responsibility for that. There's no dispute about the debt; we simply need a realistic window to process and schedule the payment.\n\nWe value our relationship with you and take our obligations seriously. However, 14 days is quite tight for us given current cash flow timing on several fronts. I'd like to propose 30 days from today for full settlement of the principal amount of GBP 735.46. This gives us a workable window to clear the backlog and ensure reliable payment, and it's still well within a reasonable commercial timeframe.\n\nIn the spirit of moving forward constructively, I'd also ask whether you'd be willing to waive or reduce the statutory interest and fixed compensation given that this is an administrative oversight rather than a dispute, and that we're engaging in good faith to settle promptly. That would help us both close this matter cleanly.\n\nCan we work toward a 30-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that. I appreciate your candour about the administrative error and your commitment to settle in good faith. That helps.\n\nYou're right that we should move constructively. I can see 30 days is a genuine operational need for you, and I'm prepared to work with that. Here's what I propose:\n\nFull payment of the principal GBP 735.46 within 30 days from today. In return, I will waive the statutory interest and fixed compensation in full. That means you settle only the principal—nothing more—provided the payment clears within that 30-day window.\n\nThis is conditional: the waiver stands only if payment arrives by day 30. If we slip past that date, the statutory rights revive in full from that point forward.\n\nI think that's fair give-and-take. You get a realistic payment window and a clean slate on the statutory sums. We get certainty on timing. Can we agree on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's a very fair and reasonable proposal, and I genuinely appreciate the flexibility you've shown. Thirty days with a full waiver of statutory interest and compensation is exactly the kind of workable arrangement that gets us both to a clean resolution.\n\nThe terms are clear: we settle the principal of GBP 735.46 in full within 30 days, and in return the statutory sums are waived in their entirety, provided payment clears by day 30. If we slip past that deadline, the statutory rights revive. I understand and accept those conditions.\n\nI can commit to that. Let me get this scheduled into our payment run immediately so you have certainty of timing. This puts us back on track as partners, and I'm grateful for your pragmatism in working through this with us.\n\nI'm ready to close on these terms: principal only, 30 days, full statutory waiver conditional on timely payment. Shall we confirm?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

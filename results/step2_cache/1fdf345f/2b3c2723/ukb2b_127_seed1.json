@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_127",
+  "seed": 1,
+  "policy_hash": "2b3c2723f06b32771c1c209c1e56f7f50ec621798c36b7a739fa075de85cc77a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_127",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 393.91,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 48.12
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm reaching out about invoice [reference omitted for brevity] in the amount of GBP 393.91, which was due 60 days from issue and is now 64 days overdue. The goods/services have been delivered in full and the amount is not in dispute. I'd like to work with you to resolve this promptly. Can you help me understand what's causing the delay on your end, and what date we can realistically commit to for full settlement of the principal?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your professionalism in raising this. I appreciate you reaching out directly. I want to be straightforward with you: we are currently experiencing significant cashflow constraints across our organisation. This is a temporary working capital challenge, not a dispute with you or a quality issue—your goods and services were delivered in full and we have no issues with them.\n\nGiven our current position, immediate payment isn't possible. However, we take this obligation seriously and want to establish a realistic timeline that works for both of us. We value our relationship with you as a supplier and want to keep this on track.\n\nI'd like to propose settling the full principal of GBP 393.91 within 120 days from today. This gives us a reasonable window to manage our cashflow while demonstrating our commitment to resolution. I recognise this is beyond the original terms, but it reflects our genuine position right now. Would a 120-day timeline be workable for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S2",
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

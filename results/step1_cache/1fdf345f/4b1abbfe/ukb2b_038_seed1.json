@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_038",
+  "seed": 1,
+  "policy_hash": "4b1abbfe30fccc4119e412b8eb8e3a9996c1006f3580dba273c661f5f6123496",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_038",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 1092.18,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 80.55
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm reaching out because invoice [reference details the £1,092.18 delivery] is now 30 days overdue, and we need to resolve this promptly.\n\nRather than let this escalate, I'd like to understand what's happening on your side. Is there a specific issue with the invoice, or is this a timing and cashflow matter? Once I understand where you're at, I'm confident we can agree a clear payment date that works for you.\n\nThe principal of £1,092.18 needs to be settled, and I'm keen to nail down when that will happen. What does your schedule look like?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thanks for reaching out. I appreciate you approaching this constructively. Look, I'll be direct with you: there's actually a dispute on our end about the quality of the goods we received. We're not denying what we owe, but we need to resolve that issue before we can treat this as straightforward payment.\n\nOn the cashflow front, we've hit a temporary disruption—nothing terminal, but we're working through it. Given both the dispute and the timing, we need a bit of runway. I'm thinking we could look at settling this in around 90 days, which gives us time to sort out the goods question and get our finances back on track.\n\nI want to work with you on this. You're an important supplier to us, and I'd rather find a solution we both feel good about than let this escalate. What's your appetite for that kind of timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I hear both the quality concern and the cashflow challenge. Those are real issues, and I'm not dismissing them. But I need to be equally clear about where we stand.\n\nThis invoice is now 30 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, the outstanding amount is accruing statutory interest at 11.75% per annum, plus we're entitled to fixed compensation for the recovery costs we're incurring in chasing this. Those statutory sums are accumulating as we speak, and they're recoverable from you regardless of how this is eventually settled.\n\nNinety days takes us to 120 days past the agreed 30-day term. I can't accept that timeline without addressing the statutory position head-on, and frankly, the longer this drags, the more those costs compound.\n\nOn the quality dispute: I'm willing to discuss that separately and in good faith. But let me be clear—disputing the goods doesn't suspend the payment obligation or stop the statutory clock. We need to decouple these. I'd rather find a path forward than let the statutory sums grow, but that means a materially shorter timeline and a genuine commitment to payment.\n\nWhat if we settle the principal within, say, 14 days, and we agree separately to review the quality claim on a parallel track? That way you're not bleeding statutory interest while we work through the goods question. Does that framework work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear the statutory position clearly, and I understand the pressure that creates for you. You're right that the clock keeps running, and I'm not trying to hide behind the dispute—that's a genuine issue, but you're also right that it doesn't suspend the obligation.\n\nHere's the honest position: 14 days is genuinely too tight for us right now. We're in the middle of sorting out a customer payment that's funding the resolution of this, and it's not yet in. Committing to 14 days would put us in a position where we can't deliver, and that helps neither of us.\n\nBut I take your point about the statutory sums, and I don't want to see those compound unnecessarily either. Let me propose something concrete: I can commit to 45 days. That's still well within reasonable commercial terms, it gives us the breathing room we actually need to mobilise the funds, and crucially, it stops the statutory clock well before we hit really punitive territory.\n\nOn the quality dispute: absolutely, let's run that in parallel. I'm not trying to use it as leverage to avoid payment—I want to resolve it properly, and decoupling it from the payment schedule makes that cleaner for both of us.\n\nCan we settle on 45 days for the principal, with the understanding that we'll work through the goods issue separately and in good faith?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that candour, and I can see you're taking this seriously. Forty-five days is materially better than ninety, and I hear that you're waiting on a customer payment to fund this—that's a real constraint, not an excuse.\n\nHere's where I land: I can accept 45 days. That gives you the runway you need, and it's a commercial compromise that I can live with. The statutory sums will have accrued by then, but at least we're not adding another two months of compound interest on top of a debt that's already 30 days late.\n\nOn the quality dispute—yes, let's absolutely work through that in parallel and in good faith. That's the right approach. But I need to be clear: resolving that dispute doesn't suspend or reduce the principal. Whatever we find on the goods, the £1,092.18 is still owed.\n\nSo: full payment of £1,092.18 in 45 days from today. And we'll investigate the quality claim separately. Can I get a written commitment from you on that 45-day date? Once I have that in writing, I'll hold off on any further escalation steps.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

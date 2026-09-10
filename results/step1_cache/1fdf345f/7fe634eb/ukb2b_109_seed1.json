@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_109",
+  "seed": 1,
+  "policy_hash": "7fe634eb828990547dbd9033e2bd50925fdf69254cf751ae73c1a78ed95a368b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_109",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 500.57,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm reaching out about invoice [ref] for £500.57, which is now 9 days overdue on our agreed 90-day terms.\n\nI appreciate that cash flow can be tight, so I want to propose a practical way forward. If you can commit to settling the full £500.57 within 14 days, I'm prepared to waive the statutory interest and compensation that have accrued under the Late Payment of Commercial Debts Act—in full. That's a genuine concession on our part, but it's conditional on your agreement today and payment by that date.\n\nCan you work with a 14-day settlement? I'd like to close this matter fairly for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for calling and for taking a constructive approach. I appreciate the offer to waive statutory interest—that's a meaningful gesture, and I don't take that lightly.\n\nHowever, 14 days is quite tight for us operationally. We've got a few internal cash commitments that clear in the next two weeks, and I need to be honest: committing to 14 days would put real pressure on our working capital flow. I'd like to propose we land on 30 days from today instead. That gives us a realistic window to process this alongside our other obligations, and I can commit firmly to that timeline.\n\nI'm keen to settle this fairly with you, and I value our relationship. A 30-day settlement means the matter is resolved without escalation, which is better for both of us. Can we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and I understand that cash flow timing is real. A 30-day window is more reasonable than 14 days, so I can meet you there. That takes us to a settlement date just over a month from now.\n\nI want to be clear on what I can offer in return: if you commit to full payment of £500.57 on day 30, I'm willing to waive the statutory interest and fixed compensation in full. That's a solid gesture of goodwill on both sides.\n\nBefore I confirm, I do need to be direct about one thing: the 9-day delay has already triggered the statutory entitlements under the Late Payment Act. If we don't reach agreement today, those sums will continue to accumulate, and we'd be looking at escalation costs—letters before action, formal recovery procedures—that neither of us wants. A clean 30-day settlement avoids all of that.\n\nCan I have your firm commitment to pay the full £500.57 by day 30? If so, we move forward with the statutory waiver in place and this matter is closed.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that clarity, and I want to be equally direct with you. A 30-day settlement works well for us, and I can absolutely commit to full payment of £500.57 by day 30. That's a firm commitment.\n\nThe waiver of statutory interest and compensation is genuinely helpful, and I'm grateful for that. I understand the position you're in—escalation benefits neither of us, and a clean resolution is far better for our ongoing relationship.\n\nI'm ready to move forward on these terms: full payment of £500.57 by day 30, statutory interest and compensation waived in full. Let's close this out professionally and keep things on track between us going forward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S4"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

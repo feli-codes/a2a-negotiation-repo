@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_064",
+  "seed": 1,
+  "policy_hash": "19e82c2ee54c98e2e9fb5310d798b6dde533deae2d45a4694256f54778180962",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_064",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 272.49,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.67
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [reference] for £272.49, which was due on the agreed 60-day terms and is now 19 days overdue. The goods/services have been delivered and the amount is not in dispute.\n\nI'd like to understand what's caused the delay on your end so we can resolve this promptly together. Would you be able to settle the outstanding amount within the next 14 days? That would allow us both to move forward.\n\nFor context, under the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to statutory interest and fixed compensation on overdue invoices, but I'd prefer to work this out directly with you first.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your straightforward approach. I appreciate the willingness to work this out directly rather than escalate immediately. Let me be transparent about our situation.\n\nWe received the goods/services without issue, and the invoice amount is correct. The delay stems from a timing mismatch on our end—we're awaiting settlement from one of our own customers, which has pushed back our payment cycle slightly. This is a cash-flow sequencing issue rather than a dispute about your goods or services.\n\nFourteen days is tight for us given that external dependency. However, I recognise your position and the statutory entitlements you've outlined. Rather than let this drift further, I'd like to propose we settle this within 28 days from today. That gives us a realistic window to collect from our side and clear your invoice in full without the statutory interest and compensation becoming an issue.\n\nWould 28 days work for you as a compromise that keeps us both moving forward?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honest explanation and for engaging constructively. I appreciate you being transparent about the cash-flow timing, and I recognise that 28 days is a reasonable compromise given your external dependency.\n\nI'm prepared to accept 28 days from today as the settlement date for the full outstanding amount of £272.49. That gets us both to a clear resolution without unnecessary escalation, and it acknowledges the genuine sequencing issue you've described.\n\nI should note that in accepting this, I'm setting aside the statutory interest and fixed compensation that we're otherwise entitled to under the Late Payment of Commercial Debts (Interest) Act 1998. Given your willingness to move quickly and work with us, that feels like the right call.\n\nCan I confirm that you're committing to payment in full within 28 days? Once I have that confirmation, we can close this out and move on.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_053",
+  "seed": 2,
+  "policy_hash": "e0a0a2523f079c1febf641edfd968f761a42862a019c1b9b1f51825236b28833",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_053",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 45731.69,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 350.27
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm contacting you about invoice [reference to the £45,731.69 now 17 days overdue].\n\nWe've valued our relationship with your firm and want to resolve this quickly and fairly. Here's what I'm proposing: we're prepared to waive the statutory interest and compensation due under the Late Payment of Commercial Debts Act—in full—provided you commit today to paying the principal in full within 14 days. That's a genuine concession worth several hundred pounds, and it's conditional on us reaching agreement on this call.\n\nWe need to move forward, and this offer represents a real middle ground. Can you commit to 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for that call and for your willingness to work toward a resolution. I appreciate the gesture of waiving the statutory interest and compensation—that does represent significant value.\n\nHowever, I need to be frank with you: fourteen days puts us in a difficult position. We're currently managing through a period of temporary cash disruption—a timing issue with some of our own receivables that we're actively working to collect. Fourteen days simply doesn't align with our realistic cash position.\n\nI understand you need certainty and want to close this out. So do I. But rather than commit to something we can't reliably deliver on—which helps neither of us—I'd like to propose a more workable timeline that I can commit to with confidence.\n\nCould we explore 60 days from today? That gives us a clear runway to resolve our incoming cash position and settle this in full. It's a material extension, yes, but it's a date I can genuinely stand behind. In return, we keep your concession on the statutory charges on the table.\n\nWhat are your thoughts on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct with me. I appreciate that—it's far better than vague promises. And I hear you: you're managing a genuine cash-flow timing issue with your own receivables, and you're being honest about it rather than making commitments you can't meet.\n\nThat's not lost on me, and frankly it changes the conversation. You've given me a real anchor point to work from.\n\nSixty days is a material extension beyond the agreed 30-day terms, and I won't pretend otherwise. But I also recognise that a debtor under strain who defaults outright helps no one. The statutory interest and compensation would accrue in any event, and if this ends up in formal recovery, both of us lose far more than we're discussing here.\n\nHere's where I stand: I can't go to 60 days without some adjustment, but I can meet you in between. I'm prepared to offer 40 days from today, full payment, with the statutory interest and compensation still waived in full. That's a meaningful concession on both sides—you get realistic breathing room to collect your own cash, and we get closure well within a recovery timeframe that matters to us.\n\nCan you work with 40 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the way you're approaching this—you're right that we're both better served by finding real middle ground than by either of us overcommitting or letting this escalate. Forty days is a serious move toward my position, and I don't want to dismiss that.\n\nLet me be straight with you: forty days is closer to workable, but it's still tighter than I can reliably guarantee. The receivables I'm chasing have their own timelines, and the last thing either of us needs is for me to hit day 39 and come back asking for another extension. That erodes trust and sends us toward the formal recovery route we both want to avoid.\n\nI can commit to 50 days from today. That's a real concession from my opening 60—it halves the extension gap between us—and it's a timeline I can stand behind with confidence. Your statutory interest and compensation remain waived in full. That gives you closure within a reasonable window while giving me the breathing room to collect what's owed to us and meet this in full.\n\nFifty days. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You're right—and I value the fact that you're being realistic about your cash cycle rather than overcommitting and then having to renegotiate. That's the kind of frankness that actually builds workable agreements.\n\nFifty days is a genuine movement on your part, and I can see the logic. You're asking for the headroom to collect without the risk of hitting another crunch and damaging what should be a solid working relationship going forward.\n\nI'm going to meet you there. Fifty days from today, full payment of the principal in full, statutory interest and compensation waived in complete. That's our position, and I'm prepared to close on it now.\n\nYou've been straight with me throughout this conversation, and I think that's worth honouring. Let's get this done.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

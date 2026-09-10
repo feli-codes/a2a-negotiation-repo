@@ -1,0 +1,233 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_104",
+  "seed": 3,
+  "policy_hash": "2b2c3f8e43b5bfec5fea312d95284830f584c73675633d461726b8f36e03b285",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_104",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 151.66,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing about invoice [ref. outstanding] for £151.66, which was due on payment terms of 60 days and is now 19 days overdue.\n\nI'd like to work with you to resolve this. Before I propose a way forward, could you help me understand what's caused the delay? Is this a timing issue with your cash flow, a query about the invoice itself, or something else?\n\nFor our part, we're keen to get this settled without needing to escalate matters. I'd suggest we agree a firm payment date—ideally within the next 7 to 14 days—so we can both move on.\n\nWhat would work for your side?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly—I appreciate your willingness to work through this constructively.\n\nTo be transparent with you: the delay isn't about disputing the invoice or any quality issues. The goods/services were delivered as agreed and we're not questioning the amount. The reality is that we're currently experiencing a timing mismatch on our side. We're awaiting settlement from one of our own customers, which has created a short-term cash flow constraint. It's not ideal, but it's a temporary situation.\n\nSeven to fourteen days, unfortunately, won't work for us right now. We'd be setting ourselves up to fail, and that doesn't help either of us. However, I don't want to leave you hanging indefinitely either.\n\nWhat I can commit to is a structured payment within a more realistic timeframe. Given our current position, I'd propose we agree to payment in full by day 90 from today—that gives us the breathing room we need to bring in funds from our customer, and it's still well within a reasonable timeframe for you to plan around.\n\nCan we work with that sort of timeline? I'm open to discussion if you need something sooner, but I want to be honest rather than promise something we can't deliver.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow position, and I understand that customer-dependency creates real timing pressure. That's helpful context, and it's clear you're not disputing the debt itself.\n\nHowever, I do need to flag that 90 days takes us well beyond where we'd ideally want to settle this. You're already 19 days overdue on a 60-day term—adding another 90 days on top means we'd be looking at around 109 days total from the original due date. For a small business like ours, that's a significant burden on our own cash flow.\n\nThat said, I recognize you're in a tight spot and I want to find a middle ground rather than escalate this unnecessarily.\n\nCan we meet somewhere between your position and ours? For instance, what about 45 days from today? That still gives you meaningful time to collect from your customer, but it's materially closer to where we need to be. Alternatively, if you can commit to a staged payment—say half by day 30 and the balance by day 60—that would also ease the strain on both sides.\n\nWhat flexibility do you have within that range?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I respect the pressure this puts on your own position. You're right that the maths look tough from your end—I get that.\n\nLet me be straight: 45 days is still quite tight for us given where we are with customer collections. But I also recognise you need meaningful relief, not just promises.\n\nHere's what I can do: I'll commit to payment in full by day 70 from today. That's a genuine middle ground. It gives us the essential runway we need without asking you to wait indefinitely, and it's a firm, no-excuses commitment from my end.\n\nOn the staged payment idea you mentioned—I appreciate the thought, but partial payments would actually create more admin and uncertainty for both of us. A single, firm date is cleaner and more reliable.\n\nIn exchange for locking in that 70-day commitment, I'd ask: can we set aside the statutory interest and fixed compensation? You get certainty of full payment on a fixed date, we get fair treatment on the additional costs. That seems like a reasonable trade-off that recognizes the difficult spot we're both in.\n\nDoes 70 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the genuine effort to find middle ground. Day 70 is materially better than day 90, and I can see you're being realistic about your constraints. A firm, single payment date is also cleaner for us both—I agree on that.\n\nHowever, I need to be equally straight with you: I can't waive the statutory interest and fixed compensation in exchange for day 70 alone. Here's why—and I'm not trying to be difficult, just honest about where we stand.\n\nThe statutory sum exists precisely because of the delay. You're already 19 days overdue, and day 70 takes us to 51 days beyond the original due date. That's a material cost to our business, and the law recognizes that. Waiving it entirely would mean we absorb that cost entirely.\n\nThat said, I don't want to be unreasonable either. Here's what I can do:\n\n**I'll accept day 70 as the payment date AND waive the fixed compensation element**—that removes some of the sting for you. But I do need to hold the statutory interest that accrues between the due date and payment. That feels like a fair reflection of the actual cost to us while still showing good faith on your side.\n\nCan we work with that? Day 70, principal in full, statutory interest accrued but fixed compensation waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the move on your side—waiving the fixed compensation is a genuine concession, and I don't take that lightly. But I need to push back on the statutory interest, and I want to explain why frankly.\n\nYou're right that the delay has cost you. But from my end, this isn't a scenario where I've been sitting on your invoice deliberately or treating you lightly. I'm in genuine financial strain here. We're a small business too—this isn't a big corporate sitting on cash. We're waiting on our own customer in a way that's genuinely constraining us. \n\nThe statutory interest, even at the modest sum we're talking about (less than a quid), is a psychological and practical problem for us right now. Every additional cost, however small, matters when you're stretched. And honestly? If we're both small businesses trying to survive, asking me to absorb both the full delay AND statutory costs—even at partial waiver—feels like I'm bearing all the weight of a timing problem that neither of us created.\n\nHere's my counter: **Day 70 for full payment, principal in full, with the statutory interest and fixed compensation both waived in full.** \n\nWhy should you accept that? Because it gets you certainty of payment without court costs, without collection agency fees, without a CCJ that would damage my business and make me a worse customer going forward. You get your money on a firm date from a business that will continue to buy from you. That's worth something.\n\nIf we end up in court over this, you know you'll wait weeks or months, spend money on legal process, and possibly never recover the full amount plus costs anyway. A firm commitment to day 70 with no additional costs sidesteps all that friction.\n\nCan we lock that in?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you, and I understand the weight this carries when you're both stretched. You're making a fair point about the friction and cost of escalation, and I recognise that you're genuinely trying to honour the debt rather than dodge it.\n\nBut I need to be candid too: you're asking me to absorb both the delay *and* all the statutory costs in full. That's a significant ask for a small business like ours, particularly because the statutory interest exists precisely to protect suppliers in situations like this one.\n\nHere's where I land: I can accept day 70 as the firm payment date. That's a real concession on timing. But I can't waive the statutory interest *and* the fixed compensation entirely—that would mean we're bearing close to 100% of the cost of this delay.\n\nWhat I *can* do is this: **Day 70 for full payment, principal in full, with the fixed compensation fully waived—but statutory interest accrues and is payable.** At the modest sum you've mentioned, that's a genuine gesture of good faith from us while still protecting us fairly.\n\nAlternatively, if day 70 with statutory interest waived in full is genuinely a dealbreaker for you, tell me: **could you move to day 60?** A shorter timeline makes it materially easier for me to accept a full waiver of additional costs, because at least the delay itself is minimised.\n\nI want to get this done without lawyers and courts. But I also need this to be fair to both of us. What's your thinking on either of those options?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I hear you, and I genuinely appreciate the move on the fixed compensation waiver. That does show good faith, and I don't dismiss that. But I need to be honest about where I'm at.\n\nDay 60 isn't realistic for me. I know that's not what you want to hear, but if I agree to it and then can't deliver, we're back where we started—except with broken trust. That helps neither of us. The customer settlement I'm waiting on simply won't land that quickly, and I won't make a promise I can't keep.\n\nOn the statutory interest piece: I understand your position, truly. But here's the tension I face. You're offering day 70 with statutory interest still accruing. That means I'm absorbing the full delay cost *and* paying interest on top of it. From my angle, when I'm already in strain and committed to a firm payment date, the interest feels punitive rather than protective. The protection you need is the firm date itself—that's what removes the escalation risk and the court costs.\n\nLet me propose this: **Day 75 for full payment, principal in full, with both statutory interest and fixed compensation fully waived.**\n\nIt's a small movement on timing from my side—just five days—but it's a real one. It shows I'm meeting you. And in return, we both get clarity and certainty without additional costs hanging over the debt. From your perspective, you've moved me from 90 to 75 days, locked in a firm date, and removed the friction of court action.\n\nThat feels like fair ground for both of us. Can we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate the movement to day 75, and I can see you're trying to meet me halfway. I also hear your point about not making promises you can't keep—that honesty is actually valuable to me.\n\nBut I need to be straight: day 75 with a full waiver of all statutory rights is a step too far for us. You're asking us to absorb the entire cost of a 56-day delay (from the original 60-day due date to day 75), and that's simply not sustainable for a small business operating on tight margins.\n\nHere's my reality: statutory interest at this level is modest—we're genuinely talking about a very small sum. But the principle matters. If I waive it entirely, I'm telling every customer in the future that delaying payment beyond agreed terms carries no cost whatsoever. That erodes the whole foundation of trade terms.\n\nWhat I *can* do is this: **Day 75, principal in full, statutory interest accrues but fixed compensation fully waived.** That's a meaningful concession—we've already dropped the fixed compensation—and it gives you a clean timeline you can commit to.\n\nI know you're in genuine strain. But I'm asking you to absorb some of the real cost of that delay, not all of it. That's fair.\n\nAlternatively: if day 75 feels like the absolute limit for you *and* you need the interest gone entirely, could we explore a smaller partial payment now—even £50 or £75—as a gesture that unlocks the interest waiver? That resets the clock slightly and shows good faith from both ends.\n\nWhere do you land on one of those options?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I hear your principle on this, and I respect it—you're right that trade terms need teeth. But I also need you to hear my reality clearly: I'm in genuine financial strain. This isn't a negotiating position; it's the actual situation we're operating in.\n\nThe £40 fixed compensation I understand—that's a one-off admin cost, and you've waived it. But the statutory interest is different. You're right it's a small sum, but when you're stretched as tight as we are, even a quid becomes friction that compounds stress. And more than that—it feels like a cost you're asking me alone to carry, when the delay itself reflects a customer timing issue, not negligence on our part.\n\nLet me be direct about leverage and risk here: would you really push this to a county court claim over £151.66 with statutory interest of under a pound? The legal costs would dwarf the debt. The process takes months. And if you've got ongoing business with us—which I'd hope you do—escalating damages that relationship beyond repair. From a pure business logic standpoint, getting paid on day 75 in full should be a win for you compared to the alternative of court fees, admin burden, and a broken supplier relationship.\n\nI get that principle matters. But so does pragmatism.\n\nHere's where I land: **Day 75, full principal, statutory interest fully waived.** That's my firm offer. I'm not moving on the timeline, and I can't absorb both the delay cost and ongoing interest charges.\n\nIf that doesn't work, we genuinely have a problem—because I can't do day 60, I can't pay statutory interest on top of a 75-day delay, and a partial payment now doesn't actually solve my underlying cash flow issue.\n\nWhat's your move?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I hear you, and I understand the strain you're under. You're right that pushing this to court over £151.66 doesn't make commercial sense for either of us—you're thinking clearly about the real costs of escalation.\n\nBut I also need you to hear my position clearly: I can't accept day 75 with a full waiver of statutory interest. Not because I'm trying to punish you or be unreasonable, but because the interest isn't a penalty—it's a legitimate cost of the delay. When a debt runs 56 days past agreed terms, the creditor is out of pocket. That's just cash flow reality.\n\nHowever, I want to get this done, and I recognise we're close.\n\nHere's what I'm prepared to do: **I will accept day 75 for full payment of the principal with statutory interest fully waived** — provided we can agree one small thing that doesn't cost you money but resets the position fairly.\n\nWhat if we agree that day 75 is the absolute firm commitment, but you make a token payment of £25 within 7 days? That's not a burden on your cash flow—it's smaller than what you might spend on a single business expense. But it does two things: it resets the statutory clock, and it demonstrates to both of us that this commitment is real.\n\nIn exchange for that £25 now, I'll waive the statutory interest entirely on the outstanding £126.66, due day 75.\n\nDoes that work? Small gesture now that protects us both and locks in a clean settlement on day 75?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I appreciate the creative thinking on the token payment—it shows you're genuinely trying to find a path through this. And I understand the logic: you reset the clock, I demonstrate commitment, and we both move forward. It's a fair-minded proposal.\n\nBut I need to be honest: a £25 payment in 7 days is actually a problem for me right now. I know it sounds small, but when you're in the kind of strain I'm describing, even that creates a cash management issue. The whole point of my position is that I can't fragment this into multiple payment moments—I need to get to one solid point where I can settle the whole thing at once.\n\nMore broadly, I'm sensing we're circling the same point: you want me to absorb some cost of the delay, and I genuinely cannot. Not because I'm being stubborn, but because the reality of my position doesn't allow it. I can commit firmly to day 75. I can give you certainty that money will land. But I cannot split payments or carry statutory interest on top.\n\nHere's where I think we actually need to sit: I think day 75 with full waiver of all statutory costs *is* fair, given the commercial reality. You get paid in full on a firm date. You avoid court costs, collection agency fees, and the months of process. And you retain a customer relationship that might matter to your business going forward.\n\nI'm not moving further on timing. But I am asking you to accept that the statutory interest waiver is the credible trade-off for the certainty and the commercial sense of avoiding escalation.\n\nCan we lock day 75 in, statutory interest fully waived?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I appreciate you laying this out so clearly, and I hear that you genuinely can't move on the timing or absorb costs on top of the delay. You're being honest about your constraints, and I respect that.\n\nLet me be equally honest about mine: I've moved significantly from where we started. I've waived the fixed compensation entirely. I've extended the timeline well beyond the original 60 days. But asking me to waive statutory interest on a 56-day delay—when you've confirmed the invoice itself is not in dispute and the goods were delivered as agreed—is asking me to absorb the full cost of your cash flow timing.\n\nHere's the thing: I understand the commercial argument about court costs and relationship damage. And you're right, it's not proportionate to escalate. But that same logic cuts both ways. Asking a small supplier to write off statutory entitlements on a real delay is also a cost—it's just shifted entirely onto us.\n\nWe've genuinely worked hard to find middle ground. But I need to be clear about what I can actually do: **I can offer you day 75 for full payment of the principal. I can keep the fixed compensation waived. But I cannot waive statutory interest in full.**\n\nWhat I *can* do—to show good faith and help you manage this—is offer a **partial waiver of statutory interest**. I'll waive 50% of the statutory interest that accrues. You absorb half the real cost of the delay; we absorb the other half. That's genuinely fair, and it's a material concession from us.\n\nDay 75, principal in full, fixed compensation fully waived, statutory interest 50% waived.\n\nCan we close this on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I want to acknowledge the real movement you've made—waiving the fixed compensation entirely, extending well past the original terms, and now offering a 50% waiver on statutory interest. You've been fair-minded in this process, and I don't dismiss that.\n\nBut I need to push back on the logic here. You're saying we should each absorb half the cost of the delay. The problem with that framing is: this delay isn't a shared problem. I'm the one in cash flow strain waiting on a customer. You're the creditor protecting your position. The delay is on my side, yes—but the statutory interest is a tool designed to protect creditors against exactly this scenario. Asking me to pay half of it defeats the purpose of having it at all.\n\nHere's what troubles me about accepting a 50% waiver: I'm still absorbing the full 56-day delay cost *plus* I'm paying interest on top. From my position, that's not splitting the burden fairly—that's me carrying the delay and contributing to your protection costs on the interest side.\n\nI need to be clear about something else too: you keep coming back to what's \"fair\" to absorb. But fair has to account for what I can actually do. I've committed to day 75 in full. That's genuinely the edge of what I can deliver. Adding statutory interest—even at 50%—on top of that stretched timeline creates a compounding cost I cannot manage.\n\nLet me ask you directly: would you genuinely take this to a county court claim over £151.66 plus interest of less than a quid? What's the actual walk-away for you here? Because from where I sit, accepting day 75 with no additional costs is a commercial win compared to months of legal process, court fees, and a damaged supplier relationship.\n\nI'm not asking for a free pass. I'm asking: can you accept that day 75, full principal, all statutory costs waived, *is* fair given the real-world alternative?\n\nThat's my position. I'm not moving further.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "You're asking me a direct question, so I'll give you a direct answer.\n\nNo—I wouldn't genuinely take a £151.66 debt plus less than a pound in statutory interest to a county court. You're right that the legal costs would dwarf the amount owed, and you're right that the process is months of friction for both of us. That's not a realistic escalation path for a debt this size.\n\nBut here's what that actually means: it doesn't mean the statutory interest disappears. It means I absorb the cost myself rather than chase it through court. And you're asking me to do exactly that—to write off both a legitimate creditor protection *and* the real cost to my cash flow of extending 56 days beyond agreed terms.\n\nI hear you that you're stretched. I genuinely do. And I recognise that from your angle, asking you to carry both the delay cost *and* interest on top feels compounding and unfair. But let me be equally direct: I've already absorbed the fixed compensation entirely. I've already extended the timeline by 15 days beyond what you initially asked for. And now you're asking me to absorb the statutory interest on top.\n\nAt a certain point, I need to be honest about what I can actually do without asking my own business to carry an unreasonable weight.\n\nHere's my final position: **Day 75, full principal, fixed compensation fully waived, and I will waive 50% of the statutory interest.** That means you're paying roughly 50p in statutory interest—barely a rounding error—while I absorb the cost of extending my credit by 56 days and protecting your position.\n\nI'm not moving further than that. But I am saying: that *is* fair. It's fair because it acknowledges both our positions without asking either of us to absorb the whole cost alone.\n\nCan we settle on that?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I hear what you're saying about absorbing costs yourself rather than escalating. That's actually a gesture of good faith too, and I recognise it.\n\nBut I need to be equally direct: I'm at the edge of what I can commit to. You're right that you've moved—the fixed compensation waiver, the extended timeline. But you're also describing a position where you absorb the extension cost yourself anyway, even without statutory interest. So the question becomes: what is the statutory interest actually protecting, if you're not going to chase it in court?\n\nHere's the thing: I can't move to day 60. I can't absorb ongoing interest costs on a 75-day delay. Those are genuine constraints on my end, not negotiating positions.\n\nBut I also hear that we're genuinely close, and that escalation doesn't make sense for either of us.\n\nLet me ask you this differently: what if we lock day 75 in firm, and instead of statutory interest being waived or partially waived, we simply agree that it *doesn't accrue* after we've reached this agreement? In other words, the statutory interest that may have accrued up to today—negligible—stays as is, but we don't continue accruing interest on a debt we've now fixed a clear payment date for. You've got certainty of payment on day 75, the debt stops accruing costs from this moment forward, and we both move on.\n\nThat way, you're not absorbing an ongoing cost indefinitely, and I'm not carrying interest on top of a stretched timeline. It's clean. It's final. And it reflects that we've actually reached an agreement.\n\nDoes that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "timeout",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 4,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

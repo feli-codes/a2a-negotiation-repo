@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_026",
+  "seed": 2,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_026",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 8218.06,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 83.23
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [reference details] for GBP 8,218.06, which was due 14 days ago under our agreed payment terms and remains outstanding. I appreciate that things can slip, but we need to get this settled promptly. Can you tell me what's causing the delay on your end? I'd like to propose a payment date we can both commit to – ideally within the next 7 days. The principal amount is not in dispute, so let's focus on getting this resolved quickly and maintaining our working relationship.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for reaching out directly. I appreciate your professionalism in handling this, and I want to be straightforward with you. \n\nThe invoice itself isn't in dispute, but there are a couple of factors at play here. First, we've experienced some unexpected disruption to our cash position in recent weeks—nothing terminal, but it does mean we can't settle the full amount immediately without creating serious operational difficulties for us.\n\nSecond, and I should be transparent about this: we did receive the goods, but there were some quality concerns that we flagged with your team at the time. We've been working through those, and I want to make sure we're aligned on the full picture before we close this out.\n\nGiven both of those factors, I'd like to propose we settle this within 60 days from today. That gives us breathing room to resolve the quality questions and manage our cash flow responsibly, while keeping us well within a reasonable timeframe. I know that's longer than the original 14-day terms, but I think it reflects the circumstances on both sides and our commitment to maintaining a good relationship.\n\nCan we work with that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I understand cash flow pressure is real. But I need to be direct too: 60 days takes us from 5 days overdue to nearly two months over the agreed 14-day terms. That's a stretch I can't absorb without cost.\n\nOn the quality concerns—I want to work through those with you genuinely. But let's separate the two issues: the goods have been delivered and accepted into use, so the invoice obligation stands regardless of any quality remediation we may owe.\n\nHere's what I'll do to show good faith and meet you in the middle. I'm prepared to waive the statutory interest and fixed compensation entirely—that's worth several hundred pounds to you—but I need a firm commitment to pay the full principal of GBP 8,218.06 by 21 days from today. That's roughly midway between the original 14-day terms and what you've asked for, and it gives you a genuine window to sort your cash position.\n\nIn return, we drop the statutory claim completely, and we can have a separate conversation with your team about the quality points in parallel. Can we settle on 21 days with the statutory sum waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that offer genuinely, and the waiver of statutory interest does move the needle. You're right that 60 days is a stretch, and I hear the signal you're sending about not absorbing excessive delay.\n\nLet me be direct about our position: 21 days is still tight given the cash disruption we're experiencing, but I recognize you need certainty and we need to preserve this relationship. I'm not going to ask for 60 days, but I do need a bit more room than 21.\n\nWhat if we settle on 35 days from today? That's closer to what you need—well inside the two-month concern you raised—while giving us a realistic window to manage the disruption without jeopardizing other commitments. And yes, we'd commit firmly to that date with full payment of the principal.\n\nOn the statutory sum: I'm comfortable with the full waiver you've offered. That's a meaningful concession on your part, and it demonstrates good faith on both sides.\n\nCan we work with 35 days, with the statutory interest and compensation fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that, and I can see you're meeting me in the middle. 35 days is more workable than 60, and I recognise the cash disruption you've described is real. \n\nYou're right that this demonstrates good faith from both sides. I'm satisfied that a firm commitment to full payment of the principal by 35 days, with the statutory interest and compensation fully waived, is a fair outcome. That protects us from further delay while giving you the breathing room you need.\n\nLet's lock this in: GBP 8,218.06 in full by day 35 from today, statutory sum off the table entirely. I'll draw up a settlement confirmation for you to countersign, and we'll treat the quality concerns as a separate matter to be resolved through your team and ours in the normal way.\n\nDoes that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

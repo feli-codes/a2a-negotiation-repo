@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_128",
+  "seed": 2,
+  "policy_hash": "eddeeab1ec2be111affc657efea04593d68681bb49b7816e40d81a9223662686",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_128",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 781.02,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.03
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm reaching out about invoice [reference as per our records] for £781.02, which was due 60 days from delivery and is now 20 days overdue. We value our relationship with your business, and I'd like to understand what's causing the delay so we can work this through together. Could you let me know what's happening at your end? In the meantime, I'd like to propose that we settle the full amount by the end of next week—that's 7 days from today. That should give you a clear runway to get this resolved. What does your situation look like?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for reaching out, and I appreciate the collaborative tone. I want to be upfront with you: this has been purely an administrative oversight on our end—the invoice wasn't flagged in our payment cycle, which is frustrating given how long we've been working together. We absolutely intend to settle this, and I understand the urgency.\n\nHowever, seven days is going to be tight for us to process this through our current cash management schedule. We have commitments already locked in for the coming week. I'd like to propose we settle this by the end of the month—around 30 days from today. That gives us a realistic window to process payment properly without disrupting our operations, and it keeps this resolved quickly without either of us having to escalate.\n\nI value our relationship and want to get this done the right way. Can we work with a 30-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the administrative oversight, and I hear that 30 days is more workable for your cash flow. I'm willing to listen, but I do need to be direct about where we stand.\n\nWe've now waited 20 days beyond your contracted payment date. A further 30 days would take us to 50 days overdue—well outside any reasonable commercial terms. At that point, we would have no choice but to escalate this matter.\n\nHere's what that path looks like: we would refer the debt to a collection agency, which typically costs around 10% of the amount recovered—a cost that would be added to what you owe us. If that doesn't resolve it, we would issue proceedings in the county court for the full amount plus our court fees and recoverable costs.\n\nOnce a judgment is registered against your company, it sits on the public record for six years. That will materially affect your ability to access credit, and lenders will see it. More significantly, an unpaid judgment over £750 can form the basis of a winding-up petition, which puts your company's viability at genuine risk.\n\nI don't want to go down that road, and I'm sure you don't either. But I need to see movement that reflects the seriousness of this situation.\n\nI'm prepared to offer 14 days—that's the end of next week. That's a firm, realistic deadline that shows you're committed to resolving this without forcing my hand. Can we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I don't take the legal risks lightly. You're right that we need to resolve this without escalation—that benefits neither of us. I want to be direct in return.\n\nYou've set out the consequences fairly, and I understand the pressure you're under. I also recognise that 50 days overdue is unacceptable from your perspective. But I need to be honest: 14 days puts me in a genuinely difficult position operationally. Our accounting cycle runs monthly, and asking me to pull £781 outside that cycle creates cash flow friction I can't absorb right now without compromising other commitments.\n\nHere's where I can move: I can commit to payment within 21 days. That's a genuine middle ground—it gets you well inside the escalation zone, it's only a week beyond your proposal, and it's a deadline I can actually resource without destabilising our operations. It's also a strong signal that we're taking this seriously and moving fast.\n\nI value your business, and I want to keep this relationship intact. Twenty-one days shows that commitment while staying realistic about what we can execute. Can we settle on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that frankness, and I can see you're genuinely trying to find a workable path here. Twenty-one days is meaningful movement, and I can work with that as a realistic commitment—it shows you're taking this seriously without forcing an escalation neither of us wants.\n\nHowever, I do need to be clear about one thing: this timeline is now at the edge of what I can justify internally without formal action. A 21-day settlement gets us to 41 days overdue, which is beyond standard commercial practice and is already triggering concerns on my side. I'm willing to accept that because you've demonstrated good faith and a genuine operational constraint.\n\nBut I need certainty on this: can you confirm that payment in full—£781.02—will clear by day 21? And if there's any risk that might slip, I need to know now so we can adjust our approach. I'm not trying to squeeze you; I'm asking because I need to report back to my team that this is locked in.\n\nOn our end, I'm prepared to set aside the statutory interest and compensation that would normally apply under the Late Payment Act in exchange for honouring this 21-day date. That's a material gesture of goodwill—it's worth real money to you, and I'm willing to forgo it to keep this civil and maintain our working relationship.\n\nCan you confirm 21 days with full payment, and do you foresee any risk to that timeline?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

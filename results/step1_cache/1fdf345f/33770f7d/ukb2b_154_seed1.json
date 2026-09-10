@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_154",
+  "seed": 1,
+  "policy_hash": "33770f7d2183c078fadb8ad4bbd833ed66cf2455f2518f47a8388d687d93c516",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_154",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1146.76,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 76.64
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing to you about invoice [ref] for £1,146.76, which was due 60 days ago and is now 18 days overdue. \n\nI appreciate that things can sometimes slip, so I wanted to reach out directly rather than escalate straightaway. Could you help me understand what's caused the delay on your end? Once I know where things stand, I'm confident we can sort this out quickly.\n\nLooking ahead, I'd like to propose we settle the full outstanding amount within 14 days. That gives you a clear deadline and us certainty on timing. Does that work for you, or is there a different date that would be more realistic?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly—I appreciate that approach. You're right that we can sort this constructively.\n\nLet me be upfront about where we stand. We received the goods on schedule and there's no dispute about the invoice or the quality of what you supplied. The reason for the delay is straightforward: we're currently awaiting settlement from one of our own key customers, which is holding up our cash flow against this particular commitment. It's frustrating on our end too, but it's a timing issue rather than a solvency issue.\n\nFourteen days is ambitious given our current position. We're a growing SME and our inflows are genuinely constrained right now while we wait for our customer payment to land. However, I don't want to leave you hanging indefinitely either.\n\nWhat I can commit to is 60 days from today. That takes us to mid-cycle on our expected customer receipts, and it gives you a firm, concrete date to plan around. We've been a reliable customer of yours, and I'd like to keep that relationship strong. Can we work with 60 days as the settlement date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honesty—I genuinely appreciate it. A cash-flow timing issue rather than a dispute is something I can work with, and your track record as a reliable customer matters to us too.\n\nSixty days is longer than I'd ideally want, but I can see you're being straight with me about the constraint. Here's what I'm prepared to do: I'll waive the statutory interest and fixed compensation entirely—which would normally accrue under the Late Payment Act—in exchange for a firm commitment to pay the full £1,146.76 by day 30 from today. That's half the time you've asked for, but it reflects the real give-and-take here. You get meaningful relief on the financial burden; we get certainty that this doesn't drift further.\n\nDoes 30 days work for you as a firm settlement date, with that statutory sum completely off the table?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really do appreciate the gesture on the statutory sum—that's meaningful relief and I don't take it lightly. You're making a genuine concession, and that matters to us.\n\nHowever, I need to be candid: 30 days is still tight against our actual cash-flow window. Our customer payment isn't expected to clear until mid-to-late cycle, and committing to 30 days would leave us uncomfortably exposed—potentially forcing us to find emergency finance elsewhere, which would actually cost us more than the statutory interest you're waiving.\n\nHere's what I can realistically offer: 45 days. That's a meaningful move toward your position from my original 60, it gives us a breathing room to meet the inflow we're expecting, and it's still well inside a reasonable commercial timeframe. Combined with your waiver of the statutory sum, I think that's a fair balance—you get paid significantly faster than the original agreement, with full legal relief, and we get a genuinely achievable date we won't miss.\n\nCan we settle on 45 days with the statutory sum waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that. I can see you're engaging seriously, and I appreciate the movement from 60 to 45 days. You've been transparent about your cash-flow position, and that goes a long way.\n\nI'm going to accept your proposal. Forty-five days is achievable for you without creating fresh financial strain, and in the context of an 18-day overdue invoice on a 60-day agreement, it's a reasonable resolution. Combined with the full waiver of statutory interest and compensation, it balances both sides fairly.\n\nSo let's lock this in: the full outstanding amount of £1,146.76 will be paid in full by day 45 from today. The statutory interest and fixed compensation under the Late Payment Act are waived completely. I'll send you a written confirmation of this arrangement by end of day—please confirm once you've received it so we have a clean record between us.\n\nAnd I do want to say: I value the relationship we have, and the straightforward way you've handled this conversation. Let's get this sorted and move forward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

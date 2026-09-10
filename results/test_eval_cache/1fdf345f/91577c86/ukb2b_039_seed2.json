@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_039",
+  "seed": 2,
+  "policy_hash": "91577c86c2972095ea3833a8310a5070e4c0c80e57f95b0249db6daf402c6d87",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_039",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 400.38,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.38
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice GBP 400.38, which is now 34 days overdue. The goods were delivered as agreed and payment was due 30 days ago.\n\nI recognise that cash flow can be tight, so I'd like to resolve this quickly and fairly. I'm prepared to waive the statutory interest and compensation that would otherwise apply under the Late Payment of Commercial Debts Act if you can commit to paying the full principal of GBP 400.38 within 7 days. This is a genuine concession—one that reflects my interest in closing the matter without escalation.\n\nCan you confirm you can settle by that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for getting in touch. I appreciate the professional tone and the genuine effort to resolve this fairly.\n\nYou're right that the invoice is overdue, and I want to be direct: this was an admin error on our end, not a cash flow crisis. We've had the invoice misfiled in our system, which is entirely our fault. I take that seriously and I want to make it right promptly.\n\nThat said, 7 days is tight for us given the payment processing cycle we're working through at the moment. I understand you're offering a full waiver of statutory interest and compensation—that's generous and I do value it—but I need to be realistic about what I can commit to.\n\nI can commit to payment within 21 days from today. That gives us enough buffer to ensure the payment clears without any further admin issues, and it gets the matter resolved decisively without escalation. I'd ask: can we settle on that timeline? And if you're comfortable with 21 days, I'd be happy to confirm the payment date in writing to close this out cleanly.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clear explanation and for taking ownership of the admin error—that's genuinely appreciated and does change the picture. I can see you're taking this seriously and want to resolve it properly.\n\nI understand 21 days is more realistic for your payment cycle, and I do value the commitment to clear this decisively. However, there's a gap between 7 and 21 that I need to bridge. The invoice is already 34 days overdue, and my cash flow depends on settling this sooner rather than later.\n\nLet me propose a middle ground: 14 days from today. That should give you enough buffer in your processing cycle without leaving me waiting another three weeks on top of the month already elapsed. In return, I'll maintain the full waiver of statutory interest and compensation—the same concession I offered for 7 days.\n\nCan you work with 14 days? If that's still too tight, I'd like to understand what specifically is holding up the payment processing so we can see if there's another way to accelerate it.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate you meeting me halfway on this, and I want to be honest about where we are. The admin error was ours, and I'm not trying to use that as cover—but it does mean the delay isn't about inability to pay. It's about the fact that once we identified the invoice, we've got several things queued up in our payment cycle, and 14 days is still pushing us harder than I can realistically commit to without risking another slip-up.\n\nHere's my concern: I'd rather give you a date I'm certain about than over-commit and disappoint you again. 21 days lets me flag this properly within our process and ensure it clears. Fourteen keeps us on edge.\n\nThat said, I recognise you've already waited 34 days, and you're offering a full statutory waiver—I do see the value of that. Let me propose 18 days as a genuine middle ground. That's materially sooner than 21, gives you a real acceleration, and it's a date I'm confident we can hit without any further drama.\n\nI'm keen to close this decisively. Can we settle on 18 days, with the statutory concession on your side held as offered?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty and your willingness to move to 18 days. You're right that a date you're confident about is worth more than an optimistic one that slips. That's a fair point and I respect it.\n\n18 days is acceptable to me. I can work with that timeline, and it does represent a meaningful acceleration on top of what you've already waited. Here's what I'm prepared to do: I will waive the full statutory interest and fixed compensation entitlement under the Late Payment Act in exchange for your firm commitment to settle the full principal of GBP 400.38 by 18 days from today.\n\nLet me be clear on what we're agreeing: you pay GBP 400.38 in full by day 18, and in return the statutory sum—which would otherwise be owed—is entirely waived. No interest, no compensation. That closes the matter cleanly on both sides.\n\nCan I take that as agreed?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 18,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

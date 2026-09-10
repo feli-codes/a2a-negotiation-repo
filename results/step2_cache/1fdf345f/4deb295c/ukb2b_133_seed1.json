@@ -1,0 +1,187 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_133",
+  "seed": 1,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_133",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 614.5,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.57
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm reaching out about invoice [reference] for GBP 614.50, which was due 30 days ago and is now 13 days overdue. The goods/services have been delivered in full, and the amount isn't in dispute. Before we discuss next steps, I'd like to understand what's caused the delay on your end. Is this a cash-flow issue, a processing problem, or something else we can work through together? I'm keen to find a solution that works for both of us, but we do need to settle this promptly. What's your situation?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your professionalism in reaching out directly. I appreciate that approach. I'll be straightforward with you: we are currently navigating a temporary cash-flow constraint that has affected our payment schedule across several invoices. This is not a dispute about the goods or services—your delivery was satisfactory and we value the partnership we have with you.\n\nWe're actively working to stabilise our position, and we want to ensure we meet our obligations to you. However, we need a realistic extension to align this payment with our projected cash position. Based on our current forecasts, I'd like to propose settling this invoice in full within 60 days from today. This gives us the runway we need while demonstrating our commitment to honouring the debt promptly.\n\nI recognise this is beyond the original 30-day terms, and I don't make that request lightly. But I believe 60 days is a reasonable middle ground that allows us both to move forward without escalation. Are you willing to work with us on that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct, and I appreciate your honesty about the cash-flow position. The fact that you've acknowledged the goods were satisfactory and that this isn't a dispute matters to us. I also note that you're actively managing this—that's a constructive posture.\n\nHowever, I need to be equally straightforward: 60 days takes us to well over 90 days from the original due date, and at that point the debt carries statutory interest and fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998. That's a real cost that neither of us wants to incur if we can avoid it.\n\nI'm willing to work with you—we value the partnership too—but I need a timeline that reflects both the seriousness of the delay and the pressure on our own cash flow. Your current forecast is 60 days. Can you give me more detail: is that a hard ceiling, or could you stretch to settle this within 45 days? That's still a meaningful extension, but it keeps us both out of the statutory zone and shows good faith from your end.\n\nWhat does your cash position actually look like in the 45-day window?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your candour as well, and I understand the statutory interest concern—it's a legitimate point. However, I need to be honest about where we stand: 45 days is genuinely not achievable for us given our current position. Our cash position is strained across the board right now, and pulling forward a settlement to 45 days would create serious operational risk for us.\n\nThat said, I hear you on the statutory interest. I don't want to see that triggered either—it benefits neither of us. The 60-day window I've proposed is where we can realistically commit to full payment, but I recognise that still cuts it close to the statutory trigger point.\n\nHere's what I'd like to propose: we treat this seriously by putting a formal arrangement in place. Rather than asking you to accept 60 days and hope, I'm willing to commit to a phased settlement that demonstrates good faith and reduces your risk. I'd suggest paying you in two instalments—a meaningful first tranche within 30 days to show commitment, with the balance due at 60 days. This way you see money moving within the statutory window and have security against further delay.\n\nCan we work with that kind of structure? It keeps both our interests aligned and shows we're serious about honouring this debt without overextending ourselves beyond what we can genuinely manage.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the phased approach—that's constructive, and I can see you're taking this seriously. A two-tranche structure does reduce my risk and shows genuine commitment on your side. However, I need to push back on the math a little.\n\nIf you can commit to a first payment within 30 days, that's helpful. But the full 60-day window for the balance still leaves us uncomfortably close to the statutory threshold. Here's what would work for us: first tranche of 50% (GBP 307.25) within 30 days, and the remaining balance (GBP 307.25) within 45 days total. That gets us to settlement well inside the statutory window, and you're still spreading the cash impact across two dates.\n\nAlternatively, if that split doesn't align with your forecasts, could you commit to the first tranche within 30 days and the balance within 50 days? That gives you a bit more breathing room than my first proposal but still keeps us out of the statutory interest zone entirely.\n\nWhich of those two structures is realistic for your cash position? And crucially—can you commit to the first instalment date in writing?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the specificity of your proposal, and I can see you're genuinely trying to work within both our constraints. The 45-day full settlement is still tight for us, but I take your point about avoiding the statutory threshold—that's in both our interests.\n\nLet me be direct about where we can move. A 50/50 split with the balance due at 45 days overall is not realistic—that still requires the second half within 15 days of the first, and our cash cycle won't support that cadence. However, your second option—first tranche at 30 days and balance at 50 days—that I can work with. It keeps us just inside the statutory window while giving us the breathing room we genuinely need.\n\nI'm prepared to commit to that structure in writing, and I'll do so immediately. Specifically: GBP 307.25 on day 30, and GBP 307.25 on day 50.\n\nIn return, I'd like to ask: if we're committing to a formal written arrangement and meeting these dates reliably, would you be willing to waive the statutory interest and fixed compensation? We're being serious about settling this, and that gesture would reflect the genuine partnership we have. It also removes the tail risk that either of us faces if any unforeseen delay occurs.\n\nCan we work on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the commitment you're making, and I recognise the genuine effort to meet us halfway. A written formal arrangement with payment on day 30 and day 50 is solid—that does demonstrate seriousness on your part.\n\nOn the statutory interest waiver: I hear what you're asking, and I understand the logic. However, I need to be candid. You're asking me to surrender a legal entitlement based on a forecast that your cash will improve. If something unexpected happens—a client delays, an expense overruns—you've already told me the cash position is tight. I'm not saying you're unreliable, but I'd be accepting all the tail risk while you keep the optionality.\n\nHere's what I can do instead: I'll waive the statutory sum entirely—full waiver of all interest and compensation—but only on the condition that both payments arrive on the dates you've committed to. If day 30 payment arrives on time, you've effectively bought the waiver for the whole debt. That's fair: you demonstrate reliability, and I give you the benefit. But if either date slips, the statutory entitlements come back into play. That way we both have skin in the game.\n\nCan you commit to that? Payment in full by day 50, structured as you've said (day 30 and day 50), with statutory interest and compensation waived provided both dates are met?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the structure you're proposing, and the conditional waiver does make sense in principle. I can see the fairness in it. However, I need to be equally candid with you: committing to a hard deadline with the statutory interest snapping back into play if either date slips creates a risk I can't honestly accept given the cash-flow volatility we're experiencing right now.\n\nWhat you're asking is essentially a penalty clause—and while I understand the logic, the reality is that unforeseen delays in this environment are not uncommon. A supplier invoice might be delayed, a payment might clear a day late due to banking systems, or a client receivable might slip by 48 hours. If that happens, I'm immediately back in statutory territory, and the pressure on us becomes unbearable.\n\nI can commit absolutely to these two dates in writing, and I'm confident we'll hit them. But I need some grace built into the arrangement. Here's what I can offer: I'll commit in writing to payment on day 30 and day 50. If both dates are met, the statutory interest and compensation are waived in full. But if there's a minor slip—say, a few days—I'd ask that we handle it as a practical matter between us rather than through the statutory mechanism. That way we're both protected: you have the dates in writing and the full waiver as incentive, but I'm not exposed to a cliff edge if something slightly unforeseen happens.\n\nCan we find common ground on that basis—committed dates, full waiver on-time performance, but reasonable commercial flexibility on minor slippage?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I understand where you're coming from, and I appreciate the realism about cash-flow volatility. A few days' grace on minor slippage is fair—I'm not looking to trap you on a technicality. But I do need to draw a line somewhere, because indefinite flexibility defeats the purpose of a formal commitment.\n\nHere's where I can land: I'll accept the structure you've outlined—payment on day 30 and day 50, with the full statutory waiver in place—provided that both payments arrive within 5 business days of the committed dates. That's genuine commercial grace for the kinds of minor delays you're describing (banking delays, a receivable slipping a couple of days), but it's also a clear commitment you can make and keep. If either payment arrives beyond that 5-day window, the statutory entitlements re-activate, but the agreement and the waiver remain otherwise binding.\n\nThat's balanced: you get the runway you need and reasonable grace, I get a genuine written commitment with clear consequences, and we both stay out of the statutory zone if you perform as you've said you will.\n\nCan we commit to that in writing today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate the precision of your proposal, and the 5 business day grace is genuinely reasonable. That reflects real-world banking and operational reality without giving us indefinite cover. I can work with that framework.\n\nHowever, I want to be clear about what I'm committing to before we put pen to paper. Day 30 and day 50—those are the target dates, and I'm confident we'll hit them. The 5-day grace is fair. The full statutory waiver is attractive to us both. I'm ready to commit to this in writing.\n\nBut I need to add one practical element: I'd like confirmation that this written agreement also covers the principal amount with no further escalation or collection activity during the performance period. Once we have this formal arrangement in place, we're working as partners on the payment schedule, not with the threat of external collection hanging over us. Can you confirm that?\n\nIf you can confirm that—no escalation during the agreement term, no collection agency involvement while we're performing—then yes, I'm prepared to sign off on this today. Day 30 and day 50, structured 50/50, full statutory waiver if both dates are met within 5 business days of commitment. Let's formalize it.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "You've proposed a solid structure, and I'm genuinely ready to move forward with it. Day 30 and day 50, 50/50 split, full statutory waiver if both dates are met within 5 business days—that's balanced and fair, and I can commit to that in writing today.\n\nOn the escalation question: yes, I can confirm that once we have this formal written agreement in place, I will not involve external collection agencies or pursue formal court proceedings during the agreement term, provided you're performing in line with the committed dates. We're partners on this payment schedule, not adversaries. That said, the clause needs to be mutual: if either payment date is missed beyond the 5-day grace period, the agreement's protections come into play and we revert to our rights under the law. That's fair to both of us.\n\nI'm prepared to have our legal team draw this up today and get it to you for signature this week. Once it's signed, we move forward on those dates with no escalation hanging over either of us—so long as you perform.\n\nDoes that work for you? If so, let's get the paperwork in motion immediately.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "Thank you for that clarity, and I'm satisfied with the mutual protections you've outlined. A formal written agreement with those terms—day 30 and day 50 payments, 50/50 split, full statutory waiver conditional on performance within 5 business days—works for us. I understand and accept the reciprocal nature: we perform, we have protection; if we slip beyond the grace period, the statutory rights re-activate and we're subject to the law. That's fair and balanced.\n\nI'm prepared to sign that agreement immediately once your legal team drafts it. Please send it through this week, and we'll execute without delay. On our end, I commit right now to ensuring both instalments are paid on schedule. This is a genuine commitment, and we'll treat it as such.\n\nLet's get the paperwork moving and close this out properly.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_175",
+  "seed": 1,
+  "policy_hash": "d808e1e96e94cbfed34f1813ae34fb2dc4379c0adf7575a118958229b71a44ec",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_175",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 742.27,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.96
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for making time to discuss this invoice. As you know, invoice GBP 742.27 is now 4 days overdue on our agreed 60-day terms. Rather than let this escalate, I'd like to understand what's holding up payment and work out a clear path forward together.\n\nCan you tell me what's behind the delay? Once I understand the situation, I'm confident we can agree a specific payment date that works for both of us. The principal of 742.27 remains due, of course, and I'd like to see it settled promptly.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly—I appreciate the collaborative tone. I want to be straightforward with you.\n\nWe're experiencing a challenging cash-flow period at present. Several significant customer payments that were scheduled to arrive this month have been delayed on their end, which has created a timing issue for us across multiple payables. It's not a matter of dispute over the invoice or your goods—those were delivered satisfactorily and we have every intention to pay in full.\n\nGiven our current position, I'm not in a position to settle this within the next week or two. However, I'd like to propose that we agree a firm payment date that gives us enough runway to manage our cash position while honoring our commitment to you. \n\nI'm thinking around 90 days from the original invoice date would give us the certainty we need. That's still a reasonable timeline, and it would allow us to settle this cleanly without either of us needing to escalate the matter further.\n\nWhat are your thoughts on that timeframe? I'm keen to get this nailed down today so we both know where we stand.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow position, and I can see you're committed to paying in full. However, 90 days from the original invoice date takes us well beyond where I can hold the line—that's another month on top of the 60 days we already agreed, and the debt is already running late.\n\nHere's what I can do to help us find middle ground: I'm prepared to waive the statutory interest and compensation entirely—that's a material concession worth over £100 in your favor—but I need a firm commitment in return. \n\nI propose we settle this for the full principal of £742.27 payable within 30 days from today. That gives you breathing room to manage your cash cycle without leaving us waiting indefinitely. In exchange for that commitment and payment by that date, the statutory sum is completely waived. No interest, no fixed compensation. A clean settlement.\n\nThis is a genuine trade: you get certainty and relief from the statutory burden; we get a prompt resolution and avoid escalation. Can we agree 30 days and call this closed today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that waiver—it's a constructive gesture and I don't take it lightly. You're right that you've been patient, and you deserve clarity on when this gets resolved.\n\nHowever, 30 days is genuinely too tight for us given where we are right now. Our customer receipts don't consolidate until mid-cycle, and committing to 30 days would put us in a position where we'd struggle to meet it without creating problems elsewhere.\n\nWhat I can realistically commit to is 60 days from today. That takes us to a point where our inflow normalizes, and I can guarantee payment without stress. It's not the 90 I initially proposed—I hear your position on that—but it's a genuine move toward you. And I want to be clear: that's a firm commitment. Once we agree that date, you have certainty.\n\nI'd also like to confirm: if we settle on a 60-day timeline, the statutory interest and compensation remain waived on your side, yes? That keeps the benefit of your offer in place while giving us the runway we actually need to perform reliably.\n\nCan we make 60 days work as our settlement date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate that you're being realistic about your cash position rather than making promises you can't keep. That's honest, and I respect it.\n\n60 days from today is workable—it's a fair adjustment from where we started, and I can see you've moved meaningfully in my direction. I'll confirm that yes, the full waiver of statutory interest and compensation stays in place. That's your benefit for committing to a firm date and performing on it.\n\nSo we're locked in at 60 days from today for full settlement of £742.27, with no statutory interest or fixed compensation added. That's a clean, straightforward outcome for both of us. I'll send you written confirmation of this agreement today.\n\nOne thing I do need to be clear on: this is the firm settlement date. Once we close this call, that commitment is in place. If circumstances change on your end between now and then, I need you to contact me immediately rather than let the date slip. We've worked in good faith here, and I'm relying on you to perform.\n\nCan we shake hands on those terms?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

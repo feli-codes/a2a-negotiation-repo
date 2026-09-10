@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_066",
+  "seed": 2,
+  "policy_hash": "91577c86c2972095ea3833a8310a5070e4c0c80e57f95b0249db6daf402c6d87",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_066",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 866.83,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.56
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out about invoice [amount due] that was due 30 days ago and is now 2 days overdue. The goods/services have been delivered in full and the invoice amount of GBP 866.83 remains outstanding. \n\nBefore we proceed, I'd like to understand what's causing the delay on your end. Are there any issues with the invoice itself, or is this simply a cash-flow timing matter that we can work through together? I'm keen to find a solution that works for both of us, so if you can walk me through where things stand, we can discuss a concrete payment date going forward.\n\nOf course, I should mention that under the Late Payment of Commercial Debts (Interest) Act 1998, we do have a right to statutory interest and compensation on overdue invoices—but let's focus on getting this resolved fairly first.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate your measured approach here. Let me be direct with you: we are facing some genuine short-term cash flow constraints at present, and that's the reason for the delay. The invoice itself is completely clear—no issues there—and we absolutely intend to settle it.\n\nI want to be transparent: we value this relationship and your business is important to us, so I'm keen to work out a realistic payment schedule that helps us manage our current position without letting this escalate unnecessarily.\n\nGiven our cash position, I'd like to propose that we settle the full amount of GBP 866.83 within 120 days. That gives us breathing room to bring cash in, but it's a firm commitment I can stand behind. I understand the statutory interest and compensation provisions, and I'd prefer we reach a mutually acceptable arrangement rather than let this move into formal recovery territory—that serves neither of us.\n\nCan we work with a 120-day timeline, or do you need something tighter than that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation and for being clear about your intent to pay. I appreciate your directness, and I hear that cash flow is the issue, not the invoice itself. That's helpful.\n\nHowever, 120 days is quite a stretch from our agreed 30-day terms, and I need to be frank: at that timeline, the statutory interest and compensation entitlements under the Late Payment Act would be substantial—and that works in neither of our interests.\n\nHere's what I'd like to propose: if you can commit to paying the full GBP 866.83 within 30 days from today, I'm prepared to waive the statutory interest and compensation entirely. That gives you a clear, firm deadline that's in line with our original agreement, and in return you get certainty that there's no additional cost beyond the principal.\n\nAlternatively, if 30 days is simply not workable, I can meet you halfway: I'd offer to waive all statutory interest and compensation if you pay within 60 days. That's still a substantial concession on my part, but it signals good faith and avoids the formal recovery route neither of us wants.\n\nWhat works for your position—the 30-day option, or would 60 days be the realistic window you need?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—I really do appreciate the good faith you're showing here with the statutory waiver. That's a meaningful gesture and it matters to us.\n\nI need to be honest: 30 days from today isn't realistic for us given where we are right now. Our cash position simply won't support that without creating serious problems elsewhere in the business.\n\nHowever, your 60-day proposal is much more workable. That gives us genuine breathing room while staying in the realm of the reasonable. I can commit firmly to paying the full GBP 866.83 within 60 days, and accepting your offer to waive all statutory interest and compensation in return.\n\nThat feels like a fair settlement to me—it reflects the reality of our cash flow, avoids escalation, and you get certainty on the interest waiver. Can we lock that in?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that commitment. I'm glad we're finding common ground here. Your 60-day proposal is one I can work with, and I appreciate your transparency about the cash-flow reality.\n\nTo confirm: you're committing to pay the full GBP 866.83 in full within 60 days from today, and in return I'll waive all statutory interest and compensation under the Late Payment of Commercial Debts (Interest) Act 1998. That's a fair trade and gives us both certainty.\n\nI'm satisfied with that arrangement. Let me just confirm the mechanics so we're crystal clear: I'll expect payment by [date 60 days hence], and once that's received we'll consider this matter closed with no further claims. Does that work for you, and can you confirm that date is firm on your end?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

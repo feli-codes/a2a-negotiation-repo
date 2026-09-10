@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_077",
+  "seed": 2,
+  "policy_hash": "45b424862e5eda690752c1b7305a8c2238852b2778b8d4a13734335d3d06ff1e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_077",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 253.03,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.08
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking my call. I'm writing regarding invoice [amount GBP 253.03], which was due 60 days ago and is now one day overdue.\n\nI want to resolve this quickly and fairly. Rather than pursue the formal escalation route, I'm prepared to make a genuine offer: if you commit to paying the full principal of £253.03 by a specific date within the next 14 days, I will waive the statutory interest and compensation in full. That's a meaningful concession on our side—it removes the additional cost that would otherwise accrue.\n\nThe aim here is to draw a line, get this settled, and move forward. What date within the next fortnight would work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the offer and for your willingness to work constructively on this. I appreciate the gesture on the statutory interest and compensation—that does make a material difference.\n\nI want to be straightforward: the reason this invoice slipped past the 60-day mark was an administrative error on our end rather than any cash-flow problem. We do have the funds available, but I need to ask for a bit more time than 14 days to bring this through our payment cycle cleanly without creating other complications.\n\nWould you be able to work with us on a payment date of 30 days from today? That gives us a reasonable window to process it properly, and I can commit to that in writing if that helps give you certainty. We value the relationship and want to demonstrate that this was a one-off slip, not a pattern.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand that this was an administrative slip rather than a solvency issue. However, I need to be equally clear about the position we're now in.\n\nThis debt is accruing statutory interest at 11.75% per annum, and you are also liable for the fixed compensation under the Late Payment of Commercial Debts (Interest) Act 1998. Those obligations are not mine to waive lightly—they exist by law and they are running now, day by day. Beyond that, any reasonable costs I incur in recovering this amount are themselves recoverable from you.\n\nI made a constructive offer to waive all of that in exchange for settlement within 14 days. That was designed to stop the clock and remove the additional burden. I need to hold to that timeline.\n\n30 days takes us well beyond what's reasonable at this stage. At 14 days, you've had ample opportunity to process this through normal channels, and the statutory cost burden is removed entirely—that's a substantial benefit to you.\n\nCan you commit to the 14-day date?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly on the statutory costs, and I don't take that lightly. The fact that you're willing to waive them entirely is a real concession, and I want to meet you meaningfully.\n\nHere's where we are: 14 days is genuinely tight for us given the way our payment authorisation cycles run, but I understand your position on the clock ticking. Let me propose a concrete middle ground.\n\nI can commit to payment in full within 21 days from today—that's a week beyond your 14-day offer, but it's still well short of the 30-day extension I initially asked for. That gives us enough time to process cleanly through our system, and it still keeps the statutory interest and compensation off the table, which is the real cost driver for you.\n\nI'm also prepared to confirm this commitment in writing if that gives you the certainty you need. At 21 days, we're splitting the difference materially, and you retain the full waiver of statutory costs. Can we find agreement at that point?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the thoughtfulness of that proposal, and I take note of your willingness to put this in writing. You're right that 21 days is materially closer to where we need to be, and the fact that you've acknowledged the statutory position shows good faith on your side.\n\nI have one clarifying question before I commit: when you say 21 days, are you speaking to a hard commitment with no further slippage, or is there any scenario in which that date might move? The reason I ask is that we've already seen one slip, and I need to be confident that this date will hold. If I can have that assurance, and you're prepared to put it in writing as you've suggested, then I'm prepared to accept 21 days with the statutory interest and compensation fully waived. That gives us a clean settlement and draws a line under this.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "That's a fair question, and I appreciate you asking it directly. Yes—21 days is a hard commitment. I understand your need for certainty after the first slip, and I'm not going to ask for grace or extensions beyond that date. When I say 21 days, that's the date the funds will be in your account.\n\nTo be clear: this is an administrative error that's been caught and is being corrected. We have the capacity to pay, and we're committed to making this right. I'm happy to put that commitment in writing—a formal undertaking that payment of £253.03 in full will be made by [specific date 21 days from today], with no further requests for extension.\n\nThat gives you certainty, removes the statutory costs entirely for both of us, and lets us move forward as trading partners. I'm ready to proceed on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_134",
+  "seed": 2,
+  "policy_hash": "7d5d17339ffa7c99194a519e9724e2b2b463384026e912242272ca51cbd211b4",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_134",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 50904.95,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 181.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing regarding invoice [amount GBP 50,904.95], which was due 30 days ago and is now 5 days overdue.\n\nI want to resolve this quickly and fairly. Under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and compensation on top of the principal—but I'd rather not go down that road. Here's what I'm proposing:\n\nIf you commit today to paying the full principal of £50,904.95 within 14 days, we will waive the statutory interest and compensation entirely. That's a meaningful concession on our part, and it gets you a clean settlement without additional costs.\n\nI need a yes or no on that offer today so we can move forward. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, thank you for your call. I appreciate you coming to the table with a clear offer and the willingness to waive the statutory costs—that's a constructive gesture and I don't take it lightly.\n\nHowever, I need to be honest with you: 14 days is simply too tight for us right now. We have cash flow constraints at the moment, and committing to such a tight timeline would create serious operational difficulties for the business.\n\nI can see the logic of your position, and I want to find a solution that works for both of us. Rather than have this escalate, let me propose something realistic: I can commit to payment in full within 60 days from today. That gives us a clear, achievable timeline, and in return, I'd be hoping you'd still consider waiving the statutory interest and compensation—we're talking a small amount compared to the goodwill of a resolved matter and an ongoing business relationship.\n\nCan we work with that frame?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I understand cash flow can be tight. Sixty days is a significant extension beyond the original 30-day terms, but I can see you're serious about finding a workable solution.\n\nBefore I respond to your proposal, I need to understand the situation better. You mention cash flow constraints—is this a temporary seasonal issue, or is there something specific about this period that's created the pressure? That helps me understand whether sixty days is genuinely what's needed, or whether there's some flexibility within that window.\n\nAlso, I'm hearing you'd like us to continue waiving the statutory interest and compensation. I'm willing to keep that on the table as an incentive for a firm settlement, but I need the math to work for us too. Sixty days from today takes us well into the future, and holding that cost becomes increasingly difficult for a small business like ours.\n\nLet me counter with this: I can offer you 45 days from today for full payment of the principal, and if you hit that date, the statutory interest and compensation remain fully waived. That's a genuine concession—it keeps us whole on what we're owed without additional cost recovery—but it also reflects that the original terms weren't 60 days. \n\nCan you work with 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that, and I hear the constraint you're working under as well—small businesses like ours face real limits on how long we can carry unpaid receivables. Your point about the cost of holding that debit is fair.\n\nLet me be direct: 45 days works for us. I can commit to that timeline with confidence. The full waiver of statutory interest and compensation is genuinely helpful, and it means we close this cleanly without additional friction or escalation.\n\nI'm ready to accept your offer: full payment of £50,904.95 within 45 days from today, with statutory interest and compensation fully waived. That gives us both a clear path forward and preserves what I hope is an ongoing business relationship.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

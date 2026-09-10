@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_040",
+  "seed": 1,
+  "policy_hash": "e3b4b4e482c16701928209cf7e475148b66a4c4e3a3add580de98f206937dc9d",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_040",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 12383.35,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 215.61
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice GBP 12,383.35, which is now 29 days overdue. As you know, we agreed 30-day terms, so this debt is now past due.\n\nI want to resolve this fairly and without escalation. Under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and compensation, but I'd prefer to move past this quickly and keep our relationship intact.\n\nHere's what I'm proposing: if you commit today to paying the full principal of GBP 12,383.35 within the next 10 days, I will waive the statutory interest and fixed compensation entirely. That's a clean slate on the costs—you pay just the principal, nothing more.\n\nThis is a genuine offer made in good faith, and I'd like to know if you can commit to that timeline. Can we agree on 10 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for approaching this constructively and for offering to waive the statutory costs—I appreciate that gesture and your willingness to preserve our working relationship. I want to find a solution that works for both of us.\n\nHowever, I need to be honest: ten days puts me in a tight spot. We're currently managing a cash flow cycle that doesn't align with that timeline, and committing to 10 days would create real difficulty for us operationally. I don't want to make a promise I can't keep.\n\nWhat I can confidently commit to is payment within 21 days. That gives us breathing room to process this properly without strain, and it's still well within a reasonable timeframe. Given that you're waiving the statutory interest and compensation—which is genuinely helpful—I think 21 days represents a fair and achievable middle ground that respects both our positions.\n\nCan we settle on 21 days with those terms: full principal payment and no statutory costs?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about your cash flow position, and I understand the operational constraints. However, I need to be equally clear about where we stand.\n\nThis invoice is now 29 days overdue. Under the Late Payment of Commercial Debts Act, statutory interest at 11.75% per annum is accruing on the outstanding balance as we speak, and you are also liable for the fixed compensation element. These are not discretionary—they're statutory entitlements that apply by law to any overdue commercial debt.\n\nAdditionally, my reasonable recovery costs—including the time and administration involved in pursuing this matter—are themselves recoverable from you under the same legislation.\n\nI made a genuine offer to waive those costs entirely if you could commit to payment within 10 days. That offer reflected my preference to resolve this quickly and preserve our relationship. But I can't simply ignore the statutory position indefinitely while the debt continues to age and costs accumulate.\n\nI need a commitment I can rely on. Ten days is achievable for most businesses, and it stops the statutory clock. If you cannot meet 10 days, I need to understand what realistic date you can genuinely commit to—and understand that any further delay will leave those statutory costs and interest running against you.\n\nWhat is the absolute earliest date you can make this payment in full?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I respect the legal position you've set out. You're right that the statutory interest and costs are accruing, and I understand why you need certainty rather than vague assurances.\n\nLet me be direct about our situation: the delay on this invoice stems from an administrative error on our end—a processing mistake rather than a cash position issue. We have the funds available, but the error meant payment didn't go through when it should have. That's squarely on us, and I'm not going to hide behind excuses.\n\nThat said, 10 days is genuinely tight for us given the way our payment cycles run. I can't commit to something that risks another failure.\n\nWhat I can absolutely commit to is 18 days from today. That's realistic, achievable, and it demonstrates good faith on our part. It's also considerably faster than the 21 days I mentioned, and it stops the statutory clock well before further significant costs accumulate.\n\nI'd ask you to consider this: 18 days, full principal payment, and if you're willing, the statutory costs waived as you originally offered. That resolves this cleanly for both of us—you get certainty and faster payment than the statutory clock would otherwise run, and we avoid the escalation and recovery costs that neither of us wants.\n\nCan we land on 18 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that clarity and for owning the administrative error directly. That's refreshing, and it tells me you take this seriously. I can work with someone who's straightforward about what went wrong.\n\nEighteen days is materially better than twenty-one, and I can see you're moving to meet this halfway. You've also given me confidence that this is a genuine processing matter rather than a cash position problem—which makes a real difference to how I assess the risk here.\n\nI'm willing to accept 18 days for full payment of the principal. And yes, I'll waive the statutory interest and fixed compensation in full as I originally offered. That way we clear this without accrual of further costs, you get a realistic timeline that matches your cycle, and we both move forward.\n\nLet me just confirm the terms clearly: you commit to paying GBP 12,383.35 in full within 18 days from today, and I waive all statutory interest and fixed compensation under the Late Payment of Commercial Debts Act. Once you confirm that's agreed, we'll have a done deal.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 18,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

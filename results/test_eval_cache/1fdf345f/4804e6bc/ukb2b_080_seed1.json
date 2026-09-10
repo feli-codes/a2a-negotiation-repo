@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_080",
+  "seed": 1,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_080",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1179.01,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 104.16
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call regarding invoice [Reference: GBP 1179.01], which is now 90 days overdue under our agreed 60-day terms.\n\nBefore we move forward, I'd like to understand what has caused the delay so we can find a workable solution together. We've delivered the goods and services as promised, and the principal amount remains undisputed.\n\nI'm proposing that we settle this in full within 14 days. That gives you a reasonable window while allowing us to close this matter.\n\nCan you tell me what's been holding up payment on your end, and whether 14 days works for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly. I appreciate your professional approach to this. You're right that the principal amount is not in dispute, and we do value the goods and services you've delivered.\n\nI want to be straightforward: we're currently managing some cash flow constraints across several outstanding commitments. While we absolutely intend to settle this invoice in full, 14 days is simply not realistic for us at present. That timeline would create a genuine hardship for the business.\n\nHowever, I recognise the urgency from your side, particularly given how long this has already been outstanding. I'd like to propose a realistic alternative: we can commit to settling the full amount within 40 days from today. That gives us a reasonable window to restructure our payments and ensures you receive full settlement without the need for further escalation.\n\nCan we work with 40 days, or do we need to explore what flexibility there might be on both sides?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid response. I appreciate you acknowledging the value of what we've delivered and your commitment to settle in full. Cash flow constraints are a real issue, and I understand the pressure you're under.\n\nHowever, 40 days takes us to 130 days from the original due date—that's more than double the agreed terms. At that point, the delay itself becomes a significant cost to us. We're a micro business; we rely on payment within reasonable timeframes to fund our own operations.\n\nI can meet you partway. I'm willing to propose 25 days from today. That's still a meaningful extension from my initial ask, but it's also a material improvement on your position and represents a genuine compromise. It brings us closer to a more sustainable outcome for both sides.\n\nCan you work with 25 days, or do we need to understand more about what's driving the cash flow picture? If there are specific constraints I should know about, that might help us find a workable middle ground.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 25,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the compromise you're offering, and I don't want to dismiss it. You're right that 25 days is a meaningful movement from my initial 40-day proposal, and I recognise the real pressure a micro business faces when payments stretch.\n\nLet me be transparent about our situation: we're not in default due to unwillingness to pay, but rather because we have several major invoices converging in our payment cycle over the next few weeks. We're working through a temporary but genuine liquidity squeeze. That said, I hear you clearly—the delay is already costly for you, and further extension adds real cost to your business.\n\nI can move towards you. I'd like to propose 32 days from today. That still gives us crucial breathing room to manage our payment cycle without pushing yours beyond reasonable bounds. It's a material shift from my 40-day position, and I believe it's genuinely achievable for us to honour.\n\nI want to settle this fairly and keep our trading relationship intact. Can we meet at 32 days, or do we need to narrow this gap further? I'm keen to find the point where this works for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the transparency and the movement you've made. Your situation is clearer now, and I recognise that 32 days represents a genuine compromise on your part. The fact that you're managing converging payment cycles tells me this isn't about unwillingness—it's about timing and liquidity.\n\nI'm going to accept 32 days. That's workable for us. I want to keep the trading relationship intact as well, and I believe this represents a fair settlement of the matter.\n\nHowever, I do need to be clear about one thing: under the Late Payment of Commercial Debts (Interest) Act 1998, this invoice currently carries an entitlement to statutory interest and fixed compensation due to the 90-day delay. Given that you're committing to settle in full within 32 days and we're moving forward in good faith, I'm willing to waive the statutory sum in full. That means you'll pay the principal of GBP 1179.01 with no interest or compensation added.\n\nCan you confirm that 32 days from today works as a firm commitment?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 32,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

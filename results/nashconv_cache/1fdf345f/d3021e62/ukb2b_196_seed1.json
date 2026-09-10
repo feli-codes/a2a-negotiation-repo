@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_196",
+  "seed": 1,
+  "policy_hash": "d3021e629299ba5395f4b7d065de049a871d4ee1c261b6d6ad9cb69472b38566",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_196",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 244.79,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 51.82
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking my call regarding invoice [amount GBP 244.79], now 150 days overdue.\n\nI want to resolve this quickly and fairly. The principal of £244.79 is not in dispute, and we need payment. However, I recognise that cash flow can be tight, and I'd rather reach a practical agreement than escalate this further.\n\nHere's what I'm proposing: if you can commit today to paying the full £244.79 within 14 days, I will waive the statutory interest and fixed compensation that we're entitled to claim under the Late Payment of Commercial Debts Act. That's a meaningful concession—we're giving up money we're legally owed—but I think it's fair given the prompt closure it delivers for both of us.\n\nCan you commit to that date and clear this today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your call and for approaching this constructively. I appreciate the offer to waive statutory interest and compensation—I recognise that's a genuine concession and I don't take that lightly.\n\nHowever, I need to be candid about our current position. While we value our relationship with you and we're committed to settling this, 14 days is unfortunately not realistic for us right now. We're managing a tight working capital cycle at present, and committing to that timeline would create genuine cash flow strain.\n\nThat said, I'm absolutely committed to resolving this. Rather than let this escalate, I'd like to propose a timeline that I can genuinely commit to and stick to. Would you be willing to consider 60 days from today? That gives us reasonable breathing room to manage this alongside our other obligations, and it's still a material improvement on the current position.\n\nI want to work with you here. Can we explore that as a way forward?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S3",
+      "S3",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

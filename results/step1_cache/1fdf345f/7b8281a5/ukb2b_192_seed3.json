@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_192",
+  "seed": 3,
+  "policy_hash": "7b8281a5e4ec688bc11b9983f2df6e16819831d37646173c966a073b8df76abc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_192",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 49057.89,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 542.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about the outstanding invoice for £49,057.89, which is now 28 days overdue and was due 60 days from delivery. \n\nWe value our relationship with you and want to resolve this swiftly. I'm prepared to make a commercial offer: if you commit today to paying the full principal within 14 days, we will waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts Act.\n\nThis means you pay only the £49,057.89 principal, with no additional statutory charges—a meaningful saving for your business. In return, we need a firm commitment to settle by that date.\n\nCan we agree to this? I'm happy to discuss the timing if 14 days needs adjustment, but we do need a resolution and payment commitment agreed today.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly—I appreciate your constructive approach. I also value our partnership and want to resolve this promptly and fairly.\n\nI want to be transparent: the invoice has been held up by an internal approval bottleneck rather than any cash-flow issue on our side. We're actively working to clear that now. However, 14 days is quite tight for us given the current approval cycle, and I'd like to find a timeline that works for both parties without either of us facing unnecessary pressure.\n\nYour offer to waive statutory interest and the fixed compensation is genuinely appreciated—that's a meaningful gesture. However, I'd like to propose a slightly longer window that gives us a realistic path to payment without cutting corners. Would 21 days work for you? That gives us breathing room to complete our internal processes while still demonstrating good faith and a firm commitment to settlement.\n\nIf 21 days is difficult for you, I'm open to discussing the middle ground. But I want to be clear: I'm committed to paying the full principal in full; we just need a timeline that reflects our operational reality.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity, and I appreciate your transparency about the approval bottleneck rather than a cash-flow concern. That's genuinely helpful context, and it tells me this is a process issue rather than a solvency issue—which changes the character of the discussion.\n\nTwenty-one days is workable. I can support that timeline because it reflects operational reality on your side while still moving us toward resolution in a reasonable timeframe. I'll accept your proposal: full payment of £49,057.89 within 21 days from today, and we'll waive the statutory interest and fixed compensation in full as a gesture of good faith.\n\nI do want to confirm one thing for my records: you're confirming that payment will clear by day 21, and there are no further hurdles beyond the internal approval cycle you've mentioned? I want to make sure we're both working to the same understanding of what \"21 days\" means in practice.\n\nAssuming that's the case, I'm happy to proceed on that basis and we can consider this matter resolved.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

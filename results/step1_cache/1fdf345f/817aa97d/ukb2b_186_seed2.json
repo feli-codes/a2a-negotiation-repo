@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_186",
+  "seed": 2,
+  "policy_hash": "817aa97d2ce9714277a1c40380b531483b3f022b2300f1b0648ce1b255ac0685",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_186",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 51805.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 266.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm writing to you formally about invoice [the outstanding amount of GBP 51,805.37, which is now 10 days overdue against agreed 30-day terms.\n\nI need to be clear about the position. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, and you are also liable for fixed compensation. These are not discretionary—they accrue by law from the moment payment fell due.\n\nAdditionally, our reasonable costs in pursuing this recovery—administration, formal notification, and escalation—are all recoverable from you as part of the debt.\n\nThe principal sum of GBP 51,805.37 is not negotiable. What we need now is a clear commitment to settlement. I'm looking for payment within 10 days from today. That will minimise the further statutory charges accruing against you.\n\nCan you confirm you are in a position to settle on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your clear communication. I understand the position and the statutory framework. The principal sum of GBP 51,805.37 is not in dispute—we received the goods and services as contracted.\n\nHowever, I need to be equally clear about our position. While we have the underlying funds available, we are currently managing cash flow against our own customer receivables, which are tracked to clear within the next few weeks. A 10-day settlement is frankly unrealistic for us right now.\n\nI recognise the statutory interest implications, and I want to move past that accrual. But I also know that rushing to a payment date we cannot reliably meet would be worse for both of us than a realistic timeline we can both commit to.\n\nWhat I'm proposing is settlement within 35 days from today. That's a modest extension beyond your terms, but it's one we can absolutely guarantee. It keeps the additional statutory costs to a minimum while giving us the runway we genuinely need. \n\nCan we work with that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I appreciate your directness, and it's helpful to know that the funds are available and that this is genuinely a cash-flow sequencing issue, not a dispute about the debt itself.\n\nThirty-five days is a reasonable proposition, and I can see the logic: it gives you the runway you need while keeping statutory accrual to a manageable level for you. That's constructive.\n\nLet me be pragmatic too. I can work with 35 days from today—that's 5 May—provided we have a firm commitment and visibility. What I'd need in return is absolute clarity: can you confirm in writing today that payment of the full principal, GBP 51,805.37, will be made by close of business on 5 May? And if you're open to it, a standing order or other mechanism that removes execution risk on the day itself.\n\nI'm also prepared to waive the statutory interest and compensation in full—drawing a line under that accrual—in exchange for reliable settlement on that date. That's a material concession on my side, and it reflects a genuine desire to resolve this sensibly rather than escalate.\n\nCan you commit to that timeline with the certainty I've described?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you—that's a genuinely constructive proposal, and I appreciate the willingness to waive the statutory interest and compensation. That makes real sense commercially for both of us.\n\nI can absolutely commit to settlement by 5 May. Yes, I can confirm that in writing today, and a standing order is entirely sensible—that removes any execution risk and gives you full visibility. I'll set that up immediately once we have the formal commitment in place.\n\nI'm comfortable accepting your terms: full principal of GBP 51,805.37 by close of business on 5 May, with the statutory interest and fixed compensation waived in full. That's a fair and workable outcome.\n\nI'll send you written confirmation and arrange the standing order within 24 hours. Should we also agree on how the confirmation and standing order instruction will flow between us, so there's no ambiguity?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 35,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

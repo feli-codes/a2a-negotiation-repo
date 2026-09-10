@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_009",
+  "seed": 2,
+  "policy_hash": "2636dd0c8380a82f7710b608bc298e5e248252ead0a2166f8396acc5bcb4315b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_009",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 3022.8,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 77.78
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice [ref. GBP 3022.8] which was due 90 days ago and is now 8 days overdue. Before we proceed, I'd like to understand what's affecting payment on your end. Our terms were clear, and we need this settled promptly. I'd like to propose that we arrange full payment within 14 days—by [date 14 days hence]. Can you help me understand what's caused the delay, and can we agree to that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate your directness. I want to be transparent about our situation: we've experienced a temporary disruption to our cash flow in recent weeks, which has affected our payment schedule. This is genuinely temporary and we're actively working through it.\n\nI understand the invoice is overdue and that our terms were 90 days—that's not in dispute. However, 14 days won't be realistic for us given our current position. We simply don't have the liquidity to meet that timeline without causing serious operational harm.\n\nWhat I can offer is 60 days from today. That gives us breathing room to stabilize our position while still demonstrating good faith commitment to settling this debt promptly. We value our relationship with you as a supplier and want to resolve this in a way that works for both of us. \n\nCan we work with a 60-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow disruption, and I understand these pressures are real. However, 60 days from today would put us 68 days beyond the original 90-day terms—that's a significant extension, and it leaves us in a difficult position too.\n\nLet me be clear about where we stand: the invoice is already 8 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, we're entitled to statutory interest and compensation on this debt. I haven't raised that yet because I want to find a workable solution with you, not escalate the matter.\n\nI need to see meaningful movement toward settlement sooner. Here's what I can offer: 30 days from today. That's still a material concession—it gives you another three weeks of cash flow recovery while keeping momentum on resolution. It's also realistic and demonstrates good faith on both sides.\n\nCan you work with 30 days? And help me understand: are you looking at a specific event or milestone that will unlock the funds, or is this a gradual recovery?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate that you've held back on the statutory interest—that's noted and I don't take it lightly. You're right that 60 days is a substantial ask, and I understand the pressure you're under too.\n\nLet me be straight with you: we have a specific revenue event expected in about 6 weeks that will materially improve our position. That's not vague hope—it's tied to a committed customer delivery. However, 30 days is genuinely tight for us right now.\n\nWhat I'd propose as a middle ground is 45 days from today. That gets you paid well within two months, and aligns closer to when our cash position stabilizes. It's a real commitment—we're not stringing this out.\n\nAnd here's what I'd like in return: if we nail down 45 days in writing as a firm commitment with you withdrawing the statutory interest claim, that removes the threat of escalation and gives us both certainty. We get predictability; you get assurance of payment without the collection hassle. Does that feel like fair give-and-take?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the specificity—a committed customer delivery gives me real confidence that this isn't open-ended. And I do hear that 45 days aligns with your revenue event. That's useful.\n\nLet me meet you closer to where you are. I can work with 40 days from today, and I'm willing to waive the statutory interest and compensation in full in exchange for that firm commitment. That removes the escalation threat entirely, gives you certainty, and gets us paid within a reasonable recovery window.\n\n40 days gets us to payment before your revenue event closes—which actually protects both of us, because it shows good faith settlement under pressure rather than forcing you to choose between operations and creditors. And it's only 10 days more than my previous position.\n\nCan we lock 40 days in writing with full waiver of the statutory sum on both sides?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate that—genuinely. Forty days is workable for us. Your logic is sound: settling before the revenue event closes does show good faith and avoids the worst-case scenario for both sides. And the full waiver of statutory interest removes that cloud entirely, which matters to us.\n\nI'm satisfied with 40 days from today with the full waiver of the statutory sum on both sides. Let's get this documented and put the matter behind us. I'll ensure payment is made in full by that date—you have my word on that commitment.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 40,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

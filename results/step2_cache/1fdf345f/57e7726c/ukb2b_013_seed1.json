@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_013",
+  "seed": 1,
+  "policy_hash": "57e7726c203fcab0e81b3496444ed84bbeed952a2dd02c89252fa3b7078337e9",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_013",
+    "creditor_sme_size": "medium",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 926.0,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 46.56
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm writing about Invoice [Reference] for GBP 926.00, which was due on [60-day date] under our agreed terms and is now 22 days overdue. \n\nI'd like to work with you to resolve this promptly. Before I propose a way forward, could you help me understand what's causing the delay on your end? Is this a processing issue, a query about the goods or services, or a cash-flow matter? Once I understand where things stand, I'm confident we can find a solution that works for both of us.\n\nThe principal amount itself is clear and undisputed, so I'll be looking to nail down a firm payment date today. Let me know what's holding this up, and we'll take it from there.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly on this. I appreciate the professional approach.\n\nI want to be straightforward with you: we did receive the goods, and there's no dispute about the invoice amount itself. However, we've identified a quality issue with part of the delivery that fell short of our expectations. While we're not disputing the principal, we need to resolve this quality matter before we can move to settlement.\n\nBeyond that, I'll be candid—we're currently managing some cash-flow tightness across the business. It's a temporary situation, but it means we're not in a position to settle in the next few weeks. \n\nThat said, I recognise the impact this is having on you, and I want to find a workable solution. I'm thinking we could commit to payment in around 90 days, which would give us breathing room to resolve the quality issue and get our cash position back on track. In exchange, I'd hope we could set aside any statutory interest consideration while we're working this through.\n\nCan we explore a 90-day timeline, and would you be open to discussing the goods quality point so we can move past that in parallel?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand that cash-flow challenges are real. However, I need to be equally direct: 90 days is too far out, and I'm not prepared to set aside statutory interest at this stage without a much firmer commitment.\n\nLet me separate the two issues. On the quality concern—yes, let's discuss that, but it shouldn't be a blocker to payment of the principal. We stand behind our work, and if there's a genuine defect, we'll address it. But the invoice covers goods delivered, and the quality query doesn't change the underlying obligation. I'd suggest we resolve the quality point in parallel to payment, not as a condition precedent to it.\n\nOn cash flow: I hear you, but 90 days from *today* would be 112 days from the original due date. That's simply too long, and frankly, it puts me in a difficult position. Our own suppliers are pressing us, and at this point I'm obliged to consider escalation—including the statutory interest and compensation due under the Late Payment Act, which accrues daily on this debt.\n\nHere's what I can work with: a commitment to pay within **45 days**. That's genuinely supportive of your cash position while keeping the debt current. In return, I'm willing to discuss waiving the statutory sum *in full* if you hit that date. That's a meaningful concession.\n\nCan you commit to 45 days? And please, let's nail down what the quality issue is so I can fast-track a response on my end.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the directness, and I can see you're under real pressure too. The 45-day offer is genuinely closer to where we can work together, and I want to meet you halfway here.\n\nOn the quality issue: it's a batch defect in approximately 15% of the delivery—not catastrophic, but it does represent a real cost to us in rework or replacement. I'm not using it as a hard blocker, but I do need to flag it with you so you can investigate. I'm absolutely happy to pursue that in parallel to payment, as you've suggested. Send me your quality contact and we'll get that moving today.\n\nOn timing and the statutory concession: 45 days is genuinely tight for us given our current cash position, but I hear that you need certainty and can't carry this indefinitely. Here's what I can commit to: **70 days from today**. That's still less than a full quarter out, it's materially better than the 90 I mentioned, and it gives us the runway we need to stabilise cash flow without leaving you hanging.\n\nIn return, I'd ask you to waive the statutory interest and fixed compensation in full—which is a real saving for both of us if this resolves cleanly. If we meet that 70-day commitment, there's no accrual of the Late Payment Act sum, you avoid escalation costs, and we move past this as good trading partners.\n\nCan we lock in 70 days with a full waiver of statutory interest?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that. I appreciate the movement, and I understand the cash-flow constraint is real. 70 days is better, and I note that you're willing to pursue the quality issue in parallel—that's constructive.\n\nHowever, I can't agree to waive the statutory sum in full at this point. Here's why: we're now 22 days overdue, and at 70 days from today, we're looking at 92 days beyond the original due date. The Late Payment Act exists precisely to protect suppliers in this position, and it accrues on a daily basis. Waiving it entirely on a debt this far past due would leave me with no protection and no incentive for you to prioritise this payment.\n\nWhat I *can* offer is this: **60 days from today, with a full waiver of statutory interest and compensation.** That's a genuine middle ground. It's 10 days tighter than your ask, but it's still meaningful support for your cash position. It keeps us moving forward as trading partners, and it reflects the fact that you *are* taking this seriously.\n\nAlternatively, if 60 days genuinely doesn't work, I'd consider **65 days, but in that case I waive only the fixed compensation under the Act, not the accruing statutory interest.** You'd owe the principal plus interest calculated from today at 8% per annum on a daily basis—which is still much better than litigation costs, and it gives you a tangible incentive to settle at 65 rather than push further.\n\nWhich of these works for you? And please confirm you'll send me the batch details on the quality issue so I can escalate internally today.\n\nOn the quality issue itself: absolutely, send those details to me and I'll route them to our quality team immediately. We take defects seriously, and the sooner we investigate, the sooner we can resolve it.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "Thank you for that clarity and flexibility. I appreciate the way you've laid out both options, and I'm genuinely pleased we're converging now.\n\nI need to be honest: 60 days is tight for us, but it's workable. The full waiver of statutory interest makes a real difference to my position, and I can see you're meeting us more than halfway. That matters to me as a trading partner.\n\nI'm going to commit to your first option: **60 days from today, with full waiver of statutory interest and fixed compensation under the Late Payment Act.** I can make that work, and I'd rather lock this in cleanly than push back further and risk damaging our relationship over a few days.\n\nThat said, I want to be clear on the mechanics: 60 days means payment in full by [60 days from today's date], cleared funds to your account. I'll confirm the payment details and arrange with our finance team to prioritise this. And on the quality batch issue—I'll have my team send you the details within 24 hours so you can get on top of it straight away.\n\nIs that acceptable to you? If so, I'd like to confirm this in writing today so we both have a clear record.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

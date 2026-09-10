@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_070",
+  "seed": 1,
+  "policy_hash": "5688bfb42df8cc5535e7549f0efb4a566d93ce95c230be8e36b7bd9844480f78",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_070",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 876.54,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice [reference] for GBP 876.54, which was due 30 days from delivery and is now 21 days overdue. I appreciate that larger organisations sometimes experience processing delays, and I'd like to understand what's happening on your end so we can get this resolved quickly. \n\nCan you tell me what's causing the hold-up? Once I understand the position, I'm keen to agree a specific payment date that works for you and gets this settled. The outstanding amount itself is straightforward—it's the goods we've already delivered—so I'm confident we can find a way forward here.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly—I appreciate the professional approach. You're right that we received the goods and there's no dispute about the invoice itself. I want to be straightforward with you: we're currently experiencing a working capital timing issue as we await settlement from one of our own major customers. That cash is committed to us and earmarked for our creditors, but there's been a slight delay in their payment cycle to us. It's a temporary constraint, not a solvency issue. Rather than string this out, I'd like to propose a specific date so we can both move forward with certainty. Would a payment date of 60 days from today work for you? That gives us the window we need to complete our customer receivables, and it keeps this matter resolved cleanly on both sides. I'm keen to get this off the books and maintain our working relationship.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation and for putting a concrete proposal on the table. I appreciate the transparency about the working capital timing—that's genuinely helpful context, and I understand how customer payment cycles can affect cash flow on your side.\n\nA 60-day window is a significant extension beyond the original 30-day terms, and it takes us well beyond the point where statutory interest and compensation become due under the Late Payment Act. That said, I recognise you're committing to a definite date and you're acknowledging the debt clearly, which matters.\n\nI'd like to bridge this more constructively. Could we meet at 45 days from today? That gives you a reasonable window to pull in your customer receivables, keeps the delay proportionate, and shows good faith on both sides. At that point, we settle the full outstanding amount and we can move past this as professional partners.\n\nIs 45 days workable for your cash-flow position?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I understand the appeal of 45 days, and I can see why that feels like a reasonable middle ground to you. But I need to be honest: 45 days is still too tight for our current position. Our customer's payment is genuinely expected within 60 days, and asking us to meet a 45-day deadline creates real risk for us—it could force us to seek bridge financing or defer other critical supplier payments, which would undermine the reliability you value in this partnership.\n\nLook, I'm committing to a firm date and I'm not disputing the debt. The question isn't whether you'll get paid—you will—it's when. The statutory interest and compensation you've referenced are real, but they're also modest in the context of a £876 invoice, and frankly, pursuing court action over a debt that's being acknowledged and settled within two months would be costly and time-consuming for both of us. You'd incur legal fees, admin, and still wait weeks or months for judgment and recovery.\n\nI'm proposing 60 days because that's where we can comfortably make this happen without creating hardship on our side. We've been a good customer to you; we want to continue that. But I can't stretch credibly to 45—the timing simply doesn't align with our cash inflow. Is there any room to move on your side, or do we need to explore whether there's any flexibility on the statutory element to bridge this gap?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty and the clarity you've given me about your cash-flow timing. You're right that court action would be costly and protracted for both of us, and I recognise that you've acknowledged the debt fully and are committing to a firm date rather than stringing this out indefinitely.\n\nI also take your point about the statutory interest being modest in absolute terms on an invoice of this size. You've been a reliable customer, and I do value that relationship—it's why I'm engaged in this conversation rather than moving straight to formal recovery steps.\n\nHere's where I am: I can see that 45 days genuinely creates pressure for you, and I don't want to force you into a corner on other supplier relationships or bridge financing. At the same time, 60 days is materially beyond our original terms, and it does create a cash-flow impact on our side too.\n\nLet me propose 50 days from today. That's a meaningful gesture toward your position—it gives you a solid buffer before your customer settlement arrives—while keeping the delay proportionate and reflective of the fact that the debt is now overdue. It also keeps this resolved within a reasonable commercial window.\n\nOn the statutory element: if we can land on 50 days, I'm willing to waive the statutory interest and compensation in full in exchange for that firm date and the principal. That removes the overhang entirely and lets both of us close this cleanly.\n\nCan we make 50 days work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I genuinely appreciate that offer—the waiver of statutory interest and compensation is meaningful, and it shows you're willing to move toward resolution. And I hear that 50 days creates some stretch for you as well. But I need to level with you: 50 days still leaves us in a difficult position.\n\nOur customer settlement is expected around the 60-day mark, but there's always some variance in those timings. Moving to 50 puts us right on the edge, and frankly, if that payment slips by a week or two—which isn't uncommon—we'd be in breach and facing the same legal escalation you want to avoid. That creates unnecessary tension in what should be a straightforward commercial arrangement.\n\nI understand the statutory waiver is a concession on your side, and I value that. But here's what I'd ask you to consider: you're a large corporate. We're a small business. A 21-day delay on an £876 invoice is a minor working capital headwind for you; it's material for us. Court action isn't really your option—the costs and time far outweigh recovery on a debt this size, especially one that's being acknowledged and paid within a defined window. You'd be better served keeping a reliable supplier in the ecosystem than pursuing a pyrrhic victory.\n\nWhat if we split the difference differently: 55 days, and you keep the full statutory waiver? That gives us a genuine comfort margin before the deadline, reflects the reality of customer payment timing, and you still get the clean settlement you want without legal complexity. Can we land there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I appreciate the candour about the margin of variance in your customer's payment timing. You're right that a slip of a week or two would create unnecessary tension, and I don't want to set terms that are fragile or likely to break.\n\nYou've also made a fair point about scale: this invoice is material to us as a small business, and the administrative and legal cost of pursuing it far exceeds what we'd recover, especially against a customer that's fundamentally sound and committed to paying.\n\nI can work with 55 days. That gives you the comfort margin you need, acknowledges the realities of your customer cycle, and it's proportionate to the delay we've experienced. I'll waive the statutory interest and compensation in full—that's off the table completely.\n\nOne thing I do need from you: a confirmation in writing—even a brief email—that settles this agreement. Payment in full of GBP 876.54 by [date 55 days from today], statutory interest and compensation waived, and we close the file. That gives us both a clear record and removes any ambiguity as we move forward.\n\nCan I get your agreement to those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the movement you've made, and I understand why you want a written record—that's sensible on both sides. I'm genuinely grateful for the statutory waiver; that's a real concession that I don't take lightly.\n\nBut I have to be candid: 55 days is still tighter than I'm comfortable with, and committing to a fixed date in writing when our customer's payment visibility extends to 60+ days feels like I'm signing up for a problem rather than a solution. If that payment slips—and I can't control that—I'd be in breach of a written agreement, which puts both of us back in a difficult position.\n\nHere's my real concern: once it's in writing, a miss becomes a contractual breach, and then you're legitimately considering legal steps. I'd rather we avoid that entirely by building in the actual buffer our cash-flow reality requires.\n\nWhat about 60 days—the original proposal—with the same statutory waiver and a brief written confirmation? That's the point where our customer cash actually lands. It removes the execution risk entirely, and you still get your full statutory compensation waived and a clear settlement date. Yes, it's longer than you'd prefer, but it's a date I can absolutely guarantee without any variance, and that has to be worth something.\n\nCan we close this at 60 days with the written confirmation?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate the logic of what you're saying, and I understand the execution risk you're describing. You're right that a written agreement creates a formal obligation, and if your customer's payment genuinely lands around day 60, then locking us both into day 55 does create unnecessary tension.\n\nHere's what I'm going to do: I'll accept 60 days with the full statutory waiver, and we'll put it in writing. But I need two things from you in return.\n\nFirst: the written confirmation—a simple email is fine—confirming payment of GBP 876.54 in full by [date 60 days from today], statutory interest and compensation fully waived. That's our clean record.\n\nSecond: if circumstances change and you see that your customer payment is going to slip materially beyond 60 days, you contact me immediately. Not as a legal notice, but as a heads-up professional courtesy. That way we're not ambushed by a breach—we're managing the actual cash position together. That's what good suppliers and good customers do.\n\nI'm willing to do this because you've been straight with me, you've acknowledged the debt, and you've committed to a firm date. That matters more to me than squeezing you on timing or statutory interest. But I also need to know that if something changes, you'll flag it early so we can discuss it rather than find ourselves in breach.\n\nCan we close on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I can work with that. You're proposing 60 days, full statutory waiver, written confirmation, and professional courtesy if circumstances change. That's fair, and I appreciate the pragmatism—you're treating this as a real working relationship, not a transaction to squeeze.\n\nI'm comfortable with all of it. Yes to the email confirmation with the payment date 60 days from today, yes to the full waiver of statutory interest and compensation, and yes—absolutely—I will reach out to you immediately if I see any material risk that our customer payment is going to slip. That's not just professional courtesy; it's how we'd want to be treated, and it means we're solving problems together rather than creating them.\n\nYou'll have your written confirmation from me today, and you can rely on that payment date. And if anything changes on our end, you'll hear from me first—no ambushes, no formal notices. We'll figure it out as partners.\n\nLet's close this and move forward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

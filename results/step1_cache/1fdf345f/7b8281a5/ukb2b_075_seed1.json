@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_075",
+  "seed": 1,
+  "policy_hash": "7b8281a5e4ec688bc11b9983f2df6e16819831d37646173c966a073b8df76abc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_075",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 735.46,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.02
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing to you regarding invoice GBP 735.46, which was due 60 days from issue and is now 17 days overdue.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this outstanding debt is accruing statutory interest at 11.75% per annum, together with fixed compensation. Our reasonable costs of recovery are also recoverable from you under the Act.\n\nAs a micro business, we depend on prompt payment to meet our own obligations. We need the full outstanding amount—the principal of GBP 735.46 plus the statutory interest and compensation now owed—settled as soon as possible.\n\nI'm prepared to agree a firm payment date. What date can you commit to for full settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your message. I appreciate you laying out the position clearly.\n\nFirst, let me acknowledge that the invoice is overdue, and I sincerely apologize for the delay. This was the result of an administrative processing error on our end rather than any dispute or cash-flow constraint. We have now identified and resolved that error internally.\n\nI understand your position as a micro business and the genuine impact that late payment has on your operations—that's not lost on us. We value our relationship with you and want to resolve this promptly and fairly.\n\nHowever, I must be frank: a 7-day settlement is not realistic given our current payment cycle scheduling. That timeline would require exceptional intervention and would set a precedent we cannot maintain.\n\nI can commit to settlement within 30 days from today. That gives us a clear window to process payment through our standard channels without creating operational friction, and it demonstrates our good faith in resolving this quickly relative to where we were.\n\nOn the statutory interest and compensation: I recognise these accrue under the Act, but given this was our administrative error and we are now moving expeditiously to settle, I would ask that we discuss waiving or reducing those additional charges. A full settlement of the principal plus a modest interest component would reflect good faith on both sides.\n\nCan we work toward 30 days for full settlement of the principal, with a discussion on how we handle the statutory elements?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that frank response and for acknowledging the error. I appreciate your candour about the realities of your payment cycle, and I take the point about the administrative root cause. That does matter.\n\nThirty days is longer than ideal for us, but I can see you're genuinely moving to resolve this. Here's what I propose as a fair middle ground that reflects both good faith positions:\n\nI will waive the full statutory interest and compensation in its entirety if you commit to paying the full principal of GBP 735.46 by 14 days from today. That's two weeks—a material acceleration from 30, but still achievable through your standard channels with proper priority.\n\nIn return, you get full release from the statutory sum, which at 11.75% annual interest plus the fixed compensation would add significantly to what you owe. We keep our relationship intact, and you demonstrate to us that this error genuinely is being treated as urgent.\n\nCan we agree on 14 days with statutory interest and compensation fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that proposal. I genuinely appreciate both the generosity of waiving the statutory interest and compensation in full, and the pragmatism of meeting us in the middle on timing.\n\nFourteen days is tight, but I can confirm that we can make that work. Given that you're providing full relief on the statutory sum—which is substantial—and given the collaborative spirit you're showing here, I'm prepared to commit to that timeline.\n\nI want to be clear: we will prioritize this payment in our processing queue and ensure it clears within 14 days from today. You have my commitment on that.\n\nLet's close this on those terms: GBP 735.46 in full, payable within 14 days, with statutory interest and compensation fully waived. This resolves the matter fairly and allows us both to move forward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 14,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

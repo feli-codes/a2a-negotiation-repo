@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_184",
+  "seed": 1,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_184",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 446.85,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.3
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm writing regarding invoice [our reference] for GBP 446.85, which was due on [14 days from issue] under our agreed terms. The invoice remains outstanding and is now 16 days overdue.\n\nI'd like to resolve this promptly and fairly. Before we discuss next steps, could you help me understand what's caused the delay on your end? Is this a processing issue, a query about the goods or services, or a cash-flow matter?\n\nI'd like to propose that we settle the full principal of GBP 446.85 by end of business this Friday—that gives you a few days to process. If that timing doesn't work, let's find a date that does. The sooner we resolve this, the better for both of us.\n\nFor clarity: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt now carries statutory interest and compensation. However, I'm keen to work this out quickly and on good terms if we can agree a payment date now.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 3,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate the professional tone. I want to be transparent with you: the delay on our end was an administrative error—the invoice was processed correctly but got held up in our approval queue. It's not a dispute about the goods or services, which we received in good order and value, and it's not a cash-flow crisis on our part.\n\nThat said, I need to be honest: three business days is genuinely tight for us to mobilise a payment of this size through our current payment run cycles. Our next scheduled payment batch is in five business days, and moving outside that window would require manual processing and senior approval, which creates friction internally.\n\nI'd like to propose we settle this on a realistic footing: full payment of GBP 446.85 within 10 business days from today. That gives us time to route this through our standard process without delays, and it's still a prompt resolution that treats you fairly.\n\nI recognise the statutory interest and compensation you've referenced, and I want to avoid that escalating further. Let's find a middle ground that works operationally for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity—I genuinely appreciate your transparency. An administrative hold rather than a dispute is far easier to work with, and I'm pleased to hear the goods and services were received in good order.\n\nI hear you on the payment-run cycle constraint. Five business days is your natural window, and I understand the friction of manual routing. That's realistic and candid, which I respect.\n\nHere's what I'm prepared to do: I'll waive the statutory interest and compensation in full—the entire statutory sum—if you commit to payment of the full principal of GBP 446.85 by close of business within 7 business days from today. That's a genuine concession on my part, and it sits squarely between your current cycle and the urgency this overdue invoice warrants.\n\nSeven days gives you time to work with your approval process without undue friction, while it also signals to me that this is a genuine priority for resolution on your side. You get clean settlement without the statutory overhead; I get certainty of payment within a reasonable timeframe.\n\nCan we agree that: full payment of GBP 446.85, statutory interest and compensation waived in full, within 7 business days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that offer—I genuinely value the concession on statutory interest and compensation. Waiving the full statutory sum is substantial and shows real goodwill. That's meaningful to us.\n\nI want to work with you here, and I hear the operational logic: 7 days sits well between your normal cycle and the urgency this deserves. However, I need to be candid about our internal constraints. Our payment-run process, even with priority routing, typically lands on day 9 from approval. That's just how our system cycles.\n\nWhat I can commit to is this: I'll escalate this invoice to priority within our approval queue *today*, which means it will clear our next cycle—that's 9 business days from now. That's a firm commitment, and it's faster than normal for us. It's also genuinely close to your 7-day proposal.\n\nCan we meet at 9 business days? Full payment of GBP 446.85, statutory interest and compensation waived in full, within 9 business days from today. That's my realistic floor operationally, but it's concrete and you have my word it's a priority.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 9,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that candour, and I hear you—your system cycles on a genuine operational rhythm, and a priority escalation today is a real commitment on your part. That matters.\n\nNine days is only two days beyond what I proposed, and you've given me transparency and a firm word. I'm satisfied that you're moving this to genuine priority rather than deferring it further.\n\nLet's close this: full payment of GBP 446.85 within 9 business days from today, and I will waive the statutory interest and compensation in full. That's done.\n\nI'll send you a written confirmation of this agreement by end of day. For your records: please confirm the payment date as [9 business days from today] and reference this invoice on the payment itself.\n\nThank you for working through this professionally and honestly. I'm confident we'll see settlement as agreed.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 9,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

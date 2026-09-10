@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_010",
+  "seed": 1,
+  "policy_hash": "8938bd39e5f1064fb855355a31e50dc4893290c4d61e0ba22ece26f721a66b10",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_010",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 45629.8,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 467.23
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. We're writing regarding invoice [amount GBP 45,629.80], which was due 30 days ago and remains outstanding. I want to work with you to resolve this promptly. Can you tell me what's happening on your end—are there any issues with the goods or services, or is this purely a cash-flow timing matter? Once I understand the position, I'd like to propose a concrete payment date so we can move forward together.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate your professional approach to this. Let me be direct: there are no issues with the goods or services you provided—they were exactly as agreed and we've had no complaints. The delay is entirely a cash-flow timing matter on our side. We've had some unexpected working capital pressures recently, but we're actively managing through them. I want to settle this fairly and promptly without letting it drag on. Given our situation, we need a reasonable extension beyond the original 30-day terms. I'd like to propose that we settle the full invoice in 28 days from today. That gives us the breathing room we need right now, and I'm confident we can commit to that timeline. Does that work for you, or do we need to discuss further?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow position and your commitment to resolving this. The fact that you're satisfied with the goods and services matters greatly. However, 28 days takes us to 53 days overdue, which is well beyond the original terms and puts us in a difficult position as a small business.\n\nLet me make you a concrete offer: I'm willing to waive the statutory interest and fixed compensation in full—that's a meaningful concession on our part, worth several hundred pounds—if you can commit to settling the full principal of £45,629.80 within 14 days. That balances your need for breathing room against our need to collect what we're owed without further delay.\n\nThis is a genuine trade-off. If we can agree on 14 days with full statutory waiver, we can close this today and both move forward. Can you work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the statutory waiver—that's a significant concession and I don't take it lightly. However, 14 days puts us in a genuinely difficult position given our current cash-flow constraints. We're not talking about a dispute or slow payment culture; this is a real working capital crunch that 14 days won't resolve responsibly.\n\nLet me propose a middle ground that I think works for both of us: 21 days from today, with the statutory interest and compensation fully waived. That's a meaningful compromise—it's still materially better than the original 30-day terms when you factor in the waiver, but it gives us enough time to manage this properly without putting our own business at risk.\n\nAt 21 days, we're looking at 46 days from the original due date—still within reasonable sight of the original agreement. I'm committing firmly to that date, and with the statutory waiver on your side, I think we can call this resolved. Can we settle on 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the offer and I hear you on the cash-flow reality. Twenty-one days is genuinely closer to workable, and I value your straight talk about what your business can actually sustain. Let me be equally direct: at 21 days, we're accepting a 16-day extension beyond terms, which costs us significantly in working capital and cash timing. \n\nHere's where I land: I'll accept 21 days and waive the statutory interest and compensation in full. That's a genuine concession from us—we're giving up our legal entitlement in exchange for a firm commitment and a defined endpoint. But I need to be clear: this date has to hold. If payment doesn't arrive on day 21, we'll have no choice but to escalate through formal recovery channels, which will cost you far more and damage the relationship.\n\nCan you commit firmly to 21 days from today with full payment of £45,629.80 on that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear you clearly, and I want to be equally straight with you. Twenty-one days is tight for us, but I understand the position you're in and I respect the statutory waiver you're offering—that's a real concession and it changes the equation for both of us.\n\nHere's where I need to be honest: 21 days is genuinely at the edge of what I can commit to without risking our own operations. But you're right that we need a firm date, and I recognise that you're taking real risk by waiving your statutory entitlements in exchange for my commitment.\n\nI can commit firmly to 21 days. I'll put this in writing if that helps—payment of the full £45,629.80 on day 21 from today, no flexibility, no excuses. The full amount, cleared. In return, you're waiving the statutory interest and compensation in full.\n\nI want to be clear: I'm not going to play games with this timeline. You've made a genuine commercial concession and you deserve certainty. Twenty-one days is what I can deliver, and I'll deliver it.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

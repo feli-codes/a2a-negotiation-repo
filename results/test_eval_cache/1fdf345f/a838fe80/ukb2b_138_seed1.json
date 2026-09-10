@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_138",
+  "seed": 1,
+  "policy_hash": "a838fe8057ece4193e041b041152e2578bb3ed9b1fed764d931b892b7e5b8ecb",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_138",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 10623.93,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 113.68
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm contacting you regarding invoice [your reference] for £10,623.93, which was due 30 days ago and remains unpaid. We've now entered day 34, so statutory interest and compensation are accruing under the Late Payment of Commercial Debts (Interest) Act 1998.\n\nRather than escalate this matter, I'd prefer to resolve it quickly and fairly. Here's what I'm proposing: if you commit to paying the full principal of £10,623.93 within 10 business days—that's well before the end of this month—I will waive the statutory interest and fixed compensation entirely. That's a meaningful concession on our part, and it clears the decks for you.\n\nCan you confirm payment within that timeframe? I need a firm commitment today to make this offer good.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate you approaching this constructively rather than escalating immediately. I understand the position and the statutory entitlements, and I want to be equally straightforward with you.\n\nI need to be honest: we're currently experiencing a significant cashflow constraint that makes 10 business days very difficult. We received this invoice during a period of delayed customer receipts, and our liquidity position won't normalise within that window.\n\nHowever, I take this seriously and I don't want to let this matter drift. We value our relationship with you and want to find a workable solution. What I can commit to is a structured payment plan over a longer horizon. I'd propose we settle this within 90 days—that gives us visibility to incoming cash and allows us to honour the commitment reliably, while still addressing your concerns meaningfully.\n\nIn exchange, I'd ask you to waive the statutory interest and compensation as you've offered. A 90-day runway is firm and realistic for us; anything shorter creates genuine risk I cannot underwrite.\n\nCan we work with that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty and the clarity on your position. Cashflow pressures are real, and I'm genuinely interested in finding a path that works for both of us.\n\nLet me be direct: 90 days is significantly longer than I can accommodate in a single instalment. That takes us into mid-to-late March, and frankly, at that point the statutory interest alone will have grown substantially—I'd rather avoid that spiral entirely for both our sakes.\n\nHere's where I'd like to land: what if we structure this as two staged payments? Pay us £5,500 within 21 days—roughly half the outstanding amount—and the remainder of £5,123.93 within 60 days from today. That still gives you breathing room, but it demonstrates commitment and takes the sting out of the wait for me.\n\nIn exchange, I'll waive all statutory interest and fixed compensation, just as I offered before. The principal stays firm, but the terms are fair and they match your visibility on cashflow.\n\nCan you work with that structure?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate that structured approach—it shows flexibility on both sides and I think it's genuinely workable. A staged payment makes sense given our cashflow realities, and it gives us both a clear path forward.\n\nLet me be direct: the 21-day first instalment is tight but I can commit to that. The second payment at 60 days is also realistic for us. I can work with £5,500 in 21 days and the balance within 60 days, and the waiver of statutory interest and compensation makes this fair.\n\nI'm ready to confirm this arrangement. Can we formalise those dates—21 days for the first tranche, 60 days for the remainder—and I'll ensure you have whatever documentation you need from us to give you confidence in the commitment?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

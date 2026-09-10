@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_156",
+  "seed": 2,
+  "policy_hash": "d3ce955db7036da235bf567e539b83a665539f18171e1c035530bef177dea73e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_156",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 45182.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 376.36
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding the outstanding invoice for GBP 45,182.37, which is now 19 days overdue under our agreed 60-day terms.\n\nI recognise that unexpected cash flow pressures can affect even large organisations, and I'm keen to reach a practical solution without escalating this matter further. Here's what I'm prepared to offer:\n\nIf you commit today to settle the principal in full by 14 days from now, I will waive the statutory interest and fixed compensation accrued to date. That means you pay GBP 45,182.37 and nothing more—no Late Payment Act charges on top.\n\nThis is a genuine commercial offer made in good faith, but it's conditional on your agreement to this timeline and this sum today. I need a firm commitment to proceed on that basis.\n\nCan we close this on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your pragmatic approach and for the offer to waive the statutory charges. I appreciate that good faith and I want to work with you toward a resolution that's fair to both parties.\n\nI need to be candid: while we value our relationship with you highly, fourteen days is genuinely difficult for us to commit to. We're currently navigating a working capital cycle that extends across several of our major contract delivery schedules—funds committed through to early August that I simply cannot redirect without breaching our own obligations to key clients.\n\nThat said, I recognise the invoice is overdue and I'm not asking you to accept indefinite delay. Here's where I believe we can find common ground:\n\nI can commit to full payment of GBP 45,182.37 within 60 days from today. That puts settlement well within a manageable forecast, and I can give you that undertaking in writing if that's helpful. In return, I'd ask that you waive the statutory interest and fixed compensation, as you've offered—but on this extended timeline rather than the tighter 14-day window.\n\nThis respects both our positions: you recover your full principal without penalty charges, and I have a payment schedule I can genuinely guarantee. Can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your willingness to commit in writing. I can see you're managing real constraints, and I respect that.\n\nHowever, I need to be equally clear: 60 days from today takes us to the point where your invoice will be 79 days overdue against our original 60-day terms. That's a significant extension, and while I understand the working capital cycle you've described, I can't simply absorb that delay without recognition of the position you've put us in.\n\nHere's what I'm prepared to do: I'll meet you closer to the middle ground. \n\nI can accept full payment within 30 days from today. That gives you a reasonable window to restructure your cash flow—half the time you've asked for—while bringing settlement to a point that reflects both the original agreement and the fact that you are a large corporate with established payment systems.\n\nOn that basis, I will waive all statutory interest and fixed compensation, just as I've offered. You pay GBP 45,182.37 and nothing more.\n\nThat's a fair compromise. It acknowledges your constraints without asking my small business to carry the full cost of your working capital management. Can you work with 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "You're right, and I appreciate you meeting me halfway. Thirty days is workable for us. I can commit to full payment of GBP 45,182.37 within 30 days from today, and I'm grateful for your willingness to waive the statutory interest and fixed compensation.\n\nLet me confirm the terms to be crystal clear: we settle the principal in full—GBP 45,182.37—by day 30 from today, with no additional charges. I'll arrange for this to be processed through our accounts payable system immediately and can provide you with a written payment commitment if that would be helpful for your records.\n\nThank you for working with us on this. It's partnerships like ours that matter, and I'm committed to ensuring this doesn't happen again.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

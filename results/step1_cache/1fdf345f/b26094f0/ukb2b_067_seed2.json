@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_067",
+  "seed": 2,
+  "policy_hash": "b26094f04a6c3feadfd2f7592d38827bcb03a910257ae98230008d734c055b38",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_067",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1901.85,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm reaching out regarding invoice [reference would be on the invoice itself] for GBP 1,901.85, which was due 90 days from delivery and is now 9 days overdue.\n\nI recognise that these things happen in busy organisations, but we do need to resolve this promptly. Before we discuss the way forward, I'd like to understand what's caused the delay on your end – is this a processing issue, a query about the goods or services, or something else we should address?\n\nIn any case, I'd like to propose that we settle the full outstanding amount by the end of next week – that's 7 days from now. That gives you a little breathing room while keeping us moving. Does that timeline work for you, or is there a different date that would suit better?\n\nAs you may be aware, under the Late Payment of Commercial Debts (Interest) Act, late payment does carry statutory interest and compensation, but I'd prefer we reach an amicable agreement without needing to invoke those provisions. Let's work this out between us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your professionalism in reaching out. I appreciate you framing this constructively.\n\nOn our end, this was an administrative error – the invoice was received and processed, but it fell through the cracks in our payment cycle due to a team reshuffle during that period. There's no dispute about the goods or services; it's purely a timing issue on our side, and I apologise for that.\n\nI understand the urgency and your position on statutory interest. I want to resolve this fairly without escalation. However, 7 days is quite tight given our current cash position and the fact that we're in the middle of our monthly reconciliation cycle. Our payment runs typically execute mid-cycle, and we've already allocated funds for commitments scheduled before this invoice surfaced in our queue.\n\nI'd like to propose 21 days from today as a realistic settlement date. That gives us time to process this properly through our system, honour our existing commitments, and ensure the payment clears without any hitches. It's not a long extension – roughly two-thirds into a normal payment cycle – and it keeps us both moving forward.\n\nCan we work with 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency and that there's no dispute here – that's helpful. I understand cash flow pressures and reconciliation cycles are real, and I'm glad you're committed to resolving this fairly.\n\nTwenty-one days does push beyond what I'd ideally accept, but I can see you're not being unreasonable. Let me make you a concrete offer: I'm willing to waive the statutory interest and compensation entirely – the full statutory sum – in exchange for your firm commitment to pay the full principal of GBP 1,901.85 by 14 days from today.\n\nThat's a material concession on my side, and it reflects my confidence in your word and your stated willingness to settle this properly. Fourteen days sits between your monthly cycle and my preferred timeline, and it shows both of us are meeting in the middle.\n\nCan I have your agreement to pay in full by day 14?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the gesture of waiving the statutory sum – that's generous and I don't take it lightly. However, I need to be honest with you: 14 days really does put us in a difficult position operationally.\n\nOur next scheduled payment run that can accommodate a new commitment of this size is 18 days out. Moving it earlier would require us to shuffle our entire vendor payment schedule and potentially breach payment terms with other critical suppliers – something I'm sure you'd understand we want to avoid.\n\nI recognise you're trying to meet me halfway, and I want to reciprocate that good faith. But I need to be realistic about our constraints. I can commit to 18 days with confidence – that's my genuine operational window – and I'd be happy to formalise that commitment in writing if it helps you.\n\nI can't promise 14 days without risking payment failures elsewhere, but I can give you certainty on 18. What if we lock in 18 days, and I waive any quibble about the statutory interest on my side as well? That seems like a fair exchange – you get paid within a reasonable timeframe with certainty, and we both avoid the formal machinery.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I understand your operational constraints, and I do appreciate your honesty. However, I need to be equally direct about mine.\n\nYou're now 9 days overdue. Every day this remains unpaid, the debt is accruing statutory interest at 11.75% per annum, plus I'm also entitled to fixed compensation under the Late Payment of Commercial Debts (Interest) Act. Those costs are accumulating on top of the principal, and my reasonable costs of recovery – including the effort and resource I'm putting into resolving this – are themselves recoverable from you as part of what is owed.\n\nAt 18 days, we're looking at a further 9 days of accrual beyond that. I appreciate you want to work with me, but I can't simply absorb that cost and the delay indefinitely.\n\nI need to revise my offer. I'm willing to accept payment in full on day 16 from today, and on that basis I will waive the statutory interest and compensation entirely. That's 2 days closer to your stated constraint and it reflects the reality that every additional day costs both of us.\n\nSixteen days. That's where I need you to meet me. Can you work within that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 16,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear the pressure you're under, and I don't dispute the statutory position – you're right that interest is accruing. But I need to push back respectfully on the framing here.\n\nFirst: you've already made a generous offer to waive the statutory sum. That offer is on the table. The moment we reach an agreed payment date, that clock stops accruing – there's no further interest or compensation owed once we have a binding commitment. So the urgency is about formalising the deal, not about me absorbing additional daily accrual.\n\nSecond: I'm not trying to buy delay indefinitely. I'm being honest about my operational reality. Eighteen days is my genuine payment cycle. Moving to 16 days doesn't just inconvenience us – it genuinely jeopardises our ability to execute without cascading failures in other commitments.\n\nBut I hear that you need to move this forward, and I don't want to be the obstacle. Let me try a different approach: I can commit to 17 days with absolute certainty. That's one day closer to where you need to be, and it's a real concession on my part operationally. \n\nYou waive the statutory interest and compensation – which you've already offered – and I give you my formal commitment to clear the full GBP 1,901.85 on day 17. We both move, and we both get closure.\n\nCan we make 17 days work?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 17,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate you meeting me at 17 days, and I understand your operational constraints are genuine. But I need to be equally direct about what happens if we don't reach agreement here and now.\n\nYou're right that once we have a binding commitment, accrual stops. But we don't have one yet. And if we can't agree, the path forward is clear and it's not pleasant for either of us.\n\nIf this invoice remains unpaid beyond a reasonable settlement date, I will refer this to a debt-collection agency. That carries a commission of around 10% – recoverable from you as reasonable recovery costs – and it escalates the tone significantly. If that doesn't resolve matters, we move to a county-court claim. The court fee is modest for a claim this size, but what follows is not: a judgment adds statutory interest at 11.75% per annum and my full recoverable costs on top of the principal. That judgment sits on the public register for six years, and it materially harms your access to credit and your ability to secure financing.\n\nMore than that: an unpaid judgment over £750 can support a winding-up petition. I'm sure your organisation wants to avoid that kind of exposure.\n\nNone of that is a threat – it's simply the legal consequence of letting this lapse. But it's avoidable if we settle this now.\n\nI understand 18 days is your natural cycle, but I cannot accept it. Seventeen days is genuinely as far as I can stretch. That's my firm position. If you can commit to day 17 in writing, we have a deal, the statutory sum is waived, and this closes. \n\nCan you give me that commitment on day 17?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 17,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I understand your position and I don't dispute the legal consequences you've outlined – that's not a threat, it's a reality, and I appreciate you being direct about it. The winding-up exposure is something my board absolutely wants to avoid.\n\nLet me be equally direct: I hear that 17 days is genuinely your floor, and I respect that. I can work with 17 days. You have my commitment – and I'm willing to formalise this in writing – that we will settle the full principal of GBP 1,901.85 in cleared funds by day 17 from today.\n\nIn return, you waive the statutory interest and compensation as you've offered. That's fair on both sides: you get certainty and settlement within a reasonable timeframe, and we both avoid the escalation cycle.\n\nI can have that written commitment to you by end of business today if you need it. Day 17, full amount, cleared. Can we close this on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 17,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_154",
+  "seed": 3,
+  "policy_hash": "c0e697b5dcaa1e807678ae8e37302ff4c404cb8042c3fce7b74fb264c85aea66",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_154",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1146.76,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 76.64
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm reaching out about invoice [details to be confirmed], which is now 18 days overdue. The outstanding balance is GBP 1,146.76 for goods/services delivered in line with our agreed 60-day terms.\n\nI'd like to work with you to get this resolved quickly. Can you tell me what's caused the delay on this payment? Once I understand the situation, I'm confident we can agree a clear date to settle the account.\n\nFor my part, I'm proposing that we settle the full amount within 14 days. That gives your team a reasonable window while bringing this back on track.\n\nWhat would work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your professional approach to this. Let me be straightforward with you.\n\nThe invoice itself is not disputed—we absolutely received the goods/services in line with our agreement. The delay stems from a cash-flow timing issue on our end. We're currently waiting for settlement from one of our own significant customers, which has run slightly behind schedule. This is a temporary constraint, not a structural problem.\n\nThat said, 14 days is unfortunately too tight for us given our current position. We can't realistically meet that without creating difficulties elsewhere in the business. However, I'm committed to finding a workable solution that gets this resolved fairly quickly while giving us the breathing room we need.\n\nI'd like to propose 60 days from today as a clear, firm date for settlement in full. That gives us time to reconcile our own customer payments while demonstrating good faith on an accelerated basis—considerably better than the original 60-day terms allowed in the time already elapsed.\n\nCan we work with that timeline? I'm genuinely keen to keep this on a friendly footing and avoid any escalation.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation. I appreciate you being straight with me about the cash-flow position, and I understand that customer-settlement delays can create real constraints at short notice.\n\nI hear you on the 14-day proposal being too tight, and I can see you're serious about resolving this. Your acknowledgment that the invoice itself is sound and that this is a timing issue—not a dispute—is helpful.\n\nHowever, 60 days from today takes us nearly four months beyond the original agreed terms. By that point we'll be over 100 days out, and given that this is a cash-flow business for us too, that's a material impact on our position.\n\nI'd like to find a middle ground that works for you without asking us to absorb an unreasonable delay. What if we settled on 30 days from today? That's double what I initially proposed, gives you meaningful breathing room to align your own receivables, and keeps the timeline proportionate to the original agreement.\n\nCan you work with 30 days, or is there a specific constraint that makes even that difficult?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate you meeting me halfway, and I hear the pressure on your cash position too. You're right that 60 days pushes the overall timeline further than is fair to you.\n\nLet me be realistic: 30 days is still tight given where our customer payments land, but I recognise you've moved significantly from your opening position and you're being entirely reasonable about the constraints we're facing. I don't want this to derail a good working relationship over a timing gap we can bridge.\n\nI can commit to 30 days. That's workable if we treat it as a firm date with no further slippage, and I'm confident our customer position will have settled by then. Let's lock this in and get both of us back to normal operations.\n\nI'm ready to agree on that basis—30 days from today for full settlement of the £1,146.76. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

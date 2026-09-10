@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_186",
+  "seed": 2,
+  "policy_hash": "7b8281a5e4ec688bc11b9983f2df6e16819831d37646173c966a073b8df76abc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_186",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 51805.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 266.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing to you regarding invoice [outstanding] for GBP 51,805.37, which was due on the agreed 30-day terms and is now 10 days overdue.\n\nThe full principal amount remains outstanding and undisputed. I need to be clear about the position: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus the Bank of England base rate—currently running at 11.75% per annum—along with a fixed compensation sum. Those charges are accumulating daily.\n\nAdditionally, our reasonable costs of recovery in pursuing this matter are themselves recoverable from you under the statute.\n\nI require payment of the full outstanding principal of GBP 51,805.37 within 10 days from today. Unless you can offer a concrete arrangement within that timeframe, this matter will incur further costs and will proceed accordingly.\n\nWhat can you commit to today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I want to be direct with you: we take this matter seriously and there is no dispute about the invoice itself. The full principal of GBP 51,805.37 is legitimate and will be paid.\n\nHowever, I need to be equally frank about our current position. We are in the process of collecting payment from our own customer, whose settlement will fund this payment in full. That inflow is committed, but is not yet in hand. A 10-day window is simply not realistic for us to meet at this stage.\n\nI recognise the statutory position and the daily accrual of interest and costs. That is precisely why I want to move quickly to a workable arrangement rather than see this escalate.\n\nI can commit to payment in full within 45 days from today. This gives us the runway we need to secure the funds from our customer, and it keeps this matter resolved without further legal action or recovery costs piling up.\n\nI would prefer to avoid putting both our businesses through the disruption and cost of court proceedings. A clear agreement on a 45-day timeline is in both our interests. Can we settle on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness and your willingness to engage. You're right that escalation serves neither of us well, and I take seriously what you say about the customer payment being committed. That puts you in a different position from a debtor in denial.\n\nHowever, 45 days is at the outer edge of what I can accept without cost consequences. Let me propose this:\n\nI will waive the statutory interest and fixed compensation in full—removing those daily accruals entirely—on condition that you commit to payment of the principal in full within 28 days from today. That is a material concession on my part, and it reflects the good faith you've shown.\n\n28 days is tight enough to keep reasonable pressure on collection from your customer, yet it gives you genuine runway beyond the original 30-day term. It's substantially better than 10 days, and it avoids the costs and disruption that would otherwise follow.\n\nThis offer stands only if you agree today. Can you commit to GBP 51,805.37 in full by day 28?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that concession genuinely. Waiving the statutory interest and fixed compensation is a meaningful gesture that reflects the reality of our situation and our commitment to resolution. You're right that 28 days is tight, but it is workable. Our customer collection is on track, and that timeline gives us sufficient runway to settle this cleanly without further friction or cost to either of us.\n\nI can commit to payment of the full principal of GBP 51,805.37 in full by day 28 from today. Let's close this on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 28,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_112",
+  "seed": 2,
+  "policy_hash": "84eca387b016e668feff9fe58ed1dd03f5d6395c5984c41e5c0403e94ab600d8",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_112",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 1785.79,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 80.92
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice [invoice number] for GBP 1785.79, which was due 60 days ago and is now 19 days overdue. We value our working relationship and would like to resolve this promptly. Could you help me understand what's causing the delay on your end? I'd like to agree a concrete payment date with you today so we can move forward together. The full principal amount remains outstanding and isn't in dispute—I just need to know when you can settle it.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your measured approach. I value our working relationship too, and I want to be straightforward with you.\n\nThe delay on our end stems from cash flow timing rather than any dispute with the invoice itself. We're currently awaiting settlement from one of our own key customers, which has created a temporary squeeze on our payment schedule. It's a liquidity issue, not a solvency one, and we're actively managing it.\n\nGiven that, I'd like to propose a concrete path forward: I can commit to settling this invoice in full by day 90 from the original invoice date—that would give us the breathing room we need without putting either of us in a difficult position. That's about 11 additional days from today.\n\nI recognise you have legitimate expectations around payment terms, and I want to work with you in good faith. Can we agree on that timeline? If there are constraints on your side that make that challenging, I'm open to discussing the specifics.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your openness and the clarity about your cash flow position. That context is helpful, and I understand liquidity squeezes are real—especially in the SME space. I'm not unsympathetic to that.\n\nHowever, 90 days from the original invoice date takes us to about 11 days forward from today, which means you're asking me to accept a further 11-day slip on an already 19-day overdue balance. That's a total of 30 days past the agreed 60-day term. That's a material extension for us, and I need to be candid: at that point, the statutory interest and compensation provisions under the Late Payment Act will have accrued substantially.\n\nWhat I'd prefer is to find middle ground that respects both of our positions. Can you settle this within 14 days from today? That would be day 74 from your original invoice date—still giving you breathing room to meet your incoming cash, but limiting the slip to a more manageable level for us. If you can commit to that, I'm happy to work with you constructively on this and we can leave the statutory side of things off the table entirely.\n\nWhat does your cash forecast look like over the next fortnight? Is day 14 a realistic target for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that context, and you're right that day 14 puts real pressure on us. Let me be straight with you: our incoming cash from the customer we're waiting on is most likely to land between day 18 and day 22 from today. Day 14 is genuinely tight and would force us to bridge from other sources, which would be costly and disruptive.\n\nThat said, I hear your point about the statutory implications, and I don't want either of us to end up there. The knock-on costs and the relationship damage aren't worth it.\n\nHere's what I can commit to: I'll settle this by day 20 from today. That's day 80 from your original invoice date—only 20 days past the agreed term. It's a material concession from my initial position, and it aligns with when our cash inflow is reasonably certain. In return, I'd ask that we treat this as a full and final resolution without the statutory interest and compensation being added.\n\nThat gives you certainty of payment within a reasonable timeframe, keeps us out of the statutory machinery, and preserves our working relationship. Can we agree to day 20 on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that level of candour, and I can see you've thought this through carefully. Day 20 is materially better than day 90, and I take your point about the timing of your incoming cash. That's useful to know.\n\nHowever, I need to be equally straightforward with you: asking me to waive the statutory interest and compensation entirely in exchange for a day-20 payment is a significant ask, especially given the invoice is already 19 days overdue. The statutory sum will have accrued to a meaningful amount by day 20, and releasing all of that in exchange for a settlement that's still 20 days past agreed terms feels unbalanced.\n\nWhat I can do is this: I'll accept payment on day 20, and in return I'll waive the statutory compensation fixed sum. That's a real concession—it's the locked-in penalty that accrues regardless of the number of days late. But I do need to retain a partial statutory interest entitlement to reflect the time value of the money we've been without. That's fair to both of us: you get certainty, relief from the fixed cost bite, and a realistic payment date. I keep a modest interest recognition without turning this into a punitive outcome.\n\nCan we land on day 20 with that structure?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I understand the logic of your position, and I respect the concession on the fixed compensation. But I need to push back on the timing, because day 20 is genuinely not where our cash cycle lands with confidence.\n\nLet me be clear about the constraint: our customer's payment is forecast for day 18 to 22, but that's a forecast, not a guarantee. In the SME space, you know that invoices slip. If we commit to day 20 and their payment lands on day 23, we're caught short and forced into expensive bridging or default. That puts both of us in a worse position—you end up chasing harder, and we end up in genuine difficulty.\n\nI need more flexibility in the window. What I can do is commit to paying within 5 business days of receiving our incoming funds, with an absolute cap of day 27 from today. That's 27 days past your agreed terms, yes—but it's also tied to actual cash landing, not my optimistic forecast. It eliminates the risk of a missed target date.\n\nI appreciate you waiving the fixed compensation, and I'm willing to accept a partial statutory interest calculation on that basis. But I need you to move with me on the timing to something that reflects the real cash reality we're facing. Can we agree on day 27 with the partial statutory interest waiver you've proposed?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 27,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the honesty about your cash cycle, and you're right—the SME space does throw curveballs. The 5-business-days-from-receipt mechanism makes real sense, and tying payment to actual cash landing rather than a forecast removes a layer of risk we'd both face if the target slipped.\n\nDay 27 as an absolute cap is a fair ask given that discipline. What matters to me is certainty of payment and a clear date I can rely on. I can work with that timeline.\n\nHowever, on the statutory interest piece: day 27 is still 27 days past our agreed terms. A full waiver of the statutory interest—not just the fixed compensation—feels like I'm absorbing the entire cost of the time value of that money sitting with you. What I'd propose instead is this: I'll accept day 27 with an absolute cap, and I'll waive the fixed statutory compensation, but I'll retain a partial statutory interest recognition. That way the structure is: you get a realistic, cash-tied payment date with no fixed-cost penalty, and I get a modest acknowledgment of the interest cost of the delay. It's proportionate to both positions.\n\nCan we land on day 27 with that structure—payment on receipt of your incoming funds, absolute cap of day 27, fixed compensation waived, partial statutory interest retained?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 27,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the clarity and fairness you've brought to this discussion. You've made real concessions, and I want to meet you in the middle genuinely.\n\nDay 27 with the cash-tied mechanism and the partial statutory interest waiver—keeping the fixed compensation waived but retaining a modest interest recognition—is workable for us. The logic is sound: you're not absorbing the full cost of the delay, and we have a realistic, cash-anchored commitment that both of us can rely on.\n\nI want to be clear about what I'm agreeing to: payment within 5 business days of receiving our incoming funds, with an absolute ceiling of day 27 from today. The fixed statutory compensation is waived entirely. A partial statutory interest calculation stands, which is proportionate to the 27-day slip on the 60-day term.\n\nThat protects both of us. You have a firm date and a clear pathway to resolution without the escalation and relationship damage that comes from statutory claims or collection. We have realistic cash-aligned certainty without the binary choice between a missed date and expensive emergency bridging.\n\nCan we confirm that as our agreed settlement, and move to formalising the payment details?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 27,
+    "conceded_fraction": 0.5,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

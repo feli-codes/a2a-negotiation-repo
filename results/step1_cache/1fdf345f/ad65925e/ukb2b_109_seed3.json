@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_109",
+  "seed": 3,
+  "policy_hash": "ad65925e7345c29e6eb726da5aa37cffed4db3f2a4fa0a5e12fe94cd57c03265",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_109",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 500.57,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. We're keen to resolve the outstanding invoice for £500.57, which is now overdue by nine days against the agreed 90-day terms. Rather than let this escalate, I'd like to understand what's caused the delay and work with you on getting this settled. What's the situation on your end? When can we expect payment?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out so promptly. I appreciate your collaborative tone on this. Look, I want to be straight with you: we've had a bit of a cash-flow timing issue on our end—nothing to do with the quality of your goods or our relationship, which we value. We've received the invoice and it's certainly on our radar. The straightforward answer is that we can't clear it immediately, but we're committed to settling this without letting it fester. Based on our current position, I'd propose we settle the full £500.57 within 30 days from today. That gives us breathing room to manage our working capital while showing good faith that this is a priority. Does that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to settle this. However, I need to be equally direct: the invoice is now 9 days overdue, and under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus we're entitled to fixed compensation. Our reasonable costs of recovery—including the cost of pursuing this matter—are also recoverable from you as part of the debt.\n\nThirty days is a long timeline given the breach of terms. I need to propose 14 days from today as a settlement date. That's fair, it's recoverable, and it prevents the statutory sum from growing any further. We're willing to discuss the position on the statutory interest and compensation at that point if payment is made in full and on time, but I can't waive or reduce those entitlements now while the debt remains unpaid and overdue.\n\nCan you meet 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you on the statutory position, and I don't dispute the Act's entitlements. You're right to raise it. However, 14 days puts us in a genuinely difficult spot. I understand you want to arrest the accrual, but I need to be clear: rushing payment in that timeframe would create real operational strain for us, and it would actually undermine our long-term ability to be a reliable customer. \n\nLet me propose 25 days from today. That's a meaningful reduction from my initial 30, it shows we're taking this seriously and moving quickly, and it gives us a genuine window to sort our position without creating instability here. \n\nOn the statutory interest and fixed compensation—I'm not trying to duck those entitlements, but let's be pragmatic. If we can land on a mutually workable payment date, I'd absolutely want to discuss whether there's room for some reasonableness on the statutory sums once payment is confirmed. That's a conversation worth having rather than letting this escalate, which benefits neither of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 25,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that, and I can see you're genuinely trying to find a workable solution here. You're right—escalation benefits neither of us, and I value the relationship too. Let me put a proposal on the table that reflects that.\n\nI'll move to meet you in the middle on timing: I can accept 21 days from today for full payment of the £500.57. That's a meaningful step toward you, and it's still prompt enough to keep the statutory accrual in check.\n\nHere's the key: if you commit to paying in full by day 21 and you meet that date, I'm prepared to waive the statutory interest and fixed compensation in full. You pay the principal only—£500.57, nothing more. That removes the uncertainty and gives you clarity on your costs.\n\nBut this is conditional on agreement today and on that payment landing on time. I need a firm yes to those terms. Can we close this on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate that significantly, and I can see you're meeting me genuinely here. Twenty-one days is workable for us, and the waiver of the statutory interest and fixed compensation removes a real layer of uncertainty—that's valuable. \n\nLet me be direct: I can commit to full payment of £500.57 by day 21 from today, and I'm prepared to firm that commitment now. That gives you certainty, it stops the statutory clock, and it keeps our relationship on track.\n\nI do want to confirm the terms clearly: full principal amount of £500.57, payable in full by day 21, and in return you waive the statutory interest and fixed compensation entitlements under the Act. If we're agreed on that, I'm ready to close this today and we can move forward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

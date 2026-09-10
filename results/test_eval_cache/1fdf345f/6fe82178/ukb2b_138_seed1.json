@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_138",
+  "seed": 1,
+  "policy_hash": "6fe82178a52130535edabbbbe4934b8574b9fd91f1a06230d26b7d5e8a5a0d8f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_138",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 10623.93,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 113.68
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice [ref: outstanding for 4 days now] in the amount of £10,623.93, which remains unpaid beyond the agreed 30-day terms.\n\nI understand that cash flow can be tight, and I'd like to resolve this quickly and fairly without having to escalate to formal recovery procedures. Here's what I'm proposing:\n\nIf you can commit to paying the full principal of £10,623.93 within 14 days, I'm prepared to waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts (Interest) Act 1998. That's a meaningful concession on my part—it saves you several hundred pounds.\n\nAll I need from you is a firm commitment to that date. This offer stands only if we can agree it today. What do you say?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out constructively. I appreciate your willingness to discuss this without jumping straight to formal recovery—that's the right approach for a valued business relationship.\n\nI'll be direct: 14 days simply isn't realistic for us at present. We're experiencing a significant cash flow constraint right now due to timing on several large receivables that are themselves in progress. I'm not asking for an indefinite extension, but I do need genuine breathing room to align our inflows with this obligation.\n\nI can commit to a structured payment within 60 days, and I'd be grateful if you could consider waiving the statutory interest and compensation under those terms. That's a meaningful timeline for us to mobilise resources, and it reflects good faith on both sides.\n\nCan we work with 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand cash flow pressures are real. But I need to be equally direct with you.\n\nThis invoice is now 4 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, the debt is accruing statutory interest at 11.75% per annum, and you are already liable to us for a fixed compensation sum. Every day the debt remains unpaid, those charges accumulate.\n\nSixty days takes us well beyond the point where I can simply waive the statutory consequences of the delay. You're asking me to absorb those costs on your behalf—and frankly, that's not fair to my business when payment was contractually due 34 days ago.\n\nI need to see a material movement from you. I can offer 30 days from today—that's a 26-day extension from your original terms, and a substantial gesture of goodwill. In return, I'll waive the statutory interest and compensation in full. That saves you several hundred pounds and preserves the relationship.\n\nBut I can't go to 60 days without the statutory sum remaining live and accruing. That's the position. Can you work with 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the clarity. You're right that 60 days asks you to carry costs that aren't yours to bear, and I don't want to push an unreasonable position.\n\nThirty days is tight for us—I won't pretend otherwise—but it's not impossible if we can confirm it firm. That full waiver of the statutory interest and compensation is genuinely material to our position, and I want to work with you on this.\n\nLet me be honest about where we are: we have key receivables landing in the next few weeks that will substantially improve our position. Thirty days gives us a fighting chance to align those with this payment. It's not comfortable, but it's achievable if we commit to it now.\n\nI'm prepared to accept 30 days on the basis of the full statutory waiver you've offered. Can we lock that in today?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

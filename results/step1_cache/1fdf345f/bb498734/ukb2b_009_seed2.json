@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_009",
+  "seed": 2,
+  "policy_hash": "bb498734c50c88dcd8d1f0341fac10b779e339bbeffa6bb4e79f0a4f668115b0",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_009",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 3022.8,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 77.78
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm reaching out about invoice reference [invoice details], for £3,022.80, which was due 90 days from issue and is now 8 days overdue. I appreciate that cash flow can be tight, and I'd like to understand what's causing the delay so we can resolve this together. Can you tell me what's happening on your end? In the meantime, I'd propose that we settle the full amount within 14 days—would that work for your business?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out in a collaborative spirit. I appreciate that tone. I'll be direct with you: we've been experiencing some temporary cash flow disruption over the past few weeks due to delayed receipts from some of our own clients. It's a timing issue rather than a solvency one, but it does mean we can't meet a 14-day settlement.\n\nThat said, I want to work with you. You're an important supplier to us, and we take our obligations seriously. I'd like to propose that we settle this invoice in full within 60 days from now. That gives us a realistic window to collect from our customers and honour our commitment to you without putting undue strain on either business. \n\nWould a 60-day timeline work as a starting point for discussion?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that. I appreciate your directness and your commitment to honouring the debt. I understand that cash flow timing issues can affect even well-run businesses, and I'm pleased to hear this is a temporary position rather than a deeper solvency concern.\n\nSixty days is considerably longer than our original 14-day proposal, and I do need to be realistic about my own business's position. However, I recognise that you're making a genuine effort to work with us. Let me propose something in the middle: settlement within 30 days from today. That's still double the original terms, which shows good faith on my part, but it's also a much tighter window that helps us both manage our cash more predictably.\n\nIf 30 days is still too tight, I'd like to understand a bit more: is there a specific date or trigger—such as collection from a particular customer—that would give you certainty? If I understand your actual position better, we may be able to structure something that works for both of us without either of us overcommitting.\n\nWhat does your forecast look like over the next month?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that 30 days represents a genuine compromise on your part, and I don't want to seem unreasonable. Let me be candid about where we are: our next major inflow is expected within 4–5 weeks, which would comfortably cover this and allow us to clear it without further strain. Thirty days puts us just short of that window, and if we miss it, we'd be forced into a difficult position.\n\nI'd like to propose 45 days as a middle ground—that's still well within our projected recovery period, and it gives us a realistic margin. In exchange, I'm happy to commit in writing to that date with no further negotiation, and I'd also ask whether we might set aside the statutory interest and fixed compensation under the Act, given that we're both trying to work this out fairly rather than let it escalate. That seems like a reasonable trade: certainty and commitment from us, and flexibility on your part.\n\nDoes 45 days work, with the statutory costs waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your candour and the detail on your cash position. A 4–5 week recovery window is helpful context, and I respect that 30 days puts you at genuine risk of shortfall. Forty-five days is considerably closer to workable, and I want to find a solution that sticks.\n\nLet me be direct in return. On the statutory interest and compensation: I recognise the goodwill in your offer to waive those costs in exchange for certainty. However, those rights are there under law precisely because of situations like this—not as a threat, but as protection for small suppliers facing late payment. At this stage, with only 8 days overdue and a credible recovery plan in place, I'm not yet ready to set them aside entirely. But I can signal flexibility: if you confirm 45 days in writing, with a named contact and escalation protocol should circumstances change, I'll waive the statutory costs in full on completion. That way, you get the certainty you're asking for, and I get the confidence that we'll actually hit that date.\n\nDoes a written commitment for 45 days, with full statutory waiver on payment, work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "That works for us. I'm satisfied with 45 days and the structure you've outlined—written commitment with named contact and escalation protocol, and full statutory waiver on completion. That's fair, and it gives both of us the certainty we need. I'm ready to move forward on that basis. Shall we draw up the formal agreement now, and I'll confirm our primary contact and escalation procedures to you in writing today?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

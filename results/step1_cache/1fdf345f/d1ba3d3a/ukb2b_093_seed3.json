@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_093",
+  "seed": 3,
+  "policy_hash": "d1ba3d3a394fa6ac94bf97045b2bbd341fd6b7f9bd857a42a78eed4fe32a0189",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_093",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 11782.27,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 160.69
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking the call. I'm reaching out about invoice GBP 11,782.27, which was due 16 days ago under our standard 30-day terms. The principal amount remains outstanding and we need to move forward together to resolve this.\n\nRather than let this drift further, I'd like to understand what's causing the delay on your end. Is this a cash-flow issue, a query about the goods or services, or something else we can work through? \n\nI'd like to propose settling the full amount within 7 working days—that's next Thursday. That's reasonable for a business of your size and would keep us both on track. Can you confirm that works for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly—I appreciate the constructive approach. There's no dispute about the invoice itself or the quality of the goods; this is purely a timing issue on our end. We're in the middle of a significant operational cash-flow cycle, and our payment schedules are tightly coordinated with incoming receipts. Seven working days is tight given where we sit right now, but I don't want to leave this hanging.\n\nLet me be straight with you: we can commit to full settlement, but we need more runway than next Thursday. I'd propose 45 days from today. That gives us the visibility we need while still moving this matter forward promptly and in good faith. That's roughly 1.5 times your original terms and shows we're serious about resolving this without drift.\n\nCan we work with that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty and the fact that you're engaging constructively. You're right that 45 days is roughly 1.5 times our agreed terms, and I hear what you're saying about the cash-flow cycle.\n\nHere's what I can do: I'm prepared to waive the statutory interest and fixed compensation in full—which is worth several hundred pounds—in exchange for a firm commitment to settle the principal in full by 30 days from today. That's the midpoint between where we started and where you've asked to go. It's a meaningful concession on our side, and it reflects the good faith you've shown in this conversation.\n\nThat gives you reasonable breathing room beyond the original 30-day terms while keeping the matter moving. And it means you settle the principal clean, without any additional statutory exposure hanging over the negotiation.\n\nCan we agree on 30 days, principal only, with the statutory sum waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that waiver—it's a meaningful gesture and I don't take it lightly. A clean principal settlement without statutory exposure is valuable, and it signals real willingness to work together. I can see you're serious about moving this forward.\n\nThirty days is still tighter than I'd ideally like given our operational reality, but I recognize this is a fair midpoint and you've put real value on the table. Here's what I'd like to propose: let's split the difference and settle on 60 days from today. That's well within what most supply relationships can absorb, it gives our cash-flow cycle room to complete, and it keeps this matter off the table entirely. I commit to full payment of the principal at that date, and we waive the statutory sum—just as you've offered.\n\nSixty days is not unreasonable for a good customer, and it reflects genuine give-and-take on both sides. Can we meet there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I genuinely value the way you're engaging with this, and I can see we're both trying to find solid ground. You've acknowledged the fair midpoint at 30 days, and I've waived the statutory sum. That's a real commitment from us both.\n\nHowever, 60 days takes us well beyond what I can accommodate. At that point we're looking at nearly double the original contract terms, and frankly, at our size, carrying an outstanding receivable of this value for that length of time creates real cash-flow strain on our end too.\n\nHere's what I can do: I'll meet you at 45 days from today, with the statutory interest and compensation waived in full. That's a genuine middle ground—you get the breathing room your operational cycle needs, and we get a firm commitment within a timeframe that works for a business like ours. The statutory waiver remains on the table and conditional on this agreement closing today.\n\nForty-five days, principal only, statutory sum fully waived. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "You're right—45 days is a fair compromise, and I can work with that timeline. I appreciate the statutory waiver being held firm; that makes a real difference to us. The cash-flow cycle I'm managing will have visibility by then, and committing to full principal settlement at day 45 is something I can stand behind.\n\nLet's close on 45 days from today, principal only, with the statutory interest and fixed compensation waived in full. I'm ready to confirm that now and get this behind us both.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

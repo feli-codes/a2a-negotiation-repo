@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_077",
+  "seed": 1,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_077",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 253.03,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.08
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing regarding the outstanding invoice for £253.03, which is now overdue by one day on agreed 60-day terms.\n\nI appreciate that cash flow can be tight for SMEs, and I'd like to reach a swift resolution without this escalating to formal recovery action. Here's what I'm proposing: if you can commit to settling the principal in full—£253.03—within 14 days, I'm prepared to waive the statutory interest and compensation entitlements under the Late Payment of Commercial Debts Act in full. That's a meaningful gesture on my part, and it saves you both the principal amount and any additional costs.\n\nThis offer is conditional on your agreement today. Shall we proceed on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate the constructive tone and the offer to waive the statutory compensation. That's helpful.\n\nI want to be straightforward with you: the delay on this invoice stems from an administrative oversight on our end rather than any cash flow crisis. We've identified and corrected the error in our payment processing system, so we're in a position to settle this promptly.\n\nHowever, 14 days is tighter than our current payment cycle allows. Our standard settlement window is around 30 days from today, which would give us proper time to process this through our normal approval and payment routines without disrupting other commitments.\n\nI'd like to propose we settle the full £253.03 within 30 days. That's a firm, realistic commitment I can make today, and it avoids any need for either of us to escalate this further. The waiver of statutory interest and compensation you're offering is genuinely appreciated, and I think this timeline strikes a fair balance for both sides.\n\nCan we work with 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for the clear explanation and for the prompt acknowledgment. I'm genuinely glad this was an administrative matter rather than a cash flow issue, and I appreciate your candour.\n\nYour proposal of 30 days is reasonable and workable. I can accept settling the full £253.03 within 30 days from today. Given your commitment and the fact that you've already identified and corrected the underlying error, I'm prepared to confirm the waiver of statutory interest and compensation on that basis.\n\nLet me be clear on what we're agreeing: full payment of £253.03 by 30 days from today, with the statutory sum waived in full. Once you confirm that this works for you, we'll have a binding agreement and can put this behind us both.\n\nDoes that suit you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's excellent—thank you. Yes, this works well for us. Full payment of £253.03 within 30 days from today, with the statutory interest and compensation waived in full. I'm happy to confirm that commitment today, and it's a relief to have this resolved cleanly without escalation. You have my agreement on those terms.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

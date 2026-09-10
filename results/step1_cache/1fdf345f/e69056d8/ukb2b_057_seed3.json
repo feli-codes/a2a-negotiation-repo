@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_057",
+  "seed": 3,
+  "policy_hash": "e69056d818c189d8ce7786416f97a28008a11147c5e017da1a29c63bbdf87e84",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_057",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 501.31,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.65
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing regarding invoice [amount GBP 501.31], which is now 4 days overdue under the agreed 60-day terms.\n\nI understand these things can happen with larger organisations—cash flow timing, processing delays. Rather than let this escalate, I'd like to find a straightforward solution that works for both of us.\n\nHere's what I'm proposing: if you commit to settling the full principal of GBP 501.31 within the next 14 days, I'm prepared to waive the statutory interest and fixed compensation in full. That gives you a modest extension while allowing us to put this behind us cleanly.\n\nI'm willing to show flexibility on timing here, but I do need a firm commitment from you today. If we can shake hands on 14 days and a clean principal-only settlement, we're done. What do you think?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for that offer. I appreciate your willingness to waive the statutory claims—that's genuinely constructive. However, I need to be straight with you: 14 days puts us in a very tight spot.\n\nWe're currently managing some material cash flow headwinds. The goods you supplied were valuable to us, and we take our obligations seriously, but our payment cycle is longer than 14 days right now. Committing to that timeline would force us to deprioritise other critical suppliers or stretch our working capital in ways that aren't sustainable.\n\nI'd like to propose a more realistic path: **60 days from today**. That aligns with your original agreed terms, gives us breathing room to bring the cash forward, and demonstrates good faith—we're not asking to reset the clock, just to work within a reasonable extension from where we are now.\n\nIn exchange, I'm happy to confirm: we'll settle the principal in full, and your waiver of the statutory interest and fixed compensation holds. Clean, simple, no disputes.\n\nCan we work with 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow position, and I understand that 14 days is genuinely difficult for you right now. That's useful context, and I don't want to push you into a corner that breaks your working capital entirely.\n\nHowever, I do need to be straight with you too: 60 days from today takes us to four months past the original agreement. That's a significant extension, and it puts us—a small business—in a difficult position as well. We delivered the goods in good faith on agreed terms, and every week that stretches beyond that erodes our own working capital.\n\nLet me propose a middle ground: **28 days from today**. That's less than half what you're asking, it gets you through the worst of your current headwinds, and it's materially better than the original 60-day deadline. I'll hold my waiver of the statutory interest and fixed compensation—principal only, clean settlement.\n\nI need to know: is there any flexibility on your side to reach 28 days? Or if that's still too tight, what number would genuinely work for you and your cash cycle? I want to find a landing zone we can both commit to without either of us being stretched unreasonably.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that genuinely. You're right—28 days is a meaningful gesture, and I hear the pressure you're under as a small supplier. That's fair. I also recognise that four months past agreed terms is asking a lot of you, and I don't take that lightly.\n\nHere's where I stand: 28 days is still tight given where our cash position is right now, but it's also in a different ballpark from 14. I don't want to be evasive—I'm genuinely constrained, but not immovable.\n\nLet me propose **45 days from today**. That's a genuine middle ground: it gives us time to work through the current cash squeeze without putting you in an unreasonable position beyond the original terms. It's roughly between where you are and where I need to be.\n\nI want to be clear on what I can commit to: I will settle the principal of GBP 501.31 in full within 45 days, and your waiver of statutory interest and fixed compensation stands as offered. That's a firm commitment from me, and I can formalise it in writing today if that helps build confidence.\n\nIs 45 days something you can work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that, and I can hear the genuine constraint in what you're saying. Forty-five days is closer to where we can both breathe, and I respect the offer to formalise it in writing—that matters to us.\n\nLet me be equally clear on my side: I'm willing to meet you at 45 days. The principal of GBP 501.31 in full, settled by day 45 from today, and I'll waive the statutory interest and fixed compensation in full. That's a material concession from us, and it's conditional on a firm written commitment from you today that the payment clears by that date with no further slippage.\n\nI can draw that up quickly and send it over within the hour. Once you've signed it, we're done—no escalation, no further chasing, just a clean settlement on those terms.\n\nCan we shake hands on that?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_164",
+  "seed": 1,
+  "policy_hash": "a0c4c786b74491951c64ff920f357453a1a596c464714d1b2cf0465696ff1eaf",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_164",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 2669.01,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 79.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing regarding invoice for £2,669.01, which was due on the agreed 60-day terms and is now 11 days overdue. We value our relationship and would prefer to resolve this straightforwardly. Here's what I propose: if you commit to paying the full principal of £2,669.01 within 14 days, we'll waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts Act. This is a genuine commercial gesture, but I need a firm commitment from you this turn to make it work. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your approach, and I appreciate the gesture to waive the statutory interest and compensation. I want to be transparent with you about where we are: we received the goods under this invoice, but we've identified a quality issue that's preventing us from processing payment in full right now. We're still working through that with our receiving team, and it needs to be resolved before we can clear the account.\n\nThat said, I recognise the time pressure you're facing, and I don't want this to escalate. Here's where I think we can land this fairly: I can commit to full payment within 45 days. That gives us the breathing room to resolve the quality matter internally, and it's still well within a reasonable extension of your original terms. If that works for you, and we can keep the statutory interest waived, I think we have a genuine commercial solution that respects both our positions.\n\nCan we work with a 45-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the quality issue, and I understand the need for internal resolution. However, 45 days takes us well beyond the original agreement and adds significant further delay to an already overdue account. \n\nLet me propose a middle path that acknowledges both our positions: I'll waive the full statutory interest and fixed compensation—that's a meaningful concession—but I need you to commit to payment within 28 days. That gives you genuine breathing room to sort the quality matter, but it also gets this resolved in a timeframe that's fair to both sides.\n\nIf you can commit to 28 days now, the statutory sum is completely waived. That's my best offer, and I need clarity from you this turn on whether you can work with it.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the genuine effort you're making here, and I recognise the waiver of the full statutory sum is a meaningful concession that reflects the value you place on resolving this cooperatively. \n\nYou're right that we need to move this forward decisively. 28 days is workable for us. We're confident we can have the quality matter sorted and payment authorised within that window. I'm ready to commit to that timeline, and I'm grateful for your willingness to waive the statutory interest and compensation. That removes a significant complication and lets us both move on.\n\nLet's make this happen: full payment of £2,669.01 within 28 days, with the statutory sum waived in full. I can action this now if you can confirm those terms are locked in.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_081",
+  "seed": 2,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_081",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 26809.12,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 281.24
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm contacting you about invoice [amount] GBP 26,809.12, which is now 21 days overdue under our agreed 30-day payment terms.\n\nI recognise that cash flow can be tight, and I want to find a practical way forward that works for both of us. Rather than escalate this through formal debt recovery channels, I'm prepared to make a commercial gesture.\n\nHere's what I'm proposing: if you commit to settling the full principal of GBP 26,809.12 in full by **14 days from today**, I will waive the statutory interest and compensation costs in their entirety. That's a meaningful saving for you, and we avoid the costs and delay of formal proceedings.\n\nThis offer is firm and conditional on your agreement today. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for approaching this constructively. I appreciate the commercial gesture on the statutory costs—that's helpful and shows good faith on both sides.\n\nHowever, I need to be direct with you: 14 days is genuinely tight for us at the moment. We're currently awaiting settlement from one of our own major customers, which is the primary reason this invoice hasn't cleared yet. That payment is expected to land within the next few weeks, but I can't commit to 14 days with confidence without knowing the exact timing.\n\nWhat I can commit to is a realistic timeline that gives us genuine certainty. I'd propose settling the full principal of GBP 26,809.12 within **28 days from today**. That's well within our forecasted cash position once the customer payment arrives, and it keeps this resolved without uncertainty hanging over either of us.\n\nI'd also be grateful to keep your offer on the table regarding the statutory sum waiver, given the genuine constraint we're facing on the timeline. Can we work with 28 days and maintain that concession?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct with me. I understand that you're waiting for a customer payment to land, and I appreciate you laying that out—it helps me read the situation clearly.\n\n28 days is a step in the right direction, and I recognise it's rooted in a genuine cash-flow dependency rather than avoidance. However, I need to be equally direct: at 21 days overdue already, a further 28 days takes us to 49 days total—well beyond our agreed terms and into a point where I have to consider formal recovery action.\n\nHere's where I'd like to land: I'll offer you **21 days from today**. That's a fair middle ground. It gives you time to receive your customer's payment without an unreasonable delay on our end, and it keeps us both out of the formal process.\n\nIn return, I'm prepared to maintain my offer to waive the statutory interest and fixed compensation in full, provided we have a firm commitment to that date.\n\nI need to know: is 21 days genuinely achievable given your customer-payment timeline? If that customer settles within the next three weeks—which is what you've indicated—you should comfortably meet it.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the clarity on your position. 21 days is genuinely workable for us. You're right—if our customer payment lands within the next two to three weeks, as we expect, we'll be comfortably positioned to settle in full by then.\n\nI want to be straight with you: I can commit to 21 days. That's achievable. And I'm grateful for you maintaining the full waiver of statutory interest and compensation—that's a fair and commercial outcome for both of us.\n\nLet's lock this in: GBP 26,809.12 in full, payment by 21 days from today, with the statutory sum waived in full. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

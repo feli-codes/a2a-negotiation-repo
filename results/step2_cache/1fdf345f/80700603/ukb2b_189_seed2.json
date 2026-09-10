@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_189",
+  "seed": 2,
+  "policy_hash": "80700603827dde9825c172aa75ea6d3533701a5f1ac21bb7120056f2abd5b537",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_189",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 1896.33,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 84.65
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm getting in touch about invoice [reference] for £1,896.33, which is now 24 days overdue under the agreed 60-day terms.\n\nI want to resolve this quickly and fairly. Rather than escalate this to formal recovery, I'm prepared to make you a commercial offer: if you commit to paying the full principal of £1,896.33 within the next 14 days, I will waive the statutory interest and fixed compensation we're entitled to claim under the Late Payment of Commercial Debts Act. That removes uncertainty and cost on both sides.\n\nCan you commit to settlement by that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "debtor turn 1: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "D2",
+      "D2",
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

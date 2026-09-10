@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_070",
+  "seed": 2,
+  "policy_hash": "7b53e93ed05e2fdf313634b6bed1b3b65ee2629544958ce23ab4e9f66089886e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_070",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 876.54,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking the call. I'm reaching out regarding invoice [reference] for GBP 876.54, which was due 30 days from delivery and is now 21 days overdue. The goods/services have been received and the amount isn't in dispute, so I'd like to work with you to get this settled promptly. Can you help me understand what's caused the delay, and when we can expect payment in full?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate you taking a direct approach on this. \n\nYou're absolutely right that the goods were received and the invoice is legitimate – that's not in question. The delay is genuinely due to a timing issue on our end. We've had a significant customer payment that we were expecting to clear by now, and it's taken longer to resolve than we initially anticipated. Cash flow is tight at the moment, but this is a temporary constraint rather than a permanent problem.\n\nWe're genuinely keen to settle this with you. You're an important supplier, and we value the relationship. Rather than have this drag on, I'd like to propose we put a structured payment plan in place that gives us the runway we need while ensuring you have certainty on when the money arrives.\n\nWhat would you say to full payment within 90 days from today? That gives us time to complete the customer resolution we're waiting on, and it's still a reasonable timeframe for us to honour. Can we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straightforward with me. I appreciate that you value the relationship and recognise the invoice is legitimate. A temporary cash-flow constraint is something I understand, and I'm glad you're keen to resolve this.\n\nHowever, 90 days is too long. You're now 21 days overdue already, which takes us to over 110 days from the original due date. At that point, the statutory interest and compensation under the Late Payment of Commercial Debts Act would be significant, and I'd rather we avoid that outcome for both our sakes.\n\nI'd like to propose something more realistic: full payment within 30 days from today. That's reasonable – it gives you another month to secure the customer payment you're waiting on, but it also respects the original terms and doesn't leave us in an indefinite position.\n\nCan you work with 30 days? And just to check: is there anything else blocking payment beyond the timing of that customer resolution, or is it purely a liquidity issue that will resolve within that window?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I genuinely appreciate your flexibility here. You're right that 90 days would push us well past the statutory threshold, and neither of us wants that complication. The 30-day proposal is reasonable.\n\nTo be honest with you, it is primarily a liquidity constraint tied to this customer payment we're chasing. There's no other structural issue blocking settlement – once that customer resolves, we'll have the cash to clear this. The question is just the timing certainty.\n\nThirty days is tight for us given where we sit right now, but I can see this is the pragmatic middle ground. I want to work with you on this. Can we explore a compromise that bridges the gap slightly? What if we split the difference and agreed to 60 days from today? That still keeps us well short of the statutory trigger point, and it gives us a much stronger probability of having the customer payment landed by then.\n\nIf 60 days genuinely won't work for you, I understand – but I want to give us both the best chance of success here rather than commit to something we might struggle to meet.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the honesty, and I can see you're trying to find a workable solution. The fact that this is purely a liquidity issue tied to a specific customer payment – and that there's no structural dispute – does help.\n\nI understand 30 days is tight, and I hear what you're saying about the probability of landing that customer payment. But 60 days takes us to over 90 days from the original due date, and that's where the statutory interest and compensation regime kicks in. At that point, we're both dealing with additional costs that neither of us wants.\n\nLet me propose 45 days from today. That's a genuine compromise – it gives you meaningful additional runway beyond my original proposal, but it keeps us ahead of the statutory threshold and shows good faith on both sides. It's also realistic: if your customer resolution is imminent, 45 days should be enough.\n\nCan we land on 45 days? And if there's any risk that the customer payment might slip further, I'd rather know that now so we can explore what that looks like, rather than find ourselves in difficulty further down the line.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate that genuinely – 45 days is a fair compromise and shows you're willing to meet us part of the way. You're also right that breaching the statutory threshold creates friction for both of us, and I don't want that either.\n\nHere's where I land: I can commit to 45 days with one additional ask. Given that we're being disciplined about the timeline and avoiding the statutory complication altogether, would you be willing to waive the statutory interest and the fixed compensation under the Late Payment Act? We're meeting you well within the legal trigger point, and that mutual forbearance would give us both clarity and reduce any downstream friction.\n\nIf you can agree to 45 days with the statutory sum waived, you have my firm commitment: we will pay in full on that date. No games, no further delays. That's a genuine settlement.\n\nCan we shake hands on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the offer, and I genuinely value your clarity and the commitment you're making. You're right that 45 days keeps us well clear of the statutory threshold, and that's exactly where I want this to land.\n\nHowever, I'm not able to waive the statutory interest and compensation at this stage. Here's why: those rights exist precisely because you are now overdue. They're not a penalty – they're a recognition that you've had the use of our money beyond the agreed terms, and they compensate us for the cost of that. To waive them entirely now would mean we bear the full cost of the delay, when the original obligation was yours.\n\nThat said, I don't want to weaponise those rights either. If you deliver full payment within 45 days as you've committed, I'm absolutely willing to show restraint and not pursue them aggressively. What I'm saying is: I'll hold them in abeyance rather than waive them outright. That preserves the relationship and gives you every incentive to hit that date.\n\nSo here's what I'm proposing: 45 days from today, full payment of GBP 876.54, and I'll keep the statutory position dormant provided you meet that commitment. That's a genuine partnership approach.\n\nCan we settle on that basis?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate that genuinely – your position on the statutory rights is fair, and I respect that you're holding them in abeyance rather than weaponising them. That's exactly the kind of partnership approach I want to build with you.\n\nForty-five days works for me. I'm committing to full payment of GBP 876.54 within 45 days from today. You have my word on that, and I'll treat it as a hard deadline. In return, I understand you're keeping the statutory position dormant – which is the right balance here.\n\nI want to propose one small addition to cement this: can we agree that I'll provide you with a written confirmation today, including a specific payment date, so there's no ambiguity on either side? That way you have it in writing, and I've created accountability internally. It also means if anything unexpected does emerge (which I don't expect), we can flag it early rather than discover it on day 44.\n\nDoes that work for you? If so, we have a deal.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

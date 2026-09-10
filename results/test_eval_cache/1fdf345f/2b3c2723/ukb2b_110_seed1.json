@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_110",
+  "seed": 1,
+  "policy_hash": "2b3c2723f06b32771c1c209c1e56f7f50ec621798c36b7a739fa075de85cc77a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_110",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 569.25,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing regarding invoice GBP 569.25, which was due 30 days from delivery and is now 16 days overdue. We've not yet received payment, and I'd like to understand what's happened and agree a resolution with you today.\n\nCan you help me understand what's causing the delay? Once I know, we can work out a concrete payment date that works for both of us.\n\nFor clarity: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest and compensation. I'd prefer to resolve this without needing to pursue those rights, so let's find a way forward quickly.\n\nWhat would a realistic payment date be for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your direct approach. I want to be straightforward with you: we've valued our relationship with your company and want to resolve this properly.\n\nThe delay is genuinely down to cash flow timing on our end—we're currently awaiting settlement from one of our own major customers, which is running later than anticipated. That's created a temporary constraint on our ability to settle outstanding invoices immediately. It's a sequencing issue rather than a dispute about the debt itself.\n\nI recognise the statutory interest position, and I don't want this to escalate either. That would be damaging for both of us and wouldn't actually speed resolution.\n\nHere's what I can commit to: I can arrange payment in full by mid-September—roughly 90 days from now. I understand that's longer than you'd ideally want, but it's realistic against our current cash position, and it gives us both certainty. In exchange, I'd ask that we treat this as settled on the principal alone—no accrual of statutory interest or compensation—which benefits you by avoiding the uncertainty and cost of a claim process.\n\nI recognise you need comfort that this will actually happen. I'm willing to put this in writing as a formal commitment. Would a 90-day timeline with that form of certainty work for you as a path forward?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the cash flow position, and I recognise you're being businesslike about this. The fact that you're willing to formalise the commitment in writing does carry weight.\n\nHowever, 90 days is a significant extension—that takes us to mid-September, which is well beyond the original 30-day terms and frankly longer than I can comfortably recommend to my management without some meaningful adjustment on my side.\n\nLet me be direct: I understand you're facing a sequencing issue with your own customer, but I'm in a similar position with my own creditors and cash flow. A 90-day wait creates real strain.\n\nHere's what I'd consider realistic: could you move that forward to 60 days? That would put settlement around late July. That's a material extension from our original agreement, but it's half the timeline you've proposed, and it's still realistic given what you've described about your customer settlement.\n\nIf you can commit to 60 days in writing, I'm willing to set the statutory interest and compensation to one side. But I do need to see meaningful movement toward a time frame that helps us both.\n\nCan you work with 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I respect that you're under pressure too—that's exactly why I want to find something that genuinely works for both of us rather than just trading positions.\n\nSixty days is materially better for you, and I understand why you need to move the needle. The challenge I'm facing is real: my customer settlement isn't expected until mid-September, and committing to 60 days (late July) would put me in a position where I'm paying you before I've actually received the funds I'm depending on. That would require me to find bridging finance or juggle other creditors, which frankly I can't reliably do right now.\n\nThat said, I don't want to ask you to sit at 90 and leave no room for movement. Let me propose 75 days—that's mid-August, a real step toward your timeline and demonstrably good faith on my part. It gives me realistic breathing room once my customer settles, but it also meaningfully shortens the timeline from my opening position.\n\nI'll commit to this in writing with a specific date, and we'll waive the statutory interest and compensation just as you've proposed. That's a genuine concession on both sides: you get paid in 75 days with certainty and no further accrual; I get the space I genuinely need to make good on the commitment without overextending.\n\nCan we land on 75 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the movement to 75 days, and I recognise the genuine constraint you've described—that's helpful context. The fact that you're willing to formalise this in writing and commit to waiving the statutory interest does give us both certainty, which matters.\n\nSeventy-five days takes us to mid-August. That's still a material extension from the original 30-day terms, but it's a meaningful step in my direction and reflects real give-and-take.\n\nI can work with that. Mid-August, in writing, with the statutory interest and compensation waived by both sides in exchange for the certainty of payment. That's a fair settlement given the circumstances on both sides.\n\nLet's confirm: GBP 569.25 in full by mid-August, formalised in writing as a commitment from your end. No further accrual of statutory interest or compensation. Does that capture what we're agreeing?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 75,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_073",
+  "seed": 2,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_073",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 3360.78,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 99.21
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. We need to resolve the outstanding invoice 3360.78, which is now 27 days overdue on 30-day payment terms. The goods have been delivered and we need to move this forward. \n\nBefore we discuss timing, can you help me understand what's caused the delay? Once I understand the position, I'd like to propose a concrete payment date so we can put this to bed without further escalation.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your professionalism in approaching this directly. I appreciate that. Let me be straightforward with you.\n\nWe received your goods on time and they're exactly what we needed—no quality issues whatsoever. The delay on our end is straightforward: we're currently awaiting settlement from one of our own major customers. That cash is committed to us and should be landing in the coming weeks. It's a timing mismatch on our working capital, not a dispute about what we owe you or your service.\n\nI recognise the invoice is now 27 days overdue and I don't want to push you further without a concrete commitment. Here's what I can do: I can commit to full settlement of the £3,360.78 within 21 days from today. That gives us a realistic window to receive our customer funds and clear this cleanly.\n\nI value our relationship—you've been reliable—and I want to keep things on track. A 21-day settlement keeps both of us moving forward without escalation. Can we work with that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity, and I appreciate your directness in return. It's genuinely helpful to know the goods arrived in good order and that this is a working-capital timing issue rather than a dispute. I can work with that.\n\nYour offer of 21 days is reasonable given what you've explained. However, I'd like to propose we settle this a little sooner—14 days from today. That's still realistic for you to receive your customer funds, and it reduces the pressure on our own cash flow, which I think is fair given we're now well past the agreed 30-day mark.\n\nIf 14 days is too tight, I'm prepared to move to 18 days. But I'd rather not stretch beyond that without some acknowledgment of the position we're in.\n\nCan you work with 14 days, or would 18 days be the realistic outer limit on your side?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you meeting me halfway there, and I understand the pressure you're under—I genuinely do. 14 days is ambitious for us. Here's the reality: my customer's payment is committed, but their cycle puts funds to us around day 19–21. If I commit to 14 days, I'd be taking on personal liability to cover a shortfall, which frankly I can't do responsibly.\n\nThat said, I don't want to bog this down. Your offer of 18 days as a ceiling shows good faith. Let me propose 20 days from today. That sits comfortably within our expected customer settlement window, gives us a real buffer against slip, and gets your money to you well within a reasonable timeframe. You'll have been waiting 47 days total by then—not ideal, I know—but it's honest and achievable without me overcommitting.\n\nCan we close this at 20 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that, and I hear you on the customer settlement cycle. Day 20 is workable, and I can see you're being straight about the constraints. I'll accept 20 days from today for full settlement of the £3,360.78.\n\nOne thing I do want to flag clearly, though—because it's only fair we both understand the position: as of today the invoice is 27 days overdue, and under the Late Payment of Commercial Debts (Interest) Act 1998, that entitles us to statutory interest and a fixed compensation sum on top of the principal. For now, I'm setting that aside in the interest of keeping our relationship intact and closing this cleanly. But if payment slips beyond the 20-day mark, that position may need to change. \n\nSo long as we settle on day 20, we're good. Can I have your confirmation that the full £3,360.78 will clear on or before that date?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 20,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

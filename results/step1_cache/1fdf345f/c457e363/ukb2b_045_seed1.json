@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_045",
+  "seed": 1,
+  "policy_hash": "c457e3634fddfecc16a57f8f889abffe837ffb53c833194f06c9f085c84ccccd",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_045",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 15381.03,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 104.95
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice GBP 15,381.03, which is now overdue by one day against our agreed 120-day terms.\n\nWe value our relationship and want to resolve this promptly. Here's what I'm proposing: if you can commit to paying the full principal of GBP 15,381.03 within 14 days, I'm prepared to waive the statutory interest and compensation in full. That gives you a clear, manageable window and removes any additional charges—you pay only what was invoiced, nothing more.\n\nThis is a genuine offer, conditional on your agreement today. I believe it's fair to both sides: you get certainty and relief from interest costs, and we get timely payment of what is owed.\n\nCan we close this on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate the constructive tone. We do value this relationship too, and I want to work toward a solution.\n\nHowever, I must be direct: 14 days presents a genuine difficulty for us at present. We're currently navigating some temporary disruption to our cash flow—a mix of delayed incoming payments from major clients and timing issues on some of our own obligations. While we're confident this is short-term, 14 days simply doesn't give us the runway we need.\n\nI want to meet you halfway here. Rather than 14 days, I'd like to propose 60 days from today for full settlement of the GBP 15,381.03. That's still well within a reasonable timeframe, gives us breathing room to align our inflows, and demonstrates our genuine commitment to settling this debt in full without further delay.\n\nIn exchange for that extended window, I'd be happy to accept the statutory concessions you've offered—that is, your waiver of interest and compensation. That keeps the total obligation clean at the principal amount alone.\n\nCan we work with a 60-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash-flow constraints, and I hear what you're saying. Sixty days is clearly more comfortable for you, and I recognise the value of certainty and a clean resolution.\n\nLet me meet you halfway on timing. I can offer 40 days from today for full settlement of the principal, and in exchange I will waive the statutory interest and fixed compensation in their entirety. That's a meaningful concession on my side—worth several hundred pounds—and it removes all uncertainty about additional charges. You pay GBP 15,381.03 on day 40, and we're square.\n\nForty days gives you real breathing room beyond what you've asked—nearly three times longer than my opening offer—while still reflecting the urgency of settling an invoice that's now overdue. It's a fair midpoint, and it closes this matter cleanly today.\n\nCan we agree on 40 days with full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the movement, and the waiver is genuinely valuable to us. Forty days is better, and I don't want to seem unreasonable—I recognise you're making a real concession here.\n\nThe honest position is that 40 days still sits uncomfortably tight against our current cash position. The disruptions we're managing will extend a bit beyond that window. I'm not trying to push the boundary simply for the sake of it; I'm trying to find a date we can both commit to without risk of further complications.\n\nLet me propose 50 days from today. That's a genuine compromise—it's significantly closer to your 40 than to my 60, and it gives us the margin we need to bring this in cleanly. The full principal of GBP 15,381.03, statutory interest and compensation waived in full, payment on day 50. \n\nI think that's a workable landing point for both of us. Can we settle on 50 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You're being straightforward, and I value that. Fifty days is closer than I'd initially prefer, but I can see you're genuinely trying to find a workable middle ground, and I want to close this today.\n\nHere's what I'll do: I'll accept 50 days from today for full payment of the principal of GBP 15,381.03. And to match the spirit of what we're both trying to achieve here, I'll waive the statutory interest and fixed compensation in full. You get certainty, I get a firm commitment, and we both move past this.\n\nFifty days, principal only, statutory sum waived entirely. That's my final position, and I'm ready to commit to it today if you are.\n\nCan we shake hands on that?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_192",
+  "seed": 2,
+  "policy_hash": "10df29c26184c3700d2a27c93c4d7c4b84113e7f3044dd75d6e17c8dc1991394",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_192",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 49057.89,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 542.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for your time. We need to resolve the outstanding invoice for £49,057.89, now 28 days overdue on agreed 60-day terms.\n\nI want to be direct with you: we're prepared to move this forward constructively. If you can commit to paying the full principal in full by 21 days from today, we will waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts Act. That's a meaningful concession on our part—in exchange, we need certainty on the date and full payment of the principal amount.\n\nThat gets you to resolution within three weeks and avoids the cost and disruption of formal recovery action. Can we work with that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for coming to this directly and for the waiver of statutory interest and compensation—that's a genuine gesture, and I appreciate the recognition that we want to resolve this properly.\n\nLet me be equally straightforward: we absolutely intend to pay the full principal. The 28-day delay reflects an internal approval bottleneck on our end, not a cash or credit problem. That's being resolved now, but I need to be candid about our position on the timeline.\n\nTwenty-one days is tight for us operationally. Our internal payment release processes, combined with clearing the final sign-offs, puts us in a difficult position if we commit to that date and miss it—which neither of us wants. That said, I hear the urgency and the value of your concession.\n\nWhat I can commit to with confidence is 30 days from today. That gives us a clear window to finalize approvals and process the payment without the risk of default. We're not asking for leverage or delay for its own sake; we're asking for the minimum breathing room we genuinely need.\n\nWould 30 days, with the statutory waiver you've offered, work as a resolution? I think that's fair to both sides and gives us both certainty.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and the acknowledgment that cash is not the issue—that's genuinely helpful context. An internal approval bottleneck is something we can work with, and I don't want to create a situation where you over-commit and then face strain in meeting it.\n\nThirty days is materially better than 21, and I can see the logic: it takes you to day 88 from invoice date, which is reasonable. The fact that you're flagging the operational risk upfront rather than committing and slipping tells me this is a genuine constraint, not leverage.\n\nI'm prepared to accept 30 days and waive the statutory interest and compensation in full. That's the deal: the principal of £49,057.89 in full by 30 days from today, and we set aside the statutory sum entirely. You get certainty and breathing room; we get closure and payment.\n\nBefore we finalize: is there anything else you need from us to make that date stick—invoice clarity, payment routing, confirmation of our banking details? I want you to hit that date, and I don't want administrative friction to be the reason you don't.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's a fair and balanced offer, and I want to be direct: I can commit to 30 days from today. The principal of £49,057.89 in full, with the statutory interest and compensation waived in full—that works for us.\n\nYour offer of banking details and payment routing clarity is exactly the kind of practical support that removes friction. Yes, please send over your payment instructions and banking details so we have them locked down and there's no ambiguity on where the funds go or how to process them.\n\nI'll flag this internally today to ensure our finance team has this date locked into their calendar and their systems. We've got the breathing room we need, and you've got commitment on a firm date with the statutory concession in place.\n\nI think we have a deal. Can we formalize the payment instructions on your end, and I'll confirm receipt and the internal escalation to our finance team within 24 hours?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

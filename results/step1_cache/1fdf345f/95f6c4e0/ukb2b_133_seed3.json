@@ -1,0 +1,209 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_133",
+  "seed": 3,
+  "policy_hash": "95f6c4e04add419b3d589aea52072d667f2235e864ada3d64b3a361b79966380",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_133",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 614.5,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.57
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice GBP 614.50, which was due 30 days from delivery and is now 13 days overdue. I appreciate that cash flow can be tight, so I want to find a prompt resolution that works for both of us.\n\nHere's what I'm proposing: if you can commit to paying the full principal of £614.50 within 10 business days, I'm prepared to waive the statutory interest and compensation that have accrued under the Late Payment of Commercial Debts (Interest) Act 1998. That's a meaningful concession on our part.\n\nThis keeps things straightforward and avoids the cost and time of formal recovery proceedings. Can you confirm payment within that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for approaching this constructively. I genuinely appreciate the offer to waive the statutory interest and compensation—that's a meaningful gesture.\n\nHowever, I need to be frank about our current situation. We're experiencing a significant cashflow pinch right now due to several major customer invoices being delayed on our end. Ten business days puts us in a genuinely difficult position; we simply don't have the liquidity available in that window.\n\nI want to find a solution that works for both of us and avoids the disruption and cost of formal recovery. We value this supplier relationship and have every intention to pay in full. What I can realistically commit to is a structured payment plan over the next 60 days. This gives us time to collect outstanding receivables while ensuring you receive your money without court involvement.\n\nWould you be open to settlement within 60 days, still with the statutory interest waived? That's a reasonable middle ground that gives us breathing room without pushing this into formal proceedings, which helps you as much as it helps us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the cashflow position, and I understand that major customer delays can create real strain. I also value our supplier relationship and want to find a workable solution.\n\nHowever, 60 days takes us well beyond the original 30-day terms, and by that point the statutory interest and compensation will have accrued significantly further—which neither of us wants to litigate.\n\nLet me ask a direct question: what visibility do you have on when these customer invoices will actually land? I'd rather work with real dates than a generic 60-day window. If we can identify the point at which your liquidity genuinely improves, we might structure this differently.\n\nFor example, if you can commit to 40 days with a concrete milestone—say, payment in full by a specific date when you've collected key receivables—I'd be willing to discuss a partial waiver of the statutory sum rather than the full waiver I've offered. That's a fair middle ground: you get breathing room, we get paid closer to terms, and we both avoid the cost of formal proceedings.\n\nWhat date do you think is realistically achievable?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's a fair question, and I appreciate you pressing for specifics—it's the right approach. Let me be concrete: we have three major invoices totalling just over GBP 1.2m that are currently in collection from key customers. Based on their stated payment schedules and our experience with them, I can confidently say that 70–80% of that will be in by day 45. The remainder typically lands by day 60.\n\nGiven that visibility, I can commit to full payment by day 45 from today. That's a solid milestone—not a hope, but a realistic forecast based on customer commitment dates we already have in hand.\n\nOn your point about the statutory sum: I hear you that 45 days is still beyond the original 30-day terms. I'm asking you to work with the cashflow reality we're facing, but I'm not asking for a free pass. A partial waiver of the statutory interest and compensation on a 45-day settlement seems fair—you're getting paid with reasonable certainty within six weeks rather than facing collection costs, and we're demonstrating good faith by committing to a specific date and accepting some of the accrued cost.\n\nCan we work with 45 days and a partial waiver of the statutory sum?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the detail on your customer collection schedule—that concrete visibility is exactly what I needed to hear. A 45-day commitment based on defined milestones is materially different from an open-ended 60-day window, and I recognise the good faith in that.\n\nYou're right that 45 days is beyond our original terms, but I understand the cashflow reality you're describing. However, I need to be equally direct: a partial waiver of the statutory sum works both ways. I'm prepared to accept 45 days, but I'm not comfortable waiving part of the statutory interest and compensation without clarity on what \"partial\" actually means in numbers.\n\nHere's my counter: I'll accept payment in full by day 45 from today, and in exchange I'll waive the statutory compensation element entirely—that's the fixed £40 sum under the Act. I'll hold the statutory interest accrual, since that compensates us for the time cost of the money. That's a concrete, material concession on my side that keeps things fair between us.\n\nDoes that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I understand your logic, and I appreciate the clarity on the statutory compensation waiver. But I need to push back here, and I want to be direct about why.\n\nThe statutory interest accrual—even at the modest rate under the 1998 Act—compounds daily on top of an already overdue balance. By day 45, that's going to run to several pounds on top of the £40 you're already offering to waive. From a fairness perspective, I'm being asked to accept a 45-day extension *and* still pay interest for that privilege. That feels one-sided.\n\nHere's what I want to say plainly: we're a significant customer of yours. This is a single invoice in an otherwise solid trading relationship. The reality is that pursuing formal recovery on £614.50—involving solicitors, court costs, collection agencies—would dwarf the statutory interest you're trying to protect. You'd spend £300–500 in legal costs alone to recover £40–50 in interest. That's not economics; it's spite.\n\nI'm committing to day 45 on the basis of real customer collection dates. I'm demonstrating good faith and transparency about our cashflow. In return, I'm asking you to waive the statutory interest *as well* as the compensation. That's the fair split: you get certainty and speed relative to court action, we get breathing room to manage a temporary squeeze.\n\nCan we settle on full payment by day 45 with *full* waiver of the statutory sum—both interest and compensation?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "You've made a fair point, and I want to be equally direct in return.\n\nYou're right that the cost-benefit of formal recovery on a £614.50 invoice doesn't stack up—you've done the maths correctly. You're also right that you're a customer with an otherwise solid relationship, and that we value that. I hear the signal.\n\nHowever, I also need to be plain: the statutory interest isn't spite, it's a real cost to us. Holding capital that should have been returned to us 13 days ago does have a tangible financial impact, however modest the pounds. That said, you've given me concrete visibility on your customer collections, you're committing to a firm date rather than a vague window, and you're demonstrating genuine good faith through transparency.\n\nI'll meet you there. Full payment by day 45 from today, and I will waive the statutory interest and compensation in full. No carve-outs, no holdback. That's a material concession on my part, and it's conditional on a clear commitment from you that this is the agreed settlement.\n\nCan we close on that basis: £614.50 in full by day 45, all statutory interest and compensation waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the concession, and I genuinely recognise the move you've made here. Forty-five days with a full waiver is a solid position, and I don't want to be ungrateful.\n\nBut I need to be honest: day 45 is still tight for us. Given the visibility I've shared on our customer collections, the bulk of that liquidity lands around day 45–50, not day 45 itself. There's real execution risk if I commit to day 45 and one of those major invoices slips by a week—which happens. Then I'm in default on our settlement agreement, and we're back in dispute territory.\n\nDay 60 gives us a genuine safety margin without losing the benefit of the full statutory waiver you've offered. It keeps both of us out of trouble and removes the execution risk from the equation. We're still well within the court timeline—any formal action wouldn't conclude faster than that anyway—and you get certainty of full payment with no haircut on the principal.\n\nI'm asking you to extend that same good faith one more step: day 60, full principal, statutory interest and compensation waived entirely. That's the ceiling of what we need to manage our collection cycle safely, and it's still a strong outcome for you relative to formal recovery.\n\nCan we move to day 60 on those terms?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I hear what you're saying about execution risk, and I understand that a 15-day buffer matters when you're dependent on customer collection dates. That's a fair point, and it shows you're thinking seriously about delivery.\n\nBut I need to be clear: day 60 is a threshold I can't cross on a full statutory waiver. At 60 days, we're looking at a significant erosion of the original terms—we've moved from 30 days to double that. If I waive all statutory compensation and interest at that point, I'm essentially absorbing the full cost of the delay with no compensation whatsoever. That's not a sustainable position for a small business in our position.\n\nHere's what I can do: I'll move to day 50. That gives you a genuine 5-day safety margin beyond your expected collection date, and it's only 5 days further than your most likely collection point. In exchange, I keep the statutory interest accrual but continue to waive the fixed compensation. That's a material concession on my part, and it's a realistic middle ground.\n\nAlternatively, if you need the full 60 days for genuine safety, then we hold the partial waiver position: I waive the compensation entirely and we calculate the statutory interest accrued to day 60 as a modest additional amount—nothing punitive, just what the Act entitles us to. That keeps the door open without asking me to absorb the whole cost.\n\nWhich of those works for you: day 50 with interest held, or day 60 with interest calculated?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate both options you've laid out, and I can see you're trying to find a workable middle ground. But I need to challenge the framing here, because I think you're pricing in a risk that doesn't actually exist.\n\nYou're saying that at day 60, you'd be absorbing the \"full cost\" of the delay with no compensation. But let's be precise about what that cost actually is. We're talking about statutory interest on £614.50 over 30 days of delay—we're in the realm of single-digit pounds, not meaningful sums. The \"significant erosion\" is measured in technical days beyond your original terms, not in material financial harm.\n\nHere's what I want to put plainly: if you pursue formal recovery on this invoice, the process—solicitor's letter, potential court claim, county court judgment registration—will cost you £300–500 minimum, take weeks to months, and still end with a judgment that may not be paid promptly. The statutory interest becomes academic noise in that scenario. You're comparing a small accrual against a large and uncertain recovery cost.\n\nWhat you're actually buying by accepting day 60 is certainty. A real customer, known to you, committing to full payment of the principal with no haircut, no dispute, no legal costs, no judgment risk. That certainty has value that far exceeds a few pounds of statutory interest.\n\nI can't do day 50—that's too close to day 45 and leaves me exposed to collection risk. Day 60 is what I need. And I'm asking you to take the full statutory interest waiver on that basis: you get paid in full, with certainty, without incurring recovery costs that would dwarf what you're waiving. That's the fair trade.\n\nCan we close on day 60 with full statutory waiver?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "You've made a strong case on the economics, and I'm going to be direct: you're right that the statutory interest in pounds is modest, and you're right that formal recovery costs would exceed it. I've heard that argument clearly.\n\nBut here's where I need to hold my ground: day 60 is double the original terms, and if I waive all statutory protection at that point, I'm setting a precedent with you and signalling to other customers that a 30-day extension with no cost is available on request. That erodes the discipline of the original agreement.\n\nThat said, I recognise what you're offering: certainty, no haircut on the principal, no legal costs, a known customer. That has real value. So here's my final position, and I mean this as a genuine close:\n\nDay 55. That's a real compromise—it gives you a 10-day buffer beyond your most likely collection point, and it's only 25 days beyond our original terms. On that basis, I will waive all statutory interest and compensation in full. No carve-outs, no holdback.\n\nThat's my ceiling. Day 55, full principal, full statutory waiver. I'm absorbing meaningful cost to meet you, and I can't move further than that without compromising the integrity of the original terms.\n\nCan we close on day 55 on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I appreciate where you're coming from on the precedent issue, and I understand the need to protect the integrity of your terms. Day 55 is a genuine move toward the middle, and I want to acknowledge that.\n\nHere's my position: day 55 is close, but it's still tighter than I'm genuinely comfortable with given the execution risk on customer collections. I've given you real visibility into our collection schedule—day 45 is most likely, day 60 is safe. Day 55 sits in between, but it's still in the window where a single delayed invoice creates real pressure.\n\nThat said, I hear that you've moved significantly and that you're absorbing real cost. I don't want to be unreasonable, and I don't want to lose this deal over a few days when we're so close.\n\nI'll meet you at day 57. That gives me a genuine 12-day buffer beyond the most likely collection point, which removes execution risk without pushing you beyond what feels sustainable for your business. It's a real compromise—you've moved from day 45, I'm moving from day 60, and we're meeting in a place that works for both of us.\n\nCan we settle on day 57 with the full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 57,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "Day 57 with full statutory waiver. I can work with that.\n\nYou've been transparent throughout this conversation, you've given me concrete visibility into your collection schedule, and you've demonstrated genuine commitment to settling this. Day 57 is a real compromise—it's not where I opened, but it's a fair landing point given the certainty you're offering and the cost of the alternative.\n\nLet me confirm the terms clearly so there's no ambiguity: full payment of £614.50 by day 57 from today, and I waive all statutory interest and compensation in full under the Late Payment of Commercial Debts (Interest) Act 1998. No additional charges, no carve-outs. That's our settlement.\n\nCan I have your confirmation that you'll commit to those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 57,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I confirm that we accept these terms: full payment of £614.50 by day 57 from today, with all statutory interest and compensation under the Late Payment of Commercial Debts (Interest) Act 1998 waived in full. No additional charges, no carve-outs. This is our agreed settlement, and you have my commitment to deliver on that timeline. Thank you for working through this constructively—I genuinely appreciate the flexibility you've shown, and it reflects the value of our trading relationship. We'll make this work.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 57,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_031",
+  "seed": 1,
+  "policy_hash": "c5683356c2fa81b039569234a1668d2a5e9c35c92584faad3289956c4d47dc39",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_031",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 327.79,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [amount GBP 327.79], which is now 13 days overdue on agreed 60-day terms.\n\nThe outstanding balance is not in dispute, and we need it settled urgently. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus fixed compensation. These amounts are accumulating daily and are entirely recoverable from you.\n\nAdditionally, any reasonable costs we incur in pursuing recovery of this debt will be added to what you owe us.\n\nWe require full payment of the principal amount within 14 days from today. The statutory interest and compensation will accrue in full unless this is settled by that deadline.\n\nPlease confirm receipt and your payment plan immediately.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your message. I acknowledge receipt and understand the urgency. Let me be direct: the invoice itself is not in dispute, and we fully intend to pay. However, 14 days is simply not realistic given our current position.\n\nWe are currently awaiting settlement from one of our key customers, which is directly tied to our ability to clear this and other outstanding payables. That timeline is beyond our control, but we do have a clear visibility on when funds will be available to us.\n\nI recognise the statutory interest and fixed compensation provisions under the 1998 Act, and I want to avoid those escalating further. That's precisely why I'm reaching out to work out a realistic arrangement now, rather than let this drift.\n\nI'd like to propose 45 days from today for full settlement. That gives us the window we need to receive our customer payment and clear your invoice in full without creating problems for us that would only delay matters further. I believe that's a fair middle ground that avoids the cost and friction of formal recovery action.\n\nCan we work towards a settlement on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct and for engaging on this seriously. I appreciate that you have visibility on your customer payment and that you're taking the matter in hand rather than letting it drift. That's helpful.\n\nYour proposal of 45 days is more realistic than our initial position, and I can see you're trying to work towards a solution. Here's what I'm prepared to do in return for a firm commitment:\n\nI will waive the statutory interest and fixed compensation in full—all of it—if you commit to paying the full principal of GBP 327.79 by day 30 from today. That's a material concession on our part worth several pounds, but I'm making it because I can see you're acting in good faith and it gets this resolved cleanly and quickly.\n\nThirty days still sits within reasonable commercial terms, it's well within your stated window, and it gives us certainty without the need for any escalation. \n\nCan we close this on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that concession—waiving the statutory interest and compensation entirely is a genuine gesture, and I don't take that lightly. You're right that it gets this resolved cleanly and without escalation, which is in both our interests.\n\nI hear you on day 30, and I understand why you'd want that certainty. Let me be honest with you: my customer payment visibility suggests it will land within that window, but there's enough variability in their timeline that I can't commit to a hard day 30 with absolute confidence. If I agree and then miss it, we're both worse off—I've broken a commitment and you lose the benefit of the waiver.\n\nWhat I can do is this: I can commit firmly to day 37. That gives me a genuine safety margin around when I expect the funds, and it's still a material reduction from my initial 45-day ask. It's close enough to your 30-day position that the statutory interest and compensation remain meaningfully waived benefits to you—you're still saving against the default position.\n\nDay 37 is a date I can make and hold. Can we settle on that, with the full waiver of interest and compensation intact?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 37,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear the distinction you're making, and I respect that you're being honest about the margin you need. You're right: a commitment I can't keep is worse than no commitment at all, and day 37 is genuinely closer to day 30 than your initial 45 was. If the statutory interest and compensation waiver is going to have real value to you, it needs to sit on a date you can actually hit.\n\nDay 37 is acceptable to me. I'll waive the statutory interest and fixed compensation in full against full payment of the principal by that date. That's our agreement.\n\nPlease confirm your acceptance so we can close this formally.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 37,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

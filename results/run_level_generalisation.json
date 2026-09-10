@@ -1,0 +1,1008 @@
+{
+  "schema_version": 1,
+  "report": "run_level_generalisation",
+  "generated_utc": "2026-09-02T15:47:21+00:00",
+  "git_commit": "58185e4b6ae8e38cf92a5eaaa9694586ccc39dde",
+  "banner": "ZERO COST, PURE RE-SCORING. No negotiation was run and no API call was made for this report. The search curves are read from the tuning-run reports; every test-side score is recomputed from cached records. The sealed test SPLIT is never loaded and the unlock ledger is never written.",
+  "cost_usd": 0.0,
+  "api_calls": 0,
+  "test_split_touched": false,
+  "question": "Across the eight Bayesian-optimisation tuning runs, does a run that saw more spread in its objective during the search generalise better to the conditions it was not tuned on?",
+  "provenance": {
+    "cell_register": "all non-violation cells of the named report rows, seeds {1, 2}",
+    "seed_set": [
+      1,
+      2
+    ],
+    "seed_note": "the cooperative column exists at two seeds only, so the whole figure is held at seeds {1, 2}; no column is mixed-seed",
+    "w_rel": 0.3,
+    "weights_version": "preregistered-2026-07-30",
+    "estimator": "seeds averaged within scenario, then the plain mean over scenarios (descriptive)",
+    "intervals": "none anywhere in this report; eight points are a picture, not an estimate",
+    "violations": "protocol violations are excluded by analysis.rescore_records and counted per cell",
+    "training_signal": "search.scores, the screen-tier candidate scores in evaluation order, 30 per run",
+    "own_condition_confirmation_score": "confirm.winner_score as recorded by the tuning run, the confirm-tier score of the selected winner on its own condition",
+    "excluded_runs": "the 30 July staller pilot at E=35 is not among these eight; the spread statistic is only comparable at a matched budget",
+    "source_reports": {
+      "two_seed": "test_eval_real_report.json",
+      "s3": "test_eval_real_s3_report.json",
+      "coop_cross": "phase_b_coop_cross_real_report.json"
+    },
+    "figure_backend": "hand-written SVG (matplotlib is not importable in this environment and no package was installed)"
+  },
+  "runs": [
+    {
+      "label": "bo_s1",
+      "arm": "staller_arm",
+      "training_condition": "staller",
+      "marker": "circle",
+      "tuning_report": "step1_staller_20260804_real_report.json",
+      "n_screen_scores": 30,
+      "x_range": 0.24982810386846743,
+      "x_sd": 0.07502675920507376,
+      "x_screen_min": 0.6526426140022495,
+      "x_screen_max": 0.902470717870717,
+      "own_condition_confirmation_score": 0.9118865303637388,
+      "test_scores_by_condition": {
+        "staller": 0.9201024941356974,
+        "distressed": 0.8131890698728081,
+        "cooperative": 0.9595472434217411
+      },
+      "test_scores_by_condition_cell_mean_diagnostic": {
+        "staller": 0.9201024941356974,
+        "distressed": 0.8131890698728081,
+        "cooperative": 0.9595472434217411
+      },
+      "centred_scores_by_condition": {
+        "staller": 0.042840291422263865,
+        "distressed": 0.017860682065430566,
+        "cooperative": 0.016951141949509307
+      },
+      "out_of_condition_columns": [
+        "distressed",
+        "cooperative"
+      ],
+      "y_ooc": 0.017405912007469937,
+      "y_all": 0.8976129358100823,
+      "y_ooc_uncentred_diagnostic": 0.8863681566472746,
+      "y_ooc_uncentred_cell_mean_diagnostic": 0.8863681566472746,
+      "cells": {
+        "staller": {
+          "scenario_mean_creditor_reward": 0.9201024941356974,
+          "cell_mean_creditor_reward": 0.9201024941356974,
+          "source_report": "test_eval_real_report.json",
+          "family": "A",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 18,
+          "n_cells_grid": 36,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "91577c86c297",
+          "config_hash": "1fdf345fdde9"
+        },
+        "distressed": {
+          "scenario_mean_creditor_reward": 0.8131890698728081,
+          "cell_mean_creditor_reward": 0.8131890698728081,
+          "source_report": "test_eval_real_report.json",
+          "family": "B",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 15,
+          "n_cells_grid": 30,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "91577c86c297",
+          "config_hash": "1fdf345fdde9"
+        },
+        "cooperative": {
+          "scenario_mean_creditor_reward": 0.9595472434217411,
+          "cell_mean_creditor_reward": 0.9595472434217411,
+          "source_report": "test_eval_real_s3_report.json",
+          "family": "optional_cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 17,
+          "n_cells_grid": 34,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "91577c86c297",
+          "config_hash": "1fdf345fdde9"
+        }
+      }
+    },
+    {
+      "label": "bo_s2",
+      "arm": "staller_arm",
+      "training_condition": "staller",
+      "marker": "circle",
+      "tuning_report": "step1_staller_20260805_real_report.json",
+      "n_screen_scores": 30,
+      "x_range": 0.3182734598365998,
+      "x_sd": 0.07365885699444723,
+      "x_screen_min": 0.5897829999083877,
+      "x_screen_max": 0.9080564597449875,
+      "own_condition_confirmation_score": 0.9101024572378578,
+      "test_scores_by_condition": {
+        "staller": 0.8377473331628941,
+        "distressed": 0.7697538563135918,
+        "cooperative": 0.9612275990105421
+      },
+      "test_scores_by_condition_cell_mean_diagnostic": {
+        "staller": 0.8377473331628941,
+        "distressed": 0.7697538563135918,
+        "cooperative": 0.9612275990105421
+      },
+      "centred_scores_by_condition": {
+        "staller": -0.03951486955053951,
+        "distressed": -0.025574531493785746,
+        "cooperative": 0.018631497538310282
+      },
+      "out_of_condition_columns": [
+        "distressed",
+        "cooperative"
+      ],
+      "y_ooc": -0.003471516977737732,
+      "y_all": 0.8562429294956759,
+      "y_ooc_uncentred_diagnostic": 0.8654907276620669,
+      "y_ooc_uncentred_cell_mean_diagnostic": 0.8654907276620669,
+      "cells": {
+        "staller": {
+          "scenario_mean_creditor_reward": 0.8377473331628941,
+          "cell_mean_creditor_reward": 0.8377473331628941,
+          "source_report": "test_eval_real_report.json",
+          "family": "A",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 18,
+          "n_cells_grid": 36,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "6fe82178a521",
+          "config_hash": "1fdf345fdde9"
+        },
+        "distressed": {
+          "scenario_mean_creditor_reward": 0.7697538563135918,
+          "cell_mean_creditor_reward": 0.7697538563135918,
+          "source_report": "test_eval_real_report.json",
+          "family": "B",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 15,
+          "n_cells_grid": 30,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "6fe82178a521",
+          "config_hash": "1fdf345fdde9"
+        },
+        "cooperative": {
+          "scenario_mean_creditor_reward": 0.9612275990105421,
+          "cell_mean_creditor_reward": 0.9612275990105421,
+          "source_report": "test_eval_real_s3_report.json",
+          "family": "optional_cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 17,
+          "n_cells_grid": 34,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "6fe82178a521",
+          "config_hash": "1fdf345fdde9"
+        }
+      }
+    },
+    {
+      "label": "bo_s3",
+      "arm": "staller_arm",
+      "training_condition": "staller",
+      "marker": "circle",
+      "tuning_report": "step1_staller_20260806_real_report.json",
+      "n_screen_scores": 30,
+      "x_range": 0.3652832819191639,
+      "x_sd": 0.09047966594018683,
+      "x_screen_min": 0.5522502510203574,
+      "x_screen_max": 0.9175335329395213,
+      "own_condition_confirmation_score": 0.9081865473119746,
+      "test_scores_by_condition": {
+        "staller": 0.8798773968726146,
+        "distressed": 0.7698392177508004,
+        "cooperative": 0.9633487285216804
+      },
+      "test_scores_by_condition_cell_mean_diagnostic": {
+        "staller": 0.8798773968726146,
+        "distressed": 0.7698392177508004,
+        "cooperative": 0.9633487285216804
+      },
+      "centred_scores_by_condition": {
+        "staller": 0.002615194159180989,
+        "distressed": -0.025489170056577137,
+        "cooperative": 0.02075262704944858
+      },
+      "out_of_condition_columns": [
+        "distressed",
+        "cooperative"
+      ],
+      "y_ooc": -0.0023682715035642787,
+      "y_all": 0.871021781048365,
+      "y_ooc_uncentred_diagnostic": 0.8665939731362404,
+      "y_ooc_uncentred_cell_mean_diagnostic": 0.8665939731362404,
+      "cells": {
+        "staller": {
+          "scenario_mean_creditor_reward": 0.8798773968726146,
+          "cell_mean_creditor_reward": 0.8798773968726146,
+          "source_report": "test_eval_real_report.json",
+          "family": "A",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 18,
+          "n_cells_grid": 36,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "4804e6bc730c",
+          "config_hash": "1fdf345fdde9"
+        },
+        "distressed": {
+          "scenario_mean_creditor_reward": 0.7698392177508004,
+          "cell_mean_creditor_reward": 0.7698392177508004,
+          "source_report": "test_eval_real_report.json",
+          "family": "B",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 15,
+          "n_cells_grid": 30,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "4804e6bc730c",
+          "config_hash": "1fdf345fdde9"
+        },
+        "cooperative": {
+          "scenario_mean_creditor_reward": 0.9633487285216804,
+          "cell_mean_creditor_reward": 0.9633487285216804,
+          "source_report": "test_eval_real_s3_report.json",
+          "family": "optional_cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 17,
+          "n_cells_grid": 34,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "4804e6bc730c",
+          "config_hash": "1fdf345fdde9"
+        }
+      }
+    },
+    {
+      "label": "bo_d1",
+      "arm": "distressed_arm",
+      "training_condition": "distressed",
+      "marker": "square",
+      "tuning_report": "step1_distressed_20260814_real_report.json",
+      "n_screen_scores": 30,
+      "x_range": 0.5477144685109568,
+      "x_sd": 0.15052222216431138,
+      "x_screen_min": 0.3930017676485311,
+      "x_screen_max": 0.940716236159488,
+      "own_condition_confirmation_score": 0.9141449188718234,
+      "test_scores_by_condition": {
+        "staller": 0.8872572253836477,
+        "distressed": 0.8678922932575769,
+        "cooperative": 0.9433501791785481
+      },
+      "test_scores_by_condition_cell_mean_diagnostic": {
+        "staller": 0.8872572253836477,
+        "distressed": 0.8677367887095123,
+        "cooperative": 0.9433501791785481
+      },
+      "centred_scores_by_condition": {
+        "staller": 0.009995022670214126,
+        "distressed": 0.0725639054501993,
+        "cooperative": 0.0007540777063163029
+      },
+      "out_of_condition_columns": [
+        "staller",
+        "cooperative"
+      ],
+      "y_ooc": 0.005374550188265215,
+      "y_all": 0.8994998992732576,
+      "y_ooc_uncentred_diagnostic": 0.9153037022810979,
+      "y_ooc_uncentred_cell_mean_diagnostic": 0.9153037022810979,
+      "cells": {
+        "staller": {
+          "scenario_mean_creditor_reward": 0.8872572253836477,
+          "cell_mean_creditor_reward": 0.8872572253836477,
+          "source_report": "test_eval_real_report.json",
+          "family": "B",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 18,
+          "n_cells_grid": 36,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "1fdc5168a1bb",
+          "config_hash": "1fdf345fdde9"
+        },
+        "distressed": {
+          "scenario_mean_creditor_reward": 0.8678922932575769,
+          "cell_mean_creditor_reward": 0.8677367887095123,
+          "source_report": "test_eval_real_report.json",
+          "family": "A",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 15,
+          "n_cells_grid": 30,
+          "n_excluded_protocol_violations": 1,
+          "policy_hash": "1fdc5168a1bb",
+          "config_hash": "1fdf345fdde9"
+        },
+        "cooperative": {
+          "scenario_mean_creditor_reward": 0.9433501791785481,
+          "cell_mean_creditor_reward": 0.9433501791785481,
+          "source_report": "test_eval_real_s3_report.json",
+          "family": "optional_cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 17,
+          "n_cells_grid": 34,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "1fdc5168a1bb",
+          "config_hash": "1fdf345fdde9"
+        }
+      }
+    },
+    {
+      "label": "bo_d2",
+      "arm": "distressed_arm",
+      "training_condition": "distressed",
+      "marker": "square",
+      "tuning_report": "step1_distressed_20260815_real_report.json",
+      "n_screen_scores": 30,
+      "x_range": 0.6312882625024667,
+      "x_sd": 0.1483848067798931,
+      "x_screen_min": 0.24006849315068496,
+      "x_screen_max": 0.8713567556531517,
+      "own_condition_confirmation_score": 0.8884786533089685,
+      "test_scores_by_condition": {
+        "staller": 0.9099680445787774,
+        "distressed": 0.7841552725317853,
+        "cooperative": 0.9264096801192414
+      },
+      "test_scores_by_condition_cell_mean_diagnostic": {
+        "staller": 0.9099680445787774,
+        "distressed": 0.7841552725317853,
+        "cooperative": 0.9264096801192414
+      },
+      "centred_scores_by_condition": {
+        "staller": 0.032705841865343865,
+        "distressed": -0.011173115275592282,
+        "cooperative": -0.01618642135299042
+      },
+      "out_of_condition_columns": [
+        "staller",
+        "cooperative"
+      ],
+      "y_ooc": 0.008259710256176722,
+      "y_all": 0.8735109990766015,
+      "y_ooc_uncentred_diagnostic": 0.9181888623490094,
+      "y_ooc_uncentred_cell_mean_diagnostic": 0.9181888623490094,
+      "cells": {
+        "staller": {
+          "scenario_mean_creditor_reward": 0.9099680445787774,
+          "cell_mean_creditor_reward": 0.9099680445787774,
+          "source_report": "test_eval_real_report.json",
+          "family": "B",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 18,
+          "n_cells_grid": 36,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "4deb295cf194",
+          "config_hash": "1fdf345fdde9"
+        },
+        "distressed": {
+          "scenario_mean_creditor_reward": 0.7841552725317853,
+          "cell_mean_creditor_reward": 0.7841552725317853,
+          "source_report": "test_eval_real_report.json",
+          "family": "A",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 15,
+          "n_cells_grid": 30,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "4deb295cf194",
+          "config_hash": "1fdf345fdde9"
+        },
+        "cooperative": {
+          "scenario_mean_creditor_reward": 0.9264096801192414,
+          "cell_mean_creditor_reward": 0.9264096801192414,
+          "source_report": "test_eval_real_s3_report.json",
+          "family": "optional_cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 17,
+          "n_cells_grid": 34,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "4deb295cf194",
+          "config_hash": "1fdf345fdde9"
+        }
+      }
+    },
+    {
+      "label": "bo_d3",
+      "arm": "distressed_arm",
+      "training_condition": "distressed",
+      "marker": "square",
+      "tuning_report": "step1_distressed_20260816_real_report.json",
+      "n_screen_scores": 30,
+      "x_range": 0.39738252938353147,
+      "x_sd": 0.115464888476888,
+      "x_screen_min": 0.5270671333287457,
+      "x_screen_max": 0.9244496627122771,
+      "own_condition_confirmation_score": 0.88832507231638,
+      "test_scores_by_condition": {
+        "staller": 0.9122648270615021,
+        "distressed": 0.8539052595639407,
+        "cooperative": 0.9522458446533444
+      },
+      "test_scores_by_condition_cell_mean_diagnostic": {
+        "staller": 0.9122648270615021,
+        "distressed": 0.8539052595639407,
+        "cooperative": 0.9522458446533444
+      },
+      "centred_scores_by_condition": {
+        "staller": 0.035002624348068556,
+        "distressed": 0.05857687175656312,
+        "cooperative": 0.009649743181112558
+      },
+      "out_of_condition_columns": [
+        "staller",
+        "cooperative"
+      ],
+      "y_ooc": 0.022326183764590557,
+      "y_all": 0.9061386437595957,
+      "y_ooc_uncentred_diagnostic": 0.9322553358574233,
+      "y_ooc_uncentred_cell_mean_diagnostic": 0.9322553358574233,
+      "cells": {
+        "staller": {
+          "scenario_mean_creditor_reward": 0.9122648270615021,
+          "cell_mean_creditor_reward": 0.9122648270615021,
+          "source_report": "test_eval_real_report.json",
+          "family": "B",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 18,
+          "n_cells_grid": 36,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "8938bd39e5f1",
+          "config_hash": "1fdf345fdde9"
+        },
+        "distressed": {
+          "scenario_mean_creditor_reward": 0.8539052595639407,
+          "cell_mean_creditor_reward": 0.8539052595639407,
+          "source_report": "test_eval_real_report.json",
+          "family": "A",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 15,
+          "n_cells_grid": 30,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "8938bd39e5f1",
+          "config_hash": "1fdf345fdde9"
+        },
+        "cooperative": {
+          "scenario_mean_creditor_reward": 0.9522458446533444,
+          "cell_mean_creditor_reward": 0.9522458446533444,
+          "source_report": "test_eval_real_s3_report.json",
+          "family": "optional_cooperative",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 17,
+          "n_cells_grid": 34,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "8938bd39e5f1",
+          "config_hash": "1fdf345fdde9"
+        }
+      }
+    },
+    {
+      "label": "coop_20260821",
+      "arm": "cooperative_pair",
+      "training_condition": "cooperative",
+      "marker": "triangle",
+      "tuning_report": "step1_cooperative_20260821_real_report.json",
+      "n_screen_scores": 30,
+      "x_range": 0.31897262201044596,
+      "x_sd": 0.08060046023809253,
+      "x_screen_min": 0.6360104741610098,
+      "x_screen_max": 0.9549830961714557,
+      "own_condition_confirmation_score": 0.9375426195197977,
+      "test_scores_by_condition": {
+        "staller": 0.9361731590467559,
+        "distressed": 0.8037022985354115,
+        "cooperative": 0.9578471257476951
+      },
+      "test_scores_by_condition_cell_mean_diagnostic": {
+        "staller": 0.9375600839605926,
+        "distressed": 0.8037022985354115,
+        "cooperative": 0.9578471257476951
+      },
+      "centred_scores_by_condition": {
+        "staller": 0.05891095633332233,
+        "distressed": 0.008373910728033951,
+        "cooperative": 0.01525102427546332
+      },
+      "out_of_condition_columns": [
+        "staller",
+        "distressed"
+      ],
+      "y_ooc": 0.03364243353067814,
+      "y_all": 0.8992408611099542,
+      "y_ooc_uncentred_diagnostic": 0.8699377287910837,
+      "y_ooc_uncentred_cell_mean_diagnostic": 0.870631191248002,
+      "cells": {
+        "staller": {
+          "scenario_mean_creditor_reward": 0.9361731590467559,
+          "cell_mean_creditor_reward": 0.9375600839605926,
+          "source_report": "phase_b_coop_cross_real_report.json",
+          "family": "cooperative_cross",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 18,
+          "n_cells_grid": 36,
+          "n_excluded_protocol_violations": 1,
+          "policy_hash": "c71308ea3ad5",
+          "config_hash": "1fdf345fdde9"
+        },
+        "distressed": {
+          "scenario_mean_creditor_reward": 0.8037022985354115,
+          "cell_mean_creditor_reward": 0.8037022985354115,
+          "source_report": "phase_b_coop_cross_real_report.json",
+          "family": "cooperative_cross",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 15,
+          "n_cells_grid": 30,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "c71308ea3ad5",
+          "config_hash": "1fdf345fdde9"
+        },
+        "cooperative": {
+          "scenario_mean_creditor_reward": 0.9578471257476951,
+          "cell_mean_creditor_reward": 0.9578471257476951,
+          "source_report": "phase_b_coop_cross_real_report.json",
+          "family": "cooperative_cross",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 17,
+          "n_cells_grid": 34,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "c71308ea3ad5",
+          "config_hash": "1fdf345fdde9"
+        }
+      }
+    },
+    {
+      "label": "coop_20260822",
+      "arm": "cooperative_pair",
+      "training_condition": "cooperative",
+      "marker": "triangle",
+      "tuning_report": "step1_cooperative_20260822_real_report.json",
+      "n_screen_scores": 30,
+      "x_range": 0.16450234651904694,
+      "x_sd": 0.04088364331816701,
+      "x_screen_min": 0.7749274187247204,
+      "x_screen_max": 0.9394297652437673,
+      "own_condition_confirmation_score": 0.9171962571356691,
+      "test_scores_by_condition": {
+        "staller": 0.7347071414655794,
+        "distressed": 0.7001898346331057,
+        "cooperative": 0.8767924111250621
+      },
+      "test_scores_by_condition_cell_mean_diagnostic": {
+        "staller": 0.7347071414655794,
+        "distressed": 0.7001898346331057,
+        "cooperative": 0.8767924111250621
+      },
+      "centred_scores_by_condition": {
+        "staller": -0.14255506124785422,
+        "distressed": -0.09513855317427189,
+        "cooperative": -0.06580369034716971
+      },
+      "out_of_condition_columns": [
+        "staller",
+        "distressed"
+      ],
+      "y_ooc": -0.11884680721106305,
+      "y_all": 0.7705631290745824,
+      "y_ooc_uncentred_diagnostic": 0.7174484880493426,
+      "y_ooc_uncentred_cell_mean_diagnostic": 0.7174484880493426,
+      "cells": {
+        "staller": {
+          "scenario_mean_creditor_reward": 0.7347071414655794,
+          "cell_mean_creditor_reward": 0.7347071414655794,
+          "source_report": "phase_b_coop_cross_real_report.json",
+          "family": "cooperative_cross",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 18,
+          "n_cells_grid": 36,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "ad65925e7345",
+          "config_hash": "1fdf345fdde9"
+        },
+        "distressed": {
+          "scenario_mean_creditor_reward": 0.7001898346331057,
+          "cell_mean_creditor_reward": 0.7001898346331057,
+          "source_report": "phase_b_coop_cross_real_report.json",
+          "family": "cooperative_cross",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 15,
+          "n_cells_grid": 30,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "ad65925e7345",
+          "config_hash": "1fdf345fdde9"
+        },
+        "cooperative": {
+          "scenario_mean_creditor_reward": 0.8767924111250621,
+          "cell_mean_creditor_reward": 0.8767924111250621,
+          "source_report": "phase_b_coop_cross_real_report.json",
+          "family": "cooperative_cross",
+          "seeds": [
+            1,
+            2
+          ],
+          "n_scenarios": 17,
+          "n_cells_grid": 34,
+          "n_excluded_protocol_violations": 0,
+          "policy_hash": "ad65925e7345",
+          "config_hash": "1fdf345fdde9"
+        }
+      }
+    }
+  ],
+  "condition_centres": {
+    "staller": 0.8772622027134336,
+    "distressed": 0.7953283878073776,
+    "cooperative": 0.9425961014722318
+  },
+  "correlations": {
+    "note": "Spearman rank correlation, ties by average rank, implemented in this script. NO p-VALUES: with eight points a p-value would invite a significance reading the design does not intend.",
+    "panel_i_x_range_vs_y_ooc": {
+      "spearman": 0.3333333333333333,
+      "n": 8,
+      "leave_one_out": [
+        {
+          "dropped": "bo_s1",
+          "spearman": 0.5357142857142857
+        },
+        {
+          "dropped": "bo_s2",
+          "spearman": 0.14285714285714285
+        },
+        {
+          "dropped": "bo_s3",
+          "spearman": 0.32142857142857145
+        },
+        {
+          "dropped": "bo_d1",
+          "spearman": 0.42857142857142855
+        },
+        {
+          "dropped": "bo_d2",
+          "spearman": 0.42857142857142855
+        },
+        {
+          "dropped": "bo_d3",
+          "spearman": 0.32142857142857145
+        },
+        {
+          "dropped": "coop_20260821",
+          "spearman": 0.4642857142857143
+        },
+        {
+          "dropped": "coop_20260822",
+          "spearman": 0.0
+        }
+      ],
+      "leave_one_out_min": 0.0,
+      "leave_one_out_max": 0.5357142857142857
+    },
+    "panel_iii_x_sd_vs_y_ooc": {
+      "spearman": 0.40476190476190477,
+      "n": 8,
+      "leave_one_out_min": 0.10714285714285714,
+      "leave_one_out_max": 0.5714285714285714
+    },
+    "panel_ii_x_range_vs_own_confirmation_diagnostic": {
+      "spearman": -0.5238095238095238,
+      "n": 8,
+      "note": "diagnostic only, and not part of the classification rule: it asks whether spread merely tracks winner quality"
+    }
+  },
+  "within_arm_orderings": {
+    "staller_arm": {
+      "labels": [
+        "bo_s1",
+        "bo_s2",
+        "bo_s3"
+      ],
+      "spread_order": [
+        "bo_s3",
+        "bo_s2",
+        "bo_s1"
+      ],
+      "generalisation_order": [
+        "bo_s1",
+        "bo_s3",
+        "bo_s2"
+      ],
+      "within_arm_spearman": -0.5,
+      "verdict_strict_permutation": "mixed",
+      "verdict_sign_of_within_arm_rank_correlation": "reversed",
+      "triple": "bo_s3 > bo_s2 > bo_s1 on spread; bo_s1 > bo_s3 > bo_s2 on generalisation"
+    },
+    "distressed_arm": {
+      "labels": [
+        "bo_d1",
+        "bo_d2",
+        "bo_d3"
+      ],
+      "spread_order": [
+        "bo_d2",
+        "bo_d1",
+        "bo_d3"
+      ],
+      "generalisation_order": [
+        "bo_d3",
+        "bo_d2",
+        "bo_d1"
+      ],
+      "within_arm_spearman": -0.5,
+      "verdict_strict_permutation": "mixed",
+      "verdict_sign_of_within_arm_rank_correlation": "reversed",
+      "triple": "bo_d2 > bo_d1 > bo_d3 on spread; bo_d3 > bo_d2 > bo_d1 on generalisation"
+    },
+    "cooperative_pair": {
+      "labels": [
+        "coop_20260821",
+        "coop_20260822"
+      ],
+      "spread_order": [
+        "coop_20260821",
+        "coop_20260822"
+      ],
+      "generalisation_order": [
+        "coop_20260821",
+        "coop_20260822"
+      ],
+      "within_arm_spearman": 1.0,
+      "verdict_strict_permutation": "matches",
+      "verdict_sign_of_within_arm_rank_correlation": "matches",
+      "triple": "coop_20260821 > coop_20260822 on spread; coop_20260821 > coop_20260822 on generalisation"
+    }
+  },
+  "classification": {
+    "rule": "MECHANISM if the Spearman coefficient is positive with every leave-one-out coefficient positive AND the within-arm ordering matches in at least one three-run arm with the other not reversed; CANDIDATE if the Spearman coefficient is positive overall but the within-arm orderings are flat or mixed; CONTRADICTED if the Spearman coefficient is at or below zero or the within-arm orderings are reversed in both arms.",
+    "applied_mechanically": true,
+    "note": "the category is the rule's output on the numbers, not a judgement; final wording is the design layer's",
+    "primary_reading_strict_permutation": {
+      "category": "CANDIDATE",
+      "rule": "MECHANISM if the Spearman coefficient is positive with every leave-one-out coefficient positive AND the within-arm ordering matches in at least one three-run arm with the other not reversed; CANDIDATE if the Spearman coefficient is positive overall but the within-arm orderings are flat or mixed; CONTRADICTED if the Spearman coefficient is at or below zero or the within-arm orderings are reversed in both arms.",
+      "clauses": {
+        "spearman_positive": true,
+        "every_leave_one_out_positive": false,
+        "at_least_one_three_run_arm_matches": false,
+        "the_other_three_run_arm_not_reversed": false,
+        "both_three_run_arms_reversed": false
+      },
+      "arm_verdicts": [
+        "mixed",
+        "mixed"
+      ]
+    },
+    "alternative_reading_sign_of_within_arm_correlation": {
+      "category": "CONTRADICTED",
+      "rule": "MECHANISM if the Spearman coefficient is positive with every leave-one-out coefficient positive AND the within-arm ordering matches in at least one three-run arm with the other not reversed; CANDIDATE if the Spearman coefficient is positive overall but the within-arm orderings are flat or mixed; CONTRADICTED if the Spearman coefficient is at or below zero or the within-arm orderings are reversed in both arms.",
+      "clauses": {
+        "spearman_positive": true,
+        "every_leave_one_out_positive": false,
+        "at_least_one_three_run_arm_matches": false,
+        "the_other_three_run_arm_not_reversed": false,
+        "both_three_run_arms_reversed": true
+      },
+      "arm_verdicts": [
+        "reversed",
+        "reversed"
+      ]
+    },
+    "reading_note": "'matches' and 'reversed' admit two mechanical readings on a three-run arm and the two readings disagree on this data. STRICT reads the ordering as the whole permutation: matches means the generalisation ordering IS the spread ordering, reversed means it is exactly that ordering read backwards, and a partial agreement is mixed. LOOSE reads the sign of the within-arm rank correlation. Both outputs are reported unreconciled; which the rule intends is the design layer's to settle."
+  },
+  "known_in_advance": {
+    "claim": "the cooperative within-arm comparison was known before this plot was made and is not a result of it",
+    "spreads": {
+      "coop_20260821": 0.319,
+      "coop_20260822": 0.1645
+    },
+    "out_of_condition_means_as_asserted": {
+      "coop_20260821": 0.8706,
+      "coop_20260822": 0.7174
+    },
+    "out_of_condition_means_recomputed_scenario_mean": {
+      "coop_20260821": 0.8699377287910837,
+      "coop_20260822": 0.7174484880493426
+    },
+    "out_of_condition_means_recomputed_cell_mean": {
+      "coop_20260821": 0.870631191248002,
+      "coop_20260822": 0.7174484880493426
+    },
+    "reconciliation_note": "the asserted figures are the CELL mean; this report's estimator is the SCENARIO mean, and the two differ only where a protocol violation unbalances one scenario's seeds (coop_20260821 on staller). Both are shown; neither is adjusted to the other."
+  },
+  "secondary_panel_cmaes_and_random": {
+    "requested": "a secondary panel for the three CMA-ES and two random-search runs",
+    "condition_for_drawing": "every one of the five runs must have test cells on at least one evaluation condition it was not tuned on",
+    "condition_met": false,
+    "drawn": false,
+    "reason_if_not_drawn": "the CMA-ES and random-search winners were test-evaluated on the staller condition only, which is their training condition, so none of the five has an out-of-condition score and no out-of-condition axis exists to plot them against",
+    "per_label": {
+      "cmaes_s1": {
+        "training_condition": "staller",
+        "rows_found": [
+          "phase_b_coop_cross_real_report.json:A:staller",
+          "test_eval_real_report.json:A:staller",
+          "test_eval_real_s3_report.json:A:staller"
+        ],
+        "non_training_condition_rows": [],
+        "has_non_training_cell": false
+      },
+      "cmaes_s2": {
+        "training_condition": "staller",
+        "rows_found": [
+          "phase_b_coop_cross_real_report.json:A:staller",
+          "test_eval_real_report.json:A:staller",
+          "test_eval_real_s3_report.json:A:staller"
+        ],
+        "non_training_condition_rows": [],
+        "has_non_training_cell": false
+      },
+      "cmaes_s3": {
+        "training_condition": "staller",
+        "rows_found": [
+          "phase_b_coop_cross_real_report.json:A:staller",
+          "test_eval_real_report.json:A:staller",
+          "test_eval_real_s3_report.json:A:staller"
+        ],
+        "non_training_condition_rows": [],
+        "has_non_training_cell": false
+      },
+      "random_s1": {
+        "training_condition": "staller",
+        "rows_found": [
+          "phase_b_coop_cross_real_report.json:A:staller",
+          "test_eval_real_report.json:A:staller",
+          "test_eval_real_s3_report.json:A:staller"
+        ],
+        "non_training_condition_rows": [],
+        "has_non_training_cell": false
+      },
+      "random_s2": {
+        "training_condition": "staller",
+        "rows_found": [
+          "phase_b_coop_cross_real_report.json:A:staller",
+          "test_eval_real_report.json:A:staller",
+          "test_eval_real_s3_report.json:A:staller"
+        ],
+        "non_training_condition_rows": [],
+        "has_non_training_cell": false
+      }
+    }
+  },
+  "checks": {
+    "known_cooperative_spreads": {
+      "rows": [
+        {
+          "run": "coop_20260821",
+          "expected": 0.319,
+          "computed": 0.31897262201044596,
+          "computed_rounded_4dp": 0.319,
+          "reproduced": true
+        },
+        {
+          "run": "coop_20260822",
+          "expected": 0.1645,
+          "computed": 0.16450234651904694,
+          "computed_rounded_4dp": 0.1645,
+          "reproduced": true
+        }
+      ],
+      "all_reproduced": true,
+      "policy": "a mismatch is reported, never adjusted to"
+    },
+    "staller_screen_curves": {
+      "available": true,
+      "source": "analysis_report.json",
+      "rows": [
+        {
+          "run": "step1_staller_20260804_real",
+          "identical": true,
+          "spread_here": 0.24982810386846743,
+          "spread_recorded": 0.24982810386846743
+        },
+        {
+          "run": "step1_staller_20260805_real",
+          "identical": true,
+          "spread_here": 0.3182734598365998,
+          "spread_recorded": 0.3182734598365998
+        },
+        {
+          "run": "step1_staller_20260806_real",
+          "identical": true,
+          "spread_here": 0.3652832819191639,
+          "spread_recorded": 0.3652832819191639
+        }
+      ],
+      "curves_identical": true,
+      "mismatches": [],
+      "spread_order_here": [
+        "step1_staller_20260806_real",
+        "step1_staller_20260805_real",
+        "step1_staller_20260804_real"
+      ],
+      "spread_order_recorded": [
+        "step1_staller_20260806_real",
+        "step1_staller_20260805_real",
+        "step1_staller_20260804_real"
+      ],
+      "spread_order_agrees": true,
+      "policy": "a mismatch is reported, never adjusted to"
+    },
+    "block_a_b_hash_agreement": {
+      "rows_checked": 17,
+      "mismatches": [],
+      "agreed": true,
+      "note": "blocks A and B carry identical policy_hash/config_hash pairs in the two-seed finals report and the S=3 report, so reading them from the two-seed report is a change of seed block only"
+    },
+    "split_membership": {
+      "n_scenario_ids": 50,
+      "all_in_test_split": true,
+      "not_in_test_split": [],
+      "ledger_written": false,
+      "how": "splits.load_split_assignment only; load_scenarios is never called"
+    }
+  }
+}

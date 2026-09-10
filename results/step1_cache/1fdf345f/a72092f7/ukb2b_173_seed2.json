@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_173",
+  "seed": 2,
+  "policy_hash": "a72092f787e73fc8065b31ca74463095bbee65c4e155e44cd10f335f1eba97e2",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_173",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 10608.46,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 202.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking the call. I'm reaching out because invoice [Invoice amount GBP 10,608.46] is now 30 days overdue against our agreed 90-day terms. The goods/services were delivered as promised, and we need to resolve this now.\n\nBefore we talk about next steps, can you help me understand what's causing the delay on your end? Is this a cash-flow issue, a query about the invoice itself, or something else we can work through?\n\nI'd like to propose that we settle the full outstanding amount within 14 days. That gives you a short runway but shows good faith on both sides. Would that timeline work for you, or do you need more time? Let's find a date that gets this resolved.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly. I appreciate your patience. Let me be straightforward with you: we have not disputed this invoice at all—the goods and services were received in good order. The delay is not due to any query or disagreement on our side.\n\nWhat we're facing is a temporary cash-flow pressure. We've had some client payment delays come through recently, which has affected our own outflows. I recognize this puts you in a difficult position, and I take that seriously.\n\nFourteen days is genuinely tight for us given our current position. However, I don't want to leave you hanging. I can commit to settling this within 60 days—that gives us a realistic window to bring our receivables in and honour what we owe you. That's still significantly ahead of the original 90-day terms, and it shows commitment on our part.\n\nCan we work with 60 days? I want to find a timeline that actually works rather than one I can't deliver on.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow position, and I recognise that you've received the goods in good order and aren't disputing the debt itself. That matters. The fact that you're willing to commit rather than let this drift also tells me you take this seriously.\n\nSixty days is still quite long from my perspective—we're already 30 days in, and I need certainty sooner. But I hear that 14 days isn't realistic for you either, so let me propose a middle ground that reflects real give-and-take.\n\nHere's what I'm willing to do: I'll waive the statutory interest and fixed compensation entirely—that's a significant concession worth several hundred pounds—in exchange for a firm commitment to pay the full principal of £10,608.46 within 30 days from today. That's genuinely tight, but it's a real compromise. You get relief from the statutory sum, and I get a payment date that brings this back within a reasonable window.\n\nIf we can agree to 30 days with all statutory costs waived, we can close this today. Can you work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate that concession on the statutory interest and fixed compensation—that's generous and tells me you're genuinely looking for a workable solution, not just to pile on costs. That matters to us.\n\nThirty days is tight, but I hear what you're saying about needing certainty, and you've met me more than halfway here. I can commit to that. Let me be clear: we will settle the full principal of £10,608.46 within 30 days from today, and I'm comfortable accepting the waiver of statutory interest and the fixed compensation.\n\nI want to lock this in properly so there's no ambiguity on either side. Can we confirm: full payment of £10,608.46 by [30 days from today's date], statutory costs fully waived, and we treat this as closed once that payment clears?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

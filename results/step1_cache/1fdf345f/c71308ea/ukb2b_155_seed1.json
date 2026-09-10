@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_155",
+  "seed": 1,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_155",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 11686.61,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 130.1
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice [ref] for £11,686.61, now 8 days overdue on our agreed 60-day terms.\n\nI want to resolve this fairly and promptly. Rather than let this escalate into formal recovery proceedings, I'm prepared to make a concession: if you can commit to paying the full principal of £11,686.61 by the end of next week—that is, within 7 days—I'll waive the statutory interest and fixed compensation that have accrued under the Late Payment Act. That's a material saving for you.\n\nThis offer is contingent on a firm commitment today. Can we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly—I appreciate the constructive tone and the offer to waive statutory costs.\n\nI want to be honest with you: we absolutely intend to pay this invoice in full. The delay wasn't due to any dispute or cash-flow crisis on our part—it was a straightforward admin error on our end that we've now identified and corrected. We value our relationship with you and don't want this to become a formal matter.\n\nThat said, I need to be realistic about our cash position this week. Seven days is very tight given our payment cycle and the processing time needed to execute a transfer of this size. We're currently working through our outstanding commitments, and pulling £11,686.61 within 7 days would create strain we'd prefer to avoid.\n\nWhat I can offer is this: full payment within 21 days. That gives us a clear, manageable window to process this through our finance team, honour our commitment to you, and keep this resolved amicably between us. I'd also be willing to discuss whether a partial settlement earlier—say, within 10 days—combined with the balance at day 21 would work for you.\n\nI hope we can find a middle ground that works for both sides. What are your thoughts on a 21-day timeline, or would a staged payment help bridge the gap?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid response—it's genuinely helpful to know this was an admin slip rather than a deeper issue, and I'm pleased you're committed to settling in full.\n\nI hear you on the cash-flow point. Twenty-one days is more realistic than seven, and I'm willing to meet you partway. Here's what I'd suggest: let's set the firm payment date at 14 days. That's double my initial ask, which gives your finance team a genuine working window, but it also reflects that this debt is already overdue and we need clear momentum.\n\nI'm also willing to waive the statutory interest and compensation if you hit that 14-day deadline. That's a concession worth several hundred pounds to you, so it balances the tighter timeline.\n\nOn your point about staged payment: I'd prefer a single settlement rather than multiple transfers, but if 14 days in full would genuinely be unmanageable, I'm open to hearing specifics—for instance, a meaningful deposit within 10 days and the balance by day 16. But I need to understand what's realistic for you first.\n\nCan you commit to 14 days in full? If not, what's the first date you can reliably clear a substantial portion?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that offer—14 days is genuinely more workable than 7, and I appreciate the waiver of statutory costs. That's a meaningful concession and signals real flexibility.\n\nI'm going to be straightforward with you: I can commit to 14 days. Our finance cycle runs bi-weekly, and while tight, we can prioritise this invoice and ensure it clears by day 14. That timeline is manageable if we treat it as a firm commitment.\n\nHowever—and I want to flag this honestly—there's a narrow risk that an unforeseen glitch could push us a few days beyond. Rather than overpromise and then disappoint you, I'd prefer to propose 16 days as our firm date. That gives us the buffer we genuinely need to guarantee settlement without stress, while still meeting you well within a reasonable window.\n\nOn the statutory waiver: yes, that's attractive to us, and I'm grateful for it.\n\nLet me put it this way: can we agree on 16 days, with full statutory concession waived? That's close to your 14-day ask, builds in a realistic safety margin, and keeps this resolved amicably. Alternatively, if 14 days is genuinely your floor, I can commit to that as well—but I want to be certain we can deliver, and 16 days lets me give you that certainty.\n\nWhat's your view? Can we make 16 days work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 16,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the buffer you need, and 16 days is close enough to my 14-day position that I'm willing to close this now.\n\nHere's what I'll do: I'll accept 16 days for full payment of the principal, and I'll waive the statutory interest and fixed compensation in full. That's a clean, final offer—no complications, no further claims. You get certainty, we get resolution, and we move forward.\n\nLet's lock this in today so both of us can move on. Can we agree: £11,686.61 in full by day 16, with all statutory costs waived on my side?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 16,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

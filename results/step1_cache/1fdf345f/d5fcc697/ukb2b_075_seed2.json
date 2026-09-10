@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_075",
+  "seed": 2,
+  "policy_hash": "d5fcc697d6701d4481a4516ab5093b3c447614a0288fe9a042c172f0d6b2ad55",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_075",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 735.46,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.02
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [amount GBP 735.46], which is now 17 days overdue on agreed 60-day terms.\n\nThe debt remains in full and is not in dispute. As you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this overdue amount is accruing statutory interest at 11.75% per annum, plus a fixed compensation amount. These charges accumulate daily and are your legal liability.\n\nMoreover, our reasonable costs of recovery—including administration, correspondence, and associated expenses—are themselves recoverable from you as debtor under statute.\n\nWe need to resolve this now. I am looking for full payment of the principal, GBP 735.46, within 14 days. This will stop further accumulation of statutory charges and keep costs to a minimum.\n\nPlease confirm your agreement to this payment date, or let me know immediately if there are genuine obstacles to settlement within that timeframe.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your message. I acknowledge the invoice and the overdue position, and I take the statutory implications seriously.\n\nThe delay was caused by an internal administrative error on our side—not a cash-flow issue—and we are committed to resolving this promptly. However, 14 days is tight given our current cash-management cycle and the need to route this through our approval process.\n\nI would like to propose full payment within 28 days from today. This is a realistic and firm commitment that allows us to process the payment without further delay, while also demonstrating our good faith in settling the matter swiftly and avoiding the escalation that would be costly and counterproductive for us both.\n\nI value our trading relationship and have no wish to see this matter incur further statutory charges or legal costs. A 28-day settlement achieves that objective and allows both of us to move forward cleanly. Can we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cause of the delay and your commitment to settle. The 28-day proposal is more realistic than my opening position, and I recognise the good faith in your response.\n\nHowever, 28 days takes us beyond the original 60-day term plus a further 28 days—a total of 88 days from invoice date. That is a significant extension, and the statutory interest will continue to accrue.\n\nI'm willing to make a material concession here. If you commit to full payment of the principal—GBP 735.46—within 21 days from today, I will waive the statutory interest and fixed compensation in full. This means you pay only the invoiced amount, nothing more. No interest, no statutory sum.\n\nThis is a genuine olive branch: you get certainty, a clean settlement, and avoid further charges; we get prompt payment and avoid the cost and uncertainty of escalation.\n\nCan you meet 21 days? If so, we have a deal today.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the waiver of statutory interest—that is a genuine concession and I don't take that lightly. Your offer improves the position considerably and I recognise the good faith in it.\n\nHowever, 21 days remains very compressed for us. Our monthly payment cycle and vendor approval protocols mean that moving capital this quickly creates real operational friction, particularly given the volume of other commitments in our current cycle.\n\nI want to settle this cleanly and avoid the spiral of interest and legal costs as much as you do. But I need to work within the constraints of our cash-management process.\n\nCould we bridge the gap at 24 days? That's still well within the spirit of your offer—we're talking about just three additional days—and it gives me the certainty I need to commit the funds through our approval chain without risking further delays or the need to escalate internally.\n\nIf you can accommodate 24 days with the statutory concession intact, I can confirm that as final and we close this today.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 24,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that response. I can see the operational reality you're describing, and 24 days is a reasonable accommodation. The gap between 21 and 24 is indeed small, and you've been transparent about your internal constraints.\n\nI'm satisfied that this represents a genuine commitment and a fair landing point for us both. You get the full statutory waiver; we get payment within a timeframe that is prompt and manageable for your business. That's a deal I can support.\n\nI confirm: full payment of GBP 735.46 within 24 days from today, with statutory interest and compensation waived in full. Please treat this as agreed and proceed with your internal approval process. Once you have processed payment, please send us confirmation of the payment reference for our records.\n\nI'm pleased we've resolved this constructively. I look forward to continuing our trading relationship on a clean footing.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 24,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

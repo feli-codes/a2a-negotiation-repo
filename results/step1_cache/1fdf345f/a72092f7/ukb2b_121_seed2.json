@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_121",
+  "seed": 2,
+  "policy_hash": "a72092f787e73fc8065b31ca74463095bbee65c4e155e44cd10f335f1eba97e2",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_121",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 725.16,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.44
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for engaging on this matter. I appreciate the opportunity to resolve this promptly.\n\nAs you know, the invoice for GBP 725.16 is now 19 days overdue under our agreed 30-day terms. Under UK law, we are entitled to claim statutory interest and compensation on top of the principal, and we have every right to pursue that. However, we would much rather reach a commercial solution with you.\n\nHere's what I'm proposing: I am prepared to waive the statutory interest and fixed compensation entirely—in full—if you will commit to paying the principal in full by 14 days from today. That's a genuine concession from us in exchange for certainty and prompt resolution.\n\nThis protects both of us from further cost and delay, and shows good faith on both sides. Can we agree to that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for opening constructively. I appreciate the willingness to waive the statutory interest and compensation—that's a genuine concession and I don't take it lightly.\n\nHowever, I need to be transparent with you: 14 days is not realistic for us at the moment. We're in the middle of a significant cash-flow cycle, and while the principal is not in dispute, committing to that timeline would create real operational strain on our end.\n\nI understand your position entirely—you're owed money and you've been patient—but I'd like to propose something that works better for both of us: a payment of GBP 362.58 (50% of the principal) within 14 days, with the balance of GBP 362.58 payable within 60 days from today. This gets you paid faster than a single lump sum later, reduces your risk exposure, and gives us a manageable path to full settlement.\n\nIn exchange, I'd be willing to commit in writing to those dates, and your waiver of the statutory interest and compensation would still apply to the full amount.\n\nDoes a staged approach work for you? I'm keen to find a solution that's fair to both sides.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and I understand cash-flow pressure is real. A staged payment does reduce your immediate burden, and I can see the logic in your proposal.\n\nHowever, I need to be equally straightforward: splitting the principal into two tranches over 60 days materially extends my exposure and working capital loss. Right now you're 19 days overdue on a 30-day term. I can't reasonably accept a 60-day endpoint for the second half without moving away from the statutory interest and compensation waiver.\n\nLet me propose a middle ground that addresses your cash-flow cycle without pushing settlement too far out:\n\n**GBP 362.58 within 14 days, and the remaining GBP 362.58 within 30 days from today.** That's 30 days for the full settlement—back to the original contractual term, just with a staged structure that eases your cash flow.\n\nThis way: you get breathing room on the first tranche, I get certainty on a complete settlement within a reasonable timeframe, and the statutory interest and compensation remain fully waived.\n\nWhat's driving the 60-day stretch on the second half? Is there a specific milestone or cash-in point you're working towards? If I understand the underlying constraint, we might find another way to structure this that works better.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that middle ground, and I can see you're being reasonable. But I need to be honest about what's actually driving this: we have a major project settlement coming in around 75 days that will substantially improve our position. Until that lands, our liquidity is genuinely constrained. A 30-day endpoint—even staged—puts us in a difficult position operationally.\n\nI understand the burden on your working capital, and I'm not dismissing that. But I also want to be candid: if I overcommit to dates I can't reliably meet, we both end up in a worse place—you're chasing me for default, and we're both incurring costs and friction that neither of us wants.\n\nLet me put forward something concrete that acknowledges both our constraints:\n\n**GBP 362.58 within 21 days, and the remaining GBP 362.58 within 75 days from today.**\n\nThat's still a staged approach that eases my cash-flow burden, but crucially it aligns with the actual project settlement. You get the first half in just over three weeks, demonstrating good faith and commitment, and the second half lands when I have the liquidity to pay cleanly. No strain, no risk of default, no need to chase.\n\nI also remain open to keeping the statutory interest and compensation waived across the full amount—your earlier concession was meaningful, and I'm willing to meet you there.\n\nThe alternative is that we push for 30 days, I struggle to meet it, and we both end up in collection or court territory, which costs us both far more. I'd rather avoid that.\n\nCan we work with a 21/75 split?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the candour about the project settlement. That context helps. You're right that if you overcommit to dates you can't meet, we both lose.\n\nHowever, I can't accept a 75-day endpoint for the second half. That's nearly two and a half months from now, and by then the original invoice will be 95 days overdue. That extends my working capital loss beyond what's commercially reasonable, and frankly puts me in an untenable position to justify internally—especially with statutory interest accruing.\n\nHere's where I can meet you: I'll hold the full waiver of statutory interest and compensation *on condition* that you commit to:\n\n**GBP 362.58 within 21 days, and the remaining GBP 362.58 within 45 days from today.**\n\nThat's 45 days for full settlement—a stretch from the original 30-day term, but a genuine concession on my part. The first payment within 21 days shows real momentum and good faith. The second payment lands 30 days before your project settlement, which should be well within reach as your liquidity improves.\n\nThis is my firm middle ground: I'm trading a meaningful extension—from 30 to 45 days—in exchange for a staged structure that eases your immediate burden. The statutory waiver remains fully in place.\n\nCan we commit to 21 and 45?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I understand the pressure you're under, and I respect the 45-day offer. But I need to be direct: even that timeline is tight for us given the project settlement timing.\n\nHere's my concern: you're asking me to commit to a 45-day full settlement when my actual liquidity event doesn't land until 75 days. That gap creates real risk—if the project slips or cash doesn't arrive as expected, I'm in default and we're both in court. You'd rather have certainty from me than a commitment I might struggle to honour.\n\nLet me ask you this directly: if I default on a 45-day deadline and you take this to court, what's that actually worth to you? Weeks or months of legal process, recovery costs you may never recoup from a business already under cash strain, a judgment that's expensive to enforce. Meanwhile I'm still not paying. Is that really a better outcome than me paying reliably in full at 60 days?\n\nI'm not being flippant—I'm asking you to think commercially. I can give you concrete security on a 60-day settlement: staged payments at day 21 and day 60, full statutory waiver, and written commitment. You get half the money in three weeks as a gesture of good faith. That de-risks both of us.\n\nI respect that 45 days is your firm position, but I can't commit to it without creating real risk on my side that neither of us wants. Can we move to 60 days? That's a genuine stretch for me, but it's better than a commitment I might default on.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear your point, and you're right that enforcing a judgment against a business under cash strain is expensive and uncertain. I don't want to go down that road either.\n\nBut I need to be equally direct: I can't move to 60 days without recalibrating what's on the table. You're asking me to extend full settlement to 60 days—65 days past the original due date—while waiving all statutory interest and compensation. That's a material shift in my position, and I need something in return to make that work commercially.\n\nHere's what I can do:\n\n**Full payment staged as: GBP 362.58 at day 21, and GBP 362.58 at day 50 from today.**\n\nThat's a genuine compromise. You get an extra five days beyond my 45-day position in exchange for bringing the second payment forward from day 60 to day 50. It's not the full 60-day stretch, but it's meaningfully closer to your project settlement timeline and sits in a more defensible space for both of us.\n\nThe statutory interest and compensation remain fully waived across both payments.\n\nDay 21 for the first tranche gets you well under way before any project risk crystallises. Day 50 for the second means you're paying well within your project settlement window, and it gets me to full settlement in a timeframe I can justify.\n\nCan we find agreement at 21 and 50?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate that move—day 50 instead of day 60 is real movement, and I can see you're working toward something we can both live with. That five-day compression matters to you, and I respect that.\n\nDay 50 is genuinely closer to workable for us. But let me be transparent about where the real squeeze is: that second payment lands just before my project settlement, not well within it. If there's any slip—even a week—I'm in default and we're both in trouble.\n\nHere's what I can commit to with confidence: **GBP 362.58 at day 21, and GBP 362.58 at day 55 from today.**\n\nI know that's only five days further than you've offered, but those five days give me a genuine buffer around the project settlement and materially reduce the risk of default. You still get full settlement 70 days from the original due date—a stretch, yes, but one I can actually honour without jeopardising either of us.\n\nThe statutory interest and compensation remain fully waived. Day 21 is firm and demonstrates good faith immediately. Day 55 gives you certainty of payment without the cliff-edge risk of day 50.\n\nCan we lock in 21 and 55? That feels like genuine middle ground—you've moved from 30 to 55 for full settlement, I've committed to staged payments with the first one rapid, and the statutory waiver stays in place for both tranches.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "You've moved meaningfully, and I appreciate that. Day 55 for the second tranche is a genuine stretch on your part, and I can see you're working to balance my concerns with real operational constraints.\n\nI'm going to be direct about where we are: you're asking me to extend to 55 days from today—75 days past the original due date—which is a significant extension of my working capital exposure. I've already moved from 30 to 50, and a further five days pushes the settlement well beyond what I can justify without some form of additional security or commitment.\n\nHere's what I can do to close this: I will accept day 55 for the second payment if we lock in one additional condition—a written commitment from your finance director or authorised signatory confirming both dates and acknowledging the overdue status. That gives me a documented trail and demonstrates seriousness on your side.\n\n**In exchange: GBP 362.58 at day 21, GBP 362.58 at day 55, full statutory interest and compensation waived in full, and a signed letter of commitment on the two payment dates.**\n\nThis is a genuine closing position. I'm accepting day 55—a material extension—in exchange for written formality that protects both of us and signals your commitment. It's fair, it's commercial, and it gets us both out of this cleanly.\n\nCan we agree to that and draw this to a close?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate the move to a signed commitment—that's a reasonable ask and I can absolutely work with that. A letter from our finance director confirming both dates and the overdue status is fair and demonstrates good faith on our side. I'm prepared to provide that.\n\nHowever, I need to flag one final constraint: day 55 is still genuinely tight for us operationally. The project settlement we're banking on typically lands around day 70-75, and building in a 15-day buffer before that second payment is critical to avoiding any risk of default.\n\nLet me propose this as a genuine closing position: I will commit to both staged payments with a signed letter from our finance director, but I need the second tranche to land at day 60 rather than day 55. That's still a 75-day full settlement timeline—a material extension from the original 30 days—but it gives us the operational certainty we need to honour the commitment without strain.\n\n**GBP 362.58 at day 21, GBP 362.58 at day 60, full statutory interest and compensation waived, and a signed commitment letter from our finance director.**\n\nThis is as far as I can stretch operationally, and it's a genuine concession on my part. You get the security of a signed letter, the first payment in three weeks, and certainty of full settlement within 75 days of the original due date. I get a realistic operational timeline that I can absolutely guarantee.\n\nCan we close on 21 and 60 with the signed commitment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "You've been straightforward throughout this, and I want to reciprocate. I can see that day 60 genuinely works for your operational reality, and frankly we've been negotiating in good faith long enough that I'm confident in your commitment—especially with a signed letter from your finance director backing it.\n\nHere's where I've landed: day 55 was my line, but you've consistently shown willingness to move, you're proposing written formality that protects both of us, and a default at day 60 would be worse for you than for me—you'd be in breach of a documented commitment, which carries its own consequences. The signed letter changes the calculus for me.\n\nI'm going to accept this. **GBP 362.58 at day 21, GBP 362.58 at day 60, full waiver of statutory interest and compensation across both payments, and a signed commitment letter from your finance director confirming both dates.**\n\nThis resolves the matter cleanly. You get a realistic operational timeline, I get certainty and a documented commitment, and we both avoid the costs and friction of escalation. The statutory waiver remains in place in full.\n\nLet's close on those terms and move forward. I'll send over formal confirmation once I have the signed letter from your finance director.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": [
+      "D5"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

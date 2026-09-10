@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_138",
+  "seed": 1,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_138",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 10623.93,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 113.68
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out regarding invoice [details of outstanding invoice] for £10,623.93, which was due 30 days from delivery and is now 4 days overdue.\n\nI recognise that cash flow can be tight, and I'd prefer to resolve this without escalating the matter further. So I'm going to make you a proposal that reflects that.\n\nIf you can commit to paying the full £10,623.93 within the next 7 days, I'm prepared to waive the statutory interest and compensation in full. That means you pay only the principal – nothing more – and we move on without involving our legal team or a debt-collection agency.\n\nI need a firm yes or no to this offer by the end of today. What do you say?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the direct approach, and I appreciate the offer to waive the statutory costs entirely – that's genuinely helpful. I want to be equally straight with you.\n\nWe are experiencing a genuine cash flow squeeze at the moment. That's why this has slipped beyond the 30-day window, and I'm not going to hide from that. However, this is temporary and we do intend to honour this debt in full.\n\nSeven days, unfortunately, is not realistic for us right now. We simply don't have that liquidity available. But I don't want to let this escalate either – that helps no one, and I value our trading relationship.\n\nWhat I can realistically commit to is a phased approach. I can put down a meaningful deposit within 7 days to show good faith, and then settle the balance over a defined period – something in the region of 60 to 90 days from today for the full amount. That gives us breathing room to manage our inflows properly while giving you visible progress and a firm endpoint.\n\nCan we work with something along those lines? I'm keen to find a middle ground that keeps us trading as partners rather than moving into formal recovery processes.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate that candour, and I hear that this is a liquidity pinch rather than an unwillingness to pay. That matters, and it's why I'm still keen to work this out between us.\n\nHowever, I need to be direct: 60 to 90 days is too far out. That takes us well past the statutory interest window, and frankly, it's a material gap for a business our size carrying this debt. I also can't structure this around a deposit – the money's owed, and I need certainty on the full repayment date, not a phased plan.\n\nHere's what I can do: I'll move to 30 days from today for the full £10,623.93. That's a realistic timeline that gives you genuine breathing room – nearly a month to arrange your inflows – while keeping this matter resolved quickly. And I'll still waive the statutory interest and compensation entirely, so you pay only the principal.\n\nThat's a meaningful concession on my part, and it's conditional on your agreement right now. Can you commit to 30 days for the full amount?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I genuinely appreciate the clarity and the concession on the statutory charges. Thirty days is much more workable for us than seven, and I don't want to be unreasonable here – the fact that you're willing to waive interest and compensation entirely shows real good faith.\n\nLet me be direct back: thirty days is tight, but I can work with it. It's not comfortable, but it's achievable if we front-load some of our expected inflows over the next month. I'd rather hit a committed date I can keep than overpromise and slip again.\n\nI'm willing to accept your offer of full payment within 30 days, with the statutory interest and compensation waived in full. That works for us, and it lets us move forward as trading partners rather than escalating this into a formal process.\n\nYou have my commitment: full £10,623.93 paid within 30 days from today.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

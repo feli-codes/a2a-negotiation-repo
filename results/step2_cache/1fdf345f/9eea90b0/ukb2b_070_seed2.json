@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_070",
+  "seed": 2,
+  "policy_hash": "9eea90b0047b9dfa38ecd2face48354537eb54e2ca45d88a88ca2f94365cee7e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_070",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 876.54,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out regarding invoice [amount GBP 876.54], which was due 30 days from delivery and is now 21 days overdue. We value our working relationship and I'm keen to resolve this promptly. Can you help me understand what's driving the delay on your end, and when we can expect payment in full? I'd like to propose settlement within 10 days—would that be workable for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate the collaborative tone. Let me be candid with you: we are currently managing significant cash flow pressures due to delays in collecting payment from our own key customers. We're not in a position to settle within 10 days—that would create a serious liquidity problem for us.\n\nThat said, we absolutely recognize our obligation to you and we're committed to honouring it. I'd like to propose a more realistic timeline that allows us to meet our payment to you while managing our immediate commitments. Could we settle this invoice in full within 60 days? That would give us the breathing room we need while ensuring you receive payment with reasonable promptness.\n\nI'd also suggest that waiving the statutory interest and fixed compensation would be a fair gesture on your part, given the collaborative approach we're taking here. What are your thoughts on a 60-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to honouring the debt. Cash flow pressures are real, and I understand that. However, 60 days would take the invoice to 81 days beyond the agreed 30-day term—that's a significant extension, and I need to be realistic with you about what we can absorb.\n\nHere's where we stand: under the Late Payment of Commercial Debts Act, we're already entitled to statutory interest and fixed compensation on this overdue amount. I haven't raised that formally yet because I'd prefer to resolve this commercially between us rather than down a more formal route.\n\nLet me propose a middle ground: settlement in full within 30 days from today. That's still a genuine extension from the original terms, but it's time-bound and manageable. In exchange, I'm prepared to waive the statutory interest and compensation entirely—so you'll pay only the principal, GBP 876.54.\n\nThis keeps us on good terms, it gives you another month to bring in funds from your customers, and it avoids the cost and disruption of escalation. Can you work with 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that offer. I appreciate the gesture on the statutory interest and compensation—that's meaningful to us and demonstrates good faith. Thirty days is genuinely tight for us given our current position, but I recognise your constraints as well, and you've shown flexibility by bringing the ask down from 10 days.\n\nLet me be direct: I can work with 30 days. It will require us to prioritise this payment and manage our other obligations carefully, but I'm confident we can make it happen. The waiver of statutory charges is significant enough that it makes this workable from our perspective.\n\nI'm ready to accept your proposal: full payment of GBP 876.54 within 30 days from today, with the statutory interest and compensation waived entirely. Let's move forward on that basis and put this behind us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_128",
+  "seed": 1,
+  "policy_hash": "7b8281a5e4ec688bc11b9983f2df6e16819831d37646173c966a073b8df76abc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_128",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 781.02,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.03
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice for £781.02, now 20 days overdue under agreed 60-day terms.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus fixed compensation. Our reasonable costs of recovery are also recoverable from you as a matter of law.\n\nThe longer this remains outstanding, the greater the total amount due becomes. We need this settled promptly.\n\nWe require full payment of the principal, £781.02, within 14 days. That gives you a clear deadline and keeps further costs to a minimum. We will not be waiving the statutory interest and compensation that have accrued.\n\nCan you confirm payment by that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your clarity on this matter. I appreciate the direct approach and I understand the statutory framework you're referencing.\n\nI want to be upfront: this invoice remains unpaid due to an administrative oversight on our end, not a cash-flow problem. However, 14 days is genuinely tight for us to mobilise full settlement given our current payment scheduling and approval cycles.\n\nI recognise the legal position and the accruing costs, which is precisely why I want to resolve this now rather than allow it to escalate. I'm proposing we settle this comprehensively within 35 days from today. That gives us a clear, achievable window while keeping any further statutory accrual to a minimum, and it demonstrates good faith on both sides.\n\nI'd also like to understand your position on the statutory interest and fixed compensation: is there any flexibility there if we commit to a firm settlement date and honour it reliably? We value this relationship and our trading history together.\n\nCan we work toward a 35-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty and your willingness to resolve this promptly. An administrative error I can understand, and your recognition of the legal position and the accruing costs is encouraging.\n\n35 days is more achievable than 14, and I can see the good faith in your proposal. We do value the relationship too, and I don't want to push you into a corner that forces escalation.\n\nHere's what I can offer: if you commit to full payment of the principal—£781.02—within 28 days from today, we will waive the statutory interest and fixed compensation in full. That's a significant concession from us, but it reflects your willingness to settle and the value of a working relationship.\n\n28 days is a genuine middle ground between what I initially requested and what you're proposing. It's tight enough to show you're taking this seriously, but achievable within a normal approval cycle. And by waiving the accruing statutory sum entirely, we remove the financial pressure that would grow week by week.\n\nCan we agree to that: £781.02 in full within 28 days, with all statutory interest and compensation waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I'm genuinely grateful for that concession on the statutory interest and compensation—that's a meaningful gesture and I don't take it lightly. It does reflect the relationship we have, and I want to reciprocate that good faith.\n\nHowever, I need to be candid: 28 days remains constrained for us. Our approval processes and cash-flow visibility—even with healthy fundamentals—operate on longer cycles. A 28-day settlement puts us under real strain operationally, and I want to avoid a situation where we commit to something we then struggle to deliver on time, which would damage the trust you're showing.\n\nI'm asking you to consider 32 days. That's a genuine compromise from my initial 35-day position—it's only a week longer than you're proposing, but it gives us the breathing room to ensure this is executed cleanly and reliably. We both benefit: you get certainty of payment with all the goodwill that comes from us meeting a commitment we can actually keep, and the relationship stays intact.\n\nThe principal of £781.02 in full, statutory interest and compensation waived, within 32 days. Can we settle on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your transparency about your approval cycles and cash-flow visibility, and I respect that you want to commit only to what you can reliably deliver. That's exactly the kind of responsible approach that builds lasting commercial relationships.\n\nYou've moved from 35 to 32 days, and that movement shows real commitment. I can see the logic in your position: a settlement we both have confidence you'll meet is worth more than a tight deadline that puts strain on the relationship.\n\n32 days is reasonable. I can work with that. Full payment of £781.02 within 32 days, with statutory interest and compensation waived in full—let's settle on that basis. It gives you the operational certainty you need, and we both move forward with confidence.\n\nI'll need written confirmation of this agreement and the payment date. When can you confirm that from your end?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 32,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

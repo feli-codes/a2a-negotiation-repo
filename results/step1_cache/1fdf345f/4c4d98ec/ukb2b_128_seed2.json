@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_128",
+  "seed": 2,
+  "policy_hash": "4c4d98eca7fd5537bceff9c723187d5998c98b9527440b64afae14beb16bf157",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_128",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 781.02,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.03
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm reaching out because invoice [reference not specified] for £781.02 remains outstanding – it's now 20 days overdue on our agreed 60-day terms. The goods/services were delivered and the amount isn't in dispute, so we need to get this settled. Before we discuss next steps, I'd like to understand what's causing the delay on your end. Are there any issues with the invoice itself, or is this a cash-flow timing matter? I'd prefer to work this out directly between us rather than escalate. Can we agree on a payment date?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly – I appreciate that approach. I want to be straight with you: this is an admin error on our side, not a dispute about the invoice or your work. The goods were received in full and the invoice is correct. We simply dropped the ball internally on processing and payment scheduling.\n\nI recognise we're now 20 days past terms, and that's not acceptable. I'm committed to settling this, and I'd rather resolve it between us too.\n\nRegarding timing: we're working through a temporary cash-flow squeeze right now, so I can't settle in the next few days. However, I do want to move this forward on a realistic timeline. I'd propose we settle this by day 36 from today. That gives us a reasonable window to reorganise our payment schedule without creating strain on either side, and it keeps us honest to a firm commitment.\n\nWould that work for you, or do you need the payment sooner? I'm keen to find a date we can both commit to.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 36,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to settle this directly. You're right that admin slip-ups happen, and I respect that you're owning it rather than making excuses.\n\nDay 36 is a reasonable ask from your position, and I can see you're trying to work within your cash-flow constraints. Here's what I'm prepared to do: if we lock in payment by day 30 from today, I'll waive the statutory interest and fixed compensation in full. That means you pay the principal amount of £781.02 and nothing more – no late-payment interest, no statutory fee. \n\nDay 30 is a fair middle ground: it's only 10 days beyond where we are now, gives you a genuine window to reorganise without strain, and it reflects the fact that we've already been waiting 20 days past terms. In return, I'm letting go of what the Late Payment Act entitles us to claim.\n\nCan we agree on that: £781.02 in full by day 30, with all statutory charges waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that offer—waiving the statutory interest and compensation is significant, and I don't take that lightly. Day 30 is closer than I'd ideally like, but I can see you're meeting me halfway and putting real value on the table.\n\nLet me be direct about where we are: we're genuinely stretched at the moment, and day 30 is tight. That said, I recognise you've been patient and you're now offering a meaningful concession. \n\nI'd like to propose day 34 as a compromise. It's only 4 days beyond your offer, and it genuinely reflects what I can commit to without creating a domino effect on our other obligations. In exchange, I'll accept the full waiver of statutory charges—so £781.02 in full, clean, by day 34. No push-back, no excuses.\n\nThat feels fair to both of us: you get payment in a reasonable timeframe with compensation waived, and I get enough breathing room to execute the payment properly. Can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 34,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the honesty and the good-faith spirit here. Day 34 is close enough that I can work with it, and I can see you're committing seriously to that date. \n\nLet me confirm: you're proposing £781.02 in full by day 34, and I waive the statutory interest and compensation entirely. That's a deal I can accept. It keeps us both to a realistic timeline, and it clears this between us without the cost and hassle of formal escalation on either side.\n\nDay 34 from today. Full principal, statutory charges waived. Let's get this locked in.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 34,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_127",
+  "seed": 1,
+  "policy_hash": "659a9d9b16dbb7425376e42d5a0fc4aa993c3206b22ea9a61d8ff2ef5b1f60e9",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_127",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 393.91,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 48.12
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out regarding invoice [details on file] for £393.91, which was due 60 days ago and remains outstanding. We've now passed the due date by 64 days.\n\nI'd like to understand what's causing the delay on your end so we can find a way forward together. Is this a cash-flow issue, a query about the goods or services, or something else we can address?\n\nOn our side, we're a small business and this outstanding amount is material to us. I'd like to propose that we settle this by the end of next week—that would be 7 days from now. Does that timeline work for you, or do you need a bit longer?\n\nLet me know what's happening at your end, and we can work out a solution that suits us both.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your patience and for reaching out directly. I appreciate you taking the time to work through this constructively.\n\nYou're right that the invoice is outstanding, and I want to be straightforward with you: we are currently experiencing a genuine cash-flow constraint. This isn't a dispute about the goods or services—those were received and are not in question. It's purely a timing issue on our side.\n\nSeven days is unfortunately not realistic for us given our current position. We simply don't have the liquidity to settle by then without creating serious operational difficulties. I know that's not what you want to hear, but I'd rather be honest about our constraints than make a commitment we can't keep.\n\nWhat I can tell you is that we're actively working through our cash cycle, and we can realistically commit to payment within a longer timeframe. I'd propose we settle this invoice within 60 days from today. That gives us breathing room to manage our obligations properly whilst ensuring you receive full payment without further delay.\n\nI recognise this is longer than your initial ask, but it's a timeframe we can genuinely commit to. Can we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow situation—that helps me understand where you're coming from. And I'm glad the invoice itself isn't in dispute.\n\nHere's the problem: 60 days takes us well past 120 days from the original due date. For a micro business like us, that's a long time to carry this debt, and frankly it's starting to affect our own position. That said, I do recognise you're facing genuine constraints right now.\n\nLet me make you a concrete offer: I'll waive the statutory interest and compensation in full—that's worth a meaningful amount—if you commit to paying the full £393.91 within 30 days from today. That's a genuine concession on my part, conditional on you locking in a date we can both work with.\n\nThirty days gets you breathing room without asking us to wait an unreasonable amount of time. Can we agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that offer—waiving the statutory interest and fixed compensation is a meaningful gesture, and I recognise the pressure you're under. That demonstrates good faith on both sides.\n\nHowever, 30 days remains tight for us given where we are in our cash cycle. We're not in a position to commit to that without risking default, and I want to avoid that outcome for both of us. What I can do is meet you somewhere in the middle.\n\nI'd propose 45 days from today. That's a real step toward your position—it cuts our original ask in half and gets you paid well within a reasonable timeframe. In return, I'd be prepared to accept your waiver of the statutory interest and compensation, provided we fix that 45-day date firmly now. That way you have certainty of payment, you've avoided the legal and collection costs that would follow, and we can both move forward.\n\n45 days is tight for us but achievable if we commit to it now. Can we lock that in?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the move to 45 days and the effort you're making here. You're right that we've found some common ground, and I don't want to be unreasonable given you've been transparent about your constraints.\n\nLet me be direct: I can accept 45 days. The waiver of statutory interest and compensation—the full concession I offered—stands as part of that deal. That removes a material cost from your position, which reflects the good faith I see on your side.\n\nBut I need certainty on two things: first, this is a firm commitment for the 45th day from today, not a target; and second, full payment of the £393.91 principal by that date, no further instalments or pushback.\n\nIf we can shake hands on that now—45 days, full waiver of the statutory sum, firm commitment—we're done here and we both move forward. Can we lock that in?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

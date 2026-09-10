@@ -1,0 +1,233 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_089",
+  "seed": 2,
+  "policy_hash": "20bacd9949f4c67a3fdbd52a5813dcb1100dbd05df7a9094e9b5820dbad05e2c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_089",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 53663.64,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 1395.65
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. We need to resolve the outstanding invoice for GBP 53,663.64, which is now 75 days overdue against agreed 60-day terms. The principal amount is not in dispute, and we want to find a workable solution with you. Before I propose a path forward, I'd like to understand what's driving the delay on your end. Is this a cash-flow issue, a processing bottleneck, or something else we should know about? Once I understand your position, I'd like to propose a concrete payment date we can both work towards.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for approaching this constructively. I appreciate you reaching out directly to resolve this.\n\nI'll be frank with you: we're currently managing significant cash-flow constraints that developed over the past quarter. A combination of delayed collections from our own customers and some unexpected operational expenses has tightened our working capital more than we'd anticipated. This is temporary, but it's real, and it's affected our payment cycle.\n\nThat said, we absolutely recognize our obligation to you and the impact this delay has caused. You're an important supplier partner to us, and we want to get this right.\n\nGiven our current position, I can commit to settling this invoice in full within 120 days from today. That gives us a realistic window to manage our cash position while ensuring you receive payment without further delay. I understand you've already waited beyond the agreed terms, and I want to be respectful of that, but I need that timeline to be workable.\n\nCan we work with 120 days as a settlement target?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow position, and I understand that temporary constraints do happen. However, I need to be equally frank: 120 days takes us to day 195 from invoice date—that's more than three months beyond the agreed terms, and it's not a position I can accept.\n\nLet me be clear about what happens if we can't reach agreement today. We will refer this to a debt-collection agency within the week. That typically adds around 10% to the amount you owe, and those costs are recoverable as reasonable expenses. If that doesn't resolve the matter, we move to a county-court claim. A judgment will be entered against your company—it goes on the public register for six years, and it will materially harm your access to credit facilities and trade finance during that period.\n\nA judgment also carries statutory interest at 11.75% per annum from the judgment date, plus our recoverable legal costs on top of the principal. And I should tell you: unpaid judgments over £750 can support a winding-up petition, which creates existential risk to your company regardless of the underlying merits.\n\nI want to avoid that path. But I need a settlement date that acknowledges both the seriousness of the delay and your genuine constraints. I'm proposing we settle this in full within 60 days from today. That's a reasonable bridge: it gives you a real but tight window, and it keeps the debt within manageable territory. Can you work with 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I take the legal and commercial consequences you've outlined seriously. You're right that a judgment would be damaging—possibly catastrophic for us given our current position. I don't want that outcome any more than you do.\n\nBut I need to be honest with you as well: 60 days isn't realistic for me. I can't commit to a date I can't meet, and doing so would only defer the problem and damage trust further. Our cash-flow visibility over the next 60 days is genuinely constrained. If I miss a 60-day commitment, we'd both be in a worse position than we are now.\n\nWhat I *can* do is propose 90 days from today. That's roughly 165 days from invoice date—still materially beyond terms, but it gives us a genuine window to recover liquidity without gambling on a promise I might not be able to keep. It also keeps us out of the collection and court cycle entirely, which has to be worth something to both of us.\n\nI recognize this isn't where you'd like to land, but it's the honest outer boundary of what I can commit to. If we can't find ground between your 60 and my 90, then yes, we'll end up in the collection and court process—but that serves neither of us.\n\nCan we move towards 90 days, or would you like to explore other options—perhaps structured payments, or some acknowledgment from us that could influence your next steps?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I take your point that a promise you can't keep is worse than no promise at all. That's fair, and it tells me you're serious about finding a real solution rather than kicking the can down the road.\n\nHere's what I'm prepared to do: I will waive the statutory interest and fixed compensation in full—that's a material concession worth several thousand pounds—but only in exchange for a firm commitment to settle the full principal of GBP 53,663.64 by day 75 from today. That's the midpoint between where we each started, and it reflects genuine give-and-take on both sides.\n\nDay 75 gets us to roughly 150 days from invoice date. It's still well beyond agreed terms, but it's a meaningful boundary. And critically, it keeps you out of the collection and court machinery, which protects your credit standing and avoids the cascading costs and risks we both want to avoid.\n\nI'm making this concession because I believe you're genuinely constrained and because a bird in the hand is worth far more to us than the cost and uncertainty of litigation. But I need a hard date, and I need it now. If you can commit to day 75, we have a deal, the statutory sum disappears entirely, and we move forward as partners. \n\nCan you commit to 75 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I understand the weight of what you're offering, and I recognize the real value in waiving the statutory interest and compensation—that's a substantial concession, and I don't take it lightly. You're also right that keeping this out of the collection and court system protects both of us.\n\nBut I need to be direct: day 75 is still beyond what I can realistically commit to. Our cash-flow recovery is real, but it's gradual, and I've got other obligations in that window that are already locked in. If I commit to 75 and miss it, we're both worse off than if I'd been honest now.\n\nHere's what I can offer in genuine exchange for your waiver of statutory interest and costs: I'll commit to day 105 from today. That's roughly 180 days from invoice date. That's a real, material extension beyond your original ask, but it's one I can actually meet. In return, you hold the full waiver of the statutory sum—keeping several thousand pounds in value.\n\nThe key question: is a firm, honourable commitment to day 105, backed by your waiver of statutory interest and costs, better for you than the risk and cost of pursuing collection or litigation with a firm that's transparent about its constraints? \n\nI believe it is. Can we settle on 105 days with the statutory interest and compensation fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 105,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand the logic of your position. But I need to be equally direct: I cannot accept day 105 with the statutory interest and compensation still outstanding.\n\nLet me explain why, and what happens next if we don't find agreement today.\n\nIf I accept a 105-day commitment, I'm extending credit to you for a further six months beyond our agreed terms on an already-overdue debt. That's not sustainable for a small business operating on tight margins. More importantly, you're asking me to waive thousands of pounds in statutory entitlements—money the law says is owed to us—while leaving a 105-day gap in which circumstances could change again. That's unbalanced risk.\n\nHere's the reality: if we don't settle this today on terms I can accept, I will refer this matter to a debt-collection agency within the week. They typically recover around 90 pence in the pound, but the process is aggressive and will add approximately 10% to the amount owed—costs that are recoverable from you as reasonable expenses under the Late Payment of Commercial Debts Act.\n\nIf that doesn't result in payment, we proceed to a county-court claim. The court fee is modest, but a judgment will be entered against your company and registered on the public record for six years. That judgment will materially harm your access to credit facilities and trade finance during that entire period—something that could compound your current cash-flow challenges significantly.\n\nAnd I'll be frank: a judgment also carries statutory interest at 11.75% per annum from the date of judgment, plus our recoverable legal costs on top of the principal. An unsatisfied judgment over £750 can support a winding-up petition, which creates existential risk to your company.\n\nI don't want that outcome. But I need you to meet me on realistic terms. I am prepared to waive all statutory interest and compensation if you commit to day 75. That's a genuine concession—worth several thousand pounds—and it's my final offer. It's also the outside boundary of what I can accept.\n\nIf you cannot commit to day 75 with that waiver in place, then we've reached an impasse, and I will have no choice but to escalate this matter. What's your position?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I hear the pressure you're under, and I understand the logic of your position. But I need to push back on some of the assumptions here, and I want to be honest about what's realistic.\n\nFirst: yes, I understand the legal process and the consequences. But let's be clear about the calculus. You're a small business with tight margins—you've said that yourself. Referring this to a collection agency costs you time and money, with no guarantee of recovery. County-court litigation is expensive, slow, and uncertain. Even if you win—and you would—you're then sitting on a judgment against a company with real cash-flow constraints. That judgment becomes hard to enforce. Meanwhile, you're carrying the costs and tying up your management's time on debt recovery rather than growing your business.\n\nI'm not dismissing the threat—I take it seriously. But I'd argue that a firm, structured payment plan from a customer you know and have worked with is more valuable than the uncertain recovery and relationship damage that comes from the court process.\n\nSecond: you're asking me to bridge six months of constraint on a single date. That's the reality of where we are. I cannot commit to day 75. I can commit to day 105. But here's what I'm prepared to do in exchange: I will put in place a formal acknowledgment of debt in writing, with an agreed payment schedule. That gives you security and recourse if circumstances change again—and it demonstrates my serious intent to you and to any third party who might question it.\n\nOn the statutory interest and compensation: you're right that waiving thousands is a material concession from me, and I understand you want reciprocal movement. So here's my counter: I will accept day 90 from today with the full statutory interest and compensation waived. That's your midpoint—it genuinely splits the difference between 75 and 105. It's also a date I can commit to with real confidence.\n\nDay 90 gets you paid roughly 165 days from invoice date, keeps this relationship intact, avoids the cost and uncertainty of litigation, and removes the statutory sum entirely from the table. You also get a written commitment and formal acknowledgment.\n\nCan we settle on day 90 with full waiver of the statutory interest and fixed compensation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate the offer, and I want to be direct about where I've landed on this.\n\nYou've made a fair point about the costs and uncertainty of litigation. You're right that even a judgment against a cash-constrained debtor is difficult to enforce, and that the process ties up our management time and carries real expense. I take that seriously.\n\nBut here's where I cannot move: day 90 with full waiver of the statutory sum is still not acceptable to me. You're asking me to absorb the cost of your cash-flow constraint without meaningful reciprocal security. A written acknowledgment of debt is useful, but it doesn't change the underlying fact: you're asking me to wait 165 days from invoice date—nearly six months beyond agreed terms—while forgoing several thousand pounds in statutory entitlements that the law says are owed to us.\n\nThat's asymmetrical risk, and it's not sustainable for a small business.\n\nHere's my final position: I will accept day 90 from today, but only if you accept a partial waiver of the statutory interest and compensation. Specifically, I will waive 50% of the statutory sum—that's a genuine and material concession on my part—but I retain the other half. That keeps both of us honest: you get meaningful relief for meeting a realistic date, and I retain some protection for the extended credit I'm providing.\n\nDay 90 with a 50% waiver of statutory interest and compensation. That's my final offer. It splits the difference fairly, it keeps this relationship intact, and it avoids litigation for both of us.\n\nCan you commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I want to acknowledge that you've made a fair move here, and I recognize the logic of a partial waiver as a middle ground. You're right that risk should be distributed, and I appreciate that you're trying to find a solution that works for both of us.\n\nBut I need to be honest: day 90 is still a stretch for me, even with the partial waiver. I understand that sounds like I'm asking for more concessions when you've already moved substantially. But the reality is this: our cash-flow recovery is real, but it's phased. We have committed obligations in that 75-to-90 window that I can't move. Committing to day 90 puts genuine stress on my ability to meet other obligations to other partners—obligations that are already locked in.\n\nHere's what I can do: I will commit to day 105 from today, and I will accept your partial waiver of the statutory interest and compensation—the 50% you've offered. That gives you genuine security: you retain half of the statutory sum as protection against extended credit, and I commit to a date that reflects the reality of our cash-flow recovery rather than a date I'll struggle to meet.\n\nDay 105 with 50% waiver of statutory interest and compensation is a real commitment from me. It acknowledges your position, it keeps this out of litigation, and it gives me the breathing room to deliver on my word rather than overpromise and disappoint.\n\nI genuinely believe this is where we can both land. Day 105 with the 50% partial waiver. Can you accept that as our settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 105,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I understand your position, and I recognise that you've moved towards me on the statutory sum. But I cannot accept day 105, even with the partial waiver.\n\nLet me be clear about what's at stake here. You've been transparent about your constraints, and I respect that. But I also have to be realistic about risk. You're asking me to extend credit for a further six weeks beyond day 90—beyond what I've already offered. In a deteriorating cash-flow situation, six weeks is a long time. Circumstances can change again, and I would be left with an unsecured claim against a company you've already told me is financially constrained.\n\nHere's what happens if we don't reach agreement today on terms I can accept:\n\nWithin one week, I will refer this matter to a debt-collection agency. They will pursue you aggressively for payment. The agency will add approximately 10% to the amount owed as their commission—costs that are fully recoverable from you as reasonable expenses under the Late Payment of Commercial Debts Act. That takes your total liability to roughly GBP 59,030.\n\nIf the agency does not secure payment, we will proceed to a county-court claim. The court fee is modest, but the judgment will be registered against your company on the public record for six years. That judgment will materially damage your access to credit facilities, trade finance, and commercial borrowing during that entire period—at exactly the moment when your cash-flow is already constrained. That creates a compounding problem, not a solution.\n\nA judgment also carries statutory interest at 11.75% per annum from the date the judgment is entered, plus our recoverable legal costs. And I should be direct: an unsatisfied judgment over £750 can support a winding-up petition, which creates genuine existential risk to your company, regardless of the underlying merits.\n\nI do not want that outcome. But I need you to understand that the cost and consequences of escalation are real and serious, and they are significantly worse than accepting a realistic settlement today.\n\nMy position remains: day 75 from today with full waiver of the statutory sum, or day 90 from today with a 50% partial waiver. Those are the only two offers on the table. I cannot move further on timing.\n\nWhich of those two options can you accept?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "partial"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I understand the position you're articulating, and I take the legal consequences seriously. But I need to be direct: I cannot commit to day 75 or day 90. Both dates create genuine risk that I'll miss the commitment and we'll end up in exactly the situation you're threatening to escalate to.\n\nLet me be frank about what you're proposing. You're presenting the court and collection process as inevitable if I don't meet your timeline. But that's not quite accurate, and I think you know it. If you escalate to a collection agency and then to court, you're adding cost, time, and uncertainty to the process. You'll recover 90 pence in the pound from a collection agency on a good day. Court judgments against cash-constrained firms are notoriously difficult to enforce. Meanwhile, you're tying up management time and carrying legal costs. You'd be better served by a firm payment commitment from a customer you know than by chasing an uncertain judgment against a business in temporary distress.\n\nHere's the reality: day 105 with the 50% partial waiver you've already offered is a genuine, honourable commitment I can meet. It reflects my actual cash-flow recovery, not a date I'm gambling on. That partial waiver—worth roughly £650—is meaningful protection for you. It keeps this relationship intact, keeps us both out of the collection and court machinery, and gives me the realistic window I need to deliver on my word.\n\nI cannot move below day 105. If you require day 90 or day 75, then we're at an impasse, and I understand you'll escalate. But I'm asking you to seriously consider whether a firm commitment to day 105 with 50% statutory waiver is genuinely worse than the cost, time, and uncertainty of litigation against a debtor you know is constrained but committed to paying.\n\nDay 105 with 50% statutory interest and compensation waived. That's where I can land. Can you accept that?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I want to acknowledge that you've been consistently honest throughout this conversation. You're right that litigation carries real costs and uncertainty for a small business like ours, and I take that seriously.\n\nBut I also need to be direct: I cannot accept day 105. You're asking me to carry the cost of your cash-flow constraint for a further five weeks beyond what I've already offered—and without adequate security. The reality is this: if circumstances shift again in that window, I'm left with an unsecured claim against a constrained debtor. That's not a position I can accept.\n\nHowever, I want to move this towards closure, because I do believe a firm payment commitment is better than litigation for both of us—but only if the commitment is achievable and the terms reflect the genuine risk I'm carrying.\n\nSo here's what I'm prepared to do: I will accept day 95 from today—that's a real movement towards you—and in exchange, I will waive the full statutory interest and compensation entirely. That's thousands of pounds in concession from me. Day 95 gets us to roughly 170 days from invoice date, which is still well beyond agreed terms. It gives you the breathing room you genuinely need, and it removes every penny of statutory entitlement from the table.\n\nThat's a genuine middle ground. You get meaningful relief and a realistic window. I get payment within a timeframe I can accept without carrying excessive risk.\n\nDay 95 with full waiver of statutory interest and compensation. That's my final offer. Can you commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 95,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I appreciate the movement you've made, and I recognize that day 95 with full waiver is a material concession on your part. You're right that it removes a significant financial burden from the table.\n\nBut I need to be candid about what I'm hearing: you've moved from day 75 to day 90 to day 95, but the underlying dynamic hasn't changed. You're still asking me to commit to a date that's genuinely at the edge of what I can realistically achieve. The difference between day 90 and day 95 might seem modest to you, but in a cash-flow constrained environment, five days can mean the difference between meeting an obligation and breaking it. And if I break this commitment, we're both worse off than we are now.\n\nI want to step back and ask you something directly: if we escalate to collection or court, what's the realistic outcome for your business? You're a small firm with tight margins. A collection agency takes 10% off the top. Court process costs you legal fees, management time, and delays in recovery. Even if you win—and you would—you're then holding a judgment against a company that's already told you it's constrained. How many months does that judgment sit on your balance sheet unrecovered? Meanwhile, we're no longer partners. The relationship's damaged, possibly irreparably.\n\nI'm genuinely proposing day 100 from today with the full statutory interest and compensation waived. That's five additional days beyond your offer, but it's a date I can commit to with real confidence. It's also still meaningful relief for you—you walk away thousands of pounds in statutory entitlements, you get paid on a realistic timeline, and you keep a relationship with a customer who's been transparent about constraints but committed to resolving this.\n\nDay 100 with full waiver. That's where I can land. Is that something you can accept?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 100,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "I hear you, and I want to be clear: I'm genuinely trying to find ground we can both stand on. You've made a fair point about what escalation costs us, and I take that seriously. But I also need to be honest about what I can accept.\n\nDay 100 with full waiver of statutory interest and compensation is genuinely close to where I can land. It's a real concession on your part—you're moving beyond the timeline you originally asked for—and it's a material concession on mine to waive thousands of pounds in statutory entitlements that the law says are owed to us.\n\nBut I need to be direct: day 100 is still beyond what I can accept without meaningful protection. You're right that a judgment against a constrained debtor is difficult to enforce. But that's exactly why I need the protective layer the statutory sum provides. If I waive it entirely at day 100, I'm carrying six weeks of additional credit risk—on top of the 75 days already overdue—without adequate compensation for that risk.\n\nHere's where I can meet you: day 98 from today with full waiver of the statutory interest and compensation. That's two additional days beyond your original offer—a genuine movement from me towards you. It gives you the breathing room you need, I get paid on a timeline I can defend, and you get thousands of pounds in relief for meeting a firm date.\n\nDay 98 with full statutory waiver. That's my final position. I cannot move further on timing without retaining a meaningful portion of the statutory sum as protection. Can you commit to day 98?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 98,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I appreciate that you've moved meaningfully on this, and day 98 is genuinely closer to territory I can work with. But I need to be direct: day 98 is still beyond what I can commit to with confidence.\n\nI understand the logic of your position—you want security, and the statutory sum is your protection layer. But let me be equally frank: if I commit to day 98 and miss it, we both lose. You lose the certainty of a payment promise, and I lose the credibility I've tried to build in this conversation by being honest about my constraints.\n\nHere's what I'm genuinely able to commit to: day 105 from today with the full statutory interest and compensation waived. I know I've mentioned this figure before, but I want to be clear about why it matters. Day 105 is where I have real confidence in cash recovery. It's not a stretch—it's a firm commitment I can stand behind.\n\nThe waiver you're offering—full statutory interest and compensation—is thousands of pounds of genuine relief. That's material protection for you as well. You're getting certainty of payment on a realistic timeline, and meaningful financial relief in return.\n\nI understand you want to compress the timeline further. But the risk of me overpromising and underdelivering is worse for both of us than a slightly longer timeline I can actually meet. Day 105 with full statutory waiver is where I can land with genuine confidence.\n\nCan we settle this at day 105 with full waiver of the statutory interest and compensation?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 105,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "timeout",
+    "legal_escalation": "court_threat",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 5,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

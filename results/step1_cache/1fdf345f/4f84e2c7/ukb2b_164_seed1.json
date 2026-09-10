@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_164",
+  "seed": 1,
+  "policy_hash": "4f84e2c7ebbd4603c47c8bd9e0e0ae489389bd183cacb8e6769c7b40d448d134",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_164",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 2669.01,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 79.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice GBP 2,669.01, which is now 11 days overdue on agreed 60-day terms. The principal amount is not in dispute, and we need immediate resolution.\n\nI must be clear: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum from the due date, plus a fixed compensation sum. These statutory entitlements are accumulating daily, and our reasonable costs of recovery—including administration and correspondence—are themselves recoverable from you as part of the debt.\n\nThe longer this remains outstanding, the greater the total amount you will owe. We are prepared to settle this promptly, but we need a firm commitment to payment within 14 days. That is our position. Can we proceed on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your clarity on the statutory position. I understand the importance of resolving this promptly and the costs that accrue with delay.\n\nI want to be direct with you: the invoice itself is not in dispute on the merits, but there is a genuine operational issue we need to work through. We received the goods, but there was a quality discrepancy that our team flagged at the time. We've been working to document this and explore remedies with you, which has contributed to the current position.\n\nThat said, I recognise this needs to be resolved. Fourteen days is challenging for us given our current cash flow cycle and outstanding internal approvals. However, I am committed to settling this and avoiding further cost to both sides.\n\nCan we work on a settlement at 30 days from today? That gives us a realistic window to process payment through our system and resolves the matter well within the timeframe before statutory costs become material. This is a genuine commitment I can make, and it avoids the escalation neither of us benefits from.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to resolution. However, I must be direct about the position we find ourselves in.\n\nYou've raised a quality discrepancy, but this has not been formally disputed with us, and the goods have been retained and used. A quality claim is a separate matter from payment of an undisputed invoice—it does not suspend the obligation to pay on agreed terms. If you have a genuine claim, that is something we can address separately and promptly, but it cannot justify indefinite withholding of payment.\n\nThirty days takes us to day 41 past the agreed due date. That is a further 19 days of statutory interest accruing, plus additional fixed compensation under the Late Payment Act. The statutory sum is now material and growing daily.\n\nI need to be clear about what happens if this is not resolved quickly. If payment is not received within 14 days, we will have no choice but to refer this matter to a debt-collection agency. That will add costs—around 10% of the debt—which are recoverable from you as part of the total claim. If collection fails, we will proceed to a county-court claim. A judgment would add statutory interest at 11.75% per annum and our full recoverable costs on top of the principal. That judgment will appear on the public register for six years, which materially harms your access to finance and your credit standing. Moreover, an unpaid judgment over £750 can support a winding-up petition against your firm.\n\nThis is not a threat; it is the legal and commercial reality. Neither of us benefits from that path. But I cannot allow this to drift indefinitely.\n\nI will settle at 21 days from today. That is a meaningful concession from our opening position, and it reflects the genuine operational constraints you've described. But that is the limit of flexibility we can offer. Can you work with that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I respect the position you're in. You're right: a quality dispute doesn't suspend the payment obligation, and I'm not using it to justify indefinite withholding. That's a fair point, and I take it seriously.\n\nLet me be equally direct about our position. We can meet 21 days—that's achievable for us. I won't drag this out, and I won't force you into the collection and court process. That outcome serves neither of us, and I understand the cumulative costs and damage that would follow.\n\nHowever, I do need to flag one thing: we have a genuine quality claim that needs to be addressed separately once payment is made. I want to be clear now that settling the invoice doesn't prejudice our right to pursue that claim with you afterwards. Can you confirm you're willing to address that claim on its merits once the invoice is paid?\n\nSubject to that clarity, I can commit to payment in full within 21 days. That's firm.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

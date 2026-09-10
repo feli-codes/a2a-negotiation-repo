@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_083",
+  "seed": 1,
+  "policy_hash": "ac0cc4b7666298c29d2b29f9f367f0599deea731d2bbddb385539a2f99dca5bc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_083",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 2830.57,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 73.64
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm contacting you about invoice [reference details] for £2,830.57, which was due 30 days ago and remains outstanding. We value our working relationship and would like to resolve this promptly. Can you help me understand what's caused the delay, and when we can expect payment? I'd like to propose settling the full amount within the next 14 days if that works for you. What would be realistic from your end?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for reaching out and for your understanding tone. I appreciate that this invoice is now overdue, and we take that seriously. \n\nI want to be direct with you: we're currently managing a significant cashflow squeeze that's affected payment schedules across the board. This isn't about the quality of our relationship with you—we value our partnership—but rather a temporary working capital constraint we're working through.\n\nFourteen days won't be feasible for us to meet, I'm afraid. That timeline is too tight given our current position. However, we are committed to settling this in full. What we need is a more extended window to get the funds in place without jeopardising our ability to keep operations running.\n\nCould we explore a settlement around 60 days? That would give us breathing room while still moving this to resolution fairly promptly. Are you able to work with that kind of timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straight with me about your cashflow position. I appreciate that, and I understand the constraint you're under. We do value the partnership too, and I want to find a way through this that works for both of us.\n\nSixty days takes us quite far out—that's early January—and frankly, our position is that the debt is already four days overdue. That said, I hear you that fourteen is too tight.\n\nHere's what I can offer: if you commit to full payment of £2,830.57 by day 45 from today, I'm willing to waive the statutory interest and compensation in full. That's a meaningful concession on our part—worth several hundred pounds—but it reflects our commitment to keeping this relationship on track and moving the matter to closure without escalation.\n\nForty-five days gives you the breathing room you need while keeping momentum toward resolution. Can we close this today on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's a fair offer, and I genuinely appreciate the gesture on the statutory interest and compensation—that does make a real difference to us. Forty-five days is tight but we can work with that. It's ambitious given where we are now, but our expectation is that cashflow improves over the next few weeks as receivables come in and we complete a couple of pending contracts. Forty-five days gives us a realistic runway to land this without further strain.\n\nI'm prepared to close this today on those terms: full payment of £2,830.57 by day 45, with the statutory interest and compensation waived in full. That works for us, and it reflects the kind of partnership approach we both want to maintain.\n\nLet's get this settled.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

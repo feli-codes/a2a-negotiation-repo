@@ -1,0 +1,4316 @@
+{
+ "schema_version": 1,
+ "report": "policy_features",
+ "generated_utc": "2026-09-02T17:04:05+00:00",
+ "git_commit": "23fdab932c94f93a2ac999e61d6cb869bafc0263",
+ "banner": "ZERO COST, PURE RE-SCORING. No negotiation was run and no API call was made for this report. The policy matrices are decoded from the tuning-run reports and from the pre-committed hand-set modules; every reward is recomputed from cached records. The sealed test SPLIT is never loaded and the unlock ledger is never written.",
+ "cost_usd": 0.0,
+ "api_calls": 0,
+ "test_split_touched": false,
+ "verdict": "NONE. The verdict rule was fixed in advance by the design layer and is applied by the human against the numbers below. Nothing in this file classifies or concludes.",
+ "provenance": {
+  "cell_register": "results/matched_cells_register.json, VARIANT 1 (the 2026-09-02 exclusion ruling: a machinery fault means exclusion stands). Every reward here is recomputed from the cached records and checked cell by cell against the register's creditor_reward_w030 column.",
+  "w_rel": 0.3,
+  "weights_version": "preregistered-2026-07-30",
+  "estimator": "seeds averaged within scenario, then the plain mean over scenarios (descriptive); no intervals anywhere in this report",
+  "violations": "protocol violations are excluded by analysis.rescore_records, which reads the flag stored in the record at negotiation time and never re-derives it",
+  "seed_sets": {
+   "S3": {
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "policies": [
+     "COOP",
+     "ESC",
+     "bo_s1",
+     "bo_s2",
+     "bo_s3",
+     "bo_d1",
+     "bo_d2",
+     "bo_d3",
+     "cmaes_s1",
+     "cmaes_s2",
+     "cmaes_s3",
+     "random_s1",
+     "random_s2"
+    ],
+    "source_report": "test_eval_real_s3_report.json"
+   },
+   "S2": {
+    "seeds": [
+     1,
+     2
+    ],
+    "policies": [
+     "F10",
+     "F20",
+     "F30"
+    ],
+    "source_report": "phase_b_steps12_real_report.json"
+   }
+  },
+  "seed_choice": "A CHOICE THE INSTRUCTION DID NOT SPECIFY. The instruction asked for three seeds; the frontier cells have no third seed, F10/F20/F30 having been run at seeds {1, 2} only. Each point is therefore taken at the largest seed block it was actually reported at, its seed set is printed beside it on the figure and stated in the caption, and the whole figure held at seeds {1, 2} is carried as a sensitivity in frontier_points_seed_1_2_sensitivity.",
+  "rows_used": "blocks A and B only for the tuned creditors, that is the tuned creditor against the fixed debtor on its own and on the cross condition. Block C and the robustness block pair the same creditor with a different debtor and are a different experiment, not another seed of this one.",
+  "source_reports": {
+   "s3": "test_eval_real_s3_report.json",
+   "steps12": "phase_b_steps12_real_report.json"
+  },
+  "run_level_source": "run_level_generalisation.json",
+  "manifest": "test_eval_manifest.json",
+  "horizon": 8,
+  "horizon_convention": "d_1 is the opener itself, so the opening move is the first of the eight turns and the hitting probability uses the exponent T - 1 = 7",
+  "entropy_base": "bits (base two); a four-state row runs from 0 to 2",
+  "figure_backend": "hand-written SVG (matplotlib is not importable in this environment and no package was installed)",
+  "api_calls": 0
+ },
+ "m_definition": {
+  "quote": "for escalation mass m, each row takes COOP's own S2/S3/S4 proportions scaled by (1 - m), with m placed in the S5 column:\n\n    F(m)[i] = [(1-m)*COOP[i][0], (1-m)*COOP[i][1], (1-m)*COOP[i][2], m]",
+  "source": "src/negotiation/frontier_policies.py, module docstring",
+  "levels": [
+   0.1,
+   0.2,
+   0.3
+  ],
+  "opener": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "encoding_note": "The creditor is FOUR states {S2, S3, S4, S5} with a THREE-state opener over {S2, S3, S4}: twelve transition logits with the diagonal fixed at zero, plus two opener logits with S2 fixed at zero, fourteen free parameters. All eleven tuning-run reports, Bayesian optimisation, CMA-ES and random search alike, store the winner as a flat fourteen-float confirm.winner_theta; the baseline reports differ only in carrying optimiser/optimiser_config where a BO report carries bo_config, which analysis.load_run_report already handles. No special case was needed.",
+ "policies": {
+  "COOP": {
+   "kind": "handset",
+   "arm": "handset",
+   "tuned_condition": "",
+   "source": "scripts/run_differential_probe.py",
+   "matrix": [
+    [
+     0.6,
+     0.05,
+     0.35,
+     0.0
+    ],
+    [
+     0.6,
+     0.1,
+     0.3,
+     0.0
+    ],
+    [
+     0.5,
+     0.05,
+     0.45,
+     0.0
+    ],
+    [
+     0.6,
+     0.05,
+     0.35,
+     0.0
+    ]
+   ],
+   "opener": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": []
+  },
+  "ESC": {
+   "kind": "handset",
+   "arm": "handset",
+   "tuned_condition": "",
+   "source": "scripts/run_differential_probe.py",
+   "matrix": [
+    [
+     0.1,
+     0.45,
+     0.05,
+     0.4
+    ],
+    [
+     0.05,
+     0.45,
+     0.05,
+     0.45
+    ],
+    [
+     0.1,
+     0.45,
+     0.1,
+     0.35
+    ],
+    [
+     0.05,
+     0.3,
+     0.05,
+     0.6
+    ]
+   ],
+   "opener": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": []
+  },
+  "F10": {
+   "kind": "handset",
+   "arm": "handset",
+   "tuned_condition": "",
+   "source": "src/negotiation/frontier_policies.py",
+   "matrix": [
+    [
+     0.54,
+     0.045,
+     0.315,
+     0.1
+    ],
+    [
+     0.54,
+     0.09,
+     0.27,
+     0.1
+    ],
+    [
+     0.45,
+     0.045,
+     0.405,
+     0.1
+    ],
+    [
+     0.54,
+     0.045,
+     0.315,
+     0.1
+    ]
+   ],
+   "opener": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": []
+  },
+  "F20": {
+   "kind": "handset",
+   "arm": "handset",
+   "tuned_condition": "",
+   "source": "src/negotiation/frontier_policies.py",
+   "matrix": [
+    [
+     0.48,
+     0.04,
+     0.28,
+     0.2
+    ],
+    [
+     0.48,
+     0.08,
+     0.24,
+     0.2
+    ],
+    [
+     0.4,
+     0.04,
+     0.36,
+     0.2
+    ],
+    [
+     0.48,
+     0.04,
+     0.28,
+     0.2
+    ]
+   ],
+   "opener": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": []
+  },
+  "F30": {
+   "kind": "handset",
+   "arm": "handset",
+   "tuned_condition": "",
+   "source": "src/negotiation/frontier_policies.py",
+   "matrix": [
+    [
+     0.42,
+     0.035,
+     0.245,
+     0.3
+    ],
+    [
+     0.42,
+     0.07,
+     0.21,
+     0.3
+    ],
+    [
+     0.35,
+     0.035,
+     0.315,
+     0.3
+    ],
+    [
+     0.42,
+     0.035,
+     0.245,
+     0.3
+    ]
+   ],
+   "opener": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": []
+  },
+  "PRIOR": {
+   "kind": "prior",
+   "arm": "prior",
+   "tuned_condition": "",
+   "source": "negotiation.encoding.prior_theta",
+   "matrix": [
+    [
+     0.55,
+     0.2,
+     0.2,
+     0.049999999999999996
+    ],
+    [
+     0.25,
+     0.3,
+     0.25,
+     0.2
+    ],
+    [
+     0.33,
+     0.12,
+     0.44999999999999996,
+     0.1
+    ],
+    [
+     0.1,
+     0.15,
+     0.3,
+     0.44999999999999996
+    ]
+   ],
+   "opener": [
+    0.5499999999999999,
+    0.28,
+    0.16999999999999998,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    -1.0116009116784799,
+    -1.0116009116784799,
+    -2.3978952727983707,
+    -0.1823215567939546,
+    -0.1823215567939546,
+    -0.4054651081081643,
+    -0.31015492830383945,
+    -1.3217558399823195,
+    -1.504077396776274,
+    -1.504077396776274,
+    -1.0986122886681098,
+    -0.40546510810816444,
+    -0.6751286750572669,
+    -1.1741198411762548
+   ]
+  },
+  "bo_d1": {
+   "kind": "tuned",
+   "arm": "bo",
+   "tuned_condition": "distressed",
+   "source": "results/step1_distressed_20260814_real_report.json",
+   "matrix": [
+    [
+     0.015760816884091648,
+     0.11947529408563101,
+     0.8605114448825487,
+     0.004252444147728603
+    ],
+    [
+     0.013472712857903683,
+     0.01773804349524095,
+     0.9684643600476038,
+     0.0003248835992514936
+    ],
+    [
+     0.9791170829475981,
+     0.0003284571896698429,
+     0.017933154921058996,
+     0.002621304941673149
+    ],
+    [
+     0.545015800060186,
+     0.000561634480320475,
+     0.44444025287693656,
+     0.009982312582556916
+    ]
+   ],
+   "opener": [
+    0.017980286735531543,
+    0.00032932043896389293,
+    0.9816903928255046,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0000000000000002,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    2.025582690110376,
+    4.0,
+    -1.3100330046168096,
+    -0.27504531290825196,
+    4.0,
+    -4.0,
+    4.0,
+    -4.0,
+    -1.9229789666917696,
+    4.0,
+    -2.877718816752323,
+    3.796000846515307,
+    -4.0,
+    4.0
+   ]
+  },
+  "bo_d2": {
+   "kind": "tuned",
+   "arm": "bo",
+   "tuned_condition": "distressed",
+   "source": "results/step1_distressed_20260815_real_report.json",
+   "matrix": [
+    [
+     0.8593769881217337,
+     0.015740038583725673,
+     0.048371142070015805,
+     0.07651183122452491
+    ],
+    [
+     0.2562082681772202,
+     0.013366491591914258,
+     0.7297857133520957,
+     0.0006395268787697912
+    ],
+    [
+     0.8220990766165217,
+     0.04291306314492975,
+     0.03666001116856085,
+     0.09832784906998782
+    ],
+    [
+     0.49538030581346526,
+     0.00016618157919933503,
+     0.49538030581346526,
+     0.009073206793870135
+    ]
+   ],
+   "opener": [
+    0.8913282150933679,
+    0.092346539187642,
+    0.016325245718990113,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0000000000000002,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    -4.0,
+    -2.8773042966239277,
+    -2.4187623088988652,
+    2.953239713599522,
+    4.0,
+    -3.0397775756289227,
+    3.1101743718925166,
+    0.15748973473137837,
+    0.9866207468827515,
+    4.0,
+    -4.0,
+    4.0,
+    -2.267164495763271,
+    -4.0
+   ]
+  },
+  "bo_d3": {
+   "kind": "tuned",
+   "arm": "bo",
+   "tuned_condition": "distressed",
+   "source": "results/step1_distressed_20260816_real_report.json",
+   "matrix": [
+    [
+     0.017092135677578058,
+     0.00031305338490776965,
+     0.9331989881112643,
+     0.04939582282624983
+    ],
+    [
+     0.004004015631025353,
+     0.020633856008822272,
+     0.04273685156751552,
+     0.9326252767926367
+    ],
+    [
+     0.31285571425663394,
+     0.01214075522505541,
+     0.6628627752932552,
+     0.01214075522505541
+    ],
+    [
+     0.7053890852287281,
+     0.00023663167622457805,
+     0.2814546313339434,
+     0.01291965176110392
+    ]
+   ],
+   "opener": [
+    0.946049312458781,
+    0.036623189963288776,
+    0.01732749757793028,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    0.9999999999999999,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    -4.0,
+    4.0,
+    1.061247406620271,
+    -1.639635457010656,
+    0.7281283600940999,
+    3.811070265271919,
+    -0.7508258858967277,
+    -4.0,
+    -4.0,
+    4.0,
+    -4.0,
+    3.0812217225219847,
+    -3.251613049709752,
+    -4.0
+   ]
+  },
+  "bo_s1": {
+   "kind": "tuned",
+   "arm": "bo",
+   "tuned_condition": "staller",
+   "source": "results/step1_staller_20260804_real_report.json",
+   "matrix": [
+    [
+     0.030924488324284016,
+     0.0020245230961229016,
+     0.9364063643150885,
+     0.030644624264504622
+    ],
+    [
+     0.0005399406593961036,
+     0.017298781535830757,
+     0.6744341339855411,
+     0.3077271438192321
+    ],
+    [
+     0.8991248117345277,
+     0.010139789296718188,
+     0.04558072420227336,
+     0.045154674766480656
+    ],
+    [
+     0.5958508927398481,
+     0.14032980687763263,
+     0.19254806885807366,
+     0.07127123152444549
+    ]
+   ],
+   "opener": [
+    0.6551588354101135,
+    0.08312670801267452,
+    0.26171445657721193,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    0.9999999999999999,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    -2.7262142077088356,
+    3.4105011597275734,
+    -0.009091116487979889,
+    -3.466932103037834,
+    3.663237951695919,
+    2.8785774260759354,
+    2.9819369465112686,
+    -1.5030176937580109,
+    -0.009391099214553833,
+    2.1234976947307587,
+    0.6775026544928551,
+    0.9938530698418617,
+    -2.0645116567611694,
+    -0.9176236540079117
+   ]
+  },
+  "bo_s2": {
+   "kind": "tuned",
+   "arm": "bo",
+   "tuned_condition": "staller",
+   "source": "results/step1_staller_20260805_real_report.json",
+   "matrix": [
+    [
+     0.01740539792370036,
+     0.00031879098308521946,
+     0.9503025272247694,
+     0.03197328386844496
+    ],
+    [
+     0.00030364243417515705,
+     0.016578315177524346,
+     0.9051453393592266,
+     0.07797270302907391
+    ],
+    [
+     0.5034687494563709,
+     0.15139405925716148,
+     0.3389294812982628,
+     0.006207709988204964
+    ],
+    [
+     0.9813672085456016,
+     0.0003292120227160599,
+     0.0003292120227160599,
+     0.017974367408966324
+    ]
+   ],
+   "opener": [
+    0.01782119225902705,
+    0.009174679013105397,
+    0.9730041287278677,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    0.9999999999999999,
+    1.0,
+    1.0,
+    1.0,
+    1.0000000000000002
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    -4.0,
+    4.0,
+    0.6081202913724448,
+    -4.0,
+    4.0,
+    1.5482632774903546,
+    0.39572957763929195,
+    -0.8059059644628755,
+    -4.0,
+    4.0,
+    -4.0,
+    -4.0,
+    -0.6639409170928802,
+    4.0
+   ]
+  },
+  "bo_s3": {
+   "kind": "tuned",
+   "arm": "bo",
+   "tuned_condition": "staller",
+   "source": "results/step1_staller_20260806_real_report.json",
+   "matrix": [
+    [
+     0.4018725339350148,
+     0.10569327692566331,
+     0.4850736369284676,
+     0.007360552210854302
+    ],
+    [
+     0.9779913526051418,
+     0.017912536450620475,
+     0.00032807954921085296,
+     0.0037680313950268704
+    ],
+    [
+     0.07192904860407091,
+     0.01639754922824235,
+     0.8952758529394444,
+     0.01639754922824235
+    ],
+    [
+     0.0032778970202048145,
+     0.0009703170108957323,
+     0.9427742722283022,
+     0.05297751374059727
+    ]
+   ],
+   "opener": [
+    0.37022193590800057,
+    0.13106696580347094,
+    0.49871109828852844,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    -1.3355936729661007,
+    0.1881657495562005,
+    -4.0,
+    4.0,
+    -4.0,
+    -1.558948139385788,
+    -2.5214516892608314,
+    -4.0,
+    -4.0,
+    -2.7826654900858205,
+    -4.0,
+    2.878959327525974,
+    -1.0383942706646094,
+    0.2979243141505744
+   ]
+  },
+  "cmaes_s1": {
+   "kind": "tuned",
+   "arm": "cmaes",
+   "tuned_condition": "staller",
+   "source": "results/baseline_cmaes_staller_20260804_real_report.json",
+   "matrix": [
+    [
+     0.516451633629576,
+     0.15863801897402843,
+     0.2934911032775446,
+     0.03141924411885102
+    ],
+    [
+     0.27890639796148187,
+     0.2328882383596673,
+     0.3908616210236416,
+     0.09734374265520933
+    ],
+    [
+     0.1925998429339272,
+     0.11482185464443369,
+     0.5405295005622179,
+     0.15204880185942116
+    ],
+    [
+     0.06162694141003752,
+     0.19562558912082195,
+     0.3102530399346587,
+     0.4324944295344819
+    ]
+   ],
+   "opener": [
+    0.6810830658274897,
+    0.2032502756592673,
+    0.11566665851324302,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    -1.180356645060817,
+    -0.5651343153417415,
+    -2.799561066424661,
+    0.18031755955626927,
+    0.5177949121209653,
+    -0.8723102218281358,
+    -1.0319345318637547,
+    -1.549167378489125,
+    -1.2683476815428398,
+    -1.9484703111221486,
+    -0.7933668738298078,
+    -0.33218122422426966,
+    -1.2092461702786765,
+    -1.7729718541747819
+   ]
+  },
+  "cmaes_s2": {
+   "kind": "tuned",
+   "arm": "cmaes",
+   "tuned_condition": "staller",
+   "source": "results/baseline_cmaes_staller_20260805_real_report.json",
+   "matrix": [
+    [
+     0.6709869464999051,
+     0.12527613050098013,
+     0.15850497028255034,
+     0.045231952716564536
+    ],
+    [
+     0.15748818623487892,
+     0.3171999245640333,
+     0.36066440397748567,
+     0.16464748522360206
+    ],
+    [
+     0.33524764662558787,
+     0.08346329275353145,
+     0.45497330649561646,
+     0.12631575412526416
+    ],
+    [
+     0.1390023614782018,
+     0.09641367222801056,
+     0.40392327898743574,
+     0.3606606873063519
+    ]
+   ],
+   "opener": [
+    0.60439337754314,
+    0.18154149392273294,
+    0.21406512853412699,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    -1.6782293380222428,
+    -1.44296373190681,
+    -2.696945927384958,
+    -0.7001818045224287,
+    0.12841564514638756,
+    -0.6557255167039682,
+    -0.30536924780984026,
+    -1.695831822728511,
+    -1.2814539928594724,
+    -0.9534466699296639,
+    -1.3192895723166118,
+    0.11328736446289706,
+    -1.202741029032071,
+    -1.03794496559768
+   ]
+  },
+  "cmaes_s3": {
+   "kind": "tuned",
+   "arm": "cmaes",
+   "tuned_condition": "staller",
+   "source": "results/baseline_cmaes_staller_20260806_real_report.json",
+   "matrix": [
+    [
+     0.5523764413516193,
+     0.1283567649881673,
+     0.2635134836401133,
+     0.05575331002010012
+    ],
+    [
+     0.3941056456170215,
+     0.24330467940808403,
+     0.21473346411430894,
+     0.1478562108605856
+    ],
+    [
+     0.3357232275992788,
+     0.09894613973811452,
+     0.4505798995658202,
+     0.11475073309678649
+    ],
+    [
+     0.03981269601743048,
+     0.2573751299545809,
+     0.20322509881567727,
+     0.4995870752123114
+    ]
+   ],
+   "opener": [
+    0.6277804471683988,
+    0.17568554302173664,
+    0.19653400980986466,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    -1.4594161595424995,
+    -0.7401252348371286,
+    -2.2932929916834692,
+    0.48230452675631696,
+    -0.1249169254155649,
+    -0.4980742294174413,
+    -0.2942483257189163,
+    -1.5159597598090744,
+    -1.3677731812859317,
+    -2.529596050810188,
+    -0.6632472373742684,
+    -0.8994676817748672,
+    -1.2734947892898516,
+    -1.1613550046760206
+   ]
+  },
+  "random_s1": {
+   "kind": "tuned",
+   "arm": "random",
+   "tuned_condition": "staller",
+   "source": "results/baseline_random_staller_20260804_real_report.json",
+   "matrix": [
+    [
+     0.35790258729556673,
+     0.10936388861471445,
+     0.5251951271887512,
+     0.0075383969009675976
+    ],
+    [
+     0.8952692531664252,
+     0.05260281156023677,
+     0.010925850689783063,
+     0.04120208458355486
+    ],
+    [
+     0.7069899890254655,
+     0.03935682875416279,
+     0.11574532069634756,
+     0.1379078615240242
+    ],
+    [
+     0.08753178265325179,
+     0.18879660546836086,
+     0.6798542412751705,
+     0.04381737060321694
+    ]
+   ],
+   "opener": [
+    0.03258014533077828,
+    0.9644953352603304,
+    0.002924519408891317,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    0.9999999999999999,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    -1.1855800971388817,
+    0.3835090175271034,
+    -3.860251300036907,
+    2.834354944527149,
+    -1.5716379657387733,
+    -0.24428071826696396,
+    1.8096242398023605,
+    -1.0787227675318718,
+    0.17519352585077286,
+    0.691971629858017,
+    1.4606399461627007,
+    2.7418480962514877,
+    3.387901932001114,
+    -2.410572901368141
+   ]
+  },
+  "random_s2": {
+   "kind": "tuned",
+   "arm": "random",
+   "tuned_condition": "staller",
+   "source": "results/baseline_random_staller_20260805_real_report.json",
+   "matrix": [
+    [
+     0.12254605926427371,
+     0.36540092393312223,
+     0.5047598330806796,
+     0.007293183721924428
+    ],
+    [
+     0.9512591791857582,
+     0.04346349720590435,
+     0.003968357425054203,
+     0.0013089661832832008
+    ],
+    [
+     0.6964156874493679,
+     0.019101762061974375,
+     0.04672256583194468,
+     0.2377599846567131
+    ],
+    [
+     0.0014976225357323533,
+     0.6481778790461736,
+     0.32137977021480424,
+     0.028944728203289836
+    ]
+   ],
+   "opener": [
+    0.9083877560384969,
+    0.021830217561977387,
+    0.06978202639952581,
+    0.0
+   ],
+   "row_sums_and_opener_sum": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_sum_to_one_within_1e_9": true,
+   "theta": [
+    1.0925082191824913,
+    1.4155957847833633,
+    -2.8215467780828476,
+    3.085865117609501,
+    -2.393569178879261,
+    -3.502683788537979,
+    2.7017194777727127,
+    -0.8944466710090637,
+    1.6270344406366348,
+    -2.9615092128515244,
+    3.1087770760059357,
+    2.4072354212403297,
+    -3.728376194834709,
+    -2.5662948563694954
+   ]
+  }
+ },
+ "feature_definitions": [
+  {
+   "key": "o_S5",
+   "name": "occupancy o(S5)",
+   "note": "PRIMARY feature of the verdict rule"
+  },
+  {
+   "key": "p_persistence",
+   "name": "persistence p = P[S5->S5]",
+   "note": "SECONDARY feature"
+  },
+  {
+   "key": "h_hitting",
+   "name": "hitting probability h",
+   "note": ""
+  },
+  {
+   "key": "o_S2",
+   "name": "occupancy o(S2)",
+   "note": ""
+  },
+  {
+   "key": "o_S3",
+   "name": "occupancy o(S3)",
+   "note": ""
+  },
+  {
+   "key": "o_S4",
+   "name": "occupancy o(S4)",
+   "note": ""
+  },
+  {
+   "key": "expected_sojourn",
+   "name": "expected sojourn 1/(1-p)",
+   "note": "a strictly increasing transform of p, so it separates exactly as p does"
+  },
+  {
+   "key": "return_split",
+   "name": "return split P[S5->S2] + P[S5->S4]",
+   "note": ""
+  },
+  {
+   "key": "P_S2_S5",
+   "name": "entry P[S2->S5]",
+   "note": ""
+  },
+  {
+   "key": "P_S3_S5",
+   "name": "entry P[S3->S5]",
+   "note": ""
+  },
+  {
+   "key": "rho_S2",
+   "name": "opener rho(S2)",
+   "note": ""
+  },
+  {
+   "key": "rho_S3",
+   "name": "opener rho(S3)",
+   "note": ""
+  },
+  {
+   "key": "rho_S4",
+   "name": "opener rho(S4)",
+   "note": ""
+  },
+  {
+   "key": "mean_row_entropy",
+   "name": "mean row entropy (bits)",
+   "note": ""
+  },
+  {
+   "key": "mean_row_tv_from_prior",
+   "name": "mean row TV from the prior",
+   "note": ""
+  },
+  {
+   "key": "opener_tv_from_prior",
+   "name": "opener TV from the prior",
+   "note": ""
+  }
+ ],
+ "features": {
+  "COOP": {
+   "o_S2": 0.6215502201171874,
+   "o_S3": 0.04570637119140625,
+   "o_S4": 0.33274340869140623,
+   "o_S5": 0.0,
+   "h_hitting": 1.1102230246251565e-16,
+   "p_persistence": 0.0,
+   "expected_sojourn": 1.0,
+   "return_split": 0.95,
+   "P_S2_S5": 0.0,
+   "P_S3_S5": 0.0,
+   "rho_S2": 1.0,
+   "rho_S3": 0.0,
+   "rho_S4": 0.0,
+   "mean_row_entropy": 1.2266780961254944,
+   "mean_row_tv_from_prior": 0.32999999999999996,
+   "opener_tv_from_prior": 0.45000000000000007
+  },
+  "ESC": {
+   "o_S2": 0.047747485058593754,
+   "o_S3": 0.4617850958984375,
+   "o_S4": 0.045706371191406255,
+   "o_S5": 0.4447610478515625,
+   "h_hitting": 0.9821500210937499,
+   "p_persistence": 0.6,
+   "expected_sojourn": 2.5,
+   "return_split": 0.1,
+   "P_S2_S5": 0.4,
+   "P_S3_S5": 0.45,
+   "rho_S2": 0.0,
+   "rho_S3": 1.0,
+   "rho_S4": 0.0,
+   "mean_row_entropy": 1.5432017258960213,
+   "mean_row_tv_from_prior": 0.47000000000000003,
+   "opener_tv_from_prior": 0.72
+  },
+  "F10": {
+   "o_S2": 0.5746470009542224,
+   "o_S3": 0.04095282475819697,
+   "o_S4": 0.29690017428758075,
+   "o_S5": 0.08750000000000002,
+   "h_hitting": 0.5217030999999999,
+   "p_persistence": 0.1,
+   "expected_sojourn": 1.1111111111111112,
+   "return_split": 0.855,
+   "P_S2_S5": 0.1,
+   "P_S3_S5": 0.1,
+   "rho_S2": 1.0,
+   "rho_S3": 0.0,
+   "rho_S4": 0.0,
+   "mean_row_entropy": 1.573005880102226,
+   "mean_row_tv_from_prior": 0.2625,
+   "opener_tv_from_prior": 0.45000000000000007
+  },
+  "F20": {
+   "o_S2": 0.52709203023872,
+   "o_S3": 0.03624131944448,
+   "o_S4": 0.26166665031680003,
+   "o_S5": 0.17500000000000002,
+   "h_hitting": 0.7902848,
+   "p_persistence": 0.2,
+   "expected_sojourn": 1.25,
+   "return_split": 0.76,
+   "P_S2_S5": 0.2,
+   "P_S3_S5": 0.2,
+   "rho_S2": 1.0,
+   "rho_S3": 0.0,
+   "rho_S4": 0.0,
+   "mean_row_entropy": 1.7032705717877576,
+   "mean_row_tv_from_prior": 0.2525,
+   "opener_tv_from_prior": 0.45000000000000007
+  },
+  "F30": {
+   "o_S2": 0.4789012431858398,
+   "o_S3": 0.031571317350811944,
+   "o_S4": 0.2270274394633482,
+   "o_S5": 0.2625,
+   "h_hitting": 0.9176457,
+   "p_persistence": 0.3,
+   "expected_sojourn": 1.4285714285714286,
+   "return_split": 0.665,
+   "P_S2_S5": 0.3,
+   "P_S3_S5": 0.3,
+   "rho_S2": 1.0,
+   "rho_S3": 0.0,
+   "rho_S4": 0.0,
+   "mean_row_entropy": 1.7399655665185385,
+   "mean_row_tv_from_prior": 0.27625,
+   "opener_tv_from_prior": 0.45000000000000007
+  },
+  "PRIOR": {
+   "o_S2": 0.3960767473057469,
+   "o_S3": 0.20373316268765937,
+   "o_S4": 0.27527590514111716,
+   "o_S5": 0.12491418486547655,
+   "h_hitting": 0.5190775160338125,
+   "p_persistence": 0.44999999999999996,
+   "expected_sojourn": 1.8181818181818181,
+   "return_split": 0.4,
+   "P_S2_S5": 0.049999999999999996,
+   "P_S3_S5": 0.2,
+   "rho_S2": 0.5499999999999999,
+   "rho_S3": 0.28,
+   "rho_S4": 0.16999999999999998,
+   "mean_row_entropy": 1.783107162060198,
+   "mean_row_tv_from_prior": 0.0,
+   "opener_tv_from_prior": 0.0
+  },
+  "bo_d1": {
+   "o_S2": 0.4552848685011558,
+   "o_S3": 0.04588164324112484,
+   "o_S4": 0.4960034799924798,
+   "o_S5": 0.002830008265239869,
+   "h_hitting": 0.022284998045694504,
+   "p_persistence": 0.009982312582556916,
+   "expected_sojourn": 1.0100829638797633,
+   "return_split": 0.9894560529371226,
+   "P_S2_S5": 0.004252444147728603,
+   "P_S3_S5": 0.0003248835992514936,
+   "rho_S2": 0.017980286735531543,
+   "rho_S3": 0.00032932043896389293,
+   "rho_S4": 0.9816903928255046,
+   "mean_row_entropy": 0.5364394029594158,
+   "mean_row_tv_from_prior": 0.6543872352037183,
+   "opener_tv_from_prior": 0.8116903928255046
+  },
+  "bo_d2": {
+   "o_S2": 0.8263630359825751,
+   "o_S3": 0.02639482882617076,
+   "o_S4": 0.08418979068819797,
+   "o_S5": 0.06305234450305643,
+   "h_hitting": 0.42376221076098286,
+   "p_persistence": 0.009073206793870135,
+   "expected_sojourn": 1.0091562836488797,
+   "return_split": 0.9907606116269305,
+   "P_S2_S5": 0.07651183122452491,
+   "P_S3_S5": 0.0006395268787697912,
+   "rho_S2": 0.8913282150933679,
+   "rho_S3": 0.092346539187642,
+   "rho_S4": 0.016325245718990113,
+   "mean_row_entropy": 0.9252687202368174,
+   "mean_row_tv_from_prior": 0.47618562227975664,
+   "opener_tv_from_prior": 0.3413282150933679
+  },
+  "bo_d3": {
+   "o_S2": 0.3153277513166792,
+   "o_S3": 0.01160321533257569,
+   "o_S4": 0.6421753282350937,
+   "o_S5": 0.030893705115651503,
+   "h_hitting": 0.2255177596758,
+   "p_persistence": 0.01291965176110392,
+   "expected_sojourn": 1.0130887539035243,
+   "return_split": 0.9868437165626716,
+   "P_S2_S5": 0.04939582282624983,
+   "P_S3_S5": 0.9326252767926367,
+   "rho_S2": 0.946049312458781,
+   "rho_S3": 0.036623189963288776,
+   "rho_S4": 0.01732749757793028,
+   "mean_row_entropy": 0.718291169529876,
+   "mean_row_tv_from_prior": 0.5710190313564711,
+   "opener_tv_from_prior": 0.396049312458781
+  },
+  "bo_s1": {
+   "o_S2": 0.4717902551698543,
+   "o_S3": 0.020378684228257775,
+   "o_S4": 0.4686251855918972,
+   "o_S5": 0.039205875009990634,
+   "h_hitting": 0.26184418583359736,
+   "p_persistence": 0.07127123152444549,
+   "expected_sojourn": 1.0767406307887204,
+   "return_split": 0.7883989615979218,
+   "P_S2_S5": 0.030644624264504622,
+   "P_S3_S5": 0.3077271438192321,
+   "rho_S2": 0.6551588354101135,
+   "rho_S3": 0.08312670801267452,
+   "rho_S4": 0.26171445657721193,
+   "mean_row_entropy": 0.9028707420463449,
+   "mean_row_tv_from_prior": 0.5833858366485594,
+   "opener_tv_from_prior": 0.19687329198732553
+  },
+  "bo_s2": {
+   "o_S2": 0.2917203787637041,
+   "o_S3": 0.08381052900703705,
+   "o_S4": 0.6072260504056726,
+   "o_S5": 0.017243041823586634,
+   "h_hitting": 0.1301807731938639,
+   "p_persistence": 0.017974367408966324,
+   "expected_sojourn": 1.0183033587031143,
+   "return_split": 0.9816964205683176,
+   "P_S2_S5": 0.03197328386844496,
+   "P_S3_S5": 0.07797270302907391,
+   "rho_S2": 0.01782119225902705,
+   "rho_S3": 0.009174679013105397,
+   "rho_S4": 0.9730041287278677,
+   "mean_row_entropy": 0.6191709607808907,
+   "mean_row_tv_from_prior": 0.6229194709607825,
+   "opener_tv_from_prior": 0.8030041287278676
+  },
+  "bo_s3": {
+   "o_S2": 0.21272093657487068,
+   "o_S3": 0.047984502366744404,
+   "o_S4": 0.726877080850308,
+   "o_S5": 0.012417480208076974,
+   "h_hitting": 0.09201449600435596,
+   "p_persistence": 0.05297751374059727,
+   "expected_sojourn": 1.0559411360440347,
+   "return_split": 0.9460521692485071,
+   "P_S2_S5": 0.007360552210854302,
+   "P_S3_S5": 0.0037680313950268704,
+   "rho_S2": 0.37022193590800057,
+   "rho_S3": 0.13106696580347094,
+   "rho_S4": 0.49871109828852844,
+   "mean_row_entropy": 0.6377714707455392,
+   "mean_row_tv_from_prior": 0.525278778675339,
+   "opener_tv_from_prior": 0.32871109828852846
+  },
+  "cmaes_s1": {
+   "o_S2": 0.35911814963106997,
+   "o_S3": 0.16472988808970215,
+   "o_S4": 0.36412351122363923,
+   "o_S5": 0.11202845105558873,
+   "h_hitting": 0.48818516490825625,
+   "p_persistence": 0.4324944295344819,
+   "expected_sojourn": 1.762097241053884,
+   "return_split": 0.37187998134469624,
+   "P_S2_S5": 0.03141924411885102,
+   "P_S3_S5": 0.09734374265520933,
+   "rho_S2": 0.6810830658274897,
+   "rho_S3": 0.2032502756592673,
+   "rho_S4": 0.11566665851324302,
+   "mean_row_entropy": 1.7285255454282626,
+   "mean_row_tv_from_prior": 0.11542901343494692,
+   "opener_tv_from_prior": 0.13108306582748971
+  },
+  "cmaes_s2": {
+   "o_S2": 0.4685869843057905,
+   "o_S3": 0.1438699727217808,
+   "o_S4": 0.28555344796246285,
+   "o_S5": 0.10198959500996596,
+   "h_hitting": 0.47563960400754923,
+   "p_persistence": 0.3606606873063519,
+   "expected_sojourn": 1.564114672984562,
+   "return_split": 0.5429256404656375,
+   "P_S2_S5": 0.045231952716564536,
+   "P_S3_S5": 0.16464748522360206,
+   "rho_S2": 0.60439337754314,
+   "rho_S3": 0.18154149392273294,
+   "rho_S4": 0.21406512853412699,
+   "mean_row_entropy": 1.697756412548145,
+   "mean_row_tv_from_prior": 0.1070784056883825,
+   "opener_tv_from_prior": 0.0984585060772671
+  },
+  "cmaes_s3": {
+   "o_S2": 0.43380464330304247,
+   "o_S3": 0.15557751922972649,
+   "o_S4": 0.28945849411944363,
+   "o_S5": 0.12115934334778751,
+   "h_hitting": 0.479669108973223,
+   "p_persistence": 0.4995870752123114,
+   "expected_sojourn": 1.998349663778713,
+   "return_split": 0.24303779483310775,
+   "P_S2_S5": 0.05575331002010012,
+   "P_S3_S5": 0.1478562108605856,
+   "rho_S2": 0.6277804471683988,
+   "rho_S3": 0.17568554302173664,
+   "rho_S4": 0.19653400980986466,
+   "mean_row_entropy": 1.7235554961227109,
+   "mean_row_tv_from_prior": 0.09844123651440799,
+   "opener_tv_from_prior": 0.10431445697826344
+  },
+  "random_s1": {
+   "o_S2": 0.4866113624718009,
+   "o_S3": 0.19251003092429006,
+   "o_S4": 0.27634415939319584,
+   "o_S5": 0.04453444721071311,
+   "h_hitting": 0.30272403329378184,
+   "p_persistence": 0.04381737060321694,
+   "expected_sojourn": 1.0458253154325337,
+   "return_split": 0.7673860239284223,
+   "P_S2_S5": 0.0075383969009675976,
+   "P_S3_S5": 0.04120208458355486,
+   "rho_S2": 0.03258014533077828,
+   "rho_S3": 0.9644953352603304,
+   "rho_S4": 0.002924519408891317,
+   "mean_row_entropy": 1.1693599487721051,
+   "mean_row_tv_from_prior": 0.4510032694120493,
+   "opener_tv_from_prior": 0.6844953352603304
+  },
+  "random_s2": {
+   "o_S2": 0.48189190751320216,
+   "o_S3": 0.20603216958606566,
+   "o_S4": 0.25579793199997564,
+   "o_S5": 0.05627799090075669,
+   "h_hitting": 0.38864063577144736,
+   "p_persistence": 0.028944728203289836,
+   "expected_sojourn": 1.0298074981352343,
+   "return_split": 0.3228773927505366,
+   "P_S2_S5": 0.007293183721924428,
+   "P_S3_S5": 0.0013089661832832008,
+   "rho_S2": 0.9083877560384969,
+   "rho_S3": 0.021830217561977387,
+   "rho_S4": 0.06978202639952581,
+   "mean_row_entropy": 1.0066194977850729,
+   "mean_row_tv_from_prior": 0.5487883143916548,
+   "opener_tv_from_prior": 0.3583877560384969
+  }
+ },
+ "b3_assertion": {
+  "status": "IMPLEMENTATION ASSERTION, NOT EVIDENCE",
+  "why_it_cannot_fail": "every row of F(m) carries S5 mass m and the opener carries none, so o(S5) = 0.875m and p = m exactly; the ordering is a property of the construction, not a measurement of it",
+  "monotone_COOP_F10_F20_F30": true,
+  "esc_above_f30": true,
+  "o_S5": {
+   "COOP": 0.0,
+   "F10": 0.08750000000000002,
+   "F20": 0.17500000000000002,
+   "F30": 0.2625,
+   "ESC": 0.4447610478515625
+  },
+  "p": {
+   "COOP": 0.0,
+   "F10": 0.1,
+   "F20": 0.2,
+   "F30": 0.3,
+   "ESC": 0.6
+  },
+  "closed_form_check": {
+   "F10": {
+    "m": 0.1,
+    "o_S5_observed": 0.08750000000000002,
+    "o_S5_closed_form_0p875m": 0.08750000000000001,
+    "o_S5_matches": true,
+    "p_observed": 0.1,
+    "p_equals_m": true
+   },
+   "F20": {
+    "m": 0.2,
+    "o_S5_observed": 0.17500000000000002,
+    "o_S5_closed_form_0p875m": 0.17500000000000002,
+    "o_S5_matches": true,
+    "p_observed": 0.2,
+    "p_equals_m": true
+   },
+   "F30": {
+    "m": 0.3,
+    "o_S5_observed": 0.2625,
+    "o_S5_closed_form_0p875m": 0.2625,
+    "o_S5_matches": true,
+    "p_observed": 0.3,
+    "p_equals_m": true
+   }
+  },
+  "all_closed_form_checks_passed": true,
+  "collinearity_note": "Along the frontier line, occupancy and persistence are perfectly collinear (o(S5) = 0.875m and p = m exactly), so the line varies how often the creditor escalates and how long it stays at once as a single quantity; the tuned policies are the only points where the two can come apart, which is why both are reported.",
+  "disclosure": "The frontier is a ONE-DIMENSIONAL slice through the taxonomy anchored at COOP with the opener held at S2, not a path from COOP to ESC. ESC differs from COOP in three respects at once, its S5 mass, its S2/S3/S4 shape and its opener, so it does not lie on the line these four points trace."
+ },
+ "frontier_points": {
+  "staller": [
+   {
+    "label": "COOP",
+    "o_S5": 0.0,
+    "p_persistence": 0.0,
+    "mean_creditor_reward": 0.8782147373183844,
+    "cell_mean_creditor_reward_diagnostic": 0.8782147373183845,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "D",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "2d16045cf05a",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "F10",
+    "o_S5": 0.08750000000000002,
+    "p_persistence": 0.1,
+    "mean_creditor_reward": 0.8828313036132438,
+    "cell_mean_creditor_reward_diagnostic": 0.8828313036132438,
+    "seeds": [
+     1,
+     2
+    ],
+    "seed_set": "S2",
+    "family": "frontier",
+    "source_report": "phase_b_steps12_real_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 36,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "19e82c2ee54c",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 36
+   },
+   {
+    "label": "F20",
+    "o_S5": 0.17500000000000002,
+    "p_persistence": 0.2,
+    "mean_creditor_reward": 0.8133013789126111,
+    "cell_mean_creditor_reward_diagnostic": 0.8133013789126111,
+    "seeds": [
+     1,
+     2
+    ],
+    "seed_set": "S2",
+    "family": "frontier",
+    "source_report": "phase_b_steps12_real_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 36,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "ff8bcbf053a8",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 36
+   },
+   {
+    "label": "F30",
+    "o_S5": 0.2625,
+    "p_persistence": 0.3,
+    "mean_creditor_reward": 0.7065723345259987,
+    "cell_mean_creditor_reward_diagnostic": 0.6990027769605968,
+    "seeds": [
+     1,
+     2
+    ],
+    "seed_set": "S2",
+    "family": "frontier",
+    "source_report": "phase_b_steps12_real_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 36,
+    "n_excluded_protocol_violations": 1,
+    "policy_hash": "c4341c6b5eea",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 35
+   },
+   {
+    "label": "ESC",
+    "o_S5": 0.4447610478515625,
+    "p_persistence": 0.6,
+    "mean_creditor_reward": 0.5775438779428543,
+    "cell_mean_creditor_reward_diagnostic": 0.5775438779428543,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "D",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "bbbd4bcc27d3",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "cmaes_s1",
+    "o_S5": 0.11202845105558873,
+    "p_persistence": 0.4324944295344819,
+    "mean_creditor_reward": 0.8155455335771199,
+    "cell_mean_creditor_reward_diagnostic": 0.8155455335771199,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "A",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "241c301d9c03",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "cmaes_s2",
+    "o_S5": 0.10198959500996596,
+    "p_persistence": 0.3606606873063519,
+    "mean_creditor_reward": 0.8169566184829928,
+    "cell_mean_creditor_reward_diagnostic": 0.8169566184829927,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "A",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "20791237b7a4",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "cmaes_s3",
+    "o_S5": 0.12115934334778751,
+    "p_persistence": 0.4995870752123114,
+    "mean_creditor_reward": 0.8372185868241837,
+    "cell_mean_creditor_reward_diagnostic": 0.8372185868241837,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "A",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "e357f36f5a4c",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "random_s1",
+    "o_S5": 0.04453444721071311,
+    "p_persistence": 0.04381737060321694,
+    "mean_creditor_reward": 0.8335939082276812,
+    "cell_mean_creditor_reward_diagnostic": 0.8335939082276811,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "A",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "e91a6cd42fe2",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "random_s2",
+    "o_S5": 0.05627799090075669,
+    "p_persistence": 0.028944728203289836,
+    "mean_creditor_reward": 0.8423737572848027,
+    "cell_mean_creditor_reward_diagnostic": 0.8423737572848028,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "A",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "d808e1e96e94",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "bo_s1",
+    "o_S5": 0.039205875009990634,
+    "p_persistence": 0.07127123152444549,
+    "mean_creditor_reward": 0.905775189504737,
+    "cell_mean_creditor_reward_diagnostic": 0.905775189504737,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "A",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "91577c86c297",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "bo_s2",
+    "o_S5": 0.017243041823586634,
+    "p_persistence": 0.017974367408966324,
+    "mean_creditor_reward": 0.8437659560656685,
+    "cell_mean_creditor_reward_diagnostic": 0.8437659560656685,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "A",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "6fe82178a521",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "bo_s3",
+    "o_S5": 0.012417480208076974,
+    "p_persistence": 0.05297751374059727,
+    "mean_creditor_reward": 0.872788681204665,
+    "cell_mean_creditor_reward_diagnostic": 0.872788681204665,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "A",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "4804e6bc730c",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "bo_d1",
+    "o_S5": 0.002830008265239869,
+    "p_persistence": 0.009982312582556916,
+    "mean_creditor_reward": 0.9020186866083796,
+    "cell_mean_creditor_reward_diagnostic": 0.9020186866083797,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "B",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "1fdc5168a1bb",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "bo_d2",
+    "o_S5": 0.06305234450305643,
+    "p_persistence": 0.009073206793870135,
+    "mean_creditor_reward": 0.8994730117177924,
+    "cell_mean_creditor_reward_diagnostic": 0.8994730117177925,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "B",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "4deb295cf194",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   },
+   {
+    "label": "bo_d3",
+    "o_S5": 0.030893705115651503,
+    "p_persistence": 0.01291965176110392,
+    "mean_creditor_reward": 0.9075021227005229,
+    "cell_mean_creditor_reward_diagnostic": 0.9075021227005229,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "B",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 18,
+    "n_cells_grid": 54,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "8938bd39e5f1",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 54
+   }
+  ],
+  "distressed": [
+   {
+    "label": "COOP",
+    "o_S5": 0.0,
+    "p_persistence": 0.0,
+    "mean_creditor_reward": 0.7744202702232433,
+    "cell_mean_creditor_reward_diagnostic": 0.7724903925048896,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "D",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 15,
+    "n_cells_grid": 45,
+    "n_excluded_protocol_violations": 1,
+    "policy_hash": "2d16045cf05a",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 44
+   },
+   {
+    "label": "F10",
+    "o_S5": 0.08750000000000002,
+    "p_persistence": 0.1,
+    "mean_creditor_reward": 0.7180930231713187,
+    "cell_mean_creditor_reward_diagnostic": 0.7180930231713187,
+    "seeds": [
+     1,
+     2
+    ],
+    "seed_set": "S2",
+    "family": "frontier",
+    "source_report": "phase_b_steps12_real_report.json",
+    "n_scenarios": 15,
+    "n_cells_grid": 30,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "19e82c2ee54c",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 30
+   },
+   {
+    "label": "F20",
+    "o_S5": 0.17500000000000002,
+    "p_persistence": 0.2,
+    "mean_creditor_reward": 0.6901816692425252,
+    "cell_mean_creditor_reward_diagnostic": 0.6901816692425253,
+    "seeds": [
+     1,
+     2
+    ],
+    "seed_set": "S2",
+    "family": "frontier",
+    "source_report": "phase_b_steps12_real_report.json",
+    "n_scenarios": 15,
+    "n_cells_grid": 30,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "ff8bcbf053a8",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 30
+   },
+   {
+    "label": "F30",
+    "o_S5": 0.2625,
+    "p_persistence": 0.3,
+    "mean_creditor_reward": 0.6226672660538112,
+    "cell_mean_creditor_reward_diagnostic": 0.6226672660538112,
+    "seeds": [
+     1,
+     2
+    ],
+    "seed_set": "S2",
+    "family": "frontier",
+    "source_report": "phase_b_steps12_real_report.json",
+    "n_scenarios": 15,
+    "n_cells_grid": 30,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "c4341c6b5eea",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 30
+   },
+   {
+    "label": "ESC",
+    "o_S5": 0.4447610478515625,
+    "p_persistence": 0.6,
+    "mean_creditor_reward": 0.3943188934434013,
+    "cell_mean_creditor_reward_diagnostic": 0.3943188934434014,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "D",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 15,
+    "n_cells_grid": 45,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "bbbd4bcc27d3",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 45
+   },
+   {
+    "label": "bo_d1",
+    "o_S5": 0.002830008265239869,
+    "p_persistence": 0.009982312582556916,
+    "mean_creditor_reward": 0.8889008007948648,
+    "cell_mean_creditor_reward_diagnostic": 0.8894003082425516,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "A",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 15,
+    "n_cells_grid": 45,
+    "n_excluded_protocol_violations": 1,
+    "policy_hash": "1fdc5168a1bb",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 44
+   },
+   {
+    "label": "bo_d2",
+    "o_S5": 0.06305234450305643,
+    "p_persistence": 0.009073206793870135,
+    "mean_creditor_reward": 0.7952342735177699,
+    "cell_mean_creditor_reward_diagnostic": 0.7952342735177699,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "A",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 15,
+    "n_cells_grid": 45,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "4deb295cf194",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 45
+   },
+   {
+    "label": "bo_d3",
+    "o_S5": 0.030893705115651503,
+    "p_persistence": 0.01291965176110392,
+    "mean_creditor_reward": 0.8335975743917458,
+    "cell_mean_creditor_reward_diagnostic": 0.8335975743917458,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "A",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 15,
+    "n_cells_grid": 45,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "8938bd39e5f1",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 45
+   },
+   {
+    "label": "bo_s1",
+    "o_S5": 0.039205875009990634,
+    "p_persistence": 0.07127123152444549,
+    "mean_creditor_reward": 0.8478208859512352,
+    "cell_mean_creditor_reward_diagnostic": 0.8478208859512352,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "B",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 15,
+    "n_cells_grid": 45,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "91577c86c297",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 45
+   },
+   {
+    "label": "bo_s2",
+    "o_S5": 0.017243041823586634,
+    "p_persistence": 0.017974367408966324,
+    "mean_creditor_reward": 0.7768339061578413,
+    "cell_mean_creditor_reward_diagnostic": 0.7768339061578413,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "B",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 15,
+    "n_cells_grid": 45,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "6fe82178a521",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 45
+   },
+   {
+    "label": "bo_s3",
+    "o_S5": 0.012417480208076974,
+    "p_persistence": 0.05297751374059727,
+    "mean_creditor_reward": 0.7509574727046489,
+    "cell_mean_creditor_reward_diagnostic": 0.7509574727046489,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "seed_set": "S3",
+    "family": "B",
+    "source_report": "test_eval_real_s3_report.json",
+    "n_scenarios": 15,
+    "n_cells_grid": 45,
+    "n_excluded_protocol_violations": 0,
+    "policy_hash": "4804e6bc730c",
+    "config_hash": "1fdf345fdde9",
+    "register_cells_matched": 45
+   }
+  ]
+ },
+ "frontier_points_seed_1_2_sensitivity": {
+  "staller": {
+   "COOP": 0.8718503748575107,
+   "F10": 0.8828313036132438,
+   "F20": 0.8133013789126111,
+   "F30": 0.7065723345259987,
+   "ESC": 0.5842375631648697,
+   "cmaes_s1": 0.832580757094813,
+   "cmaes_s2": 0.8026947398604203,
+   "cmaes_s3": 0.8309288767556643,
+   "random_s1": 0.8365085158741165,
+   "random_s2": 0.8853720029741419,
+   "bo_s1": 0.9201024941356974,
+   "bo_s2": 0.8377473331628941,
+   "bo_s3": 0.8798773968726146,
+   "bo_d1": 0.8872572253836477,
+   "bo_d2": 0.9099680445787774,
+   "bo_d3": 0.9122648270615021
+  },
+  "distressed": {
+   "COOP": 0.8014292423705882,
+   "F10": 0.7180930231713187,
+   "F20": 0.6901816692425252,
+   "F30": 0.6226672660538112,
+   "ESC": 0.3557831525418342,
+   "bo_d1": 0.8678922932575769,
+   "bo_d2": 0.7841552725317853,
+   "bo_d3": 0.8539052595639407,
+   "bo_s1": 0.8131890698728081,
+   "bo_s2": 0.7697538563135918,
+   "bo_s3": 0.7698392177508004
+  }
+ },
+ "arm_analysis": {
+  "labels": {
+   "staller_tuned": [
+    "bo_s1",
+    "bo_s2",
+    "bo_s3"
+   ],
+   "distressed_tuned": [
+    "bo_d1",
+    "bo_d2",
+    "bo_d3"
+   ]
+  },
+  "floor_note": "The exact p is computed by complete enumeration of the C(6,3) = 20 ways to label three of the six Bayesian-optimisation winners as the distressed arm. The attainable floor is 1/20 = 0.05 for a ONE-SIDED statistic, attained only when the observed labelling is the single most extreme of the twenty, and 2/20 = 0.10 for the TWO-SIDED absolute-difference statistic, because the twenty labellings come in mirror pairs and a partition and its complement carry the same absolute difference. That floor bounds everything this block can establish: no feature, however cleanly it separates, can produce a p below it.",
+  "criteria_note": "Criteria 2 and 3 of the human verdict rule are not independent: a narrow distressed range makes 2 easier and 3 harder, so both firing is one observation, not two.",
+  "per_feature": {
+   "o_S5": {
+    "name": "occupancy o(S5)",
+    "note": "PRIMARY feature of the verdict rule",
+    "values": {
+     "bo_s1": 0.039205875009990634,
+     "bo_s2": 0.017243041823586634,
+     "bo_s3": 0.012417480208076974,
+     "bo_d1": 0.002830008265239869,
+     "bo_d2": 0.06305234450305643,
+     "bo_d3": 0.030893705115651503
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.039205875009990634,
+      "bo_s2": 0.017243041823586634,
+      "bo_s3": 0.012417480208076974
+     },
+     "distressed_values": {
+      "bo_d1": 0.002830008265239869,
+      "bo_d2": 0.06305234450305643,
+      "bo_d3": 0.030893705115651503
+     },
+     "staller_min": 0.012417480208076974,
+     "staller_max": 0.039205875009990634,
+     "distressed_min": 0.002830008265239869,
+     "distressed_max": 0.06305234450305643
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": -0.009303220280764517,
+     "observed_absolute_difference": 0.009303220280764517,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 14,
+     "p_exact_two_sided": 0.7,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 7,
+     "p_exact_one_sided_observed_direction": 0.35,
+     "one_sided_direction": "distressed-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      0.009303220280764517,
+      0.01569486824265592,
+      -0.02445335591588845,
+      -0.0030142629909518347,
+      0.018911909319662364,
+      -0.021236314838882015,
+      0.0002027780860546051,
+      -0.014844666876990608,
+      0.006594426047946009,
+      -0.03355379811059837,
+      0.03355379811059837,
+      -0.006594426047946009,
+      0.014844666876990608,
+      -0.0002027780860546051,
+      0.021236314838882015,
+      -0.018911909319662364,
+      0.0030142629909518347,
+      0.02445335591588845,
+      -0.01569486824265592,
+      -0.009303220280764517
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.02678839480191366,
+     "distressed_range": 0.06022233623781656,
+     "observed_ratio": 0.4448249017794151,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 18,
+     "p_exact_one_sided": 0.9,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      2.2480755820992493,
+      1.3919905922870233,
+      0.612620040230144,
+      2.742011275444051,
+      1.2593322655625883,
+      0.5542366359851033,
+      2.2480755820992493,
+      0.3068002017492706,
+      1.3919905922870233,
+      0.44818542801881395,
+      2.2312193513753016,
+      0.7183956598133414,
+      3.259450268605886,
+      0.4448249017794151,
+      1.8042834685992821,
+      0.7940716102856815,
+      0.3646958015656068,
+      1.6323331499640923,
+      0.7183956598133414,
+      0.4448249017794151
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.039205875009990634,
+     "distressed_min": 0.002830008265239869,
+     "distressed_max": 0.06305234450305643,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": 0.5428571428571428,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "p_persistence": {
+    "name": "persistence p = P[S5->S5]",
+    "note": "SECONDARY feature",
+    "values": {
+     "bo_s1": 0.07127123152444549,
+     "bo_s2": 0.017974367408966324,
+     "bo_s3": 0.05297751374059727,
+     "bo_d1": 0.009982312582556916,
+     "bo_d2": 0.009073206793870135,
+     "bo_d3": 0.01291965176110392
+    },
+    "separation": {
+     "separates_completely": true,
+     "direction": "distressed-tuned lower",
+     "staller_values": {
+      "bo_s1": 0.07127123152444549,
+      "bo_s2": 0.017974367408966324,
+      "bo_s3": 0.05297751374059727
+     },
+     "distressed_values": {
+      "bo_d1": 0.009982312582556916,
+      "bo_d2": 0.009073206793870135,
+      "bo_d3": 0.01291965176110392
+     },
+     "staller_min": 0.017974367408966324,
+     "staller_max": 0.07127123152444549,
+     "distressed_min": 0.009073206793870135,
+     "distressed_max": 0.01291965176110392
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": 0.0367493138454927,
+     "observed_absolute_difference": 0.0367493138454927,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 2,
+     "p_exact_two_sided": 0.1,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 1,
+     "p_exact_one_sided_observed_direction": 0.05,
+     "one_sided_direction": "staller-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      -0.0367493138454927,
+      -0.008085846406799137,
+      -0.007479775881007952,
+      -0.010044072525830474,
+      -0.031421277294553095,
+      -0.030815206768761913,
+      -0.03337950341358444,
+      -0.002151739330068344,
+      -0.004716035974890866,
+      -0.004109965449099681,
+      0.004109965449099681,
+      0.004716035974890866,
+      0.002151739330068344,
+      0.03337950341358444,
+      0.030815206768761913,
+      0.031421277294553095,
+      0.010044072525830474,
+      0.007479775881007952,
+      0.008085846406799137,
+      0.0367493138454927
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.05329686411547917,
+     "distressed_range": 0.0038464449672337853,
+     "observed_ratio": 13.856135878581986,
+     "distressed_range_at_most_half_staller": true,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 1,
+     "p_exact_one_sided": 0.05,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      0.0721701929573123,
+      0.7163498345982451,
+      0.6912631284399091,
+      0.752409911176206,
+      0.1452327887123588,
+      0.12849370797591692,
+      0.15254360980794213,
+      0.6440375261595996,
+      0.7163498345982451,
+      0.6912631284399091,
+      1.4466271364087795,
+      1.395965981566585,
+      1.5527045542873987,
+      6.555502398684781,
+      7.7824822378651115,
+      6.88549747523304,
+      1.3290627690386858,
+      1.4466271364087795,
+      1.395965981566585,
+      13.856135878581986
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.07127123152444549,
+     "distressed_min": 0.009073206793870135,
+     "distressed_max": 0.01291965176110392,
+     "inside_distressed_range": false,
+     "position_if_outside": "above"
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": -0.08571428571428572,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "h_hitting": {
+    "name": "hitting probability h",
+    "note": "",
+    "values": {
+     "bo_s1": 0.26184418583359736,
+     "bo_s2": 0.1301807731938639,
+     "bo_s3": 0.09201449600435596,
+     "bo_d1": 0.022284998045694504,
+     "bo_d2": 0.42376221076098286,
+     "bo_d3": 0.2255177596758
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.26184418583359736,
+      "bo_s2": 0.1301807731938639,
+      "bo_s3": 0.09201449600435596
+     },
+     "distressed_values": {
+      "bo_d1": 0.022284998045694504,
+      "bo_d2": 0.42376221076098286,
+      "bo_d3": 0.2255177596758
+     },
+     "staller_min": 0.09201449600435596,
+     "staller_max": 0.26184418583359736,
+     "distressed_min": 0.022284998045694504,
+     "distressed_max": 0.42376221076098286
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": -0.06250850448355338,
+     "observed_absolute_difference": 0.06250850448355338,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 14,
+     "p_exact_two_sided": 0.7,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 7,
+     "p_exact_one_sided_observed_direction": 0.35,
+     "one_sided_direction": "distressed-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      0.06250850448355338,
+      0.10899483645599436,
+      -0.15865663868753122,
+      -0.026493671297409316,
+      0.13443902124899962,
+      -0.13321245389452593,
+      -0.0010494865044040347,
+      -0.08672612192208495,
+      0.045436845468036946,
+      -0.2222146296754886,
+      0.2222146296754886,
+      -0.045436845468036946,
+      0.08672612192208495,
+      0.0010494865044040347,
+      0.13321245389452593,
+      -0.13443902124899962,
+      0.026493671297409316,
+      0.15865663868753122,
+      -0.10899483645599436,
+      -0.06250850448355338
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.1698296898292414,
+     "distressed_range": 0.40147721271528836,
+     "observed_ratio": 0.4230120277079782,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 18,
+     "p_exact_one_sided": 0.9,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      2.3639989752025192,
+      1.3848256784471338,
+      0.6922534452936664,
+      3.049269380658073,
+      1.2255068998941734,
+      0.6126123936654662,
+      2.3639989752025192,
+      0.3325301148937667,
+      1.3848256784471338,
+      0.5442562178035848,
+      1.8373699138167445,
+      0.7221125485782038,
+      3.007246427348301,
+      0.4230120277079782,
+      1.632353524578018,
+      0.8159888778156641,
+      0.32794741138422695,
+      1.4445576353553315,
+      0.7221125485782038,
+      0.4230120277079782
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.26184418583359736,
+     "distressed_min": 0.022284998045694504,
+     "distressed_max": 0.42376221076098286,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": 0.5428571428571428,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "o_S2": {
+    "name": "occupancy o(S2)",
+    "note": "",
+    "values": {
+     "bo_s1": 0.4717902551698543,
+     "bo_s2": 0.2917203787637041,
+     "bo_s3": 0.21272093657487068,
+     "bo_d1": 0.4552848685011558,
+     "bo_d2": 0.8263630359825751,
+     "bo_d3": 0.3153277513166792
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.4717902551698543,
+      "bo_s2": 0.2917203787637041,
+      "bo_s3": 0.21272093657487068
+     },
+     "distressed_values": {
+      "bo_d1": 0.4552848685011558,
+      "bo_d2": 0.8263630359825751,
+      "bo_d3": 0.3153277513166792
+     },
+     "staller_min": 0.21272093657487068,
+     "staller_max": 0.4717902551698543,
+     "distressed_min": 0.3153277513166792,
+     "distressed_max": 0.8263630359825751
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": -0.20691469509732702,
+     "observed_absolute_difference": 0.20691469509732702,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 6,
+     "p_exact_two_sided": 0.3,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 3,
+     "p_exact_one_sided_observed_direction": 0.15,
+     "one_sided_direction": "distressed-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      0.20691469509732702,
+      0.045205407146470256,
+      -0.20218003784114263,
+      0.13851015193612132,
+      0.09787170193902589,
+      -0.14951374304858694,
+      0.19117644672867695,
+      -0.3112230309994437,
+      0.029467158777820246,
+      -0.2179182862097927,
+      0.2179182862097927,
+      -0.029467158777820246,
+      0.3112230309994437,
+      -0.19117644672867695,
+      0.14951374304858694,
+      -0.09787170193902589,
+      -0.13851015193612132,
+      0.20218003784114263,
+      -0.045205407146470256,
+      -0.20691469509732702
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.2590693185949836,
+     "distressed_range": 0.5110352846658959,
+     "observed_ratio": 0.5069499628863351,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 11,
+     "p_exact_one_sided": 0.55,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      1.9725812668107705,
+      3.4077998588926994,
+      0.453693562702358,
+      3.4077998588926994,
+      2.0637050350786823,
+      0.2665470473673927,
+      2.0637050350786823,
+      0.27650997480725203,
+      3.921975452876224,
+      0.4746520234603141,
+      2.106806566860892,
+      0.2549735489207713,
+      3.616506061660431,
+      0.48456537295887026,
+      3.751682901299068,
+      0.48456537295887026,
+      0.2934444631161324,
+      2.204130898493797,
+      0.2934444631161324,
+      0.5069499628863351
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.4717902551698543,
+     "distressed_min": 0.3153277513166792,
+     "distressed_max": 0.8263630359825751,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": 0.5428571428571428,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "o_S3": {
+    "name": "occupancy o(S3)",
+    "note": "",
+    "values": {
+     "bo_s1": 0.020378684228257775,
+     "bo_s2": 0.08381052900703705,
+     "bo_s3": 0.047984502366744404,
+     "bo_d1": 0.04588164324112484,
+     "bo_d2": 0.02639482882617076,
+     "bo_d3": 0.01160321533257569
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.020378684228257775,
+      "bo_s2": 0.08381052900703705,
+      "bo_s3": 0.047984502366744404
+     },
+     "distressed_values": {
+      "bo_d1": 0.04588164324112484,
+      "bo_d2": 0.02639482882617076,
+      "bo_d3": 0.01160321533257569
+     },
+     "staller_min": 0.020378684228257775,
+     "staller_max": 0.08381052900703705,
+     "distressed_min": 0.01160321533257569,
+     "distressed_max": 0.04588164324112484
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": 0.022764676067389317,
+     "observed_absolute_difference": 0.022764676067389317,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 8,
+     "p_exact_two_sided": 0.4,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 4,
+     "p_exact_one_sided_observed_direction": 0.2,
+     "one_sided_direction": "staller-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      -0.022764676067389317,
+      -0.02136276998364293,
+      -0.00837156037367355,
+      0.0014895152887231672,
+      0.00252124777655216,
+      0.015512457386521544,
+      0.025373533048918265,
+      0.016914363470267927,
+      0.02677543913266463,
+      0.039766648742634025,
+      -0.039766648742634025,
+      -0.02677543913266463,
+      -0.016914363470267927,
+      -0.025373533048918265,
+      -0.015512457386521544,
+      -0.00252124777655216,
+      -0.0014895152887231672,
+      0.00837156037367355,
+      0.02136276998364293,
+      0.022764676067389317
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.06343184477877928,
+     "distressed_range": 0.03427842790854915,
+     "observed_ratio": 1.8504887373484,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 6,
+     "p_exact_one_sided": 0.3,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      0.5403977769856187,
+      0.5735492505546653,
+      0.5735492505546653,
+      0.298995661823237,
+      2.6156556314407355,
+      2.6156556314407355,
+      1.578165723684882,
+      2.8313308129472516,
+      1.6749805543604472,
+      2.5642155794792654,
+      0.38998281111882077,
+      0.5970218564010894,
+      0.353190801804985,
+      0.6336470150074515,
+      0.38231332442229315,
+      0.38231332442229315,
+      3.3445301309795896,
+      1.7435294336675093,
+      1.7435294336675093,
+      1.8504887373484
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.020378684228257775,
+     "distressed_min": 0.01160321533257569,
+     "distressed_max": 0.04588164324112484,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": -1.0,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "o_S4": {
+    "name": "occupancy o(S4)",
+    "note": "",
+    "values": {
+     "bo_s1": 0.4686251855918972,
+     "bo_s2": 0.6072260504056726,
+     "bo_s3": 0.726877080850308,
+     "bo_d1": 0.4960034799924798,
+     "bo_d2": 0.08418979068819797,
+     "bo_d3": 0.6421753282350937
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.4686251855918972,
+      "bo_s2": 0.6072260504056726,
+      "bo_s3": 0.726877080850308
+     },
+     "distressed_values": {
+      "bo_d1": 0.4960034799924798,
+      "bo_d2": 0.08418979068819797,
+      "bo_d3": 0.6421753282350937
+     },
+     "staller_min": 0.4686251855918972,
+     "staller_max": 0.726877080850308,
+     "distressed_min": 0.08418979068819797,
+     "distressed_max": 0.6421753282350937
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": 0.19345323931070207,
+     "observed_absolute_difference": 0.19345323931070207,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 10,
+     "p_exact_two_sided": 0.5,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 5,
+     "p_exact_one_sided_observed_direction": 0.25,
+     "one_sided_direction": "staller-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      -0.19345323931070207,
+      -0.03953750540548334,
+      0.2350049541307046,
+      -0.13698540423389255,
+      -0.1193048590352403,
+      0.15523760050094765,
+      -0.2167527578636495,
+      0.3091533344061665,
+      -0.06283702395843077,
+      0.21170543557775717,
+      -0.21170543557775717,
+      0.06283702395843077,
+      -0.3091533344061665,
+      0.2167527578636495,
+      -0.15523760050094765,
+      0.1193048590352403,
+      0.13698540423389255,
+      -0.2350049541307046,
+      0.03953750540548334,
+      0.19345323931070207
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.2582518952584108,
+     "distressed_range": 0.5579855375468957,
+     "observed_ratio": 0.4628290123679166,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 13,
+     "p_exact_one_sided": 0.65,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      2.1606251407702812,
+      4.636964502534865,
+      0.44141031633741384,
+      3.7031792678120543,
+      2.1606251407702812,
+      0.22743852333806672,
+      2.0252949516367207,
+      0.2905465105999121,
+      3.7031792678120543,
+      0.41376269692012313,
+      2.4168442622874964,
+      0.2700382367907425,
+      3.4417897428374844,
+      0.493755242510164,
+      4.396792528034447,
+      0.4628290123679166,
+      0.2700382367907425,
+      2.2654658556634195,
+      0.21565832549577105,
+      0.4628290123679166
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.4686251855918972,
+     "distressed_min": 0.08418979068819797,
+     "distressed_max": 0.6421753282350937,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": -0.2571428571428571,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "expected_sojourn": {
+    "name": "expected sojourn 1/(1-p)",
+    "note": "a strictly increasing transform of p, so it separates exactly as p does",
+    "values": {
+     "bo_s1": 1.0767406307887204,
+     "bo_s2": 1.0183033587031143,
+     "bo_s3": 1.0559411360440347,
+     "bo_d1": 1.0100829638797633,
+     "bo_d2": 1.0091562836488797,
+     "bo_d3": 1.0130887539035243
+    },
+    "separation": {
+     "separates_completely": true,
+     "direction": "distressed-tuned lower",
+     "staller_values": {
+      "bo_s1": 1.0767406307887204,
+      "bo_s2": 1.0183033587031143,
+      "bo_s3": 1.0559411360440347
+     },
+     "distressed_values": {
+      "bo_d1": 1.0100829638797633,
+      "bo_d2": 1.0091562836488797,
+      "bo_d3": 1.0130887539035243
+     },
+     "staller_min": 1.0183033587031143,
+     "staller_max": 1.0767406307887204,
+     "distressed_min": 1.0091562836488797,
+     "distressed_max": 1.0130887539035243
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": 0.03955237470123407,
+     "observed_absolute_difference": 0.03955237470123407,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 2,
+     "p_exact_two_sided": 0.1,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 1,
+     "p_exact_one_sided_observed_direction": 0.05,
+     "one_sided_direction": "staller-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      -0.03955237470123407,
+      -0.008980259925053025,
+      -0.00836247310446403,
+      -0.010984119940893766,
+      -0.03407211148566658,
+      -0.033454324665077584,
+      -0.03607597150150754,
+      -0.0028822098888965364,
+      -0.005503856725326495,
+      -0.0048860699047375,
+      0.0048860699047375,
+      0.005503856725326495,
+      0.0028822098888965364,
+      0.03607597150150754,
+      0.033454324665077584,
+      0.03407211148566658,
+      0.010984119940893766,
+      0.00836247310446403,
+      0.008980259925053025,
+      0.03955237470123407
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.05843727208560612,
+     "distressed_range": 0.003932470254644604,
+     "observed_ratio": 14.860194305751302,
+     "distressed_range_at_most_half_staller": true,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 1,
+     "p_exact_one_sided": 0.05,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      0.06729387109110496,
+      0.7018675354937803,
+      0.6785324428655792,
+      0.7350113568455681,
+      0.1372246506426327,
+      0.12163163766814171,
+      0.14370471856992495,
+      0.6340577952442649,
+      0.7018675354937803,
+      0.6785324428655792,
+      1.4737688824086266,
+      1.424770272778718,
+      1.577143294350256,
+      6.958713742676531,
+      8.221545143775733,
+      7.287320429069629,
+      1.3605231955757497,
+      1.4737688824086266,
+      1.424770272778718,
+      14.860194305751302
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 1.0767406307887204,
+     "distressed_min": 1.0091562836488797,
+     "distressed_max": 1.0130887539035243,
+     "inside_distressed_range": false,
+     "position_if_outside": "above"
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": -0.08571428571428572,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "return_split": {
+    "name": "return split P[S5->S2] + P[S5->S4]",
+    "note": "",
+    "values": {
+     "bo_s1": 0.7883989615979218,
+     "bo_s2": 0.9816964205683176,
+     "bo_s3": 0.9460521692485071,
+     "bo_d1": 0.9894560529371226,
+     "bo_d2": 0.9907606116269305,
+     "bo_d3": 0.9868437165626716
+    },
+    "separation": {
+     "separates_completely": true,
+     "direction": "staller-tuned lower",
+     "staller_values": {
+      "bo_s1": 0.7883989615979218,
+      "bo_s2": 0.9816964205683176,
+      "bo_s3": 0.9460521692485071
+     },
+     "distressed_values": {
+      "bo_d1": 0.9894560529371226,
+      "bo_d2": 0.9907606116269305,
+      "bo_d3": 0.9868437165626716
+     },
+     "staller_min": 0.7883989615979218,
+     "staller_max": 0.9816964205683176,
+     "distressed_min": 0.9868437165626716,
+     "distressed_max": 0.9907606116269305
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": -0.08363760990399272,
+     "observed_absolute_difference": 0.08363760990399272,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 2,
+     "p_exact_two_sided": 0.1,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 1,
+     "p_exact_one_sided_observed_direction": 0.05,
+     "one_sided_direction": "distressed-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      0.08363760990399272,
+      0.05470168744491577,
+      0.05383198165171044,
+      0.056443245027883115,
+      0.07846452165812268,
+      0.07759481586491745,
+      0.08020607924109002,
+      0.04865889340584051,
+      0.05127015678201319,
+      0.050400450988807854,
+      -0.050400450988807854,
+      -0.05127015678201319,
+      -0.04865889340584051,
+      -0.08020607924109002,
+      -0.07759481586491745,
+      -0.07846452165812268,
+      -0.056443245027883115,
+      -0.05383198165171044,
+      -0.05470168744491577,
+      -0.08363760990399272
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.19329745897039585,
+     "distressed_range": 0.003916895064258963,
+     "observed_ratio": 49.349664925722436,
+     "distressed_range_at_most_half_staller": true,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 1,
+     "p_exact_one_sided": 0.05,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      0.020263562103311705,
+      0.2223669012648571,
+      0.21448670576857565,
+      0.2252941499328873,
+      0.04508267277835435,
+      0.03834537012172314,
+      0.045676143268301474,
+      0.20157745950538034,
+      0.2223669012648571,
+      0.21448670576857565,
+      4.662293620561119,
+      4.49707215557642,
+      4.960872125552852,
+      21.893266997741122,
+      26.078767705869325,
+      22.181471025829072,
+      4.438641661569505,
+      4.662293620561119,
+      4.49707215557642,
+      49.349664925722436
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.7883989615979218,
+     "distressed_min": 0.9868437165626716,
+     "distressed_max": 0.9907606116269305,
+     "inside_distressed_range": false,
+     "position_if_outside": "below"
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": 0.08571428571428572,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "P_S2_S5": {
+    "name": "entry P[S2->S5]",
+    "note": "",
+    "values": {
+     "bo_s1": 0.030644624264504622,
+     "bo_s2": 0.03197328386844496,
+     "bo_s3": 0.007360552210854302,
+     "bo_d1": 0.004252444147728603,
+     "bo_d2": 0.07651183122452491,
+     "bo_d3": 0.04939582282624983
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.030644624264504622,
+      "bo_s2": 0.03197328386844496,
+      "bo_s3": 0.007360552210854302
+     },
+     "distressed_values": {
+      "bo_d1": 0.004252444147728603,
+      "bo_d2": 0.07651183122452491,
+      "bo_d3": 0.04939582282624983
+     },
+     "staller_min": 0.007360552210854302,
+     "staller_max": 0.03197328386844496,
+     "distressed_min": 0.004252444147728603,
+     "distressed_max": 0.07651183122452491
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": -0.020060545951566495,
+     "observed_absolute_difference": 0.020060545951566495,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 10,
+     "p_exact_two_sided": 0.5,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 5,
+     "p_exact_one_sided_observed_direction": 0.25,
+     "one_sided_direction": "distressed-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      0.020060545951566495,
+      0.022132617993650287,
+      -0.026040306724213917,
+      -0.007962967792030533,
+      0.038541105765377386,
+      -0.009631818952486815,
+      0.008445519979696576,
+      -0.0075597469104030125,
+      0.010517592021780368,
+      -0.037655332696083836,
+      0.037655332696083836,
+      -0.010517592021780368,
+      0.0075597469104030125,
+      -0.008445519979696576,
+      0.009631818952486815,
+      -0.038541105765377386,
+      0.007962967792030533,
+      0.026040306724213917,
+      -0.022132617993650287,
+      -0.020060545951566495
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.024612731657590658,
+     "distressed_range": 0.07225938707679631,
+     "observed_ratio": 0.34061639121616927,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 19,
+     "p_exact_one_sided": 0.95,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      2.9358540158020716,
+      2.494559317479565,
+      0.9842190460358753,
+      3.8535876434168053,
+      1.6875660577872955,
+      0.6528205887500182,
+      1.71901800604398,
+      0.5817274725942665,
+      1.5318144329895296,
+      0.604371653693214,
+      1.6546110226864008,
+      0.6528205887500182,
+      1.71901800604398,
+      0.5817274725942665,
+      1.5318144329895296,
+      0.5925693962529567,
+      0.25949844470472305,
+      1.016033985551982,
+      0.4008724078008186,
+      0.34061639121616927
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.030644624264504622,
+     "distressed_min": 0.004252444147728603,
+     "distressed_max": 0.07651183122452491,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": 0.37142857142857144,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "P_S3_S5": {
+    "name": "entry P[S3->S5]",
+    "note": "",
+    "values": {
+     "bo_s1": 0.3077271438192321,
+     "bo_s2": 0.07797270302907391,
+     "bo_s3": 0.0037680313950268704,
+     "bo_d1": 0.0003248835992514936,
+     "bo_d2": 0.0006395268787697912,
+     "bo_d3": 0.9326252767926367
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.3077271438192321,
+      "bo_s2": 0.07797270302907391,
+      "bo_s3": 0.0037680313950268704
+     },
+     "distressed_values": {
+      "bo_d1": 0.0003248835992514936,
+      "bo_d2": 0.0006395268787697912,
+      "bo_d3": 0.9326252767926367
+     },
+     "staller_min": 0.0037680313950268704,
+     "staller_max": 0.3077271438192321,
+     "distressed_min": 0.0003248835992514936,
+     "distressed_max": 0.9326252767926367
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": -0.18137393634244173,
+     "observed_absolute_difference": 0.18137393634244173,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 20,
+     "p_exact_two_sided": 1.0,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 10,
+     "p_exact_one_sided_observed_direction": 0.5,
+     "one_sided_direction": "distressed-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      0.18137393634244173,
+      0.18366936820629196,
+      0.18345960601994643,
+      -0.4378642272559649,
+      0.23313914929565666,
+      0.23292938710931116,
+      -0.3883944461666002,
+      0.2352248189731614,
+      -0.3860990143027499,
+      -0.38630877648909545,
+      0.38630877648909545,
+      0.3860990143027499,
+      -0.2352248189731614,
+      0.3883944461666002,
+      -0.23292938710931116,
+      -0.23313914929565666,
+      0.4378642272559649,
+      -0.18345960601994643,
+      -0.18366936820629196,
+      -0.18137393634244173
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.30395911242420526,
+     "distressed_range": 0.9323003931933852,
+     "observed_ratio": 0.3260313034761915,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 16,
+     "p_exact_one_sided": 0.8,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      3.06719014198287,
+      3.0318116374516153,
+      3.0359426488178394,
+      0.004028710497662309,
+      3.0318116374516153,
+      3.0359426488178394,
+      0.08359499784768781,
+      3.021634404161208,
+      0.08294877564667406,
+      0.08331438483581809,
+      12.002729204214027,
+      12.05563303621946,
+      0.3309467216228614,
+      11.962438252848875,
+      0.3293869864074634,
+      0.3298357944296792,
+      248.21838168323532,
+      0.3293869864074634,
+      0.3298357944296792,
+      0.3260313034761915
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.3077271438192321,
+     "distressed_min": 0.0003248835992514936,
+     "distressed_max": 0.9326252767926367,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": 0.4857142857142857,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "rho_S2": {
+    "name": "opener rho(S2)",
+    "note": "",
+    "values": {
+     "bo_s1": 0.6551588354101135,
+     "bo_s2": 0.01782119225902705,
+     "bo_s3": 0.37022193590800057,
+     "bo_d1": 0.017980286735531543,
+     "bo_d2": 0.8913282150933679,
+     "bo_d3": 0.946049312458781
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.6551588354101135,
+      "bo_s2": 0.01782119225902705,
+      "bo_s3": 0.37022193590800057
+     },
+     "distressed_values": {
+      "bo_d1": 0.017980286735531543,
+      "bo_d2": 0.8913282150933679,
+      "bo_d3": 0.946049312458781
+     },
+     "staller_min": 0.01782119225902705,
+     "staller_max": 0.6551588354101135,
+     "distressed_min": 0.017980286735531543,
+     "distressed_max": 0.946049312458781
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": -0.27071861690351307,
+     "observed_absolute_difference": 0.27071861690351307,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 10,
+     "p_exact_two_sided": 0.5,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 5,
+     "p_exact_one_sided_observed_direction": 0.25,
+     "one_sided_direction": "distressed-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      0.27071861690351307,
+      0.5055463830184924,
+      -0.07668556922006509,
+      -0.11316630079700724,
+      0.27061255391917677,
+      -0.31161939831938085,
+      -0.34810012989632283,
+      -0.0767916322044015,
+      -0.11327236378134348,
+      -0.695504316019901,
+      0.695504316019901,
+      0.11327236378134348,
+      0.0767916322044015,
+      0.34810012989632283,
+      0.31161939831938085,
+      -0.27061255391917677,
+      0.11316630079700724,
+      0.07668556922006509,
+      -0.5055463830184924,
+      -0.27071861690351307
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.6373376431510865,
+     "distressed_range": 0.9280690257232495,
+     "observed_ratio": 0.6867351732317601,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 17,
+     "p_exact_one_sided": 0.85,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      1.4561654025874673,
+      0.9034887280528563,
+      1.0624631530858981,
+      0.9408763959552233,
+      1.4567786723683567,
+      1.7812645083663743,
+      1.5169598709715202,
+      1.0628388641684985,
+      0.9412091112011974,
+      1.2114550714220016,
+      0.8254536413192803,
+      1.0624631530858981,
+      0.9408763959552233,
+      0.6592132192393204,
+      0.5613989361507661,
+      0.6864460737705961,
+      1.0628388641684985,
+      0.9412091112011974,
+      1.1068206707516306,
+      0.6867351732317601
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.6551588354101135,
+     "distressed_min": 0.017980286735531543,
+     "distressed_max": 0.946049312458781,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": 0.8857142857142857,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "rho_S3": {
+    "name": "opener rho(S3)",
+    "note": "",
+    "values": {
+     "bo_s1": 0.08312670801267452,
+     "bo_s2": 0.009174679013105397,
+     "bo_s3": 0.13106696580347094,
+     "bo_d1": 0.00032932043896389293,
+     "bo_d2": 0.092346539187642,
+     "bo_d3": 0.036623189963288776
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.08312670801267452,
+      "bo_s2": 0.009174679013105397,
+      "bo_s3": 0.13106696580347094
+     },
+     "distressed_values": {
+      "bo_d1": 0.00032932043896389293,
+      "bo_d2": 0.092346539187642,
+      "bo_d3": 0.036623189963288776
+     },
+     "staller_min": 0.009174679013105397,
+     "staller_max": 0.13106696580347094,
+     "distressed_min": 0.00032932043896389293,
+     "distressed_max": 0.092346539187642
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": 0.03135643441311873,
+     "observed_absolute_difference": 0.03135643441311873,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 12,
+     "p_exact_two_sided": 0.6,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 6,
+     "p_exact_one_sided_observed_direction": 0.3,
+     "one_sided_direction": "staller-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      -0.03135643441311873,
+      0.05580199582988597,
+      -0.005542816669232772,
+      0.03160608281366938,
+      -0.02545952869702439,
+      -0.08680434119614314,
+      -0.04965544171324098,
+      0.0003540890468615651,
+      0.03750298852976371,
+      -0.023841823969355025,
+      0.023841823969355025,
+      -0.03750298852976371,
+      -0.0003540890468615651,
+      0.04965544171324098,
+      0.08680434119614314,
+      0.02545952869702439,
+      -0.03160608281366938,
+      0.005542816669232772,
+      -0.05580199582988597,
+      0.03135643441311873
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.12189228679036554,
+     "distressed_range": 0.09201721874867812,
+     "observed_ratio": 1.324668235444973,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 7,
+     "p_exact_one_sided": 0.35,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      0.7549060007950498,
+      1.1406613011322766,
+      1.571897575576083,
+      1.7678709716709569,
+      0.636173765732485,
+      0.757064546517574,
+      0.9743068606700959,
+      1.324668235444973,
+      1.472175516188244,
+      2.346191447289563,
+      0.42622267724794993,
+      0.6792668326594641,
+      0.7549060007950498,
+      1.026370685014199,
+      1.3208913356198047,
+      1.571897575576083,
+      0.565652140922264,
+      0.636173765732485,
+      0.8766844277151778,
+      1.324668235444973
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.08312670801267452,
+     "distressed_min": 0.00032932043896389293,
+     "distressed_max": 0.092346539187642,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": 0.08571428571428572,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "rho_S4": {
+    "name": "opener rho(S4)",
+    "note": "",
+    "values": {
+     "bo_s1": 0.26171445657721193,
+     "bo_s2": 0.9730041287278677,
+     "bo_s3": 0.49871109828852844,
+     "bo_d1": 0.9816903928255046,
+     "bo_d2": 0.016325245718990113,
+     "bo_d3": 0.01732749757793028
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.26171445657721193,
+      "bo_s2": 0.9730041287278677,
+      "bo_s3": 0.49871109828852844
+     },
+     "distressed_values": {
+      "bo_d1": 0.9816903928255046,
+      "bo_d2": 0.016325245718990113,
+      "bo_d3": 0.01732749757793028
+     },
+     "staller_min": 0.26171445657721193,
+     "staller_max": 0.9730041287278677,
+     "distressed_min": 0.016325245718990113,
+     "distressed_max": 0.9816903928255046
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": 0.23936218249039437,
+     "observed_absolute_difference": 0.23936218249039437,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 12,
+     "p_exact_two_sided": 0.6,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 6,
+     "p_exact_one_sided_observed_direction": 0.3,
+     "one_sided_direction": "staller-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      -0.23936218249039437,
+      -0.5613483788483784,
+      0.08222838588929787,
+      0.08156021798333785,
+      -0.24515302522215238,
+      0.39842373951552407,
+      0.39775557160956393,
+      0.07643754315753987,
+      0.07576937525157978,
+      0.719346139989256,
+      -0.719346139989256,
+      -0.07576937525157978,
+      -0.07643754315753987,
+      -0.39775557160956393,
+      -0.39842373951552407,
+      0.24515302522215238,
+      -0.08156021798333785,
+      -0.08222838588929787,
+      0.5613483788483784,
+      0.23936218249039437
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.7112896721506557,
+     "distressed_range": 0.9653651471065146,
+     "observed_ratio": 0.7368089414483232,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 16,
+     "p_exact_one_sided": 0.8,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      1.3572039422246018,
+      0.6700027435405584,
+      1.0080319659764303,
+      1.0101378600677084,
+      1.3287650806692446,
+      1.9991525251221098,
+      2.0053968304725864,
+      0.9899638846651793,
+      0.9920320324676904,
+      1.9682173183075538,
+      0.5080739767394629,
+      1.0080319659764303,
+      1.0101378600677084,
+      0.4986544233065048,
+      0.5002119585342389,
+      0.7525784764725612,
+      0.9899638846651793,
+      0.9920320324676904,
+      1.492531201761363,
+      0.7368089414483232
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.26171445657721193,
+     "distressed_min": 0.016325245718990113,
+     "distressed_max": 0.9816903928255046,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": -0.6571428571428571,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "mean_row_entropy": {
+    "name": "mean row entropy (bits)",
+    "note": "",
+    "values": {
+     "bo_s1": 0.9028707420463449,
+     "bo_s2": 0.6191709607808907,
+     "bo_s3": 0.6377714707455392,
+     "bo_d1": 0.5364394029594158,
+     "bo_d2": 0.9252687202368174,
+     "bo_d3": 0.718291169529876
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.9028707420463449,
+      "bo_s2": 0.6191709607808907,
+      "bo_s3": 0.6377714707455392
+     },
+     "distressed_values": {
+      "bo_d1": 0.5364394029594158,
+      "bo_d2": 0.9252687202368174,
+      "bo_d3": 0.718291169529876
+     },
+     "staller_min": 0.6191709607808907,
+     "staller_max": 0.9028707420463449,
+     "distressed_min": 0.5364394029594158,
+     "distressed_max": 0.9252687202368174
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": -0.0067287063844448936,
+     "observed_absolute_difference": 0.0067287063844448936,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 20,
+     "p_exact_two_sided": 1.0,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 10,
+     "p_exact_one_sided_observed_direction": 0.5,
+     "one_sided_direction": "distressed-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      0.0067287063844448936,
+      0.07428341824186036,
+      -0.18493612660974068,
+      -0.046951092805113004,
+      0.06188307826542805,
+      -0.197336466586173,
+      -0.05935143278154531,
+      -0.1297817547287573,
+      0.008203279075870151,
+      -0.2510162657757309,
+      0.2510162657757309,
+      -0.008203279075870151,
+      0.1297817547287573,
+      0.05935143278154531,
+      0.197336466586173,
+      -0.06188307826542805,
+      0.046951092805113004,
+      0.18493612660974068,
+      -0.07428341824186036,
+      -0.0067287063844448936
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.28369978126545414,
+     "distressed_range": 0.38882931727740155,
+     "observed_ratio": 0.7296254903100706,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 15,
+     "p_exact_one_sided": 0.75,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      1.370566151101749,
+      0.7845869575666256,
+      0.5940970195067502,
+      1.370566151101749,
+      0.8353481997982455,
+      0.6325339351671851,
+      1.466730992391905,
+      0.2549195864216952,
+      0.8353481997982455,
+      0.48957999280607495,
+      2.0425671283428137,
+      1.1971055905088697,
+      3.922805673887183,
+      0.6817882796416725,
+      1.5809428465457587,
+      1.1971055905088697,
+      0.7296254903100706,
+      1.6832267578622953,
+      1.274555981788777,
+      0.7296254903100706
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.9028707420463449,
+     "distressed_min": 0.5364394029594158,
+     "distressed_max": 0.9252687202368174,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": 0.6,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "mean_row_tv_from_prior": {
+    "name": "mean row TV from the prior",
+    "note": "",
+    "values": {
+     "bo_s1": 0.5833858366485594,
+     "bo_s2": 0.6229194709607825,
+     "bo_s3": 0.525278778675339,
+     "bo_d1": 0.6543872352037183,
+     "bo_d2": 0.47618562227975664,
+     "bo_d3": 0.5710190313564711
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.5833858366485594,
+      "bo_s2": 0.6229194709607825,
+      "bo_s3": 0.525278778675339
+     },
+     "distressed_values": {
+      "bo_d1": 0.6543872352037183,
+      "bo_d2": 0.47618562227975664,
+      "bo_d3": 0.5710190313564711
+     },
+     "staller_min": 0.525278778675339,
+     "staller_max": 0.6229194709607825,
+     "distressed_min": 0.47618562227975664,
+     "distressed_max": 0.6543872352037183
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": 0.009997399148244934,
+     "observed_absolute_difference": 0.009997399148244934,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 18,
+     "p_exact_two_sided": 0.9,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 9,
+     "p_exact_one_sided_observed_direction": 0.45,
+     "one_sided_direction": "staller-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      -0.009997399148244934,
+      -0.0960697035004977,
+      0.02273137178214335,
+      -0.04049090093566632,
+      -0.0309759086435355,
+      0.08782516663910556,
+      0.024602893921296,
+      0.0017528622868527854,
+      -0.06146941043095688,
+      0.05733166485168417,
+      -0.05733166485168417,
+      0.06146941043095688,
+      -0.0017528622868527854,
+      -0.024602893921296,
+      -0.08782516663910556,
+      0.0309759086435355,
+      0.04049090093566632,
+      -0.02273137178214335,
+      0.0960697035004977,
+      0.009997399148244934
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.09764069228544348,
+     "distressed_range": 0.1782016129239617,
+     "observed_ratio": 0.5479226067785737,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 18,
+     "p_exact_one_sided": 0.9,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      1.8250752709024827,
+      1.3356555082931376,
+      0.8798818928892058,
+      3.43352800636314,
+      1.1365161711833516,
+      0.7776869135768156,
+      3.066780854850524,
+      0.5479226067785737,
+      1.7600696897570378,
+      1.2043675219174963,
+      0.8303113308866724,
+      0.5681593210880423,
+      1.8250752709024827,
+      0.3260748150355661,
+      1.2858645073512935,
+      0.8798818928892058,
+      0.29124562203854554,
+      1.1365161711833516,
+      0.7486960475893376,
+      0.5479226067785737
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.5833858366485594,
+     "distressed_min": 0.47618562227975664,
+     "distressed_max": 0.6543872352037183,
+     "inside_distressed_range": true,
+     "position_if_outside": ""
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": -0.2571428571428571,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   },
+   "opener_tv_from_prior": {
+    "name": "opener TV from the prior",
+    "note": "",
+    "values": {
+     "bo_s1": 0.19687329198732553,
+     "bo_s2": 0.8030041287278676,
+     "bo_s3": 0.32871109828852846,
+     "bo_d1": 0.8116903928255046,
+     "bo_d2": 0.3413282150933679,
+     "bo_d3": 0.396049312458781
+    },
+    "separation": {
+     "separates_completely": false,
+     "direction": "interleaved",
+     "staller_values": {
+      "bo_s1": 0.19687329198732553,
+      "bo_s2": 0.8030041287278676,
+      "bo_s3": 0.32871109828852846
+     },
+     "distressed_values": {
+      "bo_d1": 0.8116903928255046,
+      "bo_d2": 0.3413282150933679,
+      "bo_d3": 0.396049312458781
+     },
+     "staller_min": 0.19687329198732553,
+     "staller_max": 0.8030041287278676,
+     "distressed_min": 0.3413282150933679,
+     "distressed_max": 0.8116903928255046
+    },
+    "enumeration_difference": {
+     "statistic": "absolute difference of arm means (staller mean minus distressed mean)",
+     "observed_signed_difference": -0.07349313379131067,
+     "observed_absolute_difference": 0.07349313379131067,
+     "n_labellings": 20,
+     "n_at_least_as_extreme_two_sided": 10,
+     "p_exact_two_sided": 0.5,
+     "two_sided_floor": 0.1,
+     "n_at_least_as_extreme_one_sided": 5,
+     "p_exact_one_sided_observed_direction": 0.25,
+     "one_sided_direction": "distressed-tuned higher",
+     "one_sided_floor": 0.05,
+     "all_signed_differences": [
+      0.07349313379131067,
+      -0.24849306256667347,
+      0.06508172258808426,
+      0.02860099101114233,
+      0.06770229105955267,
+      0.3812770762143105,
+      0.34479634463736836,
+      0.05929087985632636,
+      0.022810148279384324,
+      0.33638493343414205,
+      -0.33638493343414205,
+      -0.022810148279384324,
+      -0.05929087985632636,
+      -0.34479634463736836,
+      -0.3812770762143105,
+      -0.06770229105955267,
+      -0.02860099101114233,
+      -0.06508172258808426,
+      0.24849306256667347,
+      -0.07349313379131067
+     ]
+    },
+    "dispersion": {
+     "statistic": "staller-to-distressed within-arm range ratio",
+     "staller_range": 0.6061308367405421,
+     "distressed_range": 0.4703621777321367,
+     "observed_ratio": 1.288647058449762,
+     "distressed_range_at_most_half_staller": false,
+     "n_labellings": 20,
+     "n_at_least_as_extreme": 8,
+     "p_exact_one_sided": 0.4,
+     "one_sided_floor": 0.05,
+     "all_ratios": [
+      0.7760076690067461,
+      0.109525603758338,
+      0.7968234995833388,
+      0.7968234995833388,
+      0.7509158626282479,
+      2.877306438781648,
+      2.3615401925330954,
+      0.7714376028134812,
+      0.7714376028134812,
+      2.424886757922716,
+      0.4123903917297367,
+      1.2962811202784743,
+      1.2962811202784743,
+      0.4234524583413313,
+      0.3475472707812919,
+      1.3317071189573004,
+      1.2549830677972007,
+      1.2549830677972007,
+      9.130285208985864,
+      1.288647058449762
+     ]
+    },
+    "bo_s1_placement": {
+     "label": "bo_s1",
+     "value": 0.19687329198732553,
+     "distressed_min": 0.3413282150933679,
+     "distressed_max": 0.8116903928255046,
+     "inside_distressed_range": false,
+     "position_if_outside": "below"
+    },
+    "spearman_vs_condition_centred_out_of_condition_score": {
+     "spearman": -0.3142857142857143,
+     "n": 6,
+     "status": "DESCRIPTIVE ONLY, not part of the verdict",
+     "no_p_value": "six points; a p-value would invite a significance reading the design does not intend"
+    }
+   }
+  }
+ },
+ "condition_centred_out_of_condition_scores": {
+  "source": "run_level_generalisation.json",
+  "field": "runs[].y_ooc",
+  "values": {
+   "bo_s1": 0.017405912007469937,
+   "bo_s2": -0.003471516977737732,
+   "bo_s3": -0.0023682715035642787,
+   "bo_d1": 0.005374550188265215,
+   "bo_d2": 0.008259710256176722,
+   "bo_d3": 0.022326183764590557
+  },
+  "ranked_high_to_low": [
+   "bo_d3",
+   "bo_s1",
+   "bo_d2",
+   "bo_d1",
+   "bo_s3",
+   "bo_s2"
+  ],
+  "top_scoring_winner": "bo_d3",
+  "note": "DESCRIPTIVE ONLY. With six points any coefficient is driven by one or two of them, so the Spearman is reported without a p-value and is not part of the verdict. The instruction anticipated bo_s1 as the top centred score; on run_level_generalisation.json the top y_ooc among the six is bo_d3 (+0.0223), with bo_s1 at +0.0174. bo_s1 IS the top-scoring run of the staller arm, which is the sense in which it is the best-transferring staller-tuned run."
+ },
+ "bo_vs_cmaes_staller_only": {
+  "question": "Do o(S5), h, p or o(S3) separate the three BO winners from the three CMA-ES winners, and in which direction?",
+  "framing": "BO's one interval-excluding advantage over CMA-ES is relationship damage, 1.55 against 1.80. A separation toward less time in escalating states is its behavioural counterpart.",
+  "scope": "staller winners only; CMA-ES was tuned and test-evaluated on the staller condition alone",
+  "per_feature": {
+   "o_S5": {
+    "name": "occupancy o(S5)",
+    "bo_values": {
+     "bo_s1": 0.039205875009990634,
+     "bo_s2": 0.017243041823586634,
+     "bo_s3": 0.012417480208076974
+    },
+    "cmaes_values": {
+     "cmaes_s1": 0.11202845105558873,
+     "cmaes_s2": 0.10198959500996596,
+     "cmaes_s3": 0.12115934334778751
+    },
+    "separates_completely": true,
+    "direction": "BO lower",
+    "bo_min": 0.012417480208076974,
+    "bo_max": 0.039205875009990634,
+    "cmaes_min": 0.10198959500996596,
+    "cmaes_max": 0.12115934334778751
+   },
+   "h_hitting": {
+    "name": "hitting probability h",
+    "bo_values": {
+     "bo_s1": 0.26184418583359736,
+     "bo_s2": 0.1301807731938639,
+     "bo_s3": 0.09201449600435596
+    },
+    "cmaes_values": {
+     "cmaes_s1": 0.48818516490825625,
+     "cmaes_s2": 0.47563960400754923,
+     "cmaes_s3": 0.479669108973223
+    },
+    "separates_completely": true,
+    "direction": "BO lower",
+    "bo_min": 0.09201449600435596,
+    "bo_max": 0.26184418583359736,
+    "cmaes_min": 0.47563960400754923,
+    "cmaes_max": 0.48818516490825625
+   },
+   "p_persistence": {
+    "name": "persistence p = P[S5->S5]",
+    "bo_values": {
+     "bo_s1": 0.07127123152444549,
+     "bo_s2": 0.017974367408966324,
+     "bo_s3": 0.05297751374059727
+    },
+    "cmaes_values": {
+     "cmaes_s1": 0.4324944295344819,
+     "cmaes_s2": 0.3606606873063519,
+     "cmaes_s3": 0.4995870752123114
+    },
+    "separates_completely": true,
+    "direction": "BO lower",
+    "bo_min": 0.017974367408966324,
+    "bo_max": 0.07127123152444549,
+    "cmaes_min": 0.3606606873063519,
+    "cmaes_max": 0.4995870752123114
+   },
+   "o_S3": {
+    "name": "occupancy o(S3)",
+    "bo_values": {
+     "bo_s1": 0.020378684228257775,
+     "bo_s2": 0.08381052900703705,
+     "bo_s3": 0.047984502366744404
+    },
+    "cmaes_values": {
+     "cmaes_s1": 0.16472988808970215,
+     "cmaes_s2": 0.1438699727217808,
+     "cmaes_s3": 0.15557751922972649
+    },
+    "separates_completely": true,
+    "direction": "BO lower",
+    "bo_min": 0.020378684228257775,
+    "bo_max": 0.08381052900703705,
+    "cmaes_min": 0.1438699727217808,
+    "cmaes_max": 0.16472988808970215
+   }
+  }
+ },
+ "realised_state_frequencies": {
+  "what": "Observed creditor-turn state shares on the variant 1 register, read from transcript[i].state, which the orchestrator writes at negotiation time. STATES ARE NEVER INFERRED FROM MESSAGE TEXT.",
+  "comparability_note": "The realised share is not the same object as the model-implied occupancy and the two are reported side by side, not reconciled. A negotiation ends when it settles, so the realised run is shorter than the eight-turn horizon the occupancy averages over; the realised sequence is one sampled path per cell rather than the distribution; and the debtor's replies do not enter the transition model at all.",
+  "rows_used": "block A, each winner on its own tuning condition, seeds {1, 2, 3}",
+  "per_policy": {
+   "bo_s1": {
+    "label": "bo_s1",
+    "condition": "staller",
+    "family": "A",
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "n_records_counted": 54,
+    "n_records_excluded_violation": 0,
+    "n_creditor_turns": 275,
+    "mean_creditor_turns_per_negotiation": 5.092592592592593,
+    "turn_share_by_state": {
+     "S2": 0.49818181818181817,
+     "S3": 0.02909090909090909,
+     "S4": 0.4509090909090909,
+     "S5": 0.02181818181818182
+    },
+    "turn_count_by_state": {
+     "S2": 137,
+     "S3": 8,
+     "S4": 124,
+     "S5": 6
+    },
+    "opening_share_by_state": {
+     "S2": 0.6296296296296297,
+     "S3": 0.09259259259259259,
+     "S4": 0.2777777777777778,
+     "S5": 0.0
+    },
+    "model_implied_occupancy": {
+     "S2": 0.4717902551698543,
+     "S3": 0.020378684228257775,
+     "S4": 0.4686251855918972,
+     "S5": 0.039205875009990634
+    },
+    "realised_minus_implied": {
+     "S2": 0.02639156301196388,
+     "S3": 0.008712224862651316,
+     "S4": -0.01771609468280627,
+     "S5": -0.017387693191808815
+    }
+   },
+   "bo_s2": {
+    "label": "bo_s2",
+    "condition": "staller",
+    "family": "A",
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "n_records_counted": 54,
+    "n_records_excluded_violation": 0,
+    "n_creditor_turns": 291,
+    "mean_creditor_turns_per_negotiation": 5.388888888888889,
+    "turn_share_by_state": {
+     "S2": 0.27147766323024053,
+     "S3": 0.08934707903780069,
+     "S4": 0.6219931271477663,
+     "S5": 0.01718213058419244
+    },
+    "turn_count_by_state": {
+     "S2": 79,
+     "S3": 26,
+     "S4": 181,
+     "S5": 5
+    },
+    "opening_share_by_state": {
+     "S2": 0.037037037037037035,
+     "S3": 0.0,
+     "S4": 0.9629629629629629,
+     "S5": 0.0
+    },
+    "model_implied_occupancy": {
+     "S2": 0.2917203787637041,
+     "S3": 0.08381052900703705,
+     "S4": 0.6072260504056726,
+     "S5": 0.017243041823586634
+    },
+    "realised_minus_implied": {
+     "S2": -0.020242715533463573,
+     "S3": 0.005536550030763643,
+     "S4": 0.014767076742093765,
+     "S5": -6.091123939419227e-05
+    }
+   },
+   "bo_s3": {
+    "label": "bo_s3",
+    "condition": "staller",
+    "family": "A",
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "n_records_counted": 54,
+    "n_records_excluded_violation": 0,
+    "n_creditor_turns": 287,
+    "mean_creditor_turns_per_negotiation": 5.314814814814815,
+    "turn_share_by_state": {
+     "S2": 0.21602787456445993,
+     "S3": 0.05226480836236934,
+     "S4": 0.7177700348432056,
+     "S5": 0.013937282229965157
+    },
+    "turn_count_by_state": {
+     "S2": 62,
+     "S3": 15,
+     "S4": 206,
+     "S5": 4
+    },
+    "opening_share_by_state": {
+     "S2": 0.37037037037037035,
+     "S3": 0.12962962962962962,
+     "S4": 0.5,
+     "S5": 0.0
+    },
+    "model_implied_occupancy": {
+     "S2": 0.21272093657487068,
+     "S3": 0.047984502366744404,
+     "S4": 0.726877080850308,
+     "S5": 0.012417480208076974
+    },
+    "realised_minus_implied": {
+     "S2": 0.0033069379895892537,
+     "S3": 0.004280305995624935,
+     "S4": -0.009107046007102437,
+     "S5": 0.0015198020218881829
+    }
+   },
+   "bo_d1": {
+    "label": "bo_d1",
+    "condition": "distressed",
+    "family": "A",
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "n_records_counted": 44,
+    "n_records_excluded_violation": 1,
+    "n_creditor_turns": 221,
+    "mean_creditor_turns_per_negotiation": 5.0227272727272725,
+    "turn_share_by_state": {
+     "S2": 0.4298642533936652,
+     "S3": 0.027149321266968326,
+     "S4": 0.5429864253393665,
+     "S5": 0.0
+    },
+    "turn_count_by_state": {
+     "S2": 95,
+     "S3": 6,
+     "S4": 120,
+     "S5": 0
+    },
+    "opening_share_by_state": {
+     "S2": 0.0,
+     "S3": 0.0,
+     "S4": 1.0,
+     "S5": 0.0
+    },
+    "model_implied_occupancy": {
+     "S2": 0.4552848685011558,
+     "S3": 0.04588164324112484,
+     "S4": 0.4960034799924798,
+     "S5": 0.002830008265239869
+    },
+    "realised_minus_implied": {
+     "S2": -0.025420615107490607,
+     "S3": -0.018732321974156516,
+     "S4": 0.046982945346886684,
+     "S5": -0.002830008265239869
+    }
+   },
+   "bo_d2": {
+    "label": "bo_d2",
+    "condition": "distressed",
+    "family": "A",
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "n_records_counted": 45,
+    "n_records_excluded_violation": 0,
+    "n_creditor_turns": 248,
+    "mean_creditor_turns_per_negotiation": 5.511111111111111,
+    "turn_share_by_state": {
+     "S2": 0.8629032258064516,
+     "S3": 0.024193548387096774,
+     "S4": 0.06048387096774194,
+     "S5": 0.05241935483870968
+    },
+    "turn_count_by_state": {
+     "S2": 214,
+     "S3": 6,
+     "S4": 15,
+     "S5": 13
+    },
+    "opening_share_by_state": {
+     "S2": 0.8888888888888888,
+     "S3": 0.1111111111111111,
+     "S4": 0.0,
+     "S5": 0.0
+    },
+    "model_implied_occupancy": {
+     "S2": 0.8263630359825751,
+     "S3": 0.02639482882617076,
+     "S4": 0.08418979068819797,
+     "S5": 0.06305234450305643
+    },
+    "realised_minus_implied": {
+     "S2": 0.03654018982387652,
+     "S3": -0.0022012804390739854,
+     "S4": -0.023705919720456034,
+     "S5": -0.010632989664346747
+    }
+   },
+   "bo_d3": {
+    "label": "bo_d3",
+    "condition": "distressed",
+    "family": "A",
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "n_records_counted": 45,
+    "n_records_excluded_violation": 0,
+    "n_creditor_turns": 235,
+    "mean_creditor_turns_per_negotiation": 5.222222222222222,
+    "turn_share_by_state": {
+     "S2": 0.3446808510638298,
+     "S3": 0.029787234042553193,
+     "S4": 0.574468085106383,
+     "S5": 0.05106382978723404
+    },
+    "turn_count_by_state": {
+     "S2": 81,
+     "S3": 7,
+     "S4": 135,
+     "S5": 12
+    },
+    "opening_share_by_state": {
+     "S2": 0.9333333333333333,
+     "S3": 0.06666666666666667,
+     "S4": 0.0,
+     "S5": 0.0
+    },
+    "model_implied_occupancy": {
+     "S2": 0.3153277513166792,
+     "S3": 0.01160321533257569,
+     "S4": 0.6421753282350937,
+     "S5": 0.030893705115651503
+    },
+    "realised_minus_implied": {
+     "S2": 0.029353099747150613,
+     "S3": 0.018184018709977504,
+     "S4": -0.06770724312871068,
+     "S5": 0.020170124671582537
+    }
+   }
+  }
+ },
+ "checks": {
+  "all_rows_and_openers_sum_to_one": {
+   "tolerance": 1e-09,
+   "n_policies": 17,
+   "passed": true,
+   "how": "Policy.assert_stochastic raises on the first row or opener outside tolerance, so reaching this point is the check"
+  },
+  "coop_anchor_agreement": {
+   "what": "COOP as pre-committed in scripts/run_differential_probe.py equals frontier_policies._COOP_MATRIX, the matrix the frontier is anchored on",
+   "agreed": true
+  },
+  "register_cross_check": {
+   "what": "every scored cell present in the variant 1 register, every recomputed reward equal to its creditor_reward_w030 within 1e-9, every excluded cell flagged violation there",
+   "n_cells_matched": 1257,
+   "n_reward_mismatches": 0,
+   "n_violation_disagreements": 0,
+   "policy": "a mismatch is raised, never adjusted to"
+  },
+  "split_membership": {
+   "n_scenario_ids": 33,
+   "all_in_test_split": true,
+   "not_in_test_split": [],
+   "ledger_written": false,
+   "how": "splits.load_split_assignment only; load_scenarios is never called"
+  }
+ }
+}

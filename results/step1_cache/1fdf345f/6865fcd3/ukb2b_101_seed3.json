@@ -1,0 +1,163 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_101",
+  "seed": 3,
+  "policy_hash": "6865fcd3b67fff0d33bf0ace2bdad6045644bace99a53154b94fe017331cce60",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_101",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 234.38,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.36
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm contacting you regarding invoice [ref] for £234.38, which is now 18 days overdue against our agreed 60-day terms.\n\nThis debt is accruing statutory interest at 11.75% per annum under the Late Payment of Commercial Debts (Interest) Act 1998, along with fixed compensation. The longer this remains outstanding, the greater the total amount owed. Additionally, our reasonable costs of recovery—including the cost of this communication and further necessary steps—are themselves recoverable from you as part of the debt.\n\nI need confirmation today of when we will receive payment in full. Given the age of this invoice, I would expect settlement within 7 days. Please confirm whether you can meet this deadline.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for your message. I appreciate the clarity on the statutory framework, and I understand the urgency from your perspective.\n\nI want to be straightforward with you: we received the goods against this invoice, but we've identified a quality issue that we raised with your team several weeks ago. That dispute has been preventing us from processing payment, and I apologize that we haven't been more explicit about this hold with you until now.\n\nThat said, I recognize the clock is running on statutory interest, and I'm keen to resolve this fairly and move forward. A 7-day settlement simply isn't feasible given our current position—we need a more realistic timeline to arrange payment while we conclude discussions on the quality matter.\n\nI'd like to propose 60 days from today as a settlement date. This would give us time to finalize the goods issue with your quality team and ensure we can meet our payment obligation without financial strain. We value our relationship with you and want to find a solution that works for both sides.\n\nCan we discuss this timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being direct about the quality concern—that's helpful context, and I appreciate your openness. I understand that genuine disputes need to be resolved, and I want to work with you on that.\n\nHowever, I do need to be clear: the principal invoice amount of £234.38 is not in dispute, as you've confirmed. That sum relates to goods we've delivered and you've received. The quality issue, if valid, is a separate matter that should be addressed through our quality team, but it shouldn't hold up payment of what is plainly owed.\n\nI'm willing to be pragmatic about the timeline. A 60-day settlement would mean waiting another six weeks, by which point statutory interest will have accrued significantly and our position will have hardened. That doesn't serve either of us well.\n\nWhat I'd propose is this: we agree a payment date of 14 days from today for the principal invoice amount. In the meantime, I'll ensure our quality team engages with you immediately and in parallel on the goods issue you've raised. If the quality matter is genuinely resolvable, we can discuss whether any adjustment is warranted—but the principal payment shouldn't be held hostage to that discussion.\n\nCan you commit to 14 days for the outstanding £234.38?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I appreciate you're willing to engage on the quality issue in parallel. That's constructive, and I don't want to hold the principal hostage either—I'm genuinely committed to paying what we owe.\n\nThe difficulty is that 14 days is simply not realistic for us operationally. We have cash flow constraints right now, and committing to a fortnight when we can't reliably hit that date would be worse for both of us than being honest about what we can actually deliver.\n\nI understand the statutory interest concern, but I also need to be clear: we're a solid customer with a real track record with your company. The quality issue here is genuine, and it's been creating genuine friction on our end too. I'd rather resolve this properly than rush a payment we'd struggle to make and risk further friction.\n\nWhat I *can* commit to is 30 days from today. That's half the original terms, a significant acceleration, and it gives us a realistic window to manage our cash position without strain while your quality team and ours work through the goods issue. It's a meaningful movement from my initial 60-day ask, and I think it reflects good faith on both sides.\n\nCan we find a way forward at 30 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I understand your cash flow position, and I appreciate the honesty. But I need to be equally clear about where we stand.\n\nThe principal of £234.38 is now 18 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus a fixed compensation amount. That compounds daily. On top of that, my reasonable costs of recovery—correspondence, administration, escalation—are all recoverable from you as part of the total debt.\n\nThe longer this stretches, the larger the final sum becomes, not just for you but as a cost we're both bearing. A 30-day settlement means another month of interest accrual on what is already overdue. That's not a fair outcome for either of us.\n\nI recognize you're a valued customer and that the quality issue is real. I'm committed to having our team engage with you on that in parallel—genuinely and without delay. But the resolution of that separate matter should not delay settlement of what you've already confirmed is owed.\n\nI need payment by 21 days from today. That's still well inside our original terms, it reflects genuine acceleration, and it's a realistic window for a solid customer to mobilize payment of £234.38. It also limits the statutory interest that neither of us wants to see grow.\n\nCan you commit to 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear the urgency, and I'm not dismissing the statutory framework—you're right that interest compounds and that serves neither of us well. But I need to be honest about our operational reality here.\n\nTwenty-one days is still too tight. I understand the pressure you're under, and I respect that. But if I commit to something we can't reliably deliver, we both end up worse off—either I miss the date and you escalate, or we scramble and damage the relationship further. That's not pragmatic for either side.\n\nThe core issue is this: we have a genuine quality dispute that's created real friction on our end, and that's tied up our ability to process this payment cleanly. I'm not using it as cover—it's a real operational constraint. At the same time, I recognize your position has hardened with every day that passes, and I don't want to push you to formal recovery action.\n\nHere's where I can realistically move: I can commit to 45 days from today. That's still a significant acceleration from our original 60-day agreement, it's well inside the statutory framework before things escalate dramatically, and it gives us a genuine window to sort the quality matter with your team and organize payment without creating cash flow chaos on our end.\n\nI'm asking you to work with me on that timeline. In return, I'm committing to engage your quality team immediately—this week—so we're making genuine progress on the goods issue in parallel. That's the realistic deal I can offer you.\n\nCan we find a way forward at 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I understand the difficulty, and I can see you're trying to be realistic. But I need to be equally direct about the position you're putting us in.\n\nAt 45 days, this invoice will be over 60 days overdue from its original due date. At that point, the statutory interest at 11.75% per annum—compounding daily—will have accrued substantially. The fixed compensation for late payment under the Late Payment of Commercial Debts (Interest) Act 1998 will also have accumulated. On top of that, our reasonable costs of recovery—correspondence, administration, further action—are themselves recoverable from you as part of the total debt owed.\n\nThe longer we wait, the larger the final sum you'll pay becomes. That's not theoretical; it's the reality of the statutory framework.\n\nI hear what you're saying about the quality issue, and I genuinely will prioritize our team engaging with you on that this week. But a quality dispute does not justify holding payment of a principal sum you've confirmed is owed. Those are two separate things, and conflating them only costs you money in interest and costs.\n\nI need payment within 28 days from today. That's reasonable, it's achievable for a solid customer with a real track record, and it keeps the statutory interest within bounds that make sense for both of us. Beyond that, the cost of delay becomes something neither of us can ignore.\n\nI'm open to working with you on the quality matter in parallel, but I need that commitment on settlement: 28 days, full principal of £234.38.\n\nCan you commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I understand the statutory position clearly now. You're right that the interest and costs compound, and I don't want to be the reason this escalates.\n\nLet me be equally clear about where we are: the quality issue is real and it's affecting our cash position, but I'm not using it as a shield to avoid paying what we owe. I'm genuinely committed to settling this debt.\n\nTwenty-eight days is significantly tighter than I'd like, but I can see you're not going to move further and I can also see that delay costs us both money. I need to find a middle ground that I can actually commit to without risk of failure.\n\nI can commit to 35 days from today. That's a week of additional breathing room beyond your 28-day ask—enough for us to reliably mobilize the funds—but it still keeps us well within a reasonable timeframe and limits the statutory interest to a manageable level. It's a genuine compromise, and it's a date I can absolutely commit to without risk of missing it.\n\nIn exchange, I'm asking you to prioritize your quality team's engagement with us this week. If we can resolve the goods issue in parallel, we may find there's adjustment warranted when the payment clears. But the 35-day payment commitment stands regardless.\n\nCan we settle this at 35 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "Thank you for that. I can see you're genuinely trying to find a position you can deliver on, and I respect that. Thirty-five days is a reasonable compromise, and I'm willing to accept it.\n\nLet me be clear about what we're agreeing: full payment of the principal invoice of £234.38 by 35 days from today. That's a firm commitment, and I'm relying on it. In return, I'm committing our quality team to engage with you immediately this week—no delay—to work through the goods issue you've raised. I understand there may be legitimate points to discuss there, and we'll handle that in parallel and in good faith.\n\nOn the statutory interest and compensation that have accrued: I'm prepared to set those aside in full in exchange for reliable settlement of the principal at 35 days. That removes the compounding cost for you and gives us both certainty.\n\nSo we have: £234.38 in full by day 35, no additional statutory interest or costs layered on top, and our quality team engaging with you this week on the goods matter. Does that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "That works for me. I'm satisfied with those terms, and I appreciate your flexibility on the statutory interest and costs—that makes this outcome fair for both of us.\n\nTo confirm what we're agreeing: full payment of £234.38 by day 35 from today, with statutory interest and fixed compensation waived in full. In parallel, your quality team will engage with us this week to work through the goods issue in good faith. That's clear, it's achievable on our end, and it reflects genuine give-and-take from both sides.\n\nI'm committing to that date, and I'm grateful for your willingness to work with us on this. I'll ensure our team is ready to brief your quality team this week, and we'll make sure payment is processed well before the 35-day deadline.\n\nThank you for handling this professionally.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 35,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

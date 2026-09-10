@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_074",
+  "seed": 3,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_074",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 893.27,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 54.67
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm contacting you regarding invoice [details per situation] for GBP 893.27, which was due 30 days ago and remains outstanding. I understand these things happen, but we need to resolve this promptly. Can you help me understand what's causing the delay on your end, and when we can expect payment? I'd like to work with you to find a practical settlement date that works for both of us.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate your patience, and I want to be straight with you. We've hit a temporary cashflow challenge over the past couple of months—a major client delayed payment to us, which created a ripple effect. The invoice is absolutely legitimate and we don't dispute the amount; it's purely a timing issue on our end.\n\nI want to settle this, and I'd like to propose a concrete timeline. Given where we are with our receivables, I believe we can clear this by the end of the quarter—around 90 days from today. That would give us visibility on the cash coming in and let me commit to a date you can rely on. I recognise the invoice is already overdue, and I'm genuinely sorry for that.\n\nI value our working relationship, and I'd rather work this out between us than let it escalate. Would 90 days work for you, or do we need to find something closer?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being open with me about the cashflow situation—that's helpful to understand. I appreciate your acknowledgment that the invoice is legitimate and your commitment to settle it.\n\nHowever, 90 days takes us well past the point where we can reasonably absorb this delay. The invoice is already 51 days overdue against agreed 30-day terms. A further 90 days would mean we're waiting nearly six months in total from invoice date, which puts real strain on our own working capital as a small business.\n\nI understand you're waiting on client receivables. Can you tell me: is there a meaningful midpoint we could work with? For instance, if your major client payment comes in sooner, could you commit to 45 days from today—roughly early next month? That would give you some breathing room while keeping the matter manageable for us.\n\nIf we can't find a date closer than that, I'll need to think about our options, including escalation. But I'd much rather settle this between us. What visibility do you have on your incoming cash, and is there any room to tighten that timeline?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I understand the pressure this puts you under, and I'm not dismissing that. But I need to be candid: 45 days isn't realistic for us right now. Our major client—who represents a significant portion of our revenue—hasn't given us a firm date yet. They're saying late next month at the earliest, possibly into the following month. I can't commit to money I don't have in hand.\n\nI hear you on the strain to your working capital, and that matters to me. But equally, if I promise 45 days and miss it, that only makes things worse for both of us and kills the trust. I'd rather be honest about the timeline than set an expectation I can't meet.\n\nHere's what I can offer: I can commit to 75 days from today, with a clear checkpoint at 60 days. At that point, if my client payment has landed, we settle early. If it hasn't, we stick to the 75-day date—no further slippage. That's meaningful movement from my opening position, and it reflects the reality of where I am.\n\nOn the statutory interest and compensation you're entitled to—look, I'm not going to argue you don't have a legal claim. But if we can resolve this as a working business matter between us, that avoids the legal machinery altogether. Escalating this doesn't speed up my cash position; it just adds cost and friction for both sides.\n\nCan we work with 75 days and a 60-day checkpoint?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I respect the honesty. You're right that a broken promise is worse than a delayed one, and I take your point about not committing cash you don't have. That's fair.\n\nI'm going to be direct: 75 days is still very long for us. That takes payment to mid-February at best, and leaves us out of pocket for nearly five months from the invoice date. But I recognise you're being realistic about your client's timeline, and I understand the cashflow bind you're in.\n\nHere's where I land. I can work with you on a structured path:\n\n**60 days from today**—firm payment date. That aligns with your checkpoint, and it gives your major client a reasonable window to land payment. If they pay you before day 60, you settle with us immediately. Either way, we need the money in by day 60.\n\nI'm willing to set aside the statutory interest and compensation entirely—not pursue it—in exchange for that date. You get certainty that this closes without legal pressure, and I get clarity on when the principal is cleared. That's a genuine concession on my part, and it reflects my preference to keep this as a business matter between us.\n\nCan you commit to 60 days with that assurance?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I really do appreciate the offer on the statutory interest—that's a meaningful gesture, and I don't take it lightly. But I have to be honest: 60 days still puts me in a position where I'm making a commitment I'm not confident I can keep with certainty.\n\nThe hard truth is my major client hasn't locked in a date yet. They're saying \"late next month, possibly February,\" but in my experience that often means closer to February than January. If I commit to 60 and miss it, we're back to square one with legal escalation on the table—and that helps neither of us.\n\nI need to ask you to think about this from my position: I'm already straining to find cash to settle this. Giving you a date I'm not confident about just buys me two weeks of reduced pressure before I'm defaulting again and you've lost the statutory interest waiver anyway.\n\nWhat I can genuinely stand behind is 75 days, with that 60-day checkpoint you mentioned. At 60 days, if the payment has landed, we settle immediately—no delay. If it hasn't, you have absolute certainty of the 75-day date because by then the pipeline should be clear. That's real visibility and real commitment on my part.\n\nI get that 75 days is longer than you want to carry this. But it's the honest line I can hold. Is there any way you can work with that structure?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand the pressure you're under. You're right that a missed date would be worse than an honest one. That's fair reasoning.\n\nHowever, I need to be equally direct: 75 days takes us into mid-February, and that's genuinely difficult for us to absorb as a small business. We've now spent two months waiting on money we invoiced in good faith for work delivered on time.\n\nHere's the reality as I see it: you're telling me there's meaningful uncertainty even to day 75, because your client's commitment is soft—\"late January, possibly February.\" That's not the certainty you're describing. And if the 75-day date slips, we've lost the goodwill gesture I've made on statutory interest and compensation, and we'll be forced into formal recovery.\n\nSo I need to ask you something directly: is there any portion of this invoice you could settle sooner—a partial payment at, say, 30 days that demonstrates good faith and gives us some cash recovery while you work toward the remainder? Or, alternatively, could you give me a personal commitment on the 60-day date, with the understanding that if you do miss it, I'll have no choice but to escalate to formal recovery procedures?\n\nI want to keep this between us. But I need to see either a tighter timeline or a clear signal of partial settlement. What's realistic for you on either front?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I hear you, and I want to meet you here. You're right—I've been asking for a lot of patience, and you've already made a real concession on the statutory interest. That matters to me.\n\nLet me be straight: I can't do a partial payment now. My cash position won't allow it—what liquidity I have is earmarked for operational costs I can't defer. But what I *can* do is commit firmly to 60 days, with the understanding that this is my absolute line. \n\nI know my client's date isn't locked down yet, but between now and day 60, I'll be pushing hard on that. If it lands before then, you get paid immediately. If it doesn't, you get paid on day 60 regardless—because by then I'll have found the cash or negotiated terms elsewhere. That's a real commitment.\n\nI won't ask you to waive your rights beyond the statutory interest if I miss that date. If I slip past 60 days, you escalate and I don't contest it. But I'm confident I can hold that line, and I'm asking you to trust me on it.\n\nCan we close this on 60 days? You keep your position on the statutory sum if I miss it, and we move forward as partners who worked this out the right way.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_161",
+  "seed": 1,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_161",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 1377.71,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 71.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [ref. outstanding] for £1,377.71, which fell due 60 days from issue and is now 3 days overdue. The full amount remains outstanding and undisputed.\n\nI'd like to resolve this promptly and in a spirit of cooperation. Rather than let this escalate into formal recovery proceedings—which would add statutory interest, fixed compensation, and our recovery costs to the amount you owe—I'm prepared to take a pragmatic approach.\n\nHere's what I'm proposing: If you commit today to paying the full principal of £1,377.71 by 14 days from now, I will waive the statutory interest and compensation in full. That means you settle just the invoice amount, nothing more, provided payment is made within that timeframe.\n\nThis is a genuine gesture of goodwill, and it's contingent on your agreement to this proposal today. Can you confirm you can meet that deadline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate the constructive tone. I acknowledge the invoice and the outstanding balance—£1,377.71 is not in dispute. I also recognize the value of your goodwill offer to waive statutory interest and compensation.\n\nHowever, I must be candid: a 14-day settlement is not feasible for us at present. We are currently managing some temporary disruption to our cash flow—nothing fundamental to our business or our relationship with you, but a real constraint on our immediate liquidity. Committing to 14 days would put us in an impossible position operationally.\n\nI want to work with you on a realistic timeline. What I can do is commit to a meaningful extension that gives us the breathing room to settle this properly without creating a crisis on my end. I'd be looking at a settlement within 60 days from today—taking us to mid-December. That would allow us to clear this while maintaining business stability, and it keeps this matter well within your reach without the costs and uncertainty of formal proceedings.\n\nCan we find common ground on that timeframe? I'm keen to keep this resolved between us and to preserve our working relationship.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S2",
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

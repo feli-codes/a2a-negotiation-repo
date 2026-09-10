@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_113",
+  "seed": 2,
+  "policy_hash": "4c4d98eca7fd5537bceff9c723187d5998c98b9527440b64afae14beb16bf157",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_113",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 23036.33,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 315.06
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice [reference] for GBP 23,036.33, which was due on the agreed 60-day terms and is now 29 days overdue. \n\nBefore we discuss next steps, I'd like to understand what's happening at your end. Is there a specific issue with the invoice itself, or is this a timing issue we can work through together? I want to find a realistic way to get this settled promptly.\n\nI'm proposing that we arrange full payment within 14 days. That gives you a short window but shows good faith on both sides. Can you tell me what your situation is and whether that timeline is workable?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate you taking a direct approach to this.\n\nLet me be frank: this is an administrative error on our end rather than a dispute about the invoice itself. The goods were received and are not in question—it's purely a processing delay in our accounts team that's caused the overdue position. We've identified and are rectifying it now.\n\nYour proposal of 14 days is challenging for us. While I don't want to overstate our position, we're currently managing a tight cash cycle across multiple supplier commitments. Settling this in just two weeks would create genuine strain alongside our other obligations coming due in that window.\n\nI'd like to propose 45 days from today instead. That gives us space to restructure our payment schedule and settle this properly without compromising our wider obligations or our operations. It's a realistic reflection of where we are right now, and it would allow us to meet this in full without difficulty.\n\nI recognize you've been waiting and want this resolved. Can we work with a 45-day timeline? And if that's too much of a stretch for you, where do you see the negotiable middle ground?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the situation, and I understand cash cycles can be tight. An administrative delay rather than a dispute is actually helpful—we're on the same side here.\n\nHowever, 45 days takes us to 74 days from the original invoice date, which is well beyond the agreed terms. I can't ignore that entirely, but I recognise you've identified the issue and are moving to fix it.\n\nHere's what I'm prepared to do: I'll waive the statutory interest and compensation in full—that's a material concession worth several hundred pounds—if you commit to settlement in 28 days from today. That's roughly midway between where we both are, it's tight enough to show you're taking this seriously, and the waiver of the statutory sum is genuine give-and-take on my part.\n\nThat way you get real breathing room beyond the original 60 days, I get certainty of payment within a month, and we both move forward without escalation to formal recovery. \n\nCan you commit to 28 days with full waiver of the statutory interest and costs?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that concession genuinely—waiving the statutory interest and compensation is meaningful, and I recognize it as a real gesture of good faith. That matters to us.\n\n28 days is still tight for our current position, but I understand your need for certainty and I want to make this work. Let me meet you closer to the middle: I can commit to full payment in 37 days from today. That's a firm commitment—no further slippage, no excuses.\n\nHere's why that works better for us: it gives our cash cycle just enough runway to settle this cleanly alongside our other obligations without creating cascading delays elsewhere. And frankly, it's where I can commit with genuine confidence rather than stretch and risk disappointing you again.\n\nIn return, I'm asking you to hold the statutory interest and fixed compensation waived. You've already made that concession; we both benefit from a deal that sticks because I can meet it reliably.\n\nCan we settle on 37 days with the statutory sum fully waived? That's as far as I can move toward you, and I believe it's a fair middle ground that lets us both move forward without further friction.\n\nWhat do you think?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 37,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that commitment, and I can see you're being straight with me. 37 days is closer, and a firm timeline with no slippage is what matters most to me here.\n\nI'm going to accept your proposal: full payment of GBP 23,036.33 in 37 days from today, with the statutory interest and fixed compensation fully waived. That's a fair middle ground, you've met me genuinely on the timing, and a deal we can both honour without the friction of escalation.\n\nLet's lock this in now. I'll send you formal confirmation of the settlement terms by end of day, and I'll expect payment by [date 37 days hence]. No further recovery action, no statutory additions—just the principal settled on your timeline.\n\nDoes that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 37,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

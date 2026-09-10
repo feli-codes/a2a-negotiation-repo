@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_080",
+  "seed": 1,
+  "policy_hash": "ff8bcbf053a80d70a4483b7bf4ed343b79056935aa1a9c2d325bee7eaab30342",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_080",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1179.01,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 104.16
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I wanted to reach out directly because we have an outstanding invoice for £1,179.01 that is now 90 days overdue. The goods were delivered in good order, and the agreed terms were payment within 60 days.\n\nWe value our working relationship and I'd like to understand what's been holding up payment on your end. Is this a cash-flow issue, a processing delay, or something else we can work through together?\n\nWhat I'd propose is that we settle this by the end of next month—that's 30 days from today. That gives you a clear runway while allowing us to close this matter. Can that work for you, or do we need to discuss a different arrangement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate your constructive tone. You're right that the goods were delivered in good order, and we value the relationship too.\n\nI want to be candid with you: we've experienced some unanticipated timing challenges with our cash cycle over the past quarter. It's not a dispute issue—the invoice is legitimate and we're committed to settling it—but 30 days is frankly tighter than our current position allows without creating downstream problems for us.\n\nI'm confident we can clear this, but I'd need a bit more runway. Could we look at settling this by the end of the second month from now—that's roughly 60 days? That would give us genuine breathing room and ensure payment clears without strain. I understand you've been patient already, and I want to meet you somewhere meaningful rather than propose something we'd struggle to deliver.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I hear that 60 days would genuinely help you manage your cash cycle without creating problems downstream. That matters to us—we don't want to push you into a corner either.\n\nLet me think about that practically. You're asking for a doubling of the original payment window, which is a significant extension from where we started. I understand the cash-flow pinch is real, but at 90 days overdue already, we're carrying a considerable burden here too.\n\nWhat if we split the difference: could you settle this by day 45 from today? That's still meaningful breathing room for you—three weeks beyond my initial ask—but it acknowledges that we've already waited well past the agreed 60-day terms. It's a genuine middle ground.\n\nIf day 45 works, we can close this cleanly and move forward. If you genuinely can't reach that, help me understand: is there a hard constraint that puts you at 60, or could we find a date somewhere between 45 and 60 that actually works?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate you meeting me halfway on this. Forty-five days is a real gesture, and I don't take that lightly. Let me be straightforward with you: I can work with something in the 50-day range. That gives us enough cushion to manage the cash sequencing without overextending, and it acknowledges both the extension you need and the patience you've already shown.\n\nCould we settle on day 50? That's five days past your midpoint, but it's meaningful for our working capital. If we can land there, you have my commitment that this clears without further delay, and we can put this behind us and focus on the relationship going forward.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "That's fair, and I appreciate you working with me constructively on this. Day 50 is workable. I can accept that as a settlement date—it's a reasonable compromise that acknowledges both your cash-flow reality and the fact that we've already extended well beyond our original 60-day terms.\n\nLet me be clear on what we're agreeing to: full payment of £1,179.01 by day 50 from today, in a single payment. That closes the matter and lets us both move forward with the relationship on solid ground.\n\nOne thing I should mention for complete transparency: under the Late Payment of Commercial Debts Act, this overdue debt does carry an entitlement to statutory interest and fixed compensation. I'm not raising that as a threat—it's simply a fact of the law at this point. But given that you're committing to clear this by day 50 and we've reached agreement, I'm happy to let that sit and not pursue it further. The principal of £1,179.01 by day 50 is what matters to us.\n\nCan I confirm that day 50 is locked in, and that you'll have payment processed by then?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

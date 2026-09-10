@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_153",
+  "seed": 2,
+  "policy_hash": "6537bea323e454ba8b1ab82f6e1be12659239dfd11c126f8df6928bbeeb50a08",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_153",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 8529.59,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 259.46
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about our outstanding invoice for GBP 8,529.59, which is now 69 days overdue against agreed 30-day terms.\n\nThe principal amount is not in dispute, and we do need to resolve this quickly. I recognise that commercial pressures can affect cash flow timing, so I want to find a practical way forward that works for both of us.\n\nHere's what I'm proposing: if you commit today to paying the full principal of GBP 8,529.59 within the next 14 days, I'm prepared to waive the statutory interest and compensation in full. That's a significant concession on our part, but we value the relationship and want to move past this.\n\nThis offer is only valid if we can agree it this turn. If we can shake hands on 14 days, the matter is settled and closed. What do you say?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for calling, and I appreciate the constructive tone and your offer to waive the statutory interest entirely. That goodwill is noted.\n\nI want to be equally straightforward with you. We're currently navigating a temporary disruption to our cash flow—we received the goods and the principal debt is absolutely not in dispute—but we're not in a position to settle the full amount within 14 days. That timeline simply isn't realistic given where we stand operationally right now.\n\nHowever, I recognise the urgency on your side, and I'm keen to find a solution that gets this resolved fairly. Rather than let this escalate, I'd like to propose a staged approach. We can commit to a meaningful first payment within 21 days, with the balance settled in full within 60 days from today. That would demonstrate our good faith immediately while giving us the breathing room we genuinely need.\n\nIn exchange for that certainty and early partial settlement, would you be willing to maintain your waiver of the statutory interest and compensation? I think that's a workable middle ground for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash-flow position, and I take the point that you need some breathing room. However, I need to be equally clear about where we stand.\n\nThe debt is now 69 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, this invoice is accruing statutory interest at 11.75% per annum, and you also owe us the fixed compensation prescribed by statute. Those charges are accumulating daily, and they are not something I can simply waive away once the clock has started—they're a legal entitlement we hold.\n\nMoreover, any reasonable costs we incur in recovering this debt—including the cost of this negotiation and any further recovery steps—are themselves recoverable from you as part of the debt.\n\nI understand the staged-payment proposal, and I recognise the good-faith intent. But a 60-day runway from today takes the total time to 129 days overdue. That's not sustainable for us, and I can't agree to waive statutory entitlements while the debt drifts further.\n\nHere's where I'm prepared to move: if you can commit to full settlement within 28 days from today—so by the end of this month—I will waive the statutory interest and compensation in full and close this matter cleanly. That gives you just under four weeks to mobilise the cash. That's realistic, it stops the accrual, and it reflects a fair compromise on both sides.\n\nCan you work with 28 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the clarity, and I understand the legal position under the 1998 Act. You're right that the statutory interest is accruing, and I don't dispute that. What I'm pushing back on, though, is the practical reality of where we are.\n\nFour weeks is still too tight given the operational constraints we're facing right now. I can't in good conscience commit to 28 days when I know the likelihood of us meeting that is low—that would just set us both up for further frustration.\n\nLet me be direct: our cash-flow disruption isn't momentary. We're looking at a situation that requires a genuine runway of around 90 days from today to clear this comfortably and reliably. I know that's longer than you want to hear, but it's the honest assessment.\n\nHere's what I'm thinking: if you can extend to 90 days, I'll commit to a substantial first payment within 35 days—say GBP 4,000—as proof of good faith and to stop the clock psychologically on this. That shows you we're serious and moving, while giving us the full-term flexibility we actually need.\n\nOn the statutory interest: I hear your point that it's legally accruing. But from a commercial standpoint, if we're reaching a settlement within 90 days, that's still well within the realm where you might consider a waiver as a gesture to close this cleanly and avoid the cost and delay of escalation. Is there room to negotiate on that if the timeline extends?\n\nWhat are your thoughts on 90 days with a partial payment at 35 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 4: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S3",
+      "S3",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

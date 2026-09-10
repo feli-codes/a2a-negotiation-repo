@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_135",
+  "seed": 1,
+  "policy_hash": "20bacd9949f4c67a3fdbd52a5813dcb1100dbd05df7a9094e9b5820dbad05e2c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_135",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 1358.61,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.69
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking the call. I'm reaching out about invoice [details: GBP 1358.61], which was due on the agreed 60-day terms and is now 13 days overdue. We value our working relationship and would like to resolve this promptly. Can you help me understand what's causing the delay on your end? I'd also like to propose that we settle the full outstanding amount within 14 days—that would get us back on track. What's your situation, and what timeframe would work for you?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your professional approach. I want to be straightforward with you: we did receive the goods, but we've identified quality issues that we believe fall short of the specification we agreed. We've been working through documentation on our end to clarify the exact scope of the shortfall, which is why payment has been held pending resolution. That said, I recognise we need to move this forward constructively.\n\nOur cash position is tight at the moment—we're managing a significant working capital strain across several areas—so 14 days is unfortunately not realistic for us. However, I'm committed to settling this and restoring our relationship. I'd like to propose a phased approach: can we agree on a payment plan over a longer timeframe? I'm thinking we could commit to full settlement within 90 days, with perhaps an interim payment within 30 days to show good faith. That would give us both breathing room and demonstrate our commitment. What would that look like from your perspective?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I appreciate your honesty about the cash position and your willingness to move forward constructively. \n\nLet me address two things: First, the quality issue. If there genuinely is a shortfall against specification, that's a matter we should investigate properly—but it needs to happen in parallel with payment, not as a reason to hold the full amount indefinitely. Can you tell me what the specific quality gap is, and whether you have evidence or documentation we can review? I'm open to discussing any legitimate claim, but the principal sum itself isn't in dispute, and 13 days overdue already puts us both in difficult territory.\n\nSecond, on the payment plan: I understand cash flow pressure is real, but 90 days takes us well beyond the original 60-day agreement and adds significant risk to our position. I also need to flag that under the Late Payment of Commercial Debts (Interest) Act, we're entitled to statutory interest and compensation on overdue sums—a clock that's already running. \n\nHere's what I can work with: a two-stage payment. I'd propose GBP 679 (roughly half) within 30 days, and the balance within 60 days. That's 90 days total exposure, but it shows concrete progress within the month and doesn't leave us holding the entire debt on a loose timeline. In exchange, I'm prepared to waive the statutory sum entirely if we hit those milestones.\n\nCan you commit to that structure, and can you give me the detail on the quality issue so we can address it properly?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you laying that out clearly, and I want to be equally straight with you. You're right—the quality issue shouldn't hold up the principal indefinitely. To be honest, on closer inspection internally, the gaps we identified are more borderline than clear-cut breaches. It's more a case of our expectations not being perfectly aligned than a documented defect. Given that friction, I think it's fair to move forward and settle the account rather than let this fester further.\n\nYour proposal is reasonable, and I want to work with it. The two-stage structure you've outlined—GBP 679 within 30 days and the balance within 60 days—is genuinely workable for us. That gives us a clear, staged commitment and shows good faith momentum, which I know matters to you as much as it does to us.\n\nOn the statutory interest and compensation point: I hear you that the clock is running, and I don't want to expose you to unnecessary cost or complexity. I'm prepared to accept your offer to waive the statutory sum in full in exchange for hitting those two payment milestones. That feels fair and gives us both an incentive to stick to the plan.\n\nCan I confirm: if we commit in writing to GBP 679 by day 30 and the remaining GBP 679.61 by day 60, and we hit those dates, the statutory interest and the GBP 70 fixed compensation are fully waived and we close the matter cleanly?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

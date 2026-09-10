@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_019",
+  "seed": 2,
+  "policy_hash": "7da9b78342b8ccf382f44b189e5e55c4db8bc518d939447984facabd9b94bf31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_019",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 19643.2,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 650.14
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I wanted to reach out directly about invoice [reference not specified in brief] for GBP 19,643.20, which is now significantly overdue at 87 days past our agreed 90-day terms.\n\nI understand that large organizations sometimes face timing challenges with payments, and I'd genuinely like to work with you to resolve this. Rather than escalate, I'd prefer we find a workable solution together.\n\nCould you help me understand what's driving the delay on this particular invoice? And would you be in a position to settle the full outstanding amount within the next 14 days? That would allow us both to move forward without further complications.\n\nI should mention that as this debt is now materially overdue, we do have statutory rights to interest and fixed compensation under the Late Payment of Commercial Debts Act, but my preference is to resolve this pragmatically with you rather than invoke those rights.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your constructive approach. I appreciate you reaching out directly—it's exactly the kind of collaborative spirit we need here.\n\nLet me be candid: we're currently navigating a temporary disruption to our cash flow. We absolutely intend to honour this obligation, and the goods and services we received were exactly what we needed. But a 14-day settlement isn't realistic for us right now, and I'd be doing us both a disservice if I agreed to something we can't deliver.\n\nWhat I *can* commit to is a more workable timeline. We've mapped our incoming cash position, and we can realistically settle this invoice in full within 60 days from today. That's a genuine commitment—not a guess, but a date we've built our schedule around.\n\nI understand you have statutory rights under the Act, and I respect that. Equally, I'd prefer we resolve this together without triggering those mechanisms. A 60-day settlement gives you certainty, keeps this out of collection channels, and preserves a relationship that's been valuable to both of us.\n\nCan we work with 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to honour this debt. A 60-day timeline is more realistic than 14, and I can see you've genuinely mapped your cash position. That's helpful and gives me confidence you mean what you say.\n\nHere's what I'm prepared to do: I will waive the statutory interest and fixed compensation entirely—the full statutory sum under the Late Payment Act—in exchange for your firm commitment to settle the full principal of GBP 19,643.20 within 45 days from today. That's a meaningful concession on our side, and it reflects my confidence in your commitment and my preference to keep this relationship intact.\n\nForty-five days splits the difference between where we both started, locks in certainty for both of us, and means you avoid any escalation into collection or court proceedings. It also means you keep the statutory costs entirely off your bill.\n\nCan we agree to 45 days with full waiver of the statutory sum?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that waiver of the statutory sum—that's a significant and meaningful concession, and it demonstrates real good faith on your part. I don't take that lightly.\n\nForty-five days is a material improvement, and I respect the logic of meeting in the middle. However, I need to be honest about our cash position: 45 days is still tight for us given the disruption we're facing. Committing to a date we can't reliably hit serves neither of us—it either breaks down anyway, or puts us in an impossible position.\n\nFifty-two days is where we can genuinely land this with confidence. That's still a substantial compression from my initial 60, it's only a week more than your 45, and it gets this resolved without the risk of slippage or further tension.\n\nI want to lock this in and move on—but I need to propose 52 days as our settlement date. If we can agree to that, the statutory waiver you've offered closes this for us, cleanly and finally.\n\nCan we find our way to 52 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 52,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the honesty about your cash position. Fifty-two days is close to where we need to be, and I can see you're genuinely trying to land this at a point where you can deliver reliably. That matters to me—a promise we can both keep is worth far more than a date that slides.\n\nI'm prepared to accept 52 days and to honour the full waiver of the statutory sum. That resolves this cleanly: full principal of GBP 19,643.20 settled in 52 days, statutory interest and compensation waived entirely, and we move forward with our relationship intact.\n\nLet's lock that in now.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 52,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_186",
+  "seed": 2,
+  "policy_hash": "fbca3b8c98c83a44c10c3d20209d509cad7be646a6fbb7890030daaef376ba0f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_186",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 51805.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 266.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing to discuss the outstanding invoice for GBP 51,805.37, which was due 30 days ago and is now 10 days overdue.\n\nI want to resolve this promptly and fairly. Rather than pursue statutory interest and fixed compensation—to which we are entitled under the Late Payment of Commercial Debts (Interest) Act 1998—I'd prefer to work with you on a practical solution.\n\nHere's what I'm proposing: if you commit to paying the full principal of GBP 51,805.37 within 14 days, I will waive the statutory interest and compensation in full. That removes any additional financial burden and gives you a clear, manageable timeline.\n\nThis is a genuine offer made in good faith, and it's conditional on your agreement today. Can we shake hands on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate the constructive tone and the offer to waive statutory interest and compensation. That's genuinely helpful.\n\nI want to be straightforward with you: we received the goods in good faith and the invoice amount is not in dispute. However, we're currently in a timing situation where a significant customer payment we were expecting has been delayed on our end. This has created a cash-flow constraint that I need to navigate carefully.\n\nFourteen days is tight for us given that timing gap. I need to be realistic about what I can commit to. I'd like to propose 35 days from today as our payment date. That gives us the breathing room we need to align with our customer receipts, and it keeps the matter resolved without escalation.\n\nI recognise this is a request for extension beyond the original 30-day terms, and I'm not asking you to absorb that cost—I'm prepared to discuss the statutory interest and compensation on a fair basis rather than ask you to waive it outright if a longer timeline helps us find agreement.\n\nCan we work with something closer to 35 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash-flow position, and I understand that customer payment delays can create real timing pressures. That's a common challenge, and I respect you being upfront about it rather than going silent.\n\nHowever, 35 days would take us to 45 days from the original invoice date—significantly beyond the agreed 30-day terms. At that point, the statutory interest and compensation become a material issue, and I can't simply absorb that cost without some reciprocal adjustment.\n\nHere's what I can do: I'll meet you at 21 days from today. That's a meaningful extension—it gives you three weeks to align with your customer receipts—but it keeps the matter within a reasonable window and limits the accrual of statutory sums. In exchange, if you commit to that date and honour it, I'll waive the statutory interest and compensation entirely.\n\nTwenty-one days is a fair middle ground. It shows good faith on both sides and resolves this without further escalation. Can you commit to that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the movement and the clarity you've given me. Twenty-one days is genuinely workable for us. That timing aligns reasonably well with when we expect to settle our own customer receipts, and I can commit to that with confidence.\n\nI'm satisfied with your offer: full payment of GBP 51,805.37 within 21 days, with the statutory interest and fixed compensation waived in full. That's fair, it resolves this cleanly, and it reflects good faith from both sides.\n\nLet's proceed on that basis. I'll ensure payment is made within that window—you have my word on it.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

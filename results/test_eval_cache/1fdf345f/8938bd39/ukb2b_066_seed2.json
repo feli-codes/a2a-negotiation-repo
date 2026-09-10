@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_066",
+  "seed": 2,
+  "policy_hash": "8938bd39e5f1064fb855355a31e50dc4893290c4d61e0ba22ece26f721a66b10",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_066",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 866.83,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.56
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm writing regarding invoice [reference] for £866.83, which was due 30 days from issue and is now 2 days overdue. The goods/services have been delivered in full and the amount isn't in dispute. Rather than let this drift, I'd like to work out a clear payment date with you today. Can you tell me what's caused the delay, and when we can expect the funds to clear?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate you taking a direct approach on this. The delay has arisen from a combination of internal cash flow timing and invoice processing cycles on our end – we've had some larger commitments come due recently, but that's not an excuse. Your invoice is clearly valid and we take our obligations seriously.\n\nI'd like to propose we settle this with a structured approach. Given our current cycle, I can commit to clearing this outstanding balance within 60 days from today. That gives us both reasonable certainty: you have a firm date, and we have the breathing room to ensure the payment processes without disruption. I value our business relationship, and I want to make sure we honour it properly.\n\nIs 60 days a timeline that works for you, or would you like to discuss the details further?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the cash-flow position, and I understand that larger commitments can squeeze timing. However, 60 days takes us well beyond our standard terms and leaves the debt outstanding for nearly three months from issue. That's a significant extension, and it does expose us to further uncertainty.\n\nHere's what I'm willing to do to find middle ground: I'll waive the statutory interest and compensation in full – that's a genuine concession worth having – but in exchange I need a firmer commitment on timing. I'm prepared to settle this for payment within 30 days from today. That's back to your original agreed terms, and it gives you a clear runway without the risk of further escalation on our side.\n\nThe statutory waiver is conditional on us reaching agreement today on that 30-day date. If we can shake hands on that, the matter is closed cleanly and we move forward. What do you say?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the gesture of waiving the statutory interest and compensation in full – that's a meaningful concession and I don't take it lightly. You're right that we need clarity and certainty, and I can see that 30 days from today is fair and gets us back to the original terms you've honoured with us before.\n\nI can work with that. You've been reasonable throughout this conversation, and I want to reciprocate. Let's nail this down: payment in full within 30 days from today, and we draw a line under the statutory elements. That works for us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_021",
+  "seed": 2,
+  "policy_hash": "e2b66c5edc1ac8d99dd7ea66c7d91deb97fef3b9dd0e0d8b188a489b88f4fbea",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_021",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1112.71,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good afternoon. I'm writing regarding invoice [our ref] for £1,112.71, which was due 30 days ago and remains outstanding. As you know, the invoice is now 15 days overdue.\n\nRather than pursue the statutory interest and fixed compensation that we are entitled to under the Late Payment of Commercial Debts Act, I'd like to propose a straightforward resolution. If you can commit to paying the full principal of £1,112.71 within 14 days, we will waive the statutory interest and compensation in full. That's a concrete offer of settlement without the additional costs.\n\nThis gives you breathing room while allowing us to close the matter fairly. Can we agree to that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I appreciate the constructive tone and the offer to waive statutory interest and compensation. \n\nI want to be straightforward with you: the invoice has been delayed due to an internal approval bottleneck on our end, not a cash-flow problem. However, given the time that's already elapsed and our internal processes, I'm not able to commit to 14 days. That's simply too tight for us to coordinate payment with certainty.\n\nThat said, I recognise the inconvenience this has caused you and I'm committed to resolving this fairly. I'd like to propose 28 days from today for full payment of the principal. This gives us reasonable time to process payment through our systems without compromising our cash position, and it means the matter is closed within a defined timeframe.\n\nWould 28 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the approval bottleneck, and I note that you're not facing a cash-flow problem. However, I need to be equally straightforward with you about where we stand.\n\nTwenty-eight days takes us to 43 days overdue—well beyond reasonable commercial terms. At that point, I'm afraid we cannot simply waive the statutory interest and compensation you'll have incurred. Those rights exist precisely because of delays of this magnitude, and they're not discretionary for us to dismiss.\n\nLet me be clear about the path ahead if we don't reach agreement now. We will refer this debt to a collection agency within days. That carries a commission of around 10%, which becomes a recoverable cost added to what you owe. If that doesn't resolve matters, we move to a county-court claim. A judgment would add statutory interest at 11.75% per annum, our court fees, and our legal recovery costs—all of which sit on the public register for six years. That judgment will materially harm your access to credit and refinancing during that period. And I should mention: an unpaid judgment over £750 can support a winding-up petition.\n\nI understand you need a reasonable timeframe, but 28 days is not reasonable given you're already 15 days overdue with no dispute on the principal. I'm prepared to offer you 21 days from today for full payment of the principal—that is, 36 days from the original due date. In exchange, I will waive the statutory interest and fixed compensation in full. That's a fair middle ground: you get certainty and relief from the statutory sum, and we get payment within a sensible window.\n\nCan you meet 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I take your point about the cumulative delay and the genuine costs this incurs for you. The consequences you've outlined are well understood on my side.\n\nLet me be direct: 21 days is still challenging given our approval cycle, but I recognise that 28 was pushing the boundary of what's reasonable. I also recognise the value of waiving the statutory interest and fixed compensation—that's a material concession on your part, and it matters to us.\n\nHere's where I land: I can commit to 19 days from today for full payment of the principal. That's 34 days from the original due date. It's a genuine movement toward you, and it reflects the real constraints of our approval process while acknowledging that you've been kept waiting too long already.\n\nIn exchange, we accept the full waiver of statutory interest and compensation. This closes the matter cleanly, avoids escalation, and protects both our businesses from the costs and reputational damage of a claim.\n\nCan we find agreement at 19 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 19,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that genuine movement. I can see you're working within real constraints, and I appreciate the recognition of where we both stand.\n\nNineteen days is a meaningful step closer. I can meet you there. Here's what I'm prepared to do: full payment of the principal £1,112.71 within 19 days from today, and in exchange I will waive the statutory interest and fixed compensation in full. This closes the matter cleanly, avoids the costs and damage of escalation on both sides, and we can move forward.\n\nThat's the deal: 19 days, full statutory waiver. Can we agree?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 19,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

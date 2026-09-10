@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_047",
+  "seed": 1,
+  "policy_hash": "7b8281a5e4ec688bc11b9983f2df6e16819831d37646173c966a073b8df76abc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_047",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 574.83,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm writing regarding invoice [ref] for £574.83, which fell due 60 days ago and is now 2 days overdue.\n\nAs you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is now accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. These amounts are recoverable from you in addition to the principal, and our reasonable costs of pursuing recovery are also recoverable.\n\nThe clock is running on all of these. We need this matter settled without further delay. I am proposing that you remit the full outstanding principal of £574.83 in full within 10 days from today. This allows you a clear, firm deadline and keeps the accruing costs to a minimum.\n\nWhat is your position on settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for bringing this to my attention, and I appreciate your directness about the statutory framework.\n\nI want to be clear: this invoice is absolutely legitimate and the principal of £574.83 is not in dispute. The delay is entirely down to an administrative oversight on our end—a payment processing error that we've now identified and are rectifying. There's no solvency issue here; we're simply dealing with a cash-flow timing matter on this particular transaction.\n\nI understand the statutory interest and fixed compensation are accruing, and I take that seriously. Ten days is tight for us, but I recognise your position and the costs involved. Given that we've identified the fault and we're a valued, reliable customer in our relationship, I'd like to propose a more workable settlement: 28 days from today. This gives us reasonable breathing room to coordinate the payment without introducing further processing delays, while still moving this to resolution quickly and avoiding escalation that benefits neither of us.\n\nCan we work with a 28-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the cause, and I note that you've identified and are rectifying the error. That's helpful context, and I take the point that this is a cash-flow timing issue rather than a deeper solvency problem.\n\nHowever, 28 days is a considerable extension beyond the already-overdue terms. I need to signal that while I'm willing to work towards a settlement, I cannot simply absorb the full statutory costs on a debt that's now in arrears.\n\nHere's what I'm prepared to do: I will waive the statutory interest and fixed compensation entirely—the full amount—in exchange for your firm commitment to settle the principal of £574.83 in full within 18 days from today. That's a genuine concession on my part, but it requires a correspondingly prompt commitment from you.\n\nThis gives you meaningful breathing room beyond my opening position, removes the accruing statutory burden entirely, and closes the matter cleanly. It's a fair middle ground that reflects your explanation and our relationship, while also recognising that the invoice is now in arrears and needs to be resolved without further delay.\n\nCan we agree on 18 days with the statutory sum waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that concession—waiving the statutory sum entirely is genuinely helpful and signals good faith on your part. And I understand the position: the invoice is overdue, the clock is running, and you need a firm commitment.\n\nI can work with 18 days. That's tighter than ideal given our internal processes, but you've met us materially on the statutory costs, and we can make that timeline work if we prioritise it. The full waiver of statutory interest and fixed compensation is meaningful consideration, and I'm prepared to commit to settlement of the principal in full within that window.\n\nLet me confirm: payment of £574.83 in full, on or before 18 days from today, with the statutory interest and compensation waived in full. I can commit to that now, and I'll flag this as a priority with our finance team today to avoid any further slippage.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 18,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

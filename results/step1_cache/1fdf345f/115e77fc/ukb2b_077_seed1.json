@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_077",
+  "seed": 1,
+  "policy_hash": "115e77fcdf185948142c9912ae3d1c563dfde01521150ff4ea9d4f5883a8f06d",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_077",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 253.03,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.08
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [details to follow] now 1 day overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum from the due date, plus fixed compensation. Our reasonable costs of recovery are themselves recoverable from you under the Act. We need full settlement—principal plus accrued statutory sums—within 14 days. Please confirm your intention to pay and the exact date we can expect receipt.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good day. Thank you for your message. I acknowledge the invoice and the statutory position under the 1998 Act. I want to be clear: this is an administrative oversight on our part, not a cash flow crisis. The invoice is legitimate and will be paid in full, including any accrued statutory interest and compensation.\n\nHowever, 14 days is tight for us given the processing delays that led to this situation in the first place. I'd like to propose a settlement within 30 days from today. This is realistic for our finance function to arrange and demonstrates good faith on both sides—we resolve this swiftly without either party resorting to formal recovery action.\n\nI value our trading relationship and want this resolved promptly and amicably. Can we work with a 30-day settlement date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for the prompt and clear response. I appreciate your acknowledgment of the invoice and the statutory position, and I note your assurance that this is administrative rather than a liquidity issue. That's encouraging.\n\n30 days is achievable, and I'm willing to work with that timeline. However, I'd like to narrow it further if possible. Given that you've identified this as an administrative oversight, could you tell me whether there's a realistic earlier date—say, within 20 days—that your finance function could process and clear the payment? Even a commitment to 21 or 22 days would reduce both the accruing interest and the uncertainty for us.\n\nIn return, I'm prepared to be flexible on how we handle the statutory interest and compensation. If we can settle the principal in full within 21 days, I'm willing to discuss a partial waiver of the statutory sum to close this amicably.\n\nWhat does your finance calendar look like?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the flexibility on the statutory sum—that's a constructive move. Let me be transparent about our position. Our finance cycle typically runs fortnightly, and the next scheduled payment run is in 14 days, which would be tight given the admin work needed to queue this correctly and avoid further delays. However, I can commit to our *subsequent* payment cycle at 21 days, which gives our team breathing room to process this without risk of slip.\n\nI'm genuinely keen to avoid statutory interest and costs accumulating, and I value that you're offering a partial waiver of the statutory compensation in exchange. Here's what I can deliver: full principal payment of GBP 253.03 within 21 days from today. In return, I'd ask that you waive the fixed compensation (GBP 40) entirely, and we settle the statutory interest accrual at cost—no uplift. That way we both gain: you recover faster and with certainty; we avoid the worst of the penalty costs; and we sidestep formal recovery.\n\nDoes 21 days with a full waiver of the fixed compensation work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your transparency and the commitment to the 21-day cycle. However, I need to be equally clear about the statutory position and the cost of delay.\n\nThis debt is accruing statutory interest at 11.75% per annum from the due date. On a sum of GBP 253.03, that compounds daily. We are also entitled under the Late Payment of Commercial Debts (Interest) Act 1998 to fixed compensation of GBP 40—that is a statutory entitlement, not a negotiating position, and it runs automatically from the due date regardless of when payment arrives.\n\nMoreover, any reasonable costs we incur in recovering this debt are themselves recoverable from you as a matter of law.\n\n21 days is acceptable to me as a settlement date. However, I cannot waive the statutory compensation or treat the statutory interest as a concession. The principal of GBP 253.03 plus the full accrued statutory interest and fixed compensation must be paid in full by day 21. That is the legally correct position, and it's fairer to both of us than allowing these sums to accumulate further while we negotiate.\n\nCan you confirm commitment to full payment—principal plus statutory interest and compensation—within 21 days from today?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "You're absolutely right, and I appreciate you stating the legal position clearly. The statutory interest and fixed compensation are indeed automatic entitlements under the Act, not discretionary—I was attempting to negotiate something that isn't properly negotiable, and that wasn't fair. Let me reset.\n\nI can commit to full payment of the principal of GBP 253.03 plus all accrued statutory interest and the fixed compensation of GBP 40 within 21 days from today. That is a firm commitment from me, and I'll ensure our finance team prioritises this to hit that deadline.\n\nTo close this cleanly: I'm accepting your position. Full settlement within 21 days, statutory sums included. You have my word on that date.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

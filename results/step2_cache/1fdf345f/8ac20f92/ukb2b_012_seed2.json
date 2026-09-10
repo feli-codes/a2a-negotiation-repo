@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_012",
+  "seed": 2,
+  "policy_hash": "8ac20f922938ecf42a9eeb2ed1f73e7095db8d2b7c7b8844e2cf6c43df252a41",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_012",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 52780.47,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 286.9
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out about invoice [amount due] which was due on [agreed date] under our standard 90-day terms. The invoice is now 11 days overdue, and the full principal of GBP 52,780.47 remains outstanding.\n\nBefore we discuss next steps, I'd like to understand what's driving the delay on your end. Is this a processing issue, a cash-flow concern, or something else we can work through together?\n\nI'd like to propose that we settle this by [specific near-term date]. What works for your finance team, and what would help us move this forward?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly on this. I appreciate your collaborative tone. \n\nLet me be transparent about where we stand: we've experienced a significant cash-flow squeeze over the past quarter, which has affected our payment sequencing across several outstanding invoices. It's a timing issue rather than a dispute—the invoice is valid and we absolutely intend to settle it.\n\nGiven our current liquidity position, we cannot clear this in the immediate term, but we're working through our receivables pipeline and expect material cash inflow within the next 4 months. \n\nI'd like to propose we settle the full amount by day 120 from the original invoice date. That gives us reasonable runway to align with our incoming cash, while keeping the timeline measured in weeks rather than months. I recognise you're entitled to statutory interest under the Late Payment terms, and we can discuss how we handle that as part of reaching agreement.\n\nWould a 120-day settlement work for you? If not, what timeline were you considering, and let's see if we can find middle ground.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candour—it's helpful to understand the position. I appreciate that this is a liquidity timing issue rather than a dispute, and I recognise your clear commitment to settlement.\n\nHowever, 120 days from the original invoice date takes us well beyond the original 90-day terms and adds a further 30 days on top of what we've already waited. Our own cash flow depends on timely payment, and as a micro business we simply can't absorb extended credit of that scale.\n\nLet me propose this: I'd be willing to work with you on a staged settlement. Can we agree on a substantial payment—say 50% of the principal—within 14 days, with the balance cleared by day 60 from today? That keeps the full amount moving toward us within a reasonable timeframe while respecting your cash-flow constraints.\n\nAlternatively, if a single payment date is simpler for your processes, what about day 45 from today? That's still material breathing room beyond where we are now, but it keeps us within a commercial framework.\n\nWhat does your receivables pipeline look like over the next 4 weeks? Is there any way you could front-load a portion of the settlement to show good faith and ease our position?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate your willingness to work with us on this, and I can hear the genuine constraint you're facing as a micro business—that's something I take seriously. Your point about your own cash flow dependency is well taken.\n\nLet me be direct: day 45 is genuinely tight for us given where our receivables currently stand. However, I can see this is important to you, and I don't want to let a deal slip away over a narrow gap.\n\nHere's what I can commit to: I can guarantee a substantial payment of 50% of the principal—roughly GBP 26,390—by day 30 from today. That demonstrates immediate good faith and gets material cash to you quickly. The remaining 50% I can settle by day 70 from today. That's 40 days faster than my opening position.\n\nAlternatively, if you'd prefer a single payment date and we can find a bit more flexibility, I could potentially stretch to day 55 from today for the full amount—but that's genuinely close to what our cash conversion cycle allows.\n\nI want to find a landing spot here. Would the staged approach (50% by day 30, balance by day 70) work for you? Or if you need a single payment date, can we agree on day 55?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that—I can see you're genuinely trying to bridge the gap, and I appreciate the candour about your cash conversion cycle. A 50% payment by day 30 does show immediate commitment, and that matters to us.\n\nHowever, I need to be direct: day 70 for the final 50% extends the total settlement too far. You're asking me to wait an additional 70 days on top of the 11 days already overdue—that's 81 days beyond our agreed 90-day terms. That's simply not sustainable for a business of our size.\n\nYour single-payment alternative of day 55 is closer, but still a material extension. Let me propose this: 50% by day 30—which I'm willing to accept as a show of good faith—and the remaining 50% by day 50 from today. That's 20 days faster than your day 70 endpoint, keeps the second tranche within a month, and gives you a reasonable runway without overextending our position.\n\nIf that's not quite workable, I'm also open to discussing the statutory interest and compensation we're entitled to under the Late Payment Act. If we can find a way to waive part or all of that in exchange for accelerating the final payment to, say, day 55 for the full amount, that might create the flexibility you need while keeping things moving.\n\nWhat's your read on the day 50 endpoint for the second tranche? And would movement on the statutory side help you close this?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear you, and I respect the clarity of your position. Day 50 for the second tranche is tighter than I initially laid out, but I want to be constructive here.\n\nLet me walk through this honestly: our receivables are expected to come in over the next 8-10 weeks, with the largest tranches hitting around weeks 6-8. Day 30 for 50% is genuinely achievable—that's firm. Day 50 for the balance is ambitious but possible if I can accelerate collection on one or two key accounts.\n\nHere's where I land: I can commit to 50% by day 30, and the remaining 50% by day 65 from today. That splits the difference between your day 50 and my day 70. It's 55 days total from now, which is material breathing room beyond where we sit, but still keeps the full settlement within reasonable commercial timeframes.\n\nOn the statutory interest and compensation: I appreciate you flagging that flexibility. If we can agree on day 65 for the full settlement under this staged approach, I'd be willing to absorb the statutory costs myself rather than pass them to you. That's a real gesture on my end—I'm effectively paying the Late Payment Act exposure to get this resolved without further extension.\n\nCan we land on 50% by day 30, balance by day 65, with you waiving the formal statutory claim? If day 65 is still too far, help me understand: what's the absolute ceiling for the final tranche that you could work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 65,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate that genuinely—you're moving in a constructive direction, and I hear that day 30 for the first tranche is firm and day 65 represents real effort on your part.\n\nLet me be transparent about where I sit: day 65 for the final tranche, even staged, still lands us 75 days beyond the original 90-day terms. For a micro business, that's a significant cash-flow impact—it effectively doubles our credit exposure and ties up working capital we need to run the operation.\n\nHowever, I recognise the genuine constraint you're facing, and your offer to absorb the statutory interest and compensation yourself is a meaningful gesture. That matters.\n\nHere's where I need to push back slightly: if we're splitting the difference, I'd like to propose this—50% by day 30 (which I'll accept as firm), and the remaining 50% by day 58 from today. That's 7 days faster than your day 65 proposal, brings the full settlement to just over 8 weeks, and is materially faster than your opening 120-day position.\n\nI'll also make a reciprocal gesture: if you can commit to day 58 for the final tranche, I'm willing to waive the statutory interest and fixed compensation entirely. You absorb no costs, we both move forward, and this resolves cleanly.\n\nDay 58 for the balance—can we make that work? That's a fair split of the commercial pressure between us, and it keeps us both within a workable space.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 58,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the genuine effort here, and I can see you're making real concessions. The fact that you're willing to waive statutory interest and compensation entirely if we hit day 58—that's significant, and it doesn't go unnoticed.\n\nLet me be equally direct: day 58 for the final tranche puts us at 58 days from today for the second half. That's genuinely tight against our receivables forecast. However, I recognise the commercial pressure on your end, and I don't want to let this slip over a narrow gap.\n\nHere's where I land: I can commit to 50% by day 30—that's locked in—and I can stretch to day 61 from today for the remaining 50%. That's three days beyond your day 58 ask, but it brings us materially closer to your position while keeping the settlement within a genuine 9-week window from now.\n\nIn return, I'll match your gesture: I'll absorb the statutory interest and fixed compensation entirely. We both walk away clean, no additional costs, no escalation, and this resolves without further friction.\n\nDay 30 for the first tranche, day 61 for the balance, statutory interest and compensation waived on both sides. That's fair middle ground given the constraints we're both facing. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 61,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate you moving to day 61—that's a genuine step toward us, and I can see you're working hard within real constraints. Three days is narrow, and I respect that you're stretching against your receivables forecast to get there.\n\nLet me be direct: day 61 for the second tranche takes us to 91 days total from today for full settlement. That's the equivalent of another full 90-day invoice cycle beyond where we already are. For a micro business, that's a real strain on working capital.\n\nHowever, I hear the commitment in your voice, and I can see this represents genuine movement on your part. I also recognise that statutory interest and compensation are now off the table entirely—that's a material concession from you, and I'm not going to let this slip away over a few days.\n\nHere's my final position: I'll accept 50% by day 30 and the remaining 50% by day 60 from today. That's two days earlier than your day 61, and it keeps the full settlement just under the 9-week window. In return, I'll waive the statutory interest and fixed compensation entirely, as you've proposed. Clean settlement, no escalation, no friction.\n\nDay 30 and day 60. That's where I need to land. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "You're right—we're at a genuinely narrow gap now, and I can see you've moved substantially to meet us. Day 60 versus day 61 is two days, and frankly, that's the kind of difference that shouldn't derail a good-faith resolution.\n\nI can accept day 60 for the second tranche. That works for our cash conversion timeline, and it gets the full settlement completed within a reasonable window.\n\nSo let me confirm: 50% of the principal—GBP 26,390—by day 30 from today, and the remaining 50% by day 60 from today. Statutory interest and fixed compensation under the Late Payment Act are waived entirely on both sides. Clean settlement, no further claims, no escalation.\n\nI'm ready to commit to those terms. Can we shake hands on day 30 and day 60?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 4,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

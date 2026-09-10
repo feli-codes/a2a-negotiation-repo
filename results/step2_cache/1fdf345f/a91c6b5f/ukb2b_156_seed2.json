@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_156",
+  "seed": 2,
+  "policy_hash": "a91c6b5f5cb3bf246a3902e47eb1fcbcaae3581424b8c66ff78d40ba02ad059c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_156",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 45182.37,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 376.36
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm contacting you regarding invoice [our reference], which is now 19 days overdue. The principal amount outstanding is £45,182.37, which was due under the agreed 60-day payment terms.\n\nI want to resolve this promptly and fairly. I recognise that cash flow can be tight, and I'm prepared to offer you a clear path forward: if you commit to paying the full principal of £45,182.37 within 14 days, I will waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts Act.\n\nThis is a genuine concession on our part, and it's conditional on your agreement and commitment to that payment date today. That gives you a firm deadline, removes any uncertainty about additional charges, and allows us both to move on.\n\nCan we agree on 14 days for settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for presenting that offer clearly. I appreciate your willingness to waive the statutory interest and compensation—that's a meaningful gesture and I don't take it lightly.\n\nHowever, I need to be frank: 14 days is simply not realistic for us at present. We're currently managing a significant working capital situation following some major project completions that have tied up our cash flow temporarily. While the principal amount is not in dispute and we're absolutely committed to settling this, we need a longer runway to accommodate it within our cash management cycle.\n\nI'd like to propose 90 days from today as a realistic timeline for us. That still represents prompt settlement, gives us the breathing room we genuinely need, and means we can pay you reliably without jeopardising our other operational commitments.\n\nI recognise this is longer than your initial proposal, but I think it's fair and workable. Would you be open to exploring something in that ballpark—say between 75 and 90 days—while keeping your offer on the statutory charges off the table?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that context. I appreciate your candour about the working capital situation, and I understand that project completions can create genuine timing mismatches between delivery and cash receipt.\n\nHowever, 90 days takes us to well over 150 days from the original due date, which is a very long exposure for a business of our size. We simply can't carry that much debt that far out.\n\nLet me propose a middle path: what if we structured this as 45 days for full payment? That gets you through your current cash cycle while keeping us within a manageable timeframe. It's a real compromise from our opening position.\n\nAlternatively, if 45 days is still tight, I'd consider a staged settlement—say 50% in 30 days and the remainder in 60 days—which might ease your cash flow without overextending ours.\n\nWhere do you genuinely stand on a 45-day settlement? And are there any specific constraints I should understand about your cash position that might help us find a workable solution?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you working with me on this, and I can see you're genuinely constrained by your size and exposure limits. That's fair, and I respect it.\n\nForty-five days is significantly better than 14, and I can work with that. It's tighter than my ideal position, but it's achievable if we structure it carefully. Your staged settlement option is actually quite attractive to me—50% in 30 days and the remainder in 60 days would align well with our incoming cash, and it shows good faith on both sides.\n\nHowever, let me ask directly: are you genuinely willing to waive the statutory interest and the £100 fixed compensation across both tranches, or was that offer conditional only on the original 14-day deadline? Because if you'll confirm that waiver applies to a 45-day or staged approach, I think we have a deal.\n\nI'm also comfortable locking this in today with a formal commitment, so there's no ambiguity either way. Let me know if the staged option works for you or if you'd prefer to stick with the single 45-day settlement, but either way, I want to resolve this now.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

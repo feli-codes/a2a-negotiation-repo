@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_046",
+  "seed": 1,
+  "policy_hash": "ac0cc4b7666298c29d2b29f9f367f0599deea731d2bbddb385539a2f99dca5bc",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_046",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3838.42,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 89.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good afternoon. Thank you for taking the call. I'm contacting you regarding invoice GBP 3,838.42, which was due 16 days ago under the agreed 30-day terms. The principal amount remains outstanding and is not in dispute. Rather than escalate, I'd like to understand what's causing the delay and work out a clear path to payment. Can you tell me what's holding this up, and when we can realistically expect settlement?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good afternoon, and thank you for reaching out directly. I appreciate you wanting to resolve this constructively. You're right that the principal amount isn't in dispute—we received the goods and they were satisfactory. \n\nThe delay is down to some unexpected cash flow pressures we've been working through on our side. We've had several large customer projects stall recently, which has created a tighter situation than we anticipated. However, we're actively working to resolve this.\n\nI want to be transparent: we can't settle in full immediately, but we are committed to paying this in full. We need a realistic extension to align this with our projected cash position. Based on where we are now, I'd propose we settle the outstanding amount by day 90 from today—that gives us time to bring receivables in and manage our working capital properly without putting the company under further strain.\n\nI recognize you're owed payment and statutory interest may be accruing, and I'd rather avoid that route entirely. Can we work with a 90-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash flow situation and your commitment to paying in full. I understand that large projects stalling creates real pressures. However, 90 days takes us significantly beyond the original agreement and leaves us exposed for considerably longer than we're comfortable with.\n\nThat said, I don't want to push you into a corner that damages both our businesses. Let me propose something more balanced: can we settle this by day 45 from today? That's roughly six weeks—enough time for you to bring in key receivables without creating undue strain, but it also respects our position and brings us closer to reasonable timescales.\n\nIf we can agree to that, I'm also willing to waive the statutory interest and fixed compensation to keep this straightforward and avoid the formal cost recovery route. That's a meaningful concession on my part, and it signals we want to move forward constructively.\n\nWhat's your read on a 45-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate that offer, and I can see you're trying to meet us halfway. The waiver of statutory interest and compensation is genuinely generous—that does make a meaningful difference to us, and it shows good faith on both sides.\n\nForty-five days is tight for us, I won't pretend otherwise. Based on our current receivables pipeline and the timing of those stalled projects, we're still facing uncertainty around that window. However, I recognize you need a clear answer and a realistic path forward too.\n\nLet me propose a modest adjustment: could we extend that to 60 days? That's still well within a reasonable commercial timeframe, it gives us a bit more breathing room to ensure we can meet it reliably without risk of further delay, and it keeps this professional and straightforward. If we commit to day 60 with full waiver of statutory costs on your side, I think we have a genuinely workable agreement.\n\nWhat would you say to 60 days with those terms intact?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the effort to find middle ground, and I can see you're being realistic about your position. Sixty days is a material move from 90, and that does show commitment on your side. The fact that you're willing to lock in a firm date rather than leave it open-ended matters to me.\n\nI'm prepared to accept day 60 with the full waiver of statutory interest and compensation. That works for us, provided we have a clear, binding commitment: the full outstanding amount of GBP 3,838.42 settles on day 60 from today, with no further extensions. Can I take it that's what we're agreeing to?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

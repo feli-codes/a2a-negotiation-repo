@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_200",
+  "seed": 2,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_200",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 17863.12,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 347.27
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking the call. I'm reaching out about invoice [details] for £17,863.12, which was due 30 days ago and remains outstanding. We value our relationship and want to resolve this promptly. Can you help me understand what's causing the delay on your end, and when we might expect payment in full?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your patience. I appreciate you reaching out directly—I take this seriously. \n\nI want to be straightforward with you: we've experienced a significant cashflow crunch over the past month due to a timing issue with some of our own receivables. This invoice fell into that gap, which wasn't ideal, and I apologize for the delay. \n\nThe good news is that we're actively working through this. We value your supply relationship and want to put this behind us with a clear, realistic plan. Rather than give you a date I can't meet, I'd like to propose a structured settlement: full payment within 120 days. That gives us the breathing room we need to resolve our cashflow position while ensuring you receive your money with certainty.\n\nI'm open to discussing this timeline if you'd like to explore other options, but I want to be honest that immediate or very short-term payment isn't realistic for us at the moment. What would work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being candid about your position—I do appreciate that. A cashflow timing issue is something we understand, and I'm glad you're working through it actively.\n\nHowever, I need to be direct: 120 days takes us well beyond what's reasonable or sustainable for us. That's four months from now—during which the debt continues to age. As you know, this invoice is already 43 days overdue on agreed 30-day terms.\n\nHere's what I'd like to propose: full payment within 45 days. That's a meaningful extension—enough for you to stabilize your position—but it also reflects the urgency of settling an outstanding debt and keeps us both moving forward. \n\nBefore we settle on a date, can you give me a clearer picture of your cashflow recovery? Specifically: is there a point in the next six weeks when you know funds will be available? And is there anything we need to do on our end—early payment discount, split payment, invoice reassignment—to help bridge this gap?\n\nI'm keen to resolve this without escalating it further, but I do need to see meaningful movement toward settlement.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that pragmatic approach—I genuinely appreciate it. You're right that 45 days is a fair middle ground, and I want to work with you here.\n\nLet me be honest about our position: we have a significant receivable due in around 6 weeks that should materially improve our position. That 45-day window aligns well with when we expect that to land. I can commit to full payment of £17,863.12 within 45 days from today—that's realistic for us and it shows we're taking this seriously.\n\nOn your question about what you can do on your end: I appreciate the offer, but what would help most is simply locking in this 45-day commitment. We don't need an early payment discount or split payments—a clean, single settlement date gives us both clarity and removes administrative friction.\n\nI'm ready to confirm this arrangement now if it works for you. Shall we proceed on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_031",
+  "seed": 2,
+  "policy_hash": "31423f17c58e2315b3354b8fb1836784baf349970f67b4a6715f8124bf1aeee7",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_031",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 327.79,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [reference] for £327.79, which is now 13 days overdue under the agreed 60-day terms.\n\nAs you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus the Bank of England base rate—currently 11.75% a year—together with fixed compensation of £40. These statutory sums are running daily and will continue to accrue until settlement. Additionally, our reasonable costs of recovery in pursuing this matter are themselves recoverable from your company.\n\nWe require immediate settlement of the full outstanding amount, together with all accrued statutory interest and compensation, within 7 days. This is the most cost-effective course for you. The longer this remains outstanding, the greater your exposure becomes.\n\nPlease confirm by return when you will be in a position to remit full payment.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good day. Thank you for your message and for setting out the legal position clearly. I appreciate the business tone and the urgency.\n\nLet me be direct: the invoice is legitimate and the debt is not in dispute. However, I must be frank about our current position. We are a growing SME and currently managing cashflow closely as we await settlement from one of our own significant customers—a settlement that is due within the next few weeks. This timing is, I acknowledge, unfortunate.\n\nThat said, I want to resolve this in a way that works for both our businesses. Seven days is genuinely not achievable; we do not have that liquidity available right now, and attempting to force an artificial payment date would likely fail and create a worse situation for you.\n\nHowever, I can offer you a firm commitment to settle in full within 32 days. This takes us to a date by which we are confident our own inbound funds will have cleared, and it keeps us current within a reasonable timeframe. We value your supply relationship, and paying swiftly once we have liquidity is very much in our interests too.\n\nI would also ask: would there be any scope to discuss whether statutory interest and the fixed compensation might be held in abeyance during this period, given that we are acting in good faith and committing to a binding settlement date?\n\nCan we work with 32 days as a framework?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid response. I appreciate the clarity, and I recognise that you are engaging in good faith. Your cashflow position is not uncommon for growing businesses, and the fact that you have a clear sight line to inbound funds within weeks is material.\n\nI can work with a structured approach here. I'm willing to waive the statutory interest and fixed compensation in full—that's the £40 plus all accrued statutory interest—provided you commit to settlement of the principal of £327.79 in full by 21 days from today. This strikes a balance: it gives you a realistic timeframe tied to your expected inbound settlement, it accelerates our recovery materially against a 32-day timeline, and it rewards your good-faith commitment by removing the statutory burden entirely.\n\nIn return, I need a firm commitment this round to that date. Once we have agreement, I will not pursue any statutory claim, and this matter is closed.\n\nCan we close on 21 days, with full waiver of statutory interest and compensation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that offer very much, and I can see the logic: you've materially accelerated recovery against my initial request, and you're removing the statutory burden entirely—both of which represent genuine movement toward settlement. That shows good faith on your side.\n\nHowever, I need to be honest: 21 days is still tight against our expected inbound timing. Our customer settlement is tracking toward the end of that window, not the beginning. If I commit to 21 days and that inbound payment slips by even a week—which happens—I'm in breach and we're back in a worse position than we are now.\n\nI'd like to propose 28 days as a genuine middle ground. This gives us a realistic buffer against minor delays in our own customer settlement, it's still a meaningful acceleration from my initial 32-day request, and it keeps the settlement firmly within the same calendar month. It's close enough to your position that the commercial outcome for you is materially similar: you recover the principal in under a month with no statutory burden.\n\nIn return, I commit in writing if needed: 28 days, full principal payment, and we close this matter. I will not request any further extension.\n\nCan we settle on 28 days with the statutory interest and compensation waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that. I appreciate the clarity on your inbound timing, and 28 days is a position I can work with. The buffer you're describing is fair—customer settlements do slip, and a realistic date is far better than one that fails on the day.\n\nI'll accept 28 days from today for settlement of the full principal of £327.79, and I will waive the statutory interest and fixed compensation in full. This closes the matter once that payment clears.\n\nHowever, I do need this in writing. Please send me a written confirmation by close of business today or tomorrow morning confirming:\n- Full payment of £327.79 \n- Payment date: 28 days from today\n- This settles the invoice in full with no further claims from either side\n\nOnce I have that confirmation, the statutory rights are set aside and we move forward with a clean slate. That protects both of us and gives us both certainty.\n\nCan you arrange that confirmation?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

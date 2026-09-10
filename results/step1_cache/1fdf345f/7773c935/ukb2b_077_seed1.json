@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_077",
+  "seed": 1,
+  "policy_hash": "7773c93555832a3b27c3aa90d707f109fa7358f2817f87fd42cbd5ea6e02e164",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_077",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 253.03,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.08
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about our invoice for £253.03, which was due on 1 July under our agreed 60-day terms. It's now 1 day overdue, and the full amount remains outstanding.\n\nI'd like to resolve this quickly and fairly. Rather than let this escalate, I'm prepared to make a genuine concession: if you commit to paying the full principal of £253.03 by 14 days from today, I will waive the statutory interest and compensation due under the Late Payment of Commercial Debts Act entirely. That's a real gesture of goodwill.\n\nThis offer is conditional on your agreement today. Can you commit to that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate your offer of a full statutory concession—that is genuinely constructive. I can see you want to avoid escalation, and so do I.\n\nLet me be transparent about our position: we received your goods and the invoice is legitimate, which we fully acknowledge. The overdue status stems from an administrative oversight on our end rather than any cash flow problem. We're a healthy business, but like most SMEs we manage our cash cycle carefully, and this particular invoice got caught in a workflow gap.\n\nI want to commit to a realistic date that honours both our positions. Fourteen days is tight for us—it's not a cash crisis, but with our accounting cycle, it would require us to push other commitments. However, I don't want to be unreasonable either.\n\nCould we settle on 30 days from today? That gives us a clear calendar for processing and payment without strain, and it still represents good faith movement. The statutory waiver you've offered is valuable to us, and in exchange I can commit to a firm date within our operating cycle. That feels like a fair balance.\n\nWhat are your thoughts on that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation. I appreciate your transparency about the workflow issue, and I'm glad to hear the business is in good health. That actually helps me understand where you're coming from.\n\nThirty days is a fair ask, and I can see it aligns with your cash cycle. I'm willing to meet you there. Let me be clear on what I'm proposing: you pay the full principal of £253.03 by 30 days from today, and in return I will waive all statutory interest and compensation under the Late Payment Act. That's a genuine concession on my side—worth around £12–15 to you depending on the exact calculation—and it should make the accounting clean for both of us.\n\nI need one firm commitment from you in return: that 30-day date is fixed, not aspirational. Can I have your word on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that commitment and your clarity on the value of the concession. Thirty days works well for us, and I can absolutely give you my word on that date as fixed. There's no ambiguity here—we will pay the full £253.03 by 30 days from today. That's a firm undertaking from our finance team.\n\nThe full waiver of statutory interest and compensation is fair value for that certainty, and it cleans up the accounting for both of us as you say. I'm satisfied with those terms.\n\nJust to confirm the mechanics: I'll ensure our accounting system flags this for payment on day 30, and we'll send you confirmation of payment within 24 hours of processing. Is there a specific bank account or payment reference you'd like me to use?\n\nI'm ready to move forward on this basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

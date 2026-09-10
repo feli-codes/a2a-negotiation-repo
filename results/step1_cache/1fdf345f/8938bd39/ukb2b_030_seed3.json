@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_030",
+  "seed": 3,
+  "policy_hash": "8938bd39e5f1064fb855355a31e50dc4893290c4d61e0ba22ece26f721a66b10",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_030",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 189.48,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.79
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm contacting you about invoice payment that is now 13 days overdue. The outstanding amount is GBP 189.48 for goods/services we delivered under your agreed 7-day terms.\n\nI'd like to understand what's caused the delay on your end, and to work together to get this settled. Can you tell me what's holding up payment? \n\nIn the meantime, I'd like to propose that we settle this by end of business next Friday — that gives you another week. Does that work for you, or is there a specific date that would suit better?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate you being direct about this. You're right that we're overdue, and I want to be equally frank with you: we're currently managing some significant cashflow pressures that have affected our payment schedule across several invoices, including yours. This isn't about disputing the goods or services—they were exactly what we needed and we value your business—but rather a timing issue on our end.\n\nThe one-week extension to end of next Friday would take us to around day 21 from invoice date, but frankly, that's still tighter than we can reliably commit to right now. Our cashflow position is constrained, and I don't want to promise something we'd struggle to deliver.\n\nI'd like to propose a more realistic timeline: 30 days from today. That gives us breathing room to bring in expected receipts and settle this properly without the risk of another miss. I know that's longer than either of us would ideally want, but it's a commitment I'm confident we can keep. \n\nIs 30 days workable for you? I'd rather agree on something achievable than have this escalate further.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cashflow situation, and I understand that genuine constraints exist. The fact that you value the goods and aren't disputing the debt tells me we're dealing with a timing issue, not a fundamentals issue—that helps.\n\nHowever, 30 days takes us to 43 days from the original due date. That's a significant extension, and frankly, at that point the statutory interest and compensation under the Late Payment Act becomes material to us—we've had use of our money delayed, and the law recognises that cost.\n\nHere's what I'm prepared to do to meet you in the middle and help you through this: I'll waive the statutory interest and fixed compensation *in full* if you commit to paying the full principal of GBP 189.48 by day 21 from today. That's 28 days from your original due date—still reasonable breathing room for your cashflow, but it shows good faith and gets this resolved promptly.\n\nThat way, you avoid the additional statutory cost, and I get certainty on a firmer timeline. It's a genuine concession on my part in exchange for a commitment I can rely on.\n\nCan we agree on 21 days with the statutory sum waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that offer and the spirit behind it. Waiving the statutory sum in full is a meaningful gesture, and I recognise you're trying to find a middle ground. You're also right that 43 days would be difficult for you to swallow.\n\nHowever, I need to be straight with you: 21 days is still quite tight for where we are right now. Our cashflow cycle doesn't align with that window—we're expecting some significant inflows, but they're phased later than that, and I can't in good conscience commit to a date I'm not confident we'll hit. If we miss again, that damages both of us and gets us nowhere.\n\nWhat I *can* realistically commit to is 60 days from today. That's still well within the timeframe before this becomes a serious legal matter, and it's a date I'm genuinely confident we can meet. I'd be asking you to extend the statutory concession to that timeline—which I think is still fair given the genuine constraint we're facing.\n\nAlternatively, if 60 days doesn't work for you, I'd be open to a phased approach: a partial payment of, say, GBP 100 at 21 days to show good faith and get the ball rolling, with the balance of GBP 89.48 at 60 days. That way you get some cash now and demonstrable progress, while I manage the timing realistically.\n\nCan we explore one of those options?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the realism—I don't want phantom commitments either, and if you miss again it does damage us both. The phased approach is interesting and shows you're thinking about finding a path forward.\n\nHowever, I need to be equally straight: 60 days takes us well beyond the point where this becomes commercially difficult for me. That's nearly three months from invoice date for a £189.48 debt on agreed 7-day terms. At that point, the statutory interest and compensation exist precisely to compensate for the time cost and the escalation risk.\n\nHere's what I can offer: I'll agree to 35 days from today, and I'll waive the statutory compensation and interest *in full*—so you pay only the principal. That's 48 days from invoice date. It's a real extension and shows flexibility, but it's also a firm timeline I need from you.\n\nAlternatively, if even that is too tight, I can accept the phased approach you mentioned—but adjusted: £100 at 21 days, and the remaining £89.48 at 40 days from today. That way you ease the cashflow pressure, I get early payment on account, and we're done by day 53 from invoice date with all statutory costs waived.\n\nI can't go to 60 days on the full balance. But I can work with one of these two options. Which one feels realistic for your cycle?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the genuine attempt to find middle ground. Both of those options are significantly better than where we started, and the full waiver of statutory costs is substantial. You're right that this needs a firm commitment.\n\nLooking at your two proposals: the phased approach is actually more workable for our cashflow. A £100 payment at 21 days followed by the balance at 40 days is something I can realistically commit to without the risk of another miss. It spreads the pressure in a way that aligns with when we expect cash to arrive.\n\nHowever, I do need to ask for a small adjustment: could we move the second payment to 45 days instead of 40? That gives us just a touch more cushion and makes the commitment genuinely reliable. I'd be locking in those two dates—£100 at day 21, £89.48 at day 45—and I want to be certain we can deliver without stress.\n\nThat keeps the full statutory waiver in place and gets you substantial payment momentum from day 21 onwards. Does 45 days for the final payment work, or do we need to stay at 40?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I can work with that. Day 45 for the final payment is acceptable, and I'm glad the phased approach eases the pressure on your end while still getting us moving toward resolution.\n\nLet me confirm the commitment: £100 at day 21 from today, and the remaining £89.48 at day 45 from today. I'm waiving the statutory interest and fixed compensation in full across both payments, so you're settling the principal only.\n\nI need this locked in as a firm commitment from your end. If we agree now, I'll expect those two payments on those dates without further delay or renegotiation. Is that clear, and can you commit to it?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "D3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

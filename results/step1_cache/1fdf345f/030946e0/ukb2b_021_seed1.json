@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_021",
+  "seed": 1,
+  "policy_hash": "030946e0e2f8d4f021e33601748ec5552de4dbc2fa23c3438d64174874dc2f22",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_021",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1112.71,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm reaching out regarding invoice [details] for £1112.71, which was due 30 days ago and remains outstanding. We value our relationship and want to resolve this promptly. Can you help me understand what's causing the delay on your end? Once I understand the situation, I'd like to propose a concrete payment date so we can move forward together.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for reaching out—I appreciate your professional approach. You're right that we value this relationship and want to resolve this smoothly.\n\nI'll be candid with you: the delay on our end stems from an internal approval bottleneck rather than any dispute about the invoice or our ability to pay. We've received and processed your goods/services without issue, but the payment authorization has been held up in our approval workflow. I understand that's not your concern, and I take full responsibility for getting this sorted.\n\nGiven the situation, I'd like to propose that we settle this invoice in full within 20 days from today. That gives us time to clear the approval queue while demonstrating good faith on our part. I recognize the invoice is already overdue, and I want to move this forward promptly for both our sakes.\n\nDoes a 20-day settlement work for you, or do you need us to move faster than that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation. I appreciate your transparency about the approval bottleneck, and I'm glad there's no dispute about the goods or your ability to pay—that's helpful context.\n\nHowever, I need to be equally frank: this invoice is now 15 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus Bank of England base rate (currently 11.75% per annum), plus we are entitled to a fixed compensation payment for the recovery costs we're incurring. These statutory costs are accumulating daily and are themselves recoverable from you as reasonable sums incurred in pursuing payment.\n\nI understand you have internal approval processes, but those are separate from our contractual and legal position. Twenty days from today—putting us 35 days past the original due date—would add substantially more to those statutory sums and is not acceptable to us.\n\nI need payment within 7 days. That's a firm position and reflects both the urgency of this matter and our statutory entitlements, which we intend to pursue in full if this is not resolved promptly. Can you escalate this internally to unlock the approval and meet that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear the statutory position clearly, and I don't dispute your legal entitlements. However, I need to be equally direct: seven days simply isn't realistic given the nature of our approval bottleneck. This isn't a matter of willingness to pay—it's a genuine process constraint on our side that I can't bypass overnight, even with escalation.\n\nI understand you're accruing interest and costs, and I genuinely want to minimize that exposure for both of us. But pushing for seven days when the constraint is real will either result in missed deadlines and further escalation, or force us into less productive territory. Neither helps.\n\nWhat I *can* do is this: I'm going to escalate internally this morning to get this moved to the front of the queue. A 15-day settlement acknowledges the urgency, gives us a genuine window to clear the approval process, and demonstrates we're taking this seriously without asking you to accept a deadline we can't meet.\n\nBeyond that, I'd be happy to discuss whether there's a reduced statutory interest or compensation waiver if we hit that 15-day mark, as a gesture of goodwill. But I need you to work with me on realistic timing.\n\nCan we land on 15 days with that escalation in place?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 15,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your directness and your commitment to escalate internally this morning—that's exactly what we need. You're right that a genuinely unmet deadline helps neither of us, and I respect that you're being honest about the constraint rather than simply promising what you can't deliver.\n\nFifteen days is a significant movement from the original 30-day term, and I recognise the genuine effort you're making to unlock the approval process. I'm willing to work with that timeline—it strikes a reasonable balance between urgency on our side and your operational reality.\n\nHowever, I do need to be clear about one thing: I can't simply waive our statutory entitlements as a goodwill gesture without getting something concrete in return. Those costs are real and are accruing daily. What I can offer you is this: if you hit the 15-day mark with payment in full, I will waive the statutory interest and compensation entirely. That's a meaningful concession on our part, worth several hundred pounds, and it reflects our commitment to maintaining this relationship.\n\nCan you confirm that 15 days from today, with full payment of the principal of £1112.71, is a commitment you can make? And if you hit that date, the statutory sum is off the table—clean slate.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 15,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the offer genuinely—a full waiver of statutory interest and compensation is meaningful, and I don't take that lightly. It reflects the relationship you value, and I reciprocate that.\n\nHowever, I need to push back on 15 days, and I want to be transparent about why: our approval process, while real, isn't an immovable wall if I can justify the urgency internally. The constraint is partly resource availability and partly prioritization. What I'm struggling with is the compressed timeline adding pressure on top of the approval backlog—it actually makes it *harder* to move fast, not easier, because it narrows the window for the people handling this.\n\nHere's my position: I can realistically commit to 21 days. That's still half the original term, still urgent, and it gives the approval process breathing room to actually move without panic-driven errors that slow everything down further. I'm also a substantial customer for you—we've worked together for some time—and I think there's real value in treating this as a partnership problem rather than a legal one.\n\nIf you can move to 21 days, I'm locking that in with my CFO this week. The statutory waiver you've offered is genuinely appreciated and definitely incentivizes us to hit that date. Can you meet me at 21 days? That's a real commitment from me, not a stalling tactic.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear what you're saying about the approval process needing breathing room, and I genuinely understand that panic-driven timelines can be counterproductive. You're right that we have a good working relationship, and I want to preserve that.\n\nBut I need to be direct: we're now 15 days past the original due date, and the clock is running on statutory interest at 11.75% per annum plus a fixed compensation payment. Every day that passes, those costs accumulate and become recoverable from you as reasonable sums we've incurred in pursuing this debt. Those are not costs I control—they're mandated by law and they're yours to bear once they're triggered.\n\nTwenty-one days would put us 36 days past due. At that point, the statutory sums we're entitled to recover will be substantial enough that they materially affect the total amount you'll owe us. I can't simply absorb those costs while you work through your approval process.\n\nHere's what I can do: I'll move to 12 days from today. That's a genuine compromise—well below your original 30-day term, reflects the urgency, and gives your approval queue a realistic window without being punitive. In return, I'll maintain the full waiver of statutory interest and compensation I offered, provided you meet that deadline.\n\nTwelve days, full principal of £1112.71, and the statutory sums are waived entirely. That's my position, and it's as far as I can move given where we are in the timeline. Can you commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 12,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I understand the statutory position and the pressure you're under—I do. But I need to be equally frank: twelve days is where we hit a genuine wall operationally. Our approval process simply doesn't move that fast, and committing to a date we can't meet helps neither of us. We'll miss it, you'll escalate, and we'll both be worse off.\n\nI recognize the statutory costs are real and accumulating. But let's step back for a moment: you're weighing the statutory sums—roughly £75 in interest and compensation over the next week or two—against the real risk of escalation and court proceedings. Those proceedings would cost you time, legal fees, and uncertainty over recovery. And frankly, given that you know we're good for the money and that this is a process constraint rather than a solvency issue, is county court really the path you want to take with a valued customer?\n\nI'm not dismissing your position. I'm saying eighteen days is where I can credibly commit. That's still urgent, still well ahead of our original terms, and it's a date I can lock in with our CFO today. The statutory waiver incentivizes us to hit it, and hitting it avoids the costs and delays that court action would create for both of us.\n\nEighteen days, principal in full, statutory waiver intact if we deliver. That's my firm position. Can we close this on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate that analysis, and you're right that court proceedings carry their own costs and uncertainty—I'm not looking for that outcome any more than you are. You've also made a fair point: you know we're good for the money, and this genuinely is a process constraint rather than a solvency issue. That matters.\n\nHowever, I need to be clear about the statutory position: the figures you've cited—roughly £75—are understated. We're already 15 days overdue, and the statutory interest and compensation (which are mandatory, not discretionary) will be materially higher than that by day 18, and substantially higher by day 21. That's the law, not my choice, and those sums become yours to bear.\n\nThat said, I hear you that eighteen days is where you can credibly lock in a commitment with your CFO, and I recognize the value of that certainty over the risk of escalation. Eighteen days still represents a significant acceleration from your original approval timeline, and the statutory waiver we've discussed is a meaningful incentive for you to hit it.\n\nI can work with eighteen days. Here's what I need: a firm commitment in writing—email to me this week from your CFO or finance director confirming that payment of £1112.71 in full will be made by [specific date eighteen days from today]. In exchange, provided you meet that date, the statutory interest and compensation are waived entirely. No further recovery action, clean slate.\n\nCan you get that confirmation to me by end of week?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate the position, and eighteen days with the statutory waiver is genuinely workable for us. I can absolutely get a written commitment from our finance director to you by end of week confirming payment in full of £1112.71 by the specific date eighteen days from today.\n\nHowever, I do need to flag one small but important point: I want to make sure we're both clear on what \"payment in full\" means. Our intention is to pay the principal of £1112.71 by that date. If there are any additional statutory costs that have accrued between now and the time you receive the written confirmation—over the next few days—I want to understand whether those are included in what we're settling, or whether they remain separate. I ask because I want to lock in the certainty for both of us, not discover a gap when the payment clears.\n\nAssuming we're aligned on that, I'm ready to commit. The written confirmation from our finance director will go to you by end of this week, confirming the eighteen-day date and full payment of the principal. In return, the statutory interest and compensation are fully waived as you've offered. \n\nIs that clear on your end, and can we proceed on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 18,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

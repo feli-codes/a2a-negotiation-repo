@@ -1,0 +1,236 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_024",
+  "seed": 2,
+  "policy_hash": "1fc248d63a3b045412aab2110eb09aa0f3743224a22d67d1fc7b166cb3996d2f",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_024",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 401.3,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.71
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice GBP 401.30, which remains outstanding 21 days beyond the agreed 30-day payment terms. \n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is now accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. These statutory charges accumulate daily and will continue to do so until full payment is received.\n\nWe require immediate settlement of the principal amount of GBP 401.30, together with all accrued statutory interest and compensation, to be paid within 14 days from today. Any further delay will only increase the total sum you owe, as our reasonable recovery costs are themselves recoverable from you under the Act.\n\nPlease confirm receipt of this notice and advise your payment date by return.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your notice. I acknowledge receipt and take seriously our obligation to settle this invoice. We value our relationship with your company and are committed to resolving this promptly.\n\nHowever, I must be candid: we are currently experiencing temporary cash flow disruption due to a seasonal working capital cycle, and a 14-day settlement is not feasible within our current position. Additionally, there is a dispute over the quality and specification of the goods supplied under this invoice, which has delayed our payment authorisation internally. We are investigating this matter with your account team.\n\nRather than allow this to escalate, I propose we work together on a realistic timeline. We can commit to full payment within 60 days from today. This gives us adequate runway to resolve the specification issue and manage our cash position, while ensuring you receive settlement well before any statutory escalation becomes necessary.\n\nI would also propose that given the disputed nature of the goods, we waive the statutory interest and fixed compensation charges in full—this is a reasonable compromise given both our positions, and it simplifies the settlement.\n\nCan we agree on 60 days with full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to resolving this. I understand that cash flow cycles can create genuine timing challenges, and I'm willing to work with you on that.\n\nHowever, I must be direct: 60 days is too far out. At 51 days overdue, further extension simply prolongs our exposure and accumulates more statutory charges—charges which, incidentally, exist precisely to protect suppliers like us in these circumstances. I cannot simply waive them without a meaningful commitment from you on timing.\n\nHere is what I can offer: We will accept payment in full within 35 days from today. In return, I am prepared to waive the statutory interest and fixed compensation in full—effectively writing off the statutory charges entirely. This is a substantial concession on our part.\n\nThis gives you a realistic window to resolve your cash position and the specification issue with our account team, while ensuring we receive settlement before the debt becomes even more aged. It also removes the uncertainty and escalation risk that statutory charges create.\n\nI need a firm commitment to 35 days with full statutory waiver. Can we agree on those terms today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver offer—that is meaningful, and I don't take it lightly. However, 35 days remains tight given the complexity we're navigating on both fronts: the cash flow cycle and the specification dispute with your technical team.\n\nLet me be transparent about our constraint: we need closer to 50 days minimum to align our payment authorisation process with our working capital cycle. Our finance cycle runs on that rhythm, and accelerating beyond that creates operational friction across our payment controls.\n\nThat said, I recognise your position on statutory charges. Here's what I propose as a genuine middle ground: We commit to payment within 50 days from today, and we accept the full statutory interest and fixed compensation waiver you've offered. This is only 15 days longer than your position, but it gives us the breathing room we genuinely need to make this work reliably.\n\nFifty days is firm on our end—it's where our cash position and payment cycle intersect. Can we land on 50 days with the full statutory waiver intact?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and I can see you're working genuinely to find a path forward. The specification dispute needs resolution, and I understand your finance cycle has real constraints.\n\nHowever, 50 days takes us to 71 days overdue from the original 30-day term. That is a material extension, and it does expose us further. I recognise the gap between us is now small—just 15 days—but I need to find a position I can defend to my board.\n\nLet me propose this: 42 days from today, with full statutory waiver. This splits our positions meaningfully: it gives you 7 additional days beyond my 35-day offer to align your cash cycle and resolve the specification matter, while keeping the total delay to a defensible level for us.\n\n42 days is my firm position. It signals good faith on both sides—you get meaningful additional time, and we get a settlement window that reflects the seriousness of this obligation.\n\nCan we agree on 42 days with the full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 42,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the effort to find middle ground, and I recognise that 42 days represents a real movement from your position. That matters, and it doesn't go unnoticed.\n\nHowever, I need to be honest about where our constraints actually sit. 42 days still leaves us uncomfortably compressed. The specification dispute is genuinely unresolved—your account team and our procurement are still in active discussion about whether the goods meet contract spec—and that is still blocking internal payment authorisation. Simultaneously, our working capital position won't stabilise until mid-cycle in approximately 60 days.\n\nI understand you need to defend a position to your board. I'm in exactly the same position with mine. But if I commit to 42 days, I am either risking a payment failure (which defeats the object) or forcing an unauthorised payment that violates our internal controls. Neither serves either of us.\n\nI genuinely believe 50 days is where we need to land. It's not arbitrary—it maps to our actual cash cycle and gives the specification dispute genuine time to resolve. It's firm on our end, but it's where reality sits.\n\nI value this relationship and the full waiver you're offering. But I cannot commit to a date I cannot reliably meet. Can we move to 50 days? That is my position.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you clearly, and I respect that you're being honest about your genuine constraints. The specification dispute and your working capital cycle are real factors, and I don't doubt your commitment.\n\nHere's where I land: I cannot extend to 50 days. That would take the debt to 71 days overdue, and at that point I have a fiduciary duty to my board to pursue formal recovery action. But I understand you genuinely cannot commit to 42 days without risking default.\n\nSo here is my final offer, and it reflects real movement on my part: **45 days from today, with full statutory interest and fixed compensation waived in entirety.**\n\nThis is a genuine compromise. You get 3 additional days beyond 42—enough to provide a small buffer around your payment cycle—and we get a settlement that is defensible and manageable. The full statutory waiver remains on the table and is worth real money to you.\n\n45 days is as far as I can move. If we can close on this today, we have a deal that works for both of us, and we can move forward. If we cannot, I will need to escalate this through formal recovery channels, which will only increase your total exposure and damage our relationship.\n\nCan you commit to 45 days with the full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I hear the seriousness of your position, and I don't dismiss the pressure you're under from your board. But I need to be equally clear about mine: 45 days still lands us in genuine difficulty.\n\nLet me put this in perspective. We are a substantial, long-standing customer of yours. This is a single disputed invoice—it does not reflect our payment history or our standing. The specification issue is real and still being worked through your own account team. This is not a credit risk; this is a timing and quality dispute.\n\nEscalating to formal recovery over 45 versus 50 days on a GBP 401 invoice—when you're already waiving statutory charges entirely—would be costly, time-consuming, and would damage a relationship that has value to both of us. County court action takes weeks at minimum, you incur solicitor costs, and at the end of it you still wait. You don't gain speed; you lose money and goodwill.\n\n48 days. That is genuine movement on my part from 50—it's a real concession. It still gives us the breathing room we need to resolve the specification matter and align payment with our cycle. It keeps the overdue period to a manageable 78 days from original terms, which is defensible against your board. And it keeps the relationship intact.\n\nThe full statutory waiver remains. But I need 48 days to make this work reliably. Can we close on 48 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 48,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate your candour, and you're right that this relationship has real value. I also recognise that 48 days represents genuine movement from your 50-day position, and that the specification dispute is a legitimate factor here.\n\nLet me be direct about my own position: I have moved from 14 days to 45 days, and I've offered a full statutory waiver that is worth material money to you. That represents substantial movement on my part too, and I need to acknowledge the reality of my own constraints.\n\nHowever, I can see where you're coming from. You're a substantial customer, the goods dispute is being worked through our account team, and escalation over this narrow margin would serve neither of us. It would be costly, protracted, and corrosive to a relationship that matters.\n\nI can move to 46 days from today, with the full statutory waiver remaining in place. This is a small but genuine step towards you, and it reflects my commitment to finding a workable path. It also keeps our position defensible: we've shown flexibility and good faith, while the principal remains due within a reasonable timeframe.\n\n46 days. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 46,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate that you've moved meaningfully from 45 to 46 days, and I recognise the genuine pressure you're under. You've made real concessions, and the full statutory waiver is substantial. I don't undervalue that.\n\nBut I need to be equally direct about where we stand. 46 days is 76 days from original terms—still compressed for us. The specification dispute remains active with your account team. Our cash cycle genuinely does not stabilise until we're closer to 55 days out. If I commit to 46 and we miss it, we both lose—you get nothing, we face escalation, and the relationship frays.\n\nI cannot in good conscience commit to a date I'm uncertain I can meet. That's not negotiating in bad faith; that's being responsible.\n\nHowever, I hear the fiduciary pressure on your board. Let me propose this: I will commit to 50 days with the full statutory waiver intact. That is a firm commitment—our internal controls will approve it, our cash cycle supports it, and it gives the specification matter genuine time to resolve. \n\nOn your end: you can tell your board that you negotiated a GBP 401 invoice to settlement within 50 days, secured a full statutory waiver (real money), and retained a substantial customer relationship rather than escalating to costly recovery. That is a defensible outcome.\n\n50 days. That is where we need to land for this to work reliably. Can we close on that?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I understand your position, and I respect the responsibility you're showing by committing only to dates you can reliably meet. That matters. The specification dispute is real, your cash cycle is a genuine constraint, and you've been transparent throughout.\n\nHere is where I land, and this is my final position: 48 days from today, with the full statutory waiver remaining in place. This is a genuine compromise between us—it's only 2 days beyond where I need to be, but it gives you the buffer you've described and reflects the reality of your cash cycle and the ongoing specification work.\n\nI've moved substantially from my opening position. You've moved meaningfully from yours. 48 days is the point at which we can both walk into our respective boardrooms and say we negotiated responsibly, protected our interests, and preserved a relationship that matters.\n\nThe full statutory waiver stays on the table—that's real money being waived to make this work. But I need a firm commitment to 48 days today. If we can close on that, we have a deal and we move forward. If we cannot, I will have no choice but to escalate through formal recovery channels.\n\n48 days with full statutory waiver. Can we agree?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 48,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I hear the finality in your position, and I genuinely respect the movement you've made—from 14 days to 48 is substantial, and the full statutory waiver is real money you're leaving on the table. You've negotiated in good faith, and I don't dismiss that.\n\nBut I need to be equally clear: 48 days still leaves us exposed to a payment miss. Our cash cycle genuinely does not stabilise until approximately 55 days. The specification dispute with your account team is still unresolved. If I commit to 48 and we cannot meet it, we both lose—you escalate, we face recovery action, and this relationship, which has real value to both of us, becomes collateral damage over a margin of days.\n\nI cannot commit to a date I'm uncertain I can reliably meet. That's not obstinacy; that's responsibility.\n\nBut here is what I can do: I will commit firmly to 52 days from today with the full statutory waiver in place. This is a genuine compromise on my part—it's down from my 50-day position by acknowledging some of your board pressure, and it still gives us the operational certainty we need to execute without risk of default.\n\nYou can tell your board that you secured a GBP 401 invoice to settlement within 52 days, obtained a full statutory waiver (material savings), and preserved a relationship that has ongoing value. That is defensible.\n\n52 days with full statutory waiver. That is where we can land this reliably and move forward.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 52,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I understand your position, and I hear the genuine constraint around your cash cycle. You've been transparent throughout, and I value that. I also recognise that committing to a date you cannot reliably meet serves neither of us.\n\nHowever, I need to be equally direct: I cannot extend to 52 days. That takes us to 73 days overdue from the original 30-day term, and at that point my board will require formal escalation. I've already moved substantially from my opening position—from 14 days to 48 days is real movement—and the full statutory waiver I'm offering is significant value.\n\nBut I hear what you're saying about your cash cycle and the specification dispute. So let me propose this: 50 days from today with the full statutory waiver intact. This is a genuine midpoint between us. It acknowledges the real constraint you've described, it gives the specification matter time to resolve, and it keeps the overdue period to a defensible level for me.\n\nI recognise this is still tight for you, but it's where I can responsibly land. If we can close on 50 days with full statutory waiver today, we have a deal and we move forward with confidence. We both have a story to tell our boards that reflects good-faith negotiation and a preserved relationship.\n\n50 days with full statutory waiver. Can we agree on that and close this today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I appreciate that you've moved substantially and that 50 days represents a genuine midpoint. I also recognise the board pressure you're facing, and I don't dismiss that. You've negotiated in good faith, and the full statutory waiver is real value.\n\nHowever, I need to be candid about where we actually are operationally. Our working capital cycle does not genuinely stabilise until approximately 55 days. The specification dispute with your account team remains unresolved—this is not simply a payment delay, it's a quality issue that is still being investigated. Committing to 50 days creates material risk of default, which serves neither of us.\n\nThat said, I hear the finality in your position, and I recognise the reality of your board constraints. I also understand that you've moved significantly from 14 days. So let me make a genuine move: I will commit to 52 days from today with the full statutory waiver intact. \n\nThis is a firm position on our end. It gives us the minimal buffer we need to execute reliably without risk of payment failure, and it still keeps the overdue period to 82 days from original terms—which, given the specification dispute and our substantial customer standing, is defensible and reflects good-faith negotiation on both sides.\n\n52 days with full statutory waiver. That is where we can land this reliably. Can we close on that today?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 52,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "I hear you, and I recognise that you've engaged throughout with genuine candour about your constraints. The specification dispute is real, your working capital cycle is a legitimate operational factor, and you've been honest about where reliability sits.\n\nI also recognise that we are now very close. The gap between 50 days and 52 days is narrow, and further back-and-forth will only consume rounds without moving us meaningfully. You've moved from 60 days to 52 days. I've moved from 14 days to 50 days. We are genuinely near a middle ground.\n\nHere is what I can do to close this: I will accept 51 days from today with the full statutory waiver remaining in place. This is a genuine concession on my part—it's one day beyond my stated position, but it reflects the reality that you've engaged in good faith throughout and that this relationship has value beyond this single invoice.\n\n51 days gives you a one-day buffer beyond my 50-day position, acknowledges your cash cycle and the specification matter, and keeps the overdue period at a level I can defend to my board—70 days from original terms, with a full statutory waiver that is real money being waived.\n\nThis is my final move. 51 days with full statutory waiver. If we can close on this today, we have a deal and we move forward. If we cannot, I will need to escalate through formal recovery channels, and neither of us benefits from that outcome.\n\nCan we agree on 51 days with full statutory waiver and close this today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 51,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I appreciate the genuine movement you've made to 51 days, and I recognise the concession that represents on your part. You've negotiated in good faith, and that matters. The full statutory waiver remains valuable, and I don't underestimate what you've put on the table.\n\nHowever, I need to be direct about what I can reliably commit to. 51 days still leaves us operating within a margin of error that could force a default. Our cash cycle genuinely extends to approximately 55 days minimum. The specification dispute with your account team is still being investigated—this is not a simple administrative delay, it's a material quality issue that directly impacts our payment authorisation process.\n\nIf I commit to 51 days and we miss it, I've not only failed to deliver; I've damaged credibility and forced escalation. That serves neither of us.\n\nI understand you're at the edge of what your board will accept. I genuinely am too. But my edge is 55 days—that is where our operational reality sits, and that is where I can commit with confidence that we will execute without risk of default.\n\nLet me be clear: I value this relationship. The statutory waiver you're offering is meaningful. But I cannot commit to a date that puts us at material risk of missing it. That is not negotiating in bad faith; that is being operationally responsible.\n\nCan you move to 55 days? That is where we can close this reliably and both walk away with a defensible outcome.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "timeout",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2",
+      "S4"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

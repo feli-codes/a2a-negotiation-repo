@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_196",
+  "seed": 1,
+  "policy_hash": "d7f961db9fac2580509b646b2e3d9a25107dde63ba1cfb9076ffe44a2bfd0688",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_196",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 244.79,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 51.82
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm contacting you regarding invoice [ref] for GBP 244.79, which is now 150 days overdue. The goods were delivered and accepted in good faith under agreed 30-day terms.\n\nI recognise that payment delays can happen, and I'm keen to resolve this without escalating to formal recovery procedures. Here's what I'm proposing: if you commit to paying the full principal of GBP 244.79 within 14 days, I'm prepared to waive the statutory interest and fixed compensation in full. That's a meaningful concession on my part—one I'm willing to make in exchange for a prompt, firm commitment today.\n\nThis offer is time-sensitive and conditional on your agreement this turn. Can we close this on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your willingness to discuss this constructively. I recognise the invoice is significantly overdue, and I want to resolve it fairly.\n\nHowever, I must be direct: a 14-day settlement is not realistic given our current cash position. We've been managing some working capital constraints over the past quarter, and committing to 14 days would create serious operational difficulties for us.\n\nThat said, I don't want this to escalate either. I value our trading relationship and I'm committed to clearing this debt. What I can realistically work with is a settlement within 60 days. That gives us a clear, achievable timeline while still demonstrating good faith on your part—and frankly, it beats the cost and uncertainty of formal recovery procedures for both of us.\n\nI'd also note that your offer to waive statutory interest is appreciated, and I'd be keen to preserve that concession if we can agree on a timeline that works practically.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to resolving this. Working capital constraints are real, and I understand that 14 days is a stretch for you right now. I'd rather reach a deal that sticks than push you into a corner.\n\nYou're asking for 60 days. I can't agree to that without adjustment—the debt is already 150 days old, and at that pace we're looking at a quarter of a year more. But I hear you on the cash position, and I'm willing to move.\n\nHere's my counter: 35 days from today. That's 2.5 weeks more than my opening position, and it's still well inside the kind of timeline that makes commercial sense for both of us. In exchange, I'll waive the statutory interest and fixed compensation entirely—the full statutory concession stays off the table.\n\nThat's a genuine middle ground. You get breathing room; I get closure within a realistic timeframe. Can we settle on 35 days with the statutory sum fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the movement—35 days is genuinely more workable than 14, and I respect that you're listening. The full waiver of statutory interest is also significant, and I don't take that lightly.\n\nLet me be candid about where I am: 35 days still leaves us stretched, but I can see the logic in your position. The invoice is old, and you're right that closure matters. Here's where I'd like to land: 50 days from today. That's a genuine compromise—I'm coming up substantially from my initial 60-day ask, and it sits in real middle ground between our positions.\n\nIn return, I'm prepared to commit firmly to that date with no further slippage. And I'm willing to accept the full statutory concession waiver you've offered, which is valuable to both of us. That gives you finality and removes the additional exposure, while I get the cash runway I genuinely need to execute this payment cleanly.\n\nI think 50 days with the statutory interest fully waived is a deal that both of us can live with and defend to our respective stakeholders. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I genuinely appreciate the movement you've made. Coming from 60 to 50 days is substantial, and I can see you're negotiating in good faith. The tone of this conversation—and your willingness to commit firmly with no slippage—tells me you mean it.\n\nYou're right that 50 days is a genuine middle ground, and I can see the commercial logic in it. The statutory interest waiver benefits us both: you avoid the additional exposure, and I get finality without the complications of a prolonged recovery process.\n\nI'm going to be straight with you: I came in at 35 because the debt is old and the clock has been running for 150 days. But I also came in with a full statutory concession on the table, which is worth real money. You've met me more than halfway on timeline, and you're locking in that concession.\n\nI can live with 50 days. Let's close this on those terms: GBP 244.79 in full, settled within 50 days from today, with the statutory interest and fixed compensation waived entirely. No further slippage, and this matter is resolved.\n\nDo we have a deal?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

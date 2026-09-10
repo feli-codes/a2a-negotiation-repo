@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_045",
+  "seed": 1,
+  "policy_hash": "fea1e566d67cd7e4255f529cb4ca0549a5d2a315abc392fbd254952cdc643371",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_045",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 15381.03,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 104.95
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice [amount due: GBP 15,381.03], which became due 120 days ago and is now 1 day overdue.\n\nI appreciate that large organisations often have payment cycles, but we need to resolve this quickly. The statutory interest and compensation entitlements that have accrued are now significant under the Late Payment of Commercial Debts Act.\n\nHere's what I propose: I am willing to waive the statutory interest and fixed compensation in full—a substantial concession worth hundreds of pounds—if you commit to paying the full principal of GBP 15,381.03 within 14 days. That gets the debt cleared promptly and removes the overhang for both of us.\n\nThis offer is on the table for today only. If we can agree now, the statutory sum disappears and we move forward. If not, I will have no choice but to escalate the matter formally.\n\nCan we make this work within 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for the offer of a full waiver of statutory interest and compensation—I do recognise that as a meaningful gesture. I appreciate the direct approach.\n\nI want to be equally straightforward with you. We are currently working through a temporary disruption to our cash flow cycle, which has affected our payment schedule across several commitments. This is a near-term pressure, not a solvency issue, and we are actively managing it.\n\nFourteen days is simply not realistic for us to clear this in full. However, I recognise the urgency on your side and I don't want this to escalate either. \n\nLet me propose this: we commit to full payment of the GBP 15,381.03 within 60 days from today. That gives us time to move through our cash recovery cycle while keeping the timeline tight and your exposure manageable. I'm also willing to discuss the statutory compensation element—perhaps a partial waiver rather than escalation—if we can land on a payment date in that window.\n\nCan we work with 60 days, and can we discuss a reasonable compromise on the statutory elements?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid response. I appreciate you explaining the cash-flow position clearly, and I take your point that this is a near-term squeeze rather than a fundamental solvency issue. That's helpful context.\n\nSixty days is longer than ideal for us, but I can see where you're coming from. Let me meet you in the middle: I'll move to 45 days from today for full payment of the principal—that's a solid three-week acceleration from your proposal and still gives you the runway you need. And here's the trade: I will waive the statutory compensation in full in exchange for that commitment.\n\nThat means you pay GBP 15,381.03 in 45 days, the statutory interest and fixed compensation disappear entirely, and we both avoid the expense and friction of escalation.\n\nI recognise this is give-and-take on both sides. Can we close on 45 days with a full waiver of the statutory sum?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the movement—going from 14 to 45 days is a real concession on your part, and the full waiver of the statutory compensation is genuinely valuable to us. Thank you for that.\n\nHowever, I need to be honest: 45 days is still tight against our recovery timeline. We're looking at a phased cash inflow over the next couple of months as client receivables clear and a project milestone payment comes through. Forty-five days risks putting us in a position where we'd have to raid reserves or defer other critical commitments to meet it.\n\nI'd like to propose 55 days from today. That's only ten days longer than your 45, but it maps much more reliably to our cash visibility. It's a realistic commitment I can stand behind without gambling on timing that isn't yet certain. In exchange, I'm happy to accept your full waiver of the statutory compensation—that's a fair trade and keeps this resolved without escalation.\n\nCan we find ground on 55 days with the full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you. Fifty-five days maps better to your cash visibility, and I respect that you're being clear about what you can realistically commit to rather than overpromising and falling short again.\n\nThe gap between 45 and 55 is genuinely small in the scheme of things, and you're right that a commitment you can actually meet is better for both of us than one that leaves you scrambling.\n\nI'll accept 55 days from today for full payment of GBP 15,381.03, with the statutory interest and fixed compensation waived in full. That gives you the breathing room you need, removes the statutory overhang entirely, and keeps us both out of the formal escalation process.\n\nLet's close this: payment in full by day 55, the statutory sum disappears, and we move forward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 55,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

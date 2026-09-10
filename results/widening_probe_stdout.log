@@ -1,0 +1,71 @@
+=== Widening acceptance probe ===
+mode           : REAL API
+debtor policy  : fixed-debtor-v2
+round cap      : 8
+opener prior   : [0.0, 0.55, 0.25, 0.15, 0.05] (over S1..S5)
+scenarios      : 30 (10 per type)
+seed           : 1
+
+Running...
+
+=== Widening probe result ===
+{
+  "n_negotiations": 30,
+  "breakdown_rate_overall": 0.0,
+  "breakdown_rate_by_type": {
+    "cooperative": 0.0,
+    "staller": 0.0,
+    "distressed": 0.0
+  },
+  "resolution_split": {
+    "settled": 26,
+    "protocol_violation": 2,
+    "timeout": 2
+  },
+  "per_type": {
+    "cooperative": {
+      "n": 10,
+      "breakdown_rate": 0.0,
+      "split": {
+        "settled": 9,
+        "protocol_violation": 1
+      }
+    },
+    "staller": {
+      "n": 10,
+      "breakdown_rate": 0.0,
+      "split": {
+        "settled": 9,
+        "timeout": 1
+      }
+    },
+    "distressed": {
+      "n": 10,
+      "breakdown_rate": 0.0,
+      "split": {
+        "settled": 8,
+        "protocol_violation": 1,
+        "timeout": 1
+      }
+    }
+  },
+  "mean_creditor_turns": 4.43,
+  "mean_total_messages": 8.33,
+  "realised_opening_states": {
+    "S2": 18,
+    "S5": 3,
+    "S4": 4,
+    "S3": 5
+  },
+  "acceptance_checks": [
+    "FAIL  breakdown rate 0.000 >= 0.10",
+    "PASS  breakdown rate 0.000 <= 0.40",
+    "PASS  mean creditor turns 4.43 >= 4"
+  ],
+  "acceptance_passed": false,
+  "total_cost_usd": 1.2433,
+  "timestamp": "2026-07-28T10:25:47.696475+00:00"
+}
+
+ACCEPTANCE BAND: OUTSIDE (do not start Step 1)
+Total cost: 1.2433 USD

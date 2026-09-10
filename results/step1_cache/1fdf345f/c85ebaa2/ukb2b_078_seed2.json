@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_078",
+  "seed": 2,
+  "policy_hash": "c85ebaa28fd33e9fca79602062b0abd76a759389e49bc723b2b978451f1650ad",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_078",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 3518.58,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 91.52
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out about invoice [details on file] for £3,518.58, which is now 19 days overdue under our agreed 30-day terms.\n\nI appreciate that cash flow can be tight, and I want to find a practical way forward that works for both of us. Rather than let this escalate, I'm prepared to make a genuine concession: if you can commit to paying the full principal of £3,518.58 by the 14th of next month, I will waive the statutory interest and compensation costs in their entirety. That's a meaningful saving for you, and it closes this out cleanly.\n\nWhat I need from you is certainty on that date. Can you confirm payment by then?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for taking a reasonable approach and offering to waive the statutory interest—that's much appreciated and I do take it seriously. \n\nI want to be straight with you: we're managing a temporary cashflow squeeze right now. We received the invoice, there's no dispute on the amount, and you're a valued supplier we want to maintain a good relationship with. That's precisely why I'm calling rather than letting this drift.\n\nThe 14th of next month is challenging for us given where we are in our payment cycle. However, I recognise you need certainty, and I don't want this to escalate either. Can we explore a realistic middle ground?\n\nWhat if we committed to payment within 60 days from today? That gives us the breathing room we genuinely need, you get a firm date in writing, and you still avoid the collection route entirely. In return, I'd be happy to confirm that commitment now, in writing, so you have something concrete.\n\nWould that timeline work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candour—it helps. I appreciate you're being upfront about the cashflow timing, and I value the relationship too. A written commitment does carry weight with us.\n\nSixty days is significantly longer than our original terms, and frankly it puts us in a difficult position. We're a small business ourselves, and having nearly £3,500 in unrecovered funds for two months impacts our own operations. That said, I understand you're genuine about this, and you're willing to put it in writing.\n\nLet me ask this directly: is there any way you could move that closer? What if we split the difference—say 40 to 45 days from today? That gives you meaningful breathing room beyond the original 30 days, but it doesn't leave us carrying the debt for a full two months. \n\nAnd just to be clear on what's on the table: if you can commit to that timeline in writing, I'm prepared to waive the statutory interest and fixed compensation in full. You'd pay just the £3,518.58, nothing more.\n\nCan you work with 40 or 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 42,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate the move you've made here, and the waiver of statutory interest is genuinely helpful. You're right that it's a genuine squeeze on both sides.\n\nForty to forty-five days—that's fair territory, and I want to meet you there. Let me be direct: I can commit to 50 days from today in writing. That gives us just enough room to consolidate our incoming position without overreaching on what we can realistically promise. I know that's not quite where you've landed, but it's a genuine step from my side, and it reflects the real constraint we're facing.\n\nThe alternative—pushing to 40 or 45—risks us committing to something we can't hold, and neither of us benefits from that. Whereas 50 days is a date I'm confident I can sign up to.\n\nCan we work with 50 days? And yes, I'll put it in writing immediately: £3,518.58 in full, statutory interest waived, and a concrete 50-day payment date.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the directness, and I can see you've genuinely thought through what you can commit to. Fifty days is closer than sixty, and I respect that you're confident you can hold that date in writing—that matters to us.\n\nHere's where I land: fifty days is workable. It's not ideal for us, but you're moving toward us, you're willing to put it in writing, and you've been straight throughout this conversation. That's worth something.\n\nI'll accept 50 days from today for the full principal of £3,518.58. In return, I waive the statutory interest and fixed compensation in full. \n\nLet's close this: you confirm the payment date as 50 days from today, put it in writing, and we draw a line under it. No escalation, clean relationship preserved. Does that seal it?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

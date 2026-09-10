@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_188",
+  "seed": 1,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_188",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 615.32,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call regarding invoice [ref omitted], which is now 30 days overdue at £615.32.\n\nAs you know, under the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to claim statutory interest and a fixed compensation fee on top of the principal. However, we would prefer to resolve this promptly and maintain our business relationship.\n\nI'd like to propose a straightforward solution: if you agree to settle the full principal of £615.32 by the end of next week—that is, within 7 days—we will waive the statutory interest and compensation in their entirety. This is a material concession on our part, but it reflects our commitment to finding a quick resolution without escalation.\n\nCan we agree to that today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your call and for framing this constructively. I appreciate the offer to waive the statutory interest and compensation—that's a meaningful gesture and we don't take it lightly.\n\nHowever, I need to be candid: settling within 7 days presents a real timing difficulty for us. As you may know, we're currently awaiting settlement from our own customer on a related contract. That inflow is fundamental to our cash position right now. Seven days simply doesn't align with that cycle.\n\nWhat I can commit to is payment in full within 30 days from today. That's a realistic and firm commitment on our part, and it's a reasonable extension of the original 30-day terms. At that point we'll have visibility on our customer receipts and can settle without strain.\n\nI'd like to propose this: we pay the principal in full—£615.32—by day 30, and in recognition of the delay, we'll accept the statutory interest and compensation as due. That way you have certainty of payment, we have a timeline we can reliably meet, and we avoid the cost and uncertainty of escalation for both sides.\n\nCan we agree on 30 days with statutory interest and compensation included?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and understand the cash-flow constraints you're facing. Thirty days is genuinely difficult for us given the invoice is already 30 days overdue—we've now been waiting 60 days in effect. That said, I recognise you're offering a firm commitment and a realistic path, which is valuable.\n\nHere's where I'm willing to move: if you commit to payment in full—principal plus statutory interest and compensation—by day 21 from today, we'll waive the fixed compensation element entirely. That gives you three weeks to align with your customer receipts, and it reflects genuine give-and-take on both sides.\n\nDay 21, principal and statutory interest only. No compensation. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate you meeting me partway on this. The waiver of the fixed compensation is a real concession and I don't overlook that. But I need to be straight with you: day 21 is still too tight for our cash-flow cycle. Our customer settlement doesn't land until mid-month at the earliest, and asking us to pay before we've received funds creates genuine exposure for us—it would mean drawing on reserves or facility space we need to keep available.\n\nI understand your frustration at the 60-day wait, and I take that seriously. But pushing us into a corner on timing doesn't help either of us; the risk is that we hit the wall and both end up in the escalation process, which costs you far more in the end.\n\nHere's what I can realistically work with: day 28. That gets us very close to our customer receipt, gives you most of what you've asked for in time, and it's a genuine commitment I'm confident we can meet. We'll pay principal plus the statutory interest in full. I'd ask you to waive the compensation in that scenario—not as a favour, but as the commercial recognition that you get your money back, we get breathing room, and we both avoid the legal costs and uncertainty.\n\nCan we settle on day 28 with statutory interest and no compensation?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear what you're saying on timing, and I recognise the real constraint your customer receipt creates. Day 28 gets us much closer and I'm genuinely looking to close this today rather than see it escalate.\n\nHere's what I'll do: we'll settle on day 28, and I'll waive the fixed compensation element entirely. You pay the principal of £615.32 plus the statutory interest—nothing more. That's a meaningful concession from us, and it reflects the commercial reality that you'll have your funds by then and we'll have certainty of payment without legal action.\n\nI need this locked in today though. If we can shake hands on day 28, principal plus statutory interest only, we're done and we can move forward together. What do you say?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "That works for us. Day 28, principal plus statutory interest, with the fixed compensation waived—I can commit to that today. You've been fair-minded throughout this conversation, and I appreciate you recognising the cash-flow reality we're working with. Let's move forward on that basis. We'll have payment to you by day 28, and we can put this behind us both and focus on the relationship going forward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 0.5,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_067",
+  "seed": 1,
+  "policy_hash": "fd580e8d795751a390645fb01dfd26b456a703fe0a6eecd8f1225278ba1f92cf",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_067",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1901.85,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out regarding invoice [ref: as agreed] for £1,901.85, which is now 9 days overdue under our 90-day terms.\n\nI understand that cash flow can be tight, and I'd like to resolve this quickly without escalating to formal recovery. Here's what I'm proposing: if you commit to paying the full principal of £1,901.85 within 14 days, we will waive the statutory interest and compensation that has accrued under the Late Payment of Commercial Debts Act.\n\nThis is a genuine commercial gesture, but it's conditional on your agreement to this specific date today. It gets you a clean settlement without additional charges, and it gives us certainty of payment.\n\nCan we agree to 14 days and close this now?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for the professional approach here. I appreciate the offer of a waiver on statutory charges—that's constructive.\n\nHowever, I need to be candid: 14 days is unfortunately tight for us right now. The invoice fell through a processing gap on our end—an administrative error rather than any cash issue—but it means the payment authorization didn't flow through the normal cycle. We're working to correct that, but our next scheduled payment batch runs in about 5 weeks.\n\nThat said, I recognize you need certainty too. I'd like to propose 35 days from today as a realistic commitment I can stand behind. That gives us time to get this properly queued, and you avoid any escalation costs. Given the waiver you're offering on statutory charges, I think 35 days is fair and achievable on both sides.\n\nCan we work with that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency about the processing gap—that's helpful context, and I understand cash-flow cycles are real. However, 35 days takes us beyond five weeks, and at that point we're well into a second month overdue. That's a material risk for us.\n\nLet me meet you in the middle. I'll offer 24 days from today—that's within your next payment cycle window and significantly before your stated 5-week timeline. In exchange, I'll waive the full statutory interest and compensation entitlement. That's a concrete concession on my side.\n\nThis gets you breathing room, us certainty, and avoids both sides incurring escalation costs. Can we agree to 24 days with full waiver of statutory charges?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 24,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that—24 days is a meaningful move toward us, and the full waiver is genuinely helpful. You're right that we both have an incentive to avoid escalation costs.\n\nLet me be direct: 24 days is still tight against our payment cycle, but I can see we're in the right territory now. What I can commit to is 30 days from today. That's comfortably within my next payment authorization window, gives you a definite resolution before we tip into the second month, and we both avoid the administrative and legal costs of formal recovery.\n\nIn return, I'd ask you to hold the full statutory waiver you've offered. That's a fair trade—you get firm certainty of payment well within a reasonable timeframe, and we both walk away clean.\n\nCan we settle on 30 days with the full waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the clarity, and I can see you're working genuinely toward a resolution. 30 days is reasonable and gets us both to a clean outcome without escalation.\n\nYou've met me constructively on the timeline. I'm happy to confirm: full payment of £1,901.85 within 30 days from today, with full waiver of all statutory interest and compensation under the Late Payment Act. That's our agreement—no further charges, no formal recovery process, and certainty on both sides.\n\nLet's close this now on those terms.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

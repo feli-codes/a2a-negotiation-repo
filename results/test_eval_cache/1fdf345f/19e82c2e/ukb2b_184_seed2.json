@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_184",
+  "seed": 2,
+  "policy_hash": "19e82c2ee54c98e2e9fb5310d798b6dde533deae2d45a4694256f54778180962",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_184",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 446.85,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.3
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking the call. I'm reaching out about invoice [reference] for £446.85, which was due 14 days ago and remains outstanding. We've now reached day 16 overdue, and we need to settle this promptly.\n\nBefore we discuss next steps, can you help me understand what's causing the delay on your end? Is this a processing issue, a query about the invoice, or a cash-flow matter? Once I understand where things stand, I'm confident we can agree a concrete payment date and get this resolved quickly.\n\nThe principal amount of £446.85 is not in dispute, so let's focus on getting that cleared. What would work for your team?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for calling. I appreciate your directness, and I want to be equally straightforward with you. You're right that the principal isn't in dispute—we received the goods and they were satisfactory. The delay is entirely on our end, I'm afraid: an administrative oversight in our processing workflow. There's no dispute about the invoice itself, and we do intend to settle it in full.\n\nGiven that this is a processing error on our part rather than a query about quality or terms, I'd like to propose we clear this by end of business 17 days from today. That gives us a concrete runway to resource the payment properly and avoid any further slippage. I recognise you're already overdue, and I want to make this right without creating additional friction.\n\nWould a payment by day 17 work for you, or do you need something tighter than that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 17,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation and for acknowledging the issue on your side. That's genuinely helpful to hear, and I appreciate the transparency. The fact that the goods were satisfactory and that there's no dispute on the invoice itself is also encouraging.\n\nHowever, I do need to be straight with you in return: we're now 16 days past the agreed 14-day term, and day 17 takes us to 31 days overdue overall. For a small business like ours, even modest outstanding invoices create real cash-flow pressure. I'd like to propose we bring that forward to 7 days from today. That's still a reasonable runway for your processing team to action the payment, but it gets us back closer to terms without unnecessary further delay.\n\nCan we commit to payment by day 7? If there's a genuine constraint I'm not seeing, I'm willing to listen, but I'd like to avoid slipping further still.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I understand the cash-flow pinch you're describing, and I don't want to minimise that. Seven days is genuinely tight for us, though, and I want to be honest about that rather than overcommit and slip again. Our processing cycle doesn't align neatly with that window—we're talking about purchase order reconciliation, three-way matching, and release through our approval chain. Rushing it risks another error rather than fixing the one that got us here.\n\nI can see 17 days isn't ideal for you, but it's a realistic buffer for us to clear this cleanly and in full without further slippage. I'd also note that escalating this through legal channels—county court, recovery costs, statutory interest and compensation stacking on top—doesn't help either of us. That timeline stretches much longer and adds real cost to both sides.\n\nWhat if we meet somewhere in the middle? Could you work with 12 days? That's a meaningful reduction from 17, gets us back closer to normal terms without creating a bottleneck in our system, and gives you a clear, achievable date to work toward. I'm keen to resolve this cleanly, but I need a timeline I can actually execute against.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 12,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that candour, and you're right that 12 days is a meaningful middle ground. I can work with that—and to show good faith and recognise that this is a genuine administrative slip rather than a dispute or evasion, I'm prepared to waive the statutory interest and fixed compensation in full in exchange for a firm commitment to pay the full £446.85 by day 12 from today.\n\nThat takes the pressure off your processing timeline and gets you a clean, unencumbered settlement. In return, I need your commitment that payment will clear on or before that date, with no further slippage. Can we shake hands on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 12,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I genuinely appreciate the offer, and the gesture of waiving the statutory sum in full is significant—it shows real willingness to move toward a practical resolution. That's not something I take lightly.\n\nHowever, I need to be candid: day 12 is still tighter than I can reliably commit to without risking another slip. Our finance cycle genuinely doesn't align with that timeline—we're constrained by our approval gating and batch processing windows. I'd rather give you a date I can honour than promise something I might miss and undermine the trust you're extending.\n\nLet me counter with day 15. That's a genuine concession from my opening position at 17—I'm moving 2 days closer to you—and it reflects the good faith of your waiving statutory costs. Day 15 is achievable for us with real confidence, and it keeps this resolved without the risk of further slippage that could trigger escalation you'd rather avoid. We're still well within a reasonable commercial timeframe, and you get certainty of payment.\n\nCan we settle on day 15 with the statutory concession in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 15,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you, and I can see you're being genuinely honest about your constraints. Day 15 is closer, and that matters. But I need to be clear about my own position: we're already 16 days overdue, and every additional day beyond that increases both the cost to us and the pressure to escalate—which neither of us wants.\n\nHere's where I can land: I'll accept day 14 with the full statutory concession waived. That's a real move from me—we're splitting the difference between your 15 and my 12. Day 14 is still well within a reasonable window for your batch processing, but it gets us back to something closer to terms without creating further drift.\n\nIf you can commit to day 14 with full payment of the principal by that date, I'll waive all statutory interest and compensation in full, and we close this cleanly. But I do need that firmer commitment. Can we agree day 14?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the move to day 14, and I can see you're being equally candid about the pressure you're under. You're right that we're both incentivised to avoid escalation—that's in neither of our interests.\n\nHere's where I land: I can commit to day 14 with full payment of £446.85, and I'm willing to do so with the statutory interest and fixed compensation waived in full. That's a genuine commitment from me, backed by my word and my awareness that further slippage would only damage both of us.\n\nI'll confirm this in writing immediately—payment authority, cleared batch processing, the works—so you have absolute clarity on the date. Day 14, full principal, no further drift, statutory costs set aside.\n\nCan we close on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 14,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 14,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

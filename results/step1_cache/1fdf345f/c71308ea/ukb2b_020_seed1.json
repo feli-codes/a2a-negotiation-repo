@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_020",
+  "seed": 1,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_020",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 751.45,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 59.84
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice GBP 751.45, which is now 82 days overdue. The goods were delivered in good faith on 30-day terms, and we need to resolve this promptly.\n\nI understand that cash flow can be tight, so I want to put a practical offer on the table. If you can commit today to settle the full principal of GBP 751.45 within 14 days, I'm prepared to waive the statutory interest and fixed compensation that have accrued under the Late Payment Act. That's a genuine concession—we're looking at around GBP 85 to GBP 100 in statutory costs that we're prepared to set aside.\n\nThis is a one-time offer, conditional on your agreement this turn. It clears the debt, avoids further escalation, and gives you a clean break. Can we lock this in at 14 days with the statutory costs waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for that offer and for the opportunity to discuss this constructively. I appreciate the willingness to waive the statutory costs—that's genuinely helpful.\n\nI need to be frank with you: 14 days is genuinely tight for us right now. We're a large organization, and our invoice processing runs on a monthly cycle. An invoice that old has fallen through a gap in our system—that's on us, and I take responsibility for that—but the mechanics of retrieving it, routing it through approvals, and processing payment that quickly would be very difficult without escalating this into a crisis situation internally.\n\nI can commit to settling the full outstanding principal of GBP 751.45, and I'm genuinely grateful for the statutory cost waiver. But I need to ask: would you be able to work with us on a 30-day timeline from today? That aligns with our monthly payment cycle and would let me handle this cleanly without creating internal friction. \n\nIf 30 days is too long for your position, I can look at 21 days as a middle ground. But I want to be honest: I can't realistically commit to 14 days without it becoming a problem. I'd rather give you a date I know I can keep than overcommit and risk disappointing you again.\n\nWhat flexibility do you have on the timeline?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I respect you taking responsibility for this slip. The fact that you're engaging constructively and committed to paying the full principal in full tells me a lot.\n\nYou're right that a monthly cycle is standard for organizations your size, and I understand the operational reality. 14 days was an ask, but it's clear that 30 days aligns with your process and gives you genuine confidence in delivery.\n\nI'll accept 30 days from today. That's a fair timeline, and it's more important to me that you honour a date you're confident about than to squeeze you into something that creates risk of further delay. The statutory costs remain waived in full—that's built into this agreement.\n\nOne practical point: once we confirm today, would you be able to send me a payment confirmation with the promised date? That way I have a clear reference and you have a documented commitment. It protects us both.\n\nSo we're locked in: GBP 751.45 in full, 30 days from today, statutory compensation and interest waived in full. Does that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I'm very grateful for your flexibility and understanding. Thirty days works well for us, and I genuinely appreciate you accepting a timeline I can commit to with confidence. The waiver of the statutory costs is fair and we accept that fully.\n\nA payment confirmation with the promised date is absolutely reasonable and something I'd be happy to provide. I'll make sure that's documented and sent to you today, so we both have a clear reference point.\n\nJust to confirm the full terms we're locking in: GBP 751.45 paid in full, 30 days from today, with statutory interest and fixed compensation waived in full. Payment confirmation to follow in writing today.\n\nI want you to know that we value this business relationship, and this slip won't happen again. You've handled this professionally, and I appreciate that you've given us the space to resolve it on terms we can both live with.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

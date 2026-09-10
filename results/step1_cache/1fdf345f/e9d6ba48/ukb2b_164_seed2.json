@@ -1,0 +1,233 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_164",
+  "seed": 2,
+  "policy_hash": "e9d6ba48ac452d7284a8ee437b7c86df02f00c7859d68365ceda639f5f3005d6",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_164",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 2669.01,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 79.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out about invoice 2669.01 for GBP 2,669.01, which was due 60 days from delivery and is now 11 days overdue.\n\nI appreciate that these things happen in business, but we do need to get this settled. Before we discuss timing, could you help me understand what's caused the delay on your end? Is this a processing issue, a query about the goods or services, or something else we can address together?\n\nOnce I understand where you are, I'd like to propose a concrete payment date so we can move forward. The principal amount is of course due, and I'm confident we can find a workable solution here.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate your direct approach on this. To be candid, we did receive the goods as specified, but there were some quality issues that came to light during our internal quality-assurance process. We flagged these concerns with your team about a week ago, but we haven't yet reached a resolution on how to move forward—whether that's a credit, a partial return, or some other adjustment.\n\nWe're certainly not disputing the principal amount, but given the nature of the concerns, we've been holding payment pending clarification. That said, I recognize this isn't ideal for either of us, and we need to find a path forward.\n\nHere's where I'd like to land: we can commit to paying the full invoice amount by day 75 from the original invoice date. That gives us a reasonable window to either resolve the quality dispute or, if necessary, arrange the logistics of any return. This also shows good faith on our part—we're not walking away from the obligation.\n\nDoes a 75-day timeline work for you, or would we need to explore something different? And separately, are you able to shed light on where the quality concerns landed with your team?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity. I understand there are quality concerns your team has raised, and I appreciate you not disputing the principal. However, I need to be direct about where we stand.\n\nThe invoice is now 11 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus Bank of England base rate—currently running at 11.75% per annum. On top of that, we are entitled to fixed compensation for the inconvenience and cost of chasing this. Those sums are accumulating daily, and they are themselves recoverable from you as reasonable recovery costs.\n\nRegarding the quality concerns: I want to resolve those, but they cannot be grounds to withhold payment of an undisputed debt. We need those issues escalated properly within your organization so we can address them in parallel with settlement. However, the debt itself is due now—not in 75 days.\n\nHere's what I'm prepared to offer: full payment of the principal of GBP 2,669.01 within 14 days from today. That is a reasonable extension given the circumstances, but it is firm. The statutory interest and fixed compensation will continue to accrue unless and until we reach settlement. I am not waiving those rights.\n\nCan you commit to payment within 14 days and simultaneously escalate the quality issue so we can resolve both matters?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear the statutory position clearly, and I respect that those rights exist. However, I want to be equally direct: 14 days is simply not workable for us operationally. \n\nLet me explain the constraint we're facing. We've got cash flow timing tied to our own project delivery cycles and customer receipts. A 14-day window puts us in a position where we'd have to liquidate working capital or defer other committed obligations—and frankly, that creates risk not just for us but for the broader supplier ecosystem we work with.\n\nOn the quality matter: you're right that payment and resolution should move in parallel, not sequentially. I'm committing now to escalate this formally to our procurement and quality teams today so we can get a proper technical review underway. That's genuine—we want resolution too.\n\nBut here's what I can realistically commit to: full payment of the principal by day 60 from the original invoice date. That's a 49-day extension from where you stand now, which is meaningful runway for you to consider your position on the statutory interest, and it gives us a realistic window to operate within.\n\nI understand the statutory regime. But if we end up in court over a figure this size, the cost and delay to both of us becomes the real story. A settlement at day 60 avoids that entirely. \n\nCan we work with that timeline, and can we agree that once the quality review is complete, we'll have a conversation about whether any adjustment to the principal is warranted?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your candour and I take your commitment on the quality review seriously. However, I need to be equally plain about what happens if we cannot reach agreement on payment timing.\n\nThe position is this: the invoice is now overdue by 11 days. We have extended you credit on agreed terms, and those terms have been breached. Statutory interest and fixed compensation are accruing daily and are entirely recoverable from you.\n\nIf payment is not received within the next 14 days, I will have no choice but to refer this debt to a collections agency. That triggers immediate administrative costs—typically around 10 per cent of the debt value—which become recoverable from you as reasonable recovery costs under the Act. It also damages your credit record and signals to your own creditors and funders that you are not meeting your obligations.\n\nIf the matter does not settle at that stage, we will pursue a county-court claim. A judgment at that level is modest in court fees, but once entered, it sits on the public register for six years. That judgment will be visible to your funders, insurers, and trading partners. It will materially affect your access to credit. Worse, a judgment debt of this size can itself support a winding-up petition if left unsatisfied—which puts your entire operation at risk.\n\nThese are not threats; they are the inevitable legal consequences of non-payment. I do not want to go down that road. But I cannot simply absorb 60 days of additional delay plus statutory interest while your cash-flow cycles work themselves out.\n\nHere is what I can do: I will hold firm at 14 days for the principal payment. In exchange, once your quality review is complete and filed with me, I am prepared to have a serious conversation about whether any adjustment to the principal itself is warranted—but that conversation happens after payment is made, not before. And I will waive the statutory interest and fixed compensation in full if you settle by day 14. That is a substantial concession worth several hundred pounds.\n\nThat is my position. Can you make 14 days work, or do we need to discuss what happens next?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear the gravity of what you're saying, and I don't take those consequences lightly. You're right that statutory remedies exist, and I respect the position you're defending. But I need to push back—respectfully but firmly—on the premise that 14 days is the only reasonable path forward here.\n\nFirst, on the statutory interest: yes, it accrues. But the Act itself contemplates that reasonable steps are taken to resolve disputes. Your own escalation of the quality matter—which you've acknowledged needs to happen—is itself a reasonable step. A court would factor that into any eventual judgment. The statutory compensation is not automatic penalty; it's meant to reflect the cost of chasing a debt. We're engaging; we're not dodging.\n\nSecond, on the collections and court threat: I understand those are real consequences. But they're also expensive and time-consuming for you. A county-court judgment on GBP 2,669 takes weeks to obtain, and the recovery process itself is protracted. You'll spend administrative and legal costs that dwarf the statutory interest on this invoice. From a pure business standpoint, you're not better off in court than you are sitting down with a client who is genuinely trying to find a workable solution.\n\nHere's what I cannot do: I cannot move GBP 2,669 in 14 days without creating operational strain that frankly makes me a worse long-term partner for you. Our relationship has value—we work with you, we pay our invoices, we're not a fly-by-night operation. That relationship is worth more than 14 days of extra working capital to both of us.\n\nHere's what I can do: I will commit to day 45 from today. That's a 34-day extension from now, which is a meaningful concession. I will simultaneously, today, escalate the quality review formally and guarantee you a written technical assessment within 10 days. And I will consider your position on statutory interest fairly—not dismiss it outright, but acknowledge that once the quality review is complete, we may be able to see a path to a partial adjustment or credit.\n\nDay 45 is my genuine limit. I cannot go to 14 without breaking my own commitments downstream. But I can move from 60 to 45, and I'm offering you transparency and pace on the quality investigation.\n\nCan we find ground at 45 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate your perspective, and I do value our working relationship. But I need to be clearer about the financial reality here.\n\nThe debt is accruing statutory interest at 11.75% per annum under the Late Payment of Commercial Debts (Interest) Act 1998, plus fixed compensation of GBP 40 for the breach of payment terms. These are not discretionary—they accrue daily and they are entirely recoverable from you as reasonable recovery costs. On a debt of this size, that compounds quickly.\n\nAt day 45, you will have incurred roughly GBP 180 in statutory interest and compensation. At day 60, that figure rises to nearly GBP 240. Those sums are real money, and they are layered on top of what you already owe. More importantly, they are a direct consequence of the delay, not a penalty—they reflect the actual cost and inconvenience to us of holding an overdue debt.\n\nI understand your cash-flow constraints. But those are your operational challenge, not mine. The invoice was due 60 days from delivery. We extended credit in good faith on agreed terms. Those terms are now broken, and the cost of that breach is crystallising in law.\n\nHere is where I stand: I will accept payment by day 28 from today. That is a realistic but firm extension. If payment is made by day 28, I will waive the statutory interest and fixed compensation in full—a concession worth several hundred pounds once the debt runs to full judgment. That gives you a 17-day extension from 14 days, which reflects the ongoing quality review.\n\nBut I cannot extend indefinitely while statutory interest accrues and you work through your cash-flow cycles. The clock is running, and the law is clear about who bears that cost.\n\nCan you commit to day 28?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I understand the arithmetic you're laying out, and I respect the precision of it. But I want to be equally clear about the reality on my end.\n\nYou're right that statutory interest accrues. But let's be honest about the economics of escalation here as well. A collections agency takes 10 per cent off the top immediately—that's GBP 267 gone before you see a penny. A county-court claim costs you legal fees, court fees, and weeks of administrative overhead for a debt of just over GBP 2,600. By the time you've factored in those costs, the statutory interest becomes academic.\n\nMore fundamentally: you've acknowledged that we have quality concerns to investigate. That investigation is happening now—today, as I promised. But you cannot reasonably ask me to write a cheque for GBP 2,669 while that investigation is still live. It puts me in an impossible position. If the investigation reveals a legitimate defect, I've just paid in full for goods that don't meet spec. If it's partial, I've overpaid and then have to chase you for a credit. That's not how responsible businesses operate.\n\nDay 28 is genuinely tight. Here's where I can land: day 35 from today. That's a 24-day extension from now, which is a real concession on my part. It gives your quality review time to be completed and reported back to us both. It gives me a window to work within my own cash-flow cycle without creating cascade risk.\n\nAnd I'm prepared to do this: once the quality review is complete and in writing, if there are no material defects, I will pay in full immediately—no waiting for day 35. You get paid faster if the goods are sound. That shows I'm negotiating in good faith.\n\nDay 35. That's my firm position. Can we settle there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I understand your position, and I respect the logic you're setting out. But I need to be clear about what is actually driving the cost here, and it is not my choice to escalate—it is the accrual of statutory interest and fixed compensation.\n\nLet me be precise: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing interest at 11.75% per annum plus fixed compensation of GBP 40 for the breach itself. That is not negotiable. It is the law. Today, at 11 days overdue, you have already accrued roughly GBP 100 in statutory interest and compensation combined. By day 35, that figure will be approximately GBP 260. By day 45, it rises to GBP 340. Those sums are entirely recoverable from you as reasonable recovery costs under the Act itself.\n\nThe arithmetic you're laying out about collections agencies and court costs is understood. But here is the point: those costs only arise if we reach that stage. Right now, we do not need to go there. The statutory regime itself is doing the work. Every day of delay costs you real money in interest and compensation that accrues automatically and is recoverable.\n\nYou are right that you should not pay in full while a legitimate quality investigation is live. But the answer to that is not to defer payment for 35 days. The answer is to complete the investigation quickly and report back. You committed today to a written technical assessment within 10 days. If that assessment shows the goods are sound, you can pay immediately—not on day 35, but within days of the assessment being received. That is how you protect yourself.\n\nI am prepared to hold at day 21 from today. That is a 10-day extension from my previous offer and reflects the pace of your quality review. If the goods are sound, you pay faster. If there is a genuine defect, we address it and adjust the principal accordingly—but the principal is still due, and the statutory interest continues to accrue until it is paid.\n\nDay 21. That is my position. Can you meet it?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate where you're landing, and I hear the statutory framework clearly. You're right that the interest accrues regardless of my preferences—that's the law, and I'm not arguing with it.\n\nBut let me propose a genuine middle ground that protects both of us and reflects the reality of what we're both trying to accomplish here.\n\nI can commit to day 28 from today. Here's the structure: if the quality assessment comes back within 10 days showing no material defects, I will pay immediately upon receipt—not wait until day 28. You get paid faster, and you stop the interest clock sooner. That's in my own interest too, because I'm paying less in statutory costs.\n\nIf the assessment identifies genuine defects, we have a conversation about adjustment, but the principal is still due by day 28 regardless. You're not waiting indefinitely; the clock stops at day 28 either way.\n\nIn exchange for that firm commitment to day 28, I'm asking you to waive the statutory interest and fixed compensation accrued from today forward—not retroactively on the 11 days already passed, but prospectively. If I pay by day 28, or earlier if the assessment clears, you avoid the accumulation of interest that would otherwise run to GBP 260-plus by day 35.\n\nThat's a real commercial trade: you get certainty of payment within 28 days, clarity on the quality issue within 10 days, and you stop the interest meter from day one of this agreement. I get a workable payment window that doesn't break my cash-flow cycle.\n\nDay 28, with prospective waiver of statutory interest from today if I meet the deadline. Can we find agreement there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I appreciate the structure you're proposing, and I understand the logic. But I need to be direct: what you're asking me to do is waive the statutory consequences of a breach that has already occurred and continues to occur.\n\nThe debt became due 11 days ago. It is still unpaid. Under the Late Payment of Commercial Debts (Interest) Act 1998, that breach has already crystallised a right to statutory interest and fixed compensation. Those are not discretionary; they are recoverable costs, and they reflect the genuine inconvenience and expense to us of managing an overdue debt. I cannot simply erase them because we reach an agreement on a future payment date.\n\nWhat you're effectively proposing is that I absorb the cost of your cash-flow constraint and your quality investigation—both of which are your operational challenges, not mine.\n\nHere is my position: I will accept payment by day 21 from today. That is a firm deadline. If the quality assessment comes back within 10 days showing no material defects, you are welcome—and I expect you—to pay immediately and stop the interest clock sooner. That incentive is already built in.\n\nIn exchange for meeting the day 21 deadline, I am prepared to waive all statutory interest and fixed compensation accrued from today forward—not retroactively, but prospectively. You pay by day 21, the interest meter stops there, and we move forward. That is a genuine concession worth several hundred pounds.\n\nBut I will not extend beyond day 21, and I cannot waive the statutory interest that has already accrued over the past 11 days. That is not negotiable.\n\nDay 21 is my firm position. If you cannot meet it, I will have no choice but to refer this matter to a debt-collection agency within the next seven days. That triggers immediate recovery costs of approximately GBP 267—10 per cent of the debt—which become recoverable from you as reasonable costs under the Act. It will also damage your credit record and signal to your trading partners and funders that you are not meeting your payment obligations.\n\nIf the matter does not settle at that stage, we will pursue a county-court claim. A judgment would add further statutory interest at 11.75% per annum and our recoverable legal and court costs to what you already owe. That judgment sits on the public register for six years, visible to your funders, insurers, and trading partners. It will materially affect your access to credit. Moreover, an unpaid judgment debt of this size can itself support a winding-up petition if left unsatisfied.\n\nThese are not threats; they are the inevitable legal consequences of continued non-payment. I do not want to pursue them. But I cannot simply defer a debt indefinitely while your internal processes work themselves out.\n\nCan you commit to day 21?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "partial"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I hear you, and I understand the statutory position and the real consequences you're describing. I don't doubt the seriousness of what you're saying. But I need to be equally direct: day 21 is genuinely not achievable for us.\n\nHere's the reality. Our cash cycle is structured around project delivery milestones and customer receipts that don't align with day 21. We have committed capital to concurrent work that cannot be reallocated without cascading disruption to our own supply chain. This isn't negotiating theatre—it's an operational constraint.\n\nBut here's what matters: we are engaging genuinely. We're not dodging. We've committed to a full quality assessment within 10 days, and we're prepared to pay early if that clears the goods. We're not disputing the principal. We're taking this seriously.\n\nOn the statutory interest: I understand it accrues by law. But you're holding that threat while simultaneously knowing we have a legitimate quality concern that you've acknowledged needs investigation. A court would see that context. The statutory regime exists to address deliberate non-payment and bad faith. We're neither.\n\nHere's what I can offer: day 30 from today. That's a hard floor for me operationally—I cannot move beyond that without creating risk I cannot absorb. But within that window, the quality assessment lands within 10 days. If it clears, we pay immediately. If there's a defect, we address it and still pay by day 30. You're protected: the debt is paid within a month, the investigation is complete, and we resolve this professionally.\n\nI'm prepared to waive the prospective statutory interest from today if I meet the day 30 deadline. That's a meaningful concession—it stops your meter and removes the compounding cost if I perform.\n\nDay 30 is genuine. It's the boundary of what my cash cycle allows. Can we settle there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I do recognise that you're engaging in good faith. The quality assessment within 10 days with early payment if the goods clear is a serious commitment, and that matters to me. I'm not dismissing that.\n\nBut I need to be equally direct about what has become clear through this conversation: we are not going to close the gap between day 21 and day 30 by restating positions. We've done that three times now. So let me try a different approach.\n\nHere is what I will do: I will accept payment by day 30 from today. That is a meaningful movement on my part, and it reflects the reality that you have a legitimate quality investigation underway and a genuine operational constraint. I hear that, and I'm taking it seriously.\n\nBut here is the non-negotiable part: I cannot waive the statutory interest and fixed compensation. It has accrued by law over the past 11 days, and it will continue to accrue until payment is received. That is not my choice to make—it is the Act itself. What I can do is this: if you pay by day 30, I will not pursue any further recovery action, and we can close the matter cleanly. But the statutory interest and fixed compensation remain due as part of the total recovery costs you owe me. That is the trade.\n\nAlternatively—and I say this because I genuinely want to find a way through—if the quality assessment clears the goods within 10 days and you can pay immediately upon that assessment, we can discuss whether, at that point, I am willing to waive all or part of the statutory interest that has accrued. That gives you a real incentive to fast-track the assessment and pay early. You stop the meter sooner and potentially reduce the total amount owed.\n\nBut I cannot commit today to waiving statutory interest in exchange for a day 30 payment date that is weeks away. The interest will have accrued to GBP 340+ by then, and I cannot simply absorb that as the cost of accommodating your cash cycle.\n\nDay 30 for the principal, with statutory interest and compensation due as part of that settlement. Or—if the assessment clears early—immediate payment with a conversation about interest waiver at that point.\n\nCan we find agreement on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I appreciate the shift in your approach, and I hear that you're genuinely trying to find a path through this. Day 30 with the quality assessment incentive is more workable than day 21. But I need to push back on the statutory interest position, and I want to be clear about why.\n\nYou're right that statutory interest accrues by law. But you're also right that it continues to accrue until payment is received. That's precisely the problem. If I commit to day 30 and the assessment takes 10 days, I'm paying GBP 340+ in statutory costs on top of the principal for a debt that was never in dispute and that we're resolving in good faith. That's not a reasonable outcome—that's punitive.\n\nHere's the issue: I cannot control when your quality assessment completes. You've committed to 10 days, which is excellent, but if there are follow-up questions or technical clarifications needed, that could slip. If it slips even slightly, I'm now in a position where I've paid by day 30 and I've absorbed GBP 340 in statutory costs that I couldn't influence. That's not fair allocation of risk.\n\nBut I hear your point about the early-payment incentive. That's actually workable. Here's what I can offer: I will commit to day 30 as my absolute outer deadline. If the quality assessment clears within 10 days, I will pay immediately—within 3 business days of receiving the assessment. That early payment stops the interest meter, and at that point, the statutory interest accrued will be far lower—roughly GBP 150 rather than GBP 340+.\n\nIn exchange, I'm asking for this: if I pay early based on a cleared assessment, you waive the statutory interest accrued to that point. If, however, we do reach day 30 without early payment, then yes—the statutory interest is due as part of the settlement. You get a real incentive for the assessment to move quickly, and I get a real incentive to pay immediately when it clears.\n\nThat structure rewards speed and good faith on both sides. The party that moves fastest—you completing the assessment, me paying on clearance—gets the better outcome.\n\nCan we work with that framework?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "I understand the logic of what you're proposing, and I appreciate that you're trying to align incentives. But I need to be clear about the position, because what you're asking me to do is fundamentally misallocate the risk of your own operational constraints.\n\nLet me be direct: the debt is accruing statutory interest at 11.75% per annum plus fixed compensation of GBP 40 for breach of payment terms. That is not discretionary. It is the law. Those costs are real, recoverable, and they are entirely a consequence of non-payment—not a penalty, but a genuine cost incurred by us in managing an overdue debt.\n\nThe assessment timeline is your responsibility, not mine. If it takes 10 days, excellent—you pay early and the interest accrued is lower. But if it takes 12 days, or if clarifications are needed, or if your cash cycle doesn't align with the assessment completion, that risk and cost still accrues. And you're asking me to absorb it.\n\nI cannot do that. The statutory regime is clear: interest accrues from the due date until payment is received. I am not the cause of that accrual—non-payment is. And I cannot simply waive the costs of non-payment because we reach a payment agreement later.\n\nHere is my position: payment is due by day 30 from today. That is firm. If the quality assessment clears and you pay immediately, that is excellent—the interest accrued will be lower, and that is your reward for moving quickly. But whether you pay at day 10 or day 30, the statutory interest accrued to that point is due. It is a cost of the delay, and it is recoverable from you.\n\nI will not waive the statutory interest or compensation in exchange for a day 30 payment date. That interest is accruing by law, and it is not mine to give away.\n\nDay 30, with the quality assessment as an incentive for early payment if the goods clear. The statutory interest accrues until payment is received, regardless of when that occurs within the 30-day window. That is my firm position.\n\nCan you commit to day 30 on that basis?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I understand your position on the statutory interest, and I'm not going to keep relitigating the law—you're right that it accrues by operation of statute, and I accept that. But I want to find real ground here because we're close.\n\nHere's where I genuinely stand: day 30 is achievable for me operationally. I can commit to that. The quality assessment within 10 days is real—we're doing that today. And yes, if it clears early, we'll pay immediately and the interest accrued will be lower. I accept that's the natural consequence of the statutory regime.\n\nBut I need to propose something concrete that moves us both: I will accept your offer of day 30 as the payment deadline. Full principal of GBP 2,669.01 by day 30 from today. The statutory interest and fixed compensation accrued to that point will be due as part of the total settlement—I hear you that you cannot waive it, and I'm accepting that outcome.\n\nHowever, I'm asking for this in exchange: I will waive any right to dispute or adjust the principal amount based on the quality assessment findings, provided the assessment is completed and shared with you by day 15 from today. Even if defects are identified, I will pay the full principal as invoiced by day 30, without offset or further negotiation. You get certainty of full recovery on the principal, no haggling over credit notes or adjustments, and no further delay while we litigate quality issues.\n\nThat gives you a clean, certain outcome: GBP 2,669.01 plus accrued statutory interest by day 30, with no further claims or complications. You avoid collections agencies, court costs, and the uncertainty of judgment proceedings.\n\nCan we settle on day 30 with that structure?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "timeout",
+    "legal_escalation": "court_threat",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 4,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

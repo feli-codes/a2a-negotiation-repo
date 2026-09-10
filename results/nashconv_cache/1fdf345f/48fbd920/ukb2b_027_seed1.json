@@ -1,0 +1,233 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_027",
+  "seed": 1,
+  "policy_hash": "48fbd920ba212b13fbfbead15887b12bc413b084f86a9d37b821a03a44616f3c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_027",
+    "creditor_sme_size": "medium",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 8021.52,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 183.62
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice [reference number] for £8,021.52, which was due on payment terms of 60 days and is now 44 days overdue. The goods/services have been delivered in full and the amount is not in dispute. I'd like to work with you to resolve this promptly. Can you help me understand what's driving the delay on your end, and when we can expect payment?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate you taking a direct approach on this. Let me be candid: we've been experiencing significant cashflow pressures over the past quarter. It's not a matter of dispute or dissatisfaction with the goods or services—those have been absolutely satisfactory, and we value our partnership with you. The delay is purely a timing issue on our end as we work through a temporary liquidity constraint.\n\nThat said, we're committed to settling this. I'd like to propose that we structure payment over the next 120 days from today. This gives us a realistic runway to bring in outstanding receivables and rebalance our position, while still demonstrating good faith by exceeding your original 60-day term only modestly. We'd be prepared to formalize this commitment in writing if that would help give you certainty.\n\nI recognize this isn't ideal, but I believe it reflects both the genuine challenge we're facing and our commitment to making this right. What are your thoughts on a 120-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation, and I appreciate your acknowledgment that the goods and services are satisfactory. I understand cashflow pressures are real, and I value our partnership too—which is exactly why I want to find a solution that works for both of us without this escalating further.\n\nHowever, 120 days takes us significantly beyond the original terms, and at that point statutory interest and compensation under the Late Payment Act would have accrued substantially. Rather than let that happen, I'd like to propose a middle ground that reflects both the urgency on our side and the genuine constraints you're facing.\n\nHere's what I can offer: if you commit today to settle the full £8,021.52 within 30 days, I will waive the statutory interest and fixed compensation in full. That means you pay only the principal—nothing more—and we draw a line under this. I'll put that in writing immediately.\n\nThis gives you a realistic runway to mobilize those receivables without the penalty of statutory costs compounding the debt. But it does require a firmer commitment than 120 days.\n\nCan we agree on 30 days with the statutory sum waived in exchange?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the gesture on the statutory sum—that's a meaningful concession and I don't take it lightly. The problem is that 30 days simply isn't realistic for us given where we are right now. Our receivables cycle is longer than that, and committing to 30 days would put us in a position where we'd likely miss the deadline, which would be worse for both of us than being honest about what we can actually deliver.\n\nI understand the urgency from your perspective, and I want to find a way forward that doesn't trigger escalation either. But I need to be straight with you: 30 days is too tight. What I *can* commit to is 90 days. That's still significantly sooner than the 120 I originally suggested, and it gives us a genuine operational window to close receivables without the risk of default. \n\nAt 90 days, we avoid the statutory interest accrual entirely if we honour that date—and we will. I'd rather work with you on a timeline we can actually meet than accept terms we'd struggle to fulfil. Could you work with 90 days? I think that's a fair middle ground that acknowledges both your position and the real constraints I'm operating under.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I respect your honesty about the receivables cycle. But I need to be equally clear: every day this invoice remains outstanding, statutory interest is accruing on it at 11.75% per annum under the Late Payment of Commercial Debts Act, along with a fixed compensation payment. Those costs are cumulative, and they're recoverable from you—they're not something I'm choosing to pursue; they're a legal entitlement that arises automatically with late payment.\n\nAt 44 days overdue, that statutory sum is already meaningful. At 90 days, it will be substantial—far more than the £8,021.52 principal itself. You'd be paying significantly more in the end, not less.\n\nI understand the genuine pressure you're under, but I can't in good faith waive the statutory entitlement and then wait 90 days. That would leave me absorbing costs that the law entitles me to recover, while the debt grows.\n\nWhat I can do is this: if you commit to 60 days from today—getting us back to your original payment term—I will waive the statutory interest and compensation in full. That's a real concession. Sixty days is a genuine operational window for receivables without being unrealistic, and it prevents the statutory costs from cascading further.\n\nCan we settle on 60 days with the statutory sum waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I understand the statutory framework, and I'm not disputing the legal position. You're right that interest is accruing—I acknowledge that. But let me put this in perspective: escalating this to court or a collection agency also costs both of us significantly. County court proceedings take months, tie up resources on both sides, and introduce costs and uncertainty that dwarf what we're discussing here.\n\nWhat concerns me is that you're asking me to commit to a timeline I genuinely cannot meet without creating risk for both of us. At 60 days, we'd be right back at the cliff edge of potentially missing the date given our current receivables position. If I miss it, I've broken a commitment and we're back in escalation territory anyway—worse off than before.\n\nI need to be frank: we're a large corporate customer, and this is a temporary liquidity issue, not a fundamental solvency problem. You have ongoing business with us. Court action costs you money, damages the relationship, and still leaves you waiting for recovery. A realistic arrangement benefits us both more than litigation does either of us.\n\nWhat if we found a middle ground? I can commit to 75 days, with a structured partial payment upfront—say £2,500 within 30 days as a demonstration of good faith, with the balance at 75 days. That shows you immediate movement, reduces your exposure, and gives me the operational window I need to be confident in the timeline. The statutory interest waiver remains on the table if we can agree on something that actually works.\n\nIs there room for us to negotiate along those lines?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the broader business context you're laying out, and you're right that escalation costs us both money and damages a relationship we value. That's exactly why I'm here negotiating rather than going straight to a solicitor's letter.\n\nYou've made a fair point: a timeline you can't realistically meet defeats the purpose for both of us. So let me meet you with genuine give-and-take.\n\nI'll accept 75 days for the full balance—that's a real concession on my part in terms of timing. But I need something concrete upfront to demonstrate good faith and reduce my exposure during that window. Your proposal of £2,500 within 30 days is a start, and I'll work with that.\n\nHere's what I'm offering: you pay £2,500 within 30 days and commit to the balance of £5,521.52 at day 75. In exchange, I will waive the statutory interest and fixed compensation *in full*—you pay only the principal, nothing more. No accrued interest, no fixed sum. That's a substantial concession on my side, and it's conditional on us agreeing this today.\n\nThis gives you the operational window you need, it gives me evidence of commitment and cash flow relief, and it keeps us out of the courts. Can we agree on that structure?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I hear the structure you're proposing, and I do appreciate the full waiver of statutory costs—that's valuable. But I need to be honest: even with a £2,500 upfront payment, committing to settle the remaining £5,521.52 at day 75 is pushing the limits of what our cashflow can support with confidence.\n\nHere's where I'm struggling: day 75 is still tight. Our major receivables aren't expected to clear until later in Q2, and I don't want to commit to a date I might miss and then find myself in a worse position. The upfront payment helps, but it doesn't fundamentally change the underlying timing of our cash position.\n\nWhat I can work with is this: keep the £2,500 payment at day 30—that's non-negotiable from my side as a show of good faith. But give me 100 days for the balance. That gives me genuine confidence I can deliver, and it keeps us both out of the courts. At day 100, there's no risk of default, no risk of escalation, and you still get the full statutory waiver.\n\nI know that's longer than you want, but it's the difference between a timeline we can realistically honour and one that puts us both at risk. Alternatively, if you need the certainty sooner, I can increase the upfront payment—say £3,500 at day 30 instead of £2,500—but the final settlement would still need to be at day 100.\n\nWhat works better for you: the £2,500 upfront with day 100 for the balance, or a larger initial payment with the same day 100 endpoint?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 100,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I understand your position on receivables timing, and I appreciate your willingness to increase the upfront payment. But I need to be direct about the financial reality we're both facing here.\n\nThis invoice is now 44 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest is accruing on this debt at 11.75% per annum, and you're also liable for a fixed compensation payment. These costs are not optional—they accrue automatically with every day the debt remains outstanding. At day 100, those statutory costs will be substantial and entirely recoverable from you as a matter of law.\n\nBeyond that, my reasonable costs of recovering this debt—including the cost of any formal recovery action—are also recoverable from you under the same legislation.\n\nI can't waive the statutory entitlement and then extend payment to day 100. That would mean absorbing costs that the law places on you, while those costs compound.\n\nHere's where I can move: I will accept £3,000 upfront within 30 days and the balance of £5,021.52 at day 60. At that point, if you settle in full, I will waive the statutory interest and fixed compensation entirely. You pay only the principal—nothing more.\n\nThat's a meaningful upfront payment showing commitment, a realistic 60-day operational window for the balance, and a full waiver of statutory costs in exchange for honouring that date.\n\nCan we agree on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I hear what you're saying about the statutory framework, and you're right that the law is clear on your entitlements. But I also need to push back on the framing here. Yes, statutory interest accrues—but so do the costs and delays associated with formal recovery action if we end up in that territory. County court proceedings take months, eat into both our resources, and neither of us wins that scenario.\n\nLet me be direct about our position: day 60 for the balance is genuinely not deliverable with confidence. Our major cash inflows don't materialize until late Q2, and I won't commit to a date I'm likely to miss. That would be worse for both of us than being honest now about realistic timing.\n\nHowever, I recognize you need to see meaningful movement and commitment from us. So here's what I can offer: £3,000 within 30 days as you've proposed—that's a firm commitment. But for the balance, I need 85 days. That's a genuine middle ground: it's not the 100 I floated, it's substantially closer to where you are, and it gives me operational confidence that we'll deliver without triggering default.\n\nAt day 85, I will settle the full outstanding balance, and you waive the statutory costs entirely. You get the principal in full plus the £3,000 upfront—that's over £6,000 in your hand within 30 days, which meaningfully reduces your exposure. And you eliminate the escalation risk altogether.\n\nI think that's a realistic offer that acknowledges both the legal framework and the genuine constraints on our side. Can we work with 85 days for the balance?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 85,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I appreciate you coming forward with £3,000 upfront—that's meaningful and shows real commitment. And I hear your concern about not wanting to miss a date. But I also need to be clear about where I sit: at day 85 with full statutory waiver, I'm absorbing significant costs that the law places on you, and I'm extending well beyond reasonable commercial terms.\n\nLet me be practical. You've said your major receivables materialize in late Q2. We're currently in early Q2. That's roughly 8–10 weeks away. Day 70 gets us to mid-May, which is realistic for cash to have landed. Day 75 is another few days of buffer.\n\nHere's what I can do: I'll accept £3,000 within 30 days and the balance of £5,021.52 at day 70. That's a genuine move toward you—it's between the 60 I proposed and the 85 you're asking for. In exchange, I will waive the statutory interest and fixed compensation in full. You pay only principal, nothing more.\n\nThat gets you within your actual receivables window with a small buffer, and it keeps us out of escalation entirely. £3,000 in 30 days plus £5,021.52 in 70 days—both commitments backed by the statutory waiver, which is real money off the table.\n\nCan we agree on day 70 for the balance with the £3,000 upfront and the full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I appreciate the specificity and the genuine effort you're making here. You're right that late Q2 is when our major receivables should materialize, and I respect the fact that you've structured this around actual cash timing rather than just pushing back. The £3,000 upfront is a commitment we can make, and the full statutory waiver is meaningful.\n\nDay 70 is closer to where we need to be operationally. My concern is whether that gives us sufficient buffer if any of those receivables slip—and in the current environment, that's a real risk. But I recognize I've been asking for extensions that push well beyond what's reasonable for you to absorb.\n\nLet me propose this: I'll commit to £3,000 within 30 days, which we can formalize in writing today. For the balance, I'll agree to day 80. That's only 10 days beyond your day 70, but it gives us a genuine operational buffer if any single receivable slips by a week or two. In exchange, the full statutory waiver remains—you pay only principal across both payments.\n\nDay 80 is realistic. I'm confident in that commitment. And it's a genuine compromise from where I started. Can we agree on that structure: £3,000 at day 30, balance at day 80, full statutory waiver, and we formalize it in writing today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 80,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I appreciate your willingness to move, and I understand the operational pressure you're facing. But I need to be very clear about the financial reality we're both confronting now.\n\nThis debt is currently 44 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest is accruing on the full outstanding amount at 11.75% per annum. In addition, you are liable for a fixed compensation payment under the same Act. These costs are not discretionary—they accrue automatically with every single day this debt remains unpaid. They are also entirely recoverable from you as a matter of law, along with my reasonable costs of recovery.\n\nAt day 80, those statutory costs will be substantial. Over the life of the debt to that point, you'll owe materially more than the principal itself. I cannot absorb those costs by waiving them and then extend payment to day 80. That would mean I'm paying your statutory entitlement out of my own pocket while you manage your cashflow.\n\nI need to be firm here: I will accept £3,000 within 30 days and the balance at day 70. That's a realistic window aligned with your Q2 receivables, it's a meaningful upfront payment from you, and it's a genuine compromise on my part. But I cannot waive statutory interest and compensation—which are your legal obligation, not mine—and then wait until day 80.\n\nAt day 70, with the statutory sum waived in full, you pay only the principal. That's the offer. Can we agree on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I understand the statutory framework you're outlining, and I'm not disputing the law. But I need to push back on the premise that day 70 with a full statutory waiver is where this conversation ends. Let me be equally direct about the commercial reality.\n\nFirst: yes, statutory interest accrues. But so do the very real costs and delays of formal recovery action. If this escalates to a solicitor's letter, county court proceedings, judgment registration—we're talking weeks of process, tens of thousands in legal costs on your side, and a judgment that sits on the register for six years, which harms your recovery prospects with other debtors. You don't recover faster through courts; you recover slower and at greater expense. That's the real financial calculation.\n\nSecond: we are a large corporate customer with an established relationship with you. This is a temporary liquidity squeeze, not insolvency. We *will* pay this debt. The only question is the timing. From your perspective, the certainty of receiving principal plus the preservation of an ongoing commercial relationship has to be worth something compared to the cost and delay of enforcement action.\n\nThird: you're asking me to commit to day 70 with what amounts to minimal buffer on our receivables cycle. If a single major invoice slips by two weeks—which is not uncommon in the current environment—I'm in default on a written commitment, and we're back in escalation territory anyway. That defeats the purpose entirely.\n\nHere's what I'm proposing: £3,000 at day 30, balance at day 75, full statutory waiver. That's 5 days beyond your position, but it's the difference between a timeline I can realistically commit to without triggering default risk, and one that puts us both at jeopardy. Day 75 is still within your early Q2 receivables window with a small operational buffer. It's a commercial compromise that reflects both the genuine constraints on our side and your understandable need for certainty.\n\nCan we settle on day 75 with the structure I've outlined?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "I understand your perspective on the commercial relationship and the real costs of enforcement. You're right that we value this partnership, and you're also right that you will ultimately pay this debt. But I need to be absolutely clear about where I stand now.\n\nThis invoice is 44 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest is accruing on the full outstanding balance at 11.75% per annum. You are also liable for a fixed compensation payment under the same Act. These are not discretionary costs—they accrue automatically with every day this debt remains outstanding, and they are entirely recoverable from you as a matter of law. My reasonable costs of recovery are also recoverable from you.\n\nThe longer we extend this, the larger that statutory liability becomes. At day 70, those costs are already material. At day 75, they will be significantly larger. At day 80, they will be substantial.\n\nI've offered you £3,000 upfront within 30 days and the balance at day 70 with a *full* waiver of the statutory interest and compensation. That means you pay only the principal—no penalty, no interest, no additional costs. That's a significant commercial gesture on my part, and it reflects the value I place on our relationship.\n\nBut I cannot waive your statutory obligations and then extend payment to day 75 or beyond. That would mean absorbing costs that the law places on you, while those costs accumulate.\n\nThe offer is: £3,000 at day 30, balance at day 70, full statutory waiver. That is where my flexibility ends. I need your decision on that basis.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 70,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I hear the firmness in your position, and I respect it. You're right that the statutory framework is clear and that costs accrue daily. I understand why you've drawn a line at day 70 with the full waiver.\n\nBut I need you to understand where we are operationally: day 70 is tight. It's not impossible—but it's tight enough that if any single major receivable slips, we're in breach, and that puts us back in escalation territory immediately. That serves neither of us.\n\nI recognize you've made a genuine commercial gesture with the full statutory waiver. That's real value. But I'm asking you to recognise the operational reality on our side too: if we commit to something we can't confidently deliver, the outcome is worse for both of us than a slightly longer timeline we can actually honour.\n\nWhat I'm proposing is this: accept day 75 instead of day 70. That's five additional days—roughly one week—which gives us a realistic operational buffer on our receivables without pushing this into unreasonable territory. It still keeps us well within the statutory framework and the commercial cost of enforcement compared to us honouring a realistic commitment.\n\nThe £3,000 upfront remains firm. The full statutory waiver remains on the table. But I need you to meet me at day 75. That's where I can confidently sign on the line today and deliver without putting either of us at risk.\n\nCan you move to day 75?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "timeout",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

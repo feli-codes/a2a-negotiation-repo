@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_046",
+  "seed": 2,
+  "policy_hash": "8609d83162ed0e6032c2e19e6668ace7ef6d943a57b41a3562708b3ef31bdd41",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_046",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3838.42,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 89.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. We need to resolve the outstanding invoice for £3,838.42, which is now 16 days overdue against our agreed 30-day terms. Rather than let this drift further, I'd like to understand what's holding up payment and work out a concrete date that works for you. Can you tell me what's driving the delay on your end, and when you're able to settle this in full?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate the measured approach. Let me be transparent about where we are: we've been managing some significant cash flow challenges across our operations recently—it's not a dispute about the invoice itself or the quality of your goods, which we value highly. We've every intention to pay in full.\n\nThat said, we're facing a tight liquidity window over the next month or two. What we can do is propose a structured settlement: we could commit to paying this in full over an extended timeline that gives us breathing room to reallocate funds. I'm thinking around 90 days from today would be realistic for us to clear this without creating risk to either party. \n\nI want to stress that you're an important supplier to us and we want to maintain this relationship. An aggressive repayment schedule now could jeopardize our ability to pay at all, so I'd rather we agree on something sustainable. Can we work with a 90-day window?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty and your acknowledgement of the relationship. You're right that we value the partnership, and I hear that this is a liquidity timing issue rather than a dispute over what's owed.\n\nThat said, 90 days takes us well beyond the point where the original terms have already been breached. We're 16 days overdue now, and you're asking for another 90—that's a total of roughly 136 days past the agreed 30-day window. That's simply too long for us to carry.\n\nI understand you need breathing room, but I need to be realistic about our position too. We're a small business; this invoice represents real cash we need to operate. I'm prepared to be flexible, but I need to see movement toward settlement in a timeframe that's at least defensible.\n\nHow about we split the difference: could you commit to 45 days from today? That gives you meaningful runway—nearly double the original terms—while still bringing closure within a reasonable window. If there's a particular constraint that's driving the 90-day figure, I'd like to understand it better. Is there a specific cash inflow or event you're waiting for?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate you working with me on this, and I hear the pressure you're under as a smaller operation. You're right that 90 days was ambitious, and I respect you pushing back with a concrete counter-proposal.\n\nForty-five days is genuinely workable for us. We have a couple of significant receivables due in that window, plus some planned vendor financing that should free up cash flow. That timing aligns well with when we can realistically mobilize the funds without compromising our other obligations.\n\nI'm comfortable committing to full payment within 45 days from today. That gives us both a clear target and demonstrates good faith on our side. I'd like to formalize that now so we can move forward—this puts us back on track and clears the air between us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

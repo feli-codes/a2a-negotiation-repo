@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_014",
+  "seed": 2,
+  "policy_hash": "0df9d097f1053c0f9d839af91df7d9a6edf764fec8151268356430b1843b9171",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_014",
+    "creditor_sme_size": "medium",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 1150.31,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 93.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm reaching out regarding invoice [reference to be confirmed], which is now 63 days overdue at £1,150.31. I understand these things happen with larger organisations, but we need to move towards resolution. Before we discuss the way forward, could you help me understand what's caused the delay on your end? Once I understand the position, I'd like to propose a concrete payment date so we can get this settled. The principal amount itself isn't in question—we simply need to agree on timing.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate your professional approach to this. You're right that the principal amount isn't in dispute, and we absolutely want to resolve this.\n\nThe delay has been driven by a significant cashflow tightness on our end over the past two months. We've had some major project deferrals that have compressed our working capital, which has affected our payment cycle across multiple invoices. It's a temporary situation, but it does mean we can't pay the full amount immediately.\n\nThat said, we value your business highly and we want to make this right. I'd like to propose that we settle the full amount of £1,150.31 in 90 days from today. That gives us time to bring our cashflow back to health while demonstrating good faith on both sides. We could also discuss splitting the payment into two tranches if that helps your position—say, half at 60 days and the remainder at 90 days—so you're not waiting for the full amount.\n\nCan we work with a 90-day timeline, or would you like to explore the staged payment option?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation and for the willingness to engage constructively. I appreciate your transparency about the cashflow position, and I recognise that project deferrals can have a real impact on working capital.\n\nHowever, 90 days takes us to 153 days from the original invoice date, which is well beyond industry norm and our own cashflow needs. That's a significant extension.\n\nYour staged payment proposal is more workable. I'd like to counter with this: £575 in 30 days and the remaining £575.31 in 60 days. That way we both move towards resolution sooner, and you still have breathing room to stabilise your position. It also demonstrates to us that the commitment is genuine.\n\nCan you work with a 30/60 split on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the counter-proposal, and I recognise the logic behind wanting to see cash flow sooner. However, a 30/60 split puts us in a very tight spot given where we are right now with the deferrals I mentioned.\n\nLet me be direct: we're operating with genuine constraints. The first tranche at 30 days would strain us significantly—we'd be robbing Peter to pay Paul across other committed obligations. That's not sustainable and honestly sets us up to miss that first payment, which helps neither of us.\n\nI'd like to suggest we move closer: £575 at 60 days and the remaining £575.31 at 120 days. That's still a material acceleration from my original 90-day proposal, but it's realistic for our position and keeps us on track to deliver both payments without additional friction.\n\nI should also add: I recognise you're in a difficult spot too, but I'd gently note that pursuing this through formal recovery channels would be costly and time-consuming for you, and the reality of our cashflow position means that route doesn't accelerate payment—it delays it further while legal costs mount. A pragmatic settlement now protects both our interests.\n\nCan we work with the 60/120 structure?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear what you're saying about the genuine constraints, and I appreciate your honesty about the risk of a missed first payment—that's actually helpful clarity. You're right that forcing a payment you can't meet would only create more friction and delay.\n\nHowever, I need to be equally direct with you: a 60/120 split means the last payment lands 183 days from the original due date. That's a six-month extension on a 30-day term, and at that point the debt will have accumulated statutory interest and compensation under the Late Payment of Commercial Debts Act, which adds materially to what you'll ultimately owe. I'd rather we avoid that outcome.\n\nLet me propose a middle ground: £575 at 45 days and the remaining £575.31 at 90 days. That's 118 days to full settlement from today—still meaningful breathing room for your cashflow, but it gets us to resolution without triggering the statutory sums. And it signals to us that you can sustain both payments without strain.\n\nCan we work with 45 and 90?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate you laying that out clearly, and you're absolutely right about the statutory interest—that's a cost neither of us wants to incur. The 45/90 split is workable for us. That timing gets us both across the line before the Late Payment Act becomes a factor, and it's genuinely achievable within our cashflow recovery trajectory. I can commit to £575 at 45 days and the remaining £575.31 at 90 days from today. Let's lock that in and get this resolved.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 90,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_077",
+  "seed": 1,
+  "policy_hash": "030946e0e2f8d4f021e33601748ec5552de4dbc2fa23c3438d64174874dc2f22",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_077",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 253.03,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.08
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing regarding invoice for GBP 253.03, which was due 60 days ago and is now 1 day overdue. We value our relationship and would like to resolve this promptly.\n\nHere's what I'm proposing: if you can commit to paying the full principal of GBP 253.03 within 14 days, we will waive the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts Act. This is a genuine gesture of goodwill, but it does need to be agreed today.\n\nThe alternative is that we'll have no choice but to escalate the matter formally, which will add legal costs and further interest to your account. I'm confident we can avoid that if we move quickly.\n\nCan you commit to settlement within 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate the goodwill gesture. You're right that we should resolve this promptly—we value our relationship too.\n\nHowever, I need to be frank: 14 days is tight for us right now. We're currently managing some cash flow timing issues due to an administrative error in processing your invoice through our payment system. That's entirely on us, and I'm taking responsibility for getting it sorted.\n\nThat said, I can commit to settlement within 30 days with confidence. That gives us enough breathing room to clear our current commitments and ensure you receive payment without any further delay. Given that we're talking about a relatively modest amount and a single slip-up in an otherwise solid relationship, I'd hope we could work with that timeline.\n\nWould a 30-day payment date work for you? And I appreciate you offering to waive the statutory charges—that's reasonable, and I'd be happy to confirm that in writing once we settle on the payment date.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash flow issue, and I'm glad you're taking responsibility for sorting it. Administrative delays happen, and I hear you that 30 days gives you the space to manage this properly without creating further strain.\n\nHere's where I stand: I can work with 30 days for settlement of the principal. That's reasonable given the circumstances and the fact that this is otherwise a sound relationship.\n\nOn the statutory charges—I want to be clear about the basis we're agreeing on. If you can confirm payment in full of GBP 253.03 by day 30, I'm prepared to waive the statutory interest and fixed compensation that have accrued. I'll need that commitment in writing, and I'll send you formal confirmation once we've agreed.\n\nCan you confirm in writing today that payment of GBP 253.03 will be made within 30 days from today? Once I have that, we can draw a line under the statutory side of this and focus on delivery.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I'm pleased we're aligning on the 30-day timeline—that works well for us, and I'm grateful for your flexibility given the circumstances.\n\nI'm happy to confirm payment of the full GBP 253.03 within 30 days from today in writing. That's a firm commitment I can stand behind, and I'll arrange it now so you have that in hand.\n\nOn the statutory interest and fixed compensation: I understand your position, and frankly, given that we're settling promptly and this is a straightforward administrative slip rather than a dispute, it makes sense to waive those charges. Your offer to do so in exchange for our written commitment is fair and actually quite generous given the Late Payment Act would ordinarily apply. I'm happy to accept that basis.\n\nLet me confirm: we commit to full payment of GBP 253.03 by day 30 from today, and in exchange you waive the statutory interest of approximately GBP 0.08 and the fixed compensation of GBP 40. I'll get written confirmation to you immediately once you've confirmed this is how we're proceeding.\n\nDoes that lock it in for both of us?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

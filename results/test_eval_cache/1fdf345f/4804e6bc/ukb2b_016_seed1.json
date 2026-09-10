@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_016",
+  "seed": 1,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_016",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 600.88,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking my call. I'm writing regarding invoice [ref not specified] for £600.88, which was due 30 days ago and remains outstanding. I recognise you may be managing cash flow, so I want to propose a straightforward resolution. If you can commit to paying the full principal of £600.88 within 7 days, I'm prepared to waive the statutory interest and compensation that would otherwise accrue under the Late Payment Act. That's a meaningful concession in your favour. Can we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the call and for the offer to waive the statutory interest and compensation – I appreciate the gesture. I want to be direct with you: seven days is genuinely not achievable for us right now. We're currently managing a significant cash flow squeeze; we're awaiting settlement from our own major customer, and that's what's holding up payment to you. I value our relationship and our account with you, and I want to find a realistic solution that works for both sides. Rather than commit to something I can't deliver and risk further strain, could we discuss a longer payment window – perhaps 60 days? That would give us visibility that the funds will be in place, and we can honour the commitment without jeopardising either of our operations. What flexibility do you have on timing?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow position, and I understand that waiting on a major customer creates real uncertainty. I value our relationship too, which is why I want to find something we can both stick to. Sixty days is too long for me – that would take us nearly 90 days from invoice issue, and at that point I'd need to factor in the statutory interest and compensation that's accruing daily. That said, I don't want to push you into a promise you can't keep. Let me meet you halfway: how about 30 days from today? That gives you a realistic window to manage your cash flow without taking us into the long-term. In return, I'll waive the statutory interest and fixed compensation entirely – that's a genuine concession that saves you real money. If we can shake hands on 30 days, the matter is closed and we move forward. Can you commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I genuinely appreciate the offer to waive the statutory interest and compensation in full – that does make a real difference to us. Thirty days is still tight given where we are with our customer receivable, but I also recognise you need to move this forward. Let me propose something in the middle that I believe I can commit to firmly: 45 days from today. That takes us to around mid-February, which aligns with when we have solid visibility that our customer payment will have landed. In return, I'll commit to pay the full £600.88 without quibble, and I'm asking you to hold the statutory interest and the fixed compensation – just as you've offered. Forty-five days is a real stretch for us, but it's one I can stand behind without risk of letting you down again. Can we settle on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that – and I can hear the commitment in your voice. Forty-five days is further out than I'd ideally want, but you've shown good faith throughout this call, you've been transparent about the constraint, and you're offering a firm undertaking backed by real visibility of when your customer payment lands. That matters to me. I'm willing to accept 45 days if we lock it in now. To be clear: you pay the full £600.88 in 45 days, and I will waive the statutory interest and fixed compensation entirely. No further claims, no escalation – we're done. Can we confirm that now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

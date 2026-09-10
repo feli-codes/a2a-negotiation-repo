@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_147",
+  "seed": 1,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_147",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 974.51,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 47.22
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello, and thank you for engaging on this matter. As you'll be aware, invoice GBP 974.51 is now 23 days overdue under our agreed 60-day terms. Rather than escalate this through formal recovery channels, I'd like to propose a straightforward resolution today.\n\nI'm prepared to waive the statutory interest and compensation costs we've accrued under the Late Payment of Commercial Debts Act—provided you commit to settling the full principal of GBP 974.51 within 14 days. This is a genuine commercial gesture from our side: we're putting aside legal entitlements worth a material sum in exchange for certainty and speed.\n\nFourteen days is fair ground between where we are and where we need to be. Can we close this on that basis today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for approaching this constructively, and I appreciate the gesture on the statutory costs. You're right that we should resolve this without formal escalation.\n\nI want to be straightforward with you: the 23-day delay was entirely an internal administration error on our part—a payment was missed in the processing queue, not a cash-flow issue. We've identified and corrected the fault. However, 14 days is quite tight given our monthly payment cycle and current cashflow scheduling.\n\nI can commit to settlement within 30 days from today. That gives us both certainty: it's well within your original terms, and it allows us to route this through our next scheduled payment window without disruption. In return, I'd ask you to maintain the waiver of statutory interest and compensation—we'll be good for the principal in full by then.\n\nCan we agree on 30 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate you being direct about the cause, and I'm glad it's an administration issue rather than a liquidity problem. That's genuinely helpful context, and it does support a quicker resolution.\n\nThirty days takes us to 53 days from the original invoice date—still within the original 60-day window, which is fair. However, I need to flag that we're already 23 days in, and I can't leave the principal sitting indefinitely. The statutory interest and compensation entitlements exist precisely because of delays like this, and waiving them costs us real money week on week.\n\nI'm prepared to meet you at 21 days instead. That's tight enough to show intent on your side and keeps the principal moving toward me without adding further delay. It sits comfortably within a standard payment cycle, and it's a genuine compromise from my 14-day opening position.\n\nIf 21 days works for your next payment window, I'll waive the statutory sum in full. Can we agree on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the logic of your position, and I want to be pragmatic here. Twenty-one days is workable for us. Our payment cycles do align to the month, but I can expedite this through our next processing run to hit that window comfortably. The error was ours, the delay is ours, and I'm not going to let process friction become your problem.\n\nI'm happy to accept your proposal: GBP 974.51 in full settlement within 21 days from today, with the statutory interest and compensation waived in full. That's fair, it closes this cleanly, and it gets the money to you without further delay.\n\nLet's consider this closed on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

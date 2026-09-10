@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_020",
+  "seed": 2,
+  "policy_hash": "ad65925e7345c29e6eb726da5aa37cffed4db3f2a4fa0a5e12fe94cd57c03265",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_020",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 751.45,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 59.84
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm writing regarding invoice £751.45, now 82 days overdue. The principal amount is not in dispute and we need to resolve this promptly.\n\nI recognise that cash flow can be tight for any business, and I want to find a practical way forward. Here's what I'm prepared to do: if you can commit to paying the full £751.45 within 14 days, I will waive the statutory interest and fixed compensation owed to us under the Late Payment Act. That's a genuine concession on our part—we're entitled to that money, but we'd rather have certainty and closure.\n\nCan you commit to payment within 14 days in exchange for us setting aside those additional costs?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for the direct and professional approach. I appreciate you're willing to waive the statutory interest and compensation—that does show good faith, and I recognise the position you're in.\n\nI need to be candid with you: we encountered an internal administrative error that delayed processing this invoice, and while I can confirm our ability to settle it, 14 days is genuinely tight given our current payment scheduling and approval cycles. \n\nHowever, I'm committed to resolving this quickly. I can commit to payment within 45 days from today. That gives us a realistic window to clear internal holds and process the payment with certainty, while still moving decisively compared to the current position. In return, I'd ask that you confirm the waiver of statutory interest and costs you've mentioned.\n\nCan we work with a 45-day settlement on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the administrative delay, and I'm pleased to hear you can settle with certainty. I understand that 14 days is tight for your approval cycles.\n\nLet me meet you halfway on timing. I can accept 28 days from today for full payment of £751.45. That gives you a realistic window to work through your internal processes, while keeping the matter moving at reasonable pace given we're already 82 days past terms.\n\nIn exchange, I will waive the statutory interest and fixed compensation in full. That's a genuine waiver—worth several pounds to you—and it's conditional on you confirming agreement to this proposal today.\n\nCan we settle on payment in 28 days with full waiver of statutory costs?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate you meeting me halfway to 28 days, and the full waiver of statutory costs is valuable to us. I can see you're looking for reasonable momentum given the overdue position.\n\nI want to be straight with you: 28 days remains a stretch for our internal approval schedule, and I'd be setting myself up for risk if I committed to something I couldn't deliver reliably. What I can do is offer 35 days from today. That's a meaningful move toward your position—only 7 days longer than your proposal—and it gives me genuine confidence we can meet it without further slippage.\n\nI'd ask you to accept 35 days, and I'll confirm in writing today that we waive all statutory interest and compensation under the Late Payment Act. That gives you certainty on both timing and the cost waiver, and keeps the matter substantially resolved within five weeks.\n\nCan we close this at 35 days with the full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the move to 35 days—that's genuine progress, and I can see you're working within real constraints on your end. Your commitment to confirm the waiver in writing carries weight with me.\n\nLet me be direct: 35 days is acceptable. I've moved from 14 to 28, you've moved from 45 to 35, and that's where a deal lives. I'm satisfied with your assurance on the approval process, and I value the certainty of written confirmation of the statutory waiver.\n\nLet's close this: £751.45 in full within 35 days from today, with statutory interest and fixed compensation waived in full. I'll expect written confirmation from you today confirming both the payment date and the waiver. That puts this matter to bed and we can both move forward.\n\nDo we have agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

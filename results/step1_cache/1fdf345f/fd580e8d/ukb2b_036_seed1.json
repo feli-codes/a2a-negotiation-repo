@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_036",
+  "seed": 1,
+  "policy_hash": "fd580e8d795751a390645fb01dfd26b456a703fe0a6eecd8f1225278ba1f92cf",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_036",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1875.79,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 87.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice reference [invoice details] for GBP 1,875.79, which is now 29 days overdue on agreed 30-day terms.\n\nI appreciate that cash flow can be unpredictable, and I'd like to find a pragmatic solution that works for both of us. Rather than escalate this to formal debt recovery, I'm prepared to make a commercial gesture: if you can commit to settling the full principal of GBP 1,875.79 within 10 days, I will waive the statutory interest and fixed compensation entirely. That's a meaningful concession on our part—we're entitled to claim those under the Late Payment Act, but I'd rather have certainty of payment.\n\nCan you work with a 10-day settlement on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for the pragmatic approach. I appreciate the offer to waive the statutory interest and compensation—that's a constructive gesture. However, 10 days is tight for us right now. We're currently working through an internal approval bottleneck on this particular invoice, and I can't responsibly commit to payment within that timeframe. I'd like to propose 21 days as a realistic settlement window. That gives us time to resolve the approval hold and ensures you have certainty of full payment without the uncertainty of escalation. Can we work with 21 days, with the statutory concession remaining off the table?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I understand you're working through an approval process, and I appreciate you being direct about the constraint. However, 21 days takes us to day 50 from the original invoice date—well beyond our standard terms and beyond what I can reasonably accept without action.\n\nLet me be clear about where this goes if we can't reach agreement. If payment isn't made within the next 7 days, I will have no choice but to refer this debt to a collection agency. That incurs a commission of around 10 per cent, which is recoverable from you as a cost of collection.\n\nIf that doesn't resolve matters, we'll proceed to a county-court claim. A judgment would add statutory interest at 11.75 per cent per annum and our recoverable legal costs on top of the principal. More importantly, a judgment sits on the public register for six years—it will affect your access to finance and credit terms. And you should know that an unpaid judgment over £750 can support a winding-up petition, which presents serious implications for a business like yours.\n\nI don't want to go down that path. But neither can I simply sit and wait indefinitely while the debt ages further. I'm willing to meet you part way: I can offer 14 days for full settlement of GBP 1,875.79, and I'll continue to waive the statutory interest and compensation. That's a fair compromise—it gives you a realistic window and gives us certainty without formal recovery costs.\n\nCan you commit to 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear the seriousness in what you're saying, and I don't dispute the legal position or the consequences of escalation. That's exactly why I want to find a workable middle ground rather than force us both down that path.\n\nYou've made a fair move to 14 days with the statutory concession waived. I can see the pressure you're under. But I need to be honest: our approval process is still unresolved, and 14 days is still likely to be missed, which would only trigger the very escalation we're both trying to avoid.\n\nLet me meet you genuinely in the middle. I can commit to 18 days for full settlement. That's a firm commitment from me—I'll escalate this internally as a priority and will ensure payment clears by day 18. In return, you continue to waive the statutory interest and compensation, and we close this matter cleanly without any recovery costs or judgment registration.\n\n18 days is a realistic window where I can deliver with confidence. Can we settle on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "court_threat",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 4: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S3",
+      "S3",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

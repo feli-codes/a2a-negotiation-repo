@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_142",
+  "seed": 2,
+  "policy_hash": "177192bb8d10d3278c475aab966a75087bbb8a19410925a00e8c52a364bf924c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_142",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 484.87,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 43.28
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice dated 90 days ago, which remains outstanding at GBP 484.87. The invoice is now 21 days overdue.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum plus fixed compensation. Additionally, our reasonable costs of recovery—administrative, correspondence, and other expenses incurred in pursuing this matter—are themselves recoverable from you under the Act.\n\nThe principal amount is not in dispute. We require settlement in full, including the accrued statutory interest and compensation, within 14 days from today. The longer this remains outstanding, the greater these costs and interest charges will become.\n\nI trust you will treat this matter with the urgency it requires.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I acknowledge the invoice and the principal amount of GBP 484.87 is not in dispute. However, I must be direct: we currently face significant temporary cash flow disruption that makes settlement within 14 days impossible.\n\nI understand the statutory position and the accruing costs, which is precisely why I want to find a workable solution now rather than escalate this further. A 14-day settlement date would force us into a position neither of us wants.\n\nWe value our relationship with your firm and recognise our obligation here. I propose we settle this matter on a 60-day timeline from today. This gives us a realistic window to mobilise resources while keeping the additional costs to a minimum for both parties. \n\nI'm prepared to waive any dispute over the statutory interest and compensation accrued to date if we can lock in that timeline now—a genuine effort to find middle ground.\n\nCan we work with 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S3",
+      "S3",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

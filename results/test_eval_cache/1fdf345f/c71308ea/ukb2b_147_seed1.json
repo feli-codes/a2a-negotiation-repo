@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_147",
+  "seed": 1,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_147",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 974.51,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 47.22
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm reaching out regarding invoice [amount GBP 974.51], which was due 60 days from delivery and is now 23 days overdue.\n\nWe value our relationship with your company and would prefer to resolve this promptly without escalation. I'm prepared to make a commercial gesture: if you can commit to paying the full principal of £974.51 within 14 days, I will waive the statutory interest and compensation due under the Late Payment of Commercial Debts Act entirely. That represents a meaningful saving for you in exchange for a firm, immediate commitment.\n\nCan we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your willingness to resolve this constructively. I appreciate the commercial gesture on the statutory interest and compensation.\n\nHowever, I must be candid: we've encountered an unforeseen cash flow constraint due to an internal administrative error that delayed our payment processing cycle. While we absolutely intend to settle this invoice in full, a 14-day timeline puts us in a difficult position operationally.\n\nI'd like to propose a middle ground that allows us to meet you fairly. We can commit to full payment of the principal—£974.51—within 35 days from today. This gives us the breathing room we need to process the payment properly while demonstrating our serious intent. Would you be open to that timeline, with the statutory interest and compensation waived as you've generously offered?\n\nThis approach protects your interests—you have a firm commitment with a clear date—while allowing us both to avoid the costs and friction of escalation.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straightforward about the cash flow constraint. I appreciate your commitment to settle the full principal, and an administrative processing delay is something we can work with.\n\n35 days is longer than I'd ideally prefer, but I can see you're being genuine about your intent. I'm willing to move towards that, but I'd like to understand the situation a bit better: is the 35-day window tied to a specific payment cycle or reporting date at your end? And can you confirm that by day 35 from today, the full £974.51 will be transferred?\n\nGiven that we're already 23 days overdue and you're asking for a further 35 days, I do want to be clear: I can waive the statutory interest and compensation, but only if we have a firm, unconditional commitment to that date with no further slippage. I'm prepared to do that to keep this professional and avoid the cost and friction of formal recovery. But the principal itself remains due in full, and the date needs to be solid.\n\nCan you confirm the 35-day commitment on that basis?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I want to give you the same in return. Yes, I can confirm unequivocally: the full principal of £974.51 will be transferred on day 35 from today. This is tied to our standard accounts payable cycle, and I'm personally committing to oversee this to ensure no further slippage occurs.\n\nYou have my word that this is a firm, unconditional commitment. There will be no further delays or excuses. I understand you're already 23 days out, and I'm asking for 35 more—that's a significant extension of patience on your part, and I recognise that.\n\nI'm genuinely grateful for your willingness to waive the statutory interest and fixed compensation. That's a real commercial gesture that reflects the partnership approach we both want here. On that basis—full principal by day 35, statutory concessions waived entirely—I'm ready to confirm this agreement and move forward.\n\nDoes that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

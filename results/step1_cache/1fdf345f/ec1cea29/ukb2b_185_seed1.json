@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_185",
+  "seed": 1,
+  "policy_hash": "ec1cea2955d9412e040b06ef73223cca680b419d8acc2c19681bb577636ca072",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_185",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 457.47,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 46.92
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I want to resolve this quickly and fairly. You owe us £457.47 on an invoice now 47 days overdue. Under the Late Payment Act, we're entitled to statutory interest and a £40 fixed compensation fee, but I don't want to go down that route if we can agree today.\n\nHere's what I'm proposing: if you commit to paying the full £457.47 within 14 days, I'll waive the statutory interest and compensation entirely. That's a real concession on our part—it saves you money and gets this sorted without further action. But I need your agreement on that payment date today.\n\nCan you work with 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your understanding and willingness to waive the statutory interest and compensation. I appreciate that gesture, and I want to be straight with you: we're genuinely facing a temporary cashflow squeeze at the moment. 14 days is simply not feasible for us right now without creating serious problems elsewhere in the business.\n\nI recognise the invoice is overdue and that's not ideal. What I'd like to propose is 45 days from today. That gives us breathing room to manage our cashflow properly while still settling this well within a reasonable timeframe. It's a genuine commitment I can make and deliver on, and it keeps both of us out of any escalation process.\n\nI value our working relationship and want to keep it that way. Can we work with 45 days, with the understanding that you're still waiving the statutory interest and compensation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cashflow situation, and I can see you're taking this seriously. 45 days is a significant ask though—that would take us to well over 100 days from the original due date, and by then the statutory interest and compensation will have accrued substantially in our favour, which neither of us wants.\n\nHere's where I need to be pragmatic with you: I can work with something in between. What if we split the difference and settle on 28 days? That's still meaningful breathing room for your cashflow—it gives you four weeks to arrange the funds—but it keeps the debt moving in the right direction and shows good faith on both sides.\n\nIf you can commit to 28 days for the full £457.47, I'll continue to waive the statutory interest and compensation. But I do need a realistic date I can rely on. Can you give me 28 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I genuinely appreciate the pragmatism here. 28 days is still tight for us given the current position, but I recognise that we need to move this forward. Let me be candid: I want to find middle ground that works for both of us.\n\nThe reality is our cashflow will start improving within 6–7 weeks as receivables come in. What I can realistically commit to is 60 days from today. That's a genuine promise I can execute on without jeopardising other obligations. It's also a fair position: it honours the original 60-day terms you gave us at the start, just delayed by what's happened.\n\nIn exchange, I'm asking you to continue waiving the statutory interest and compensation. That's a material saving for us, and it rewards you for being reasonable and keeping this between us rather than escalating.\n\nCan we agree on 60 days with the statutory concession waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the candour, and I can see you're genuinely committed to settling this. You're right that 60 days was the original term, and I understand your cashflow position is real. Here's where I want to meet you: I can accept 35 days from today for the full £457.47, and in doing so I'll waive the statutory interest and compensation in full. That's a concrete concession—we're walking away from money we're legally entitled to.\n\n35 days gets us to a prompt, realistic resolution without either of us escalating this into something more expensive and damaging. It's roughly halfway between where we've been negotiating, it respects your genuine cashflow constraints, and it closes the matter cleanly between us.\n\nThat's my final position on timing and concession. Can we agree on 35 days with the statutory sum fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate that genuinely—you've been fair and flexible throughout this, and I don't want to leave money on the table that should resolve this. 35 days works for us. We can commit to that. It's a realistic date we can deliver on, and the fact that you're waiving the statutory interest and compensation makes a real difference to our position. Let's close this on those terms: full payment of £457.47 within 35 days, statutory sum fully waived. We have a deal.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

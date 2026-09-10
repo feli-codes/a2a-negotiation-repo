@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_036",
+  "seed": 3,
+  "policy_hash": "d5fcc697d6701d4481a4516ab5093b3c447614a0288fe9a042c172f0d6b2ad55",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_036",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1875.79,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 87.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I am writing regarding Invoice [reference: GBP 1,875.79], which is now 29 days overdue under agreed terms of 30 days.\n\nThe full principal amount remains outstanding. As you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus the Bank of England base rate—currently 11.75% per annum—together with fixed compensation of £40. These amounts continue to accrue daily.\n\nAdditionally, our reasonable costs of recovery—correspondence, administration, and professional time—are recoverable from you as permitted under statute.\n\nWe now require full settlement of the principal of GBP 1,875.79 within 7 days. Please confirm your payment arrangement by return so that we may avoid further escalation of your liability.\n\nWhat is your position on settling this matter promptly?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for bringing this matter to my attention. I appreciate the clarity on the statutory position, and I want to resolve this promptly and fairly.\n\nI want to be transparent: the delay has not been due to financial difficulty—we have the means to settle—but rather to an internal approval bottleneck that has now been cleared. We take our payment obligations seriously and recognise the costs this is imposing on you.\n\nHowever, I'm not in a position to commit to 7 days. Our payment processing cycle and the clearance of administrative steps means we need a realistic window. I would propose settlement within 28 days from today, which would allow us to process this through our standard controls while demonstrating our commitment to resolving this matter expeditiously.\n\nI recognise you've incurred costs and interest is running. On that basis, I'm willing to discuss a fair accommodation of the statutory interest and your reasonable recovery costs, rather than pursue every technicality.\n\nCan we work towards a settlement on a 28-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that transparency and for acknowledging the position. I appreciate both the candour and the recognition that costs have been incurred.\n\n28 days takes us to 57 days from the original invoice date—well beyond our agreed terms and a material extension. However, I recognise your point that you have now cleared the bottleneck and are genuine about settling.\n\nI'm willing to move substantially on the statutory interest and recovery costs to close this promptly. Here is what I propose:\n\nI will waive the statutory interest and fixed compensation in full—that is, the entire statutory sum under the Late Payment Act—in exchange for your firm commitment to settle the principal of GBP 1,875.79 by 14 days from today.\n\nThat gives you a realistic window for your payment processing and controls, avoids a further 14-day extension, and allows both of us to draw a line and move forward. The waiver of statutory interest and costs is conditional on agreement to this date this turn.\n\nCan we settle on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you. I appreciate that substantial concession on the statutory interest and recovery costs—that's a meaningful gesture and I don't take it for granted.\n\n14 days is workable for us. Our payment processing can accommodate that timeline, and it strikes a fair balance between both our positions. You've moved significantly to close this, and we should match that with commitment and clarity on our side.\n\nI'm satisfied with those terms and I'm ready to confirm: we will settle the full principal of GBP 1,875.79 within 14 days from today, and we accept your waiver of the statutory interest and fixed compensation in full on that basis.\n\nLet's close this matter on those terms. I'll arrange for our finance team to process this immediately and will confirm the payment reference and expected clearance date to you by end of business today.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 14,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

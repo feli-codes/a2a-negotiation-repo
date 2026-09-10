@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_001",
+  "seed": 2,
+  "policy_hash": "0ed787879ed9d9608e011dde795c18ee6af07168123997d653b900f00fa5508e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_001",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 19059.0,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 351.55
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm reaching out about invoice [reference] for £19,059, which was due 60 days from delivery and is now 41 days overdue. The goods or services have been delivered and the amount isn't in dispute, so I'd like to understand what's causing the delay and work with you to get this resolved quickly.\n\nCan you help me understand what's happening on your end? Once I know where things stand, I'd like to propose a concrete payment date that works for both of us. Of course, under the Late Payment of Commercial Debts Act, interest and fixed compensation do accrue on overdue invoices, but my preference is to sort this out fairly between us rather than escalate matters further.\n\nWhat would help you get this payment through?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for calling, and I appreciate your measured approach. I want to be straightforward with you: we're currently experiencing a significant cashflow challenge. A major customer delayed a substantial payment to us, and it's cascading through our business right now. The £19,059 is absolutely due and we're not disputing it—we just need a realistic timeframe to get it cleared.\n\nI understand the statutory interest and compensation do accrue, and I'd genuinely prefer to work this out directly with you rather than have it escalate. You've been a valued supplier to us, and I want to keep that relationship intact.\n\nGiven our current position, I can commit to full payment within 120 days from today. That gives us a solid window to manage our cashflow and get this settled properly. I recognise that's longer than you'd ideally want, but it's a timeline I'm confident we can meet without putting ourselves in an impossible position. \n\nIs a 120-day settlement something we can work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "none",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 0,
+    "retry_states": [
+      "S2",
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

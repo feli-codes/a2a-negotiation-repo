@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_079",
+  "seed": 1,
+  "policy_hash": "20791237b7a40a2984c7164510c5ee821d8d4b9e7a5ad935e52a61659555810c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_079",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 16729.75,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 164.63
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out about invoice [reference details as per our records] for GBP 16,729.75, which was due 60 days from delivery and is now 12 days overdue. \n\nI appreciate that larger organisations sometimes experience processing delays, so I'd like to understand what's causing the hold-up on your end. Is this a matter of cash flow, a query about the goods or services, or something else we can address together?\n\nOur preference is to resolve this quickly and maintain our working relationship. I'd like to propose that we settle the full outstanding amount within 14 days – that would take us to day 74 from the original invoice date. Does that timeline work for you, or do you need a different arrangement?\n\nOf course, you should be aware that under the Late Payment of Commercial Debts (Interest) Act 1998, interest and fixed compensation are now accruing on this debt. I'd much rather we find a mutually workable solution than pursue that route.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your patience and for reaching out constructively. I appreciate the professional tone and your openness to finding a workable solution.\n\nI want to be transparent: the delay on our end has been due to a combination of factors in our payment scheduling process. We're not disputing the invoice – the goods and services were received satisfactorily – but our current liquidity position means we need a more extended settlement window than 14 days.\n\nWhile I understand the reference to the 1998 Act, I'd prefer we avoid that route as well. It's not beneficial to either of us, and I'd rather we work out a practical arrangement that allows us to maintain our relationship.\n\nI can commit to settling this in full, but I need to propose a longer timeline. Given our current cash flow commitments, would you be able to work with a settlement at 90 days from the original invoice date? That would give us breathing room while still bringing closure to this matter within a defined, reasonable timeframe. I see this as fair recognition of the situation without either of us needing to escalate.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow constraints, and I take your point about maintaining our relationship. However, I need to be equally clear about where we stand.\n\nThe debt is now accruing statutory interest at 11.75% per annum under the 1998 Act, plus a fixed compensation sum. Those charges are accumulating daily and are recoverable costs that will be added to what you ultimately owe. Every week this remains unresolved, that statutory burden grows.\n\nNinety days from the original invoice date is simply too long. By that point, you'll have owed us for over five months, and the statutory charges alone will have compounded significantly. That works against both of us – it increases your total liability, and it weakens any goodwill between our firms.\n\nI'm willing to recognise your liquidity position, but I need a settlement date that reflects the urgency here. I can offer 30 days from today – that brings us to day 42 from the original invoice date, which is a reasonable middle ground. That gives you time to manage your cash flow, but it also stops the statutory clock running further.\n\nCan you work with 30 days? If we can agree to that, we can put this behind us and move forward professionally.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you laying out the arithmetic clearly. You're right – the statutory interest does compound, and that's not in either of our interests. I hear you on the urgency.\n\nThirty days is tight for us given where we are in our cycle, but I recognise the position you're in and the fairness of what you're proposing. I want to keep this relationship intact, and continuing to push back isn't going to help either of us.\n\nI can commit to settlement within 30 days from today. That works. Let's put this behind us and move forward on a professional footing. I'll ensure this is prioritised in our payment queue immediately.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D1"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

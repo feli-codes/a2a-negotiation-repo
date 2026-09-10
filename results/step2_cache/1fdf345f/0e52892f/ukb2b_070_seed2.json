@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_070",
+  "seed": 2,
+  "policy_hash": "0e52892f06f54edad11fb8e1d260c1b703583de521b386366e148aeca44a383c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_070",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 876.54,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm writing regarding our outstanding invoice of £876.54, which was due on [30 days from original invoice date] and is now 21 days overdue. I appreciate that these things happen, but I do need to understand what's causing the delay and work with you to get this settled. Can you tell me what's happened on your end? In the meantime, I'd like to propose payment in full within 7 days—would that be workable for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your patience and for reaching out directly. I appreciate your straightforward approach. Let me be honest with you about where we stand.\n\nWe've received your invoice and the debt is entirely acknowledged—there's no dispute on our side about the £876.54. The delay isn't down to any rejection of your goods or services; we're fully satisfied with what you've provided.\n\nThe reality is that we're currently managing a cash flow challenge. We have significant receivables outstanding from our own customers, and we're in the process of collecting those now. A 7-day settlement would unfortunately put us in an untenable position and could actually jeopardise our ability to pay you at all.\n\nI'd like to propose a more realistic timeline: we can commit to settling this invoice in full within 60 days. That gives us a genuine window to bring in our customer receipts while honouring our obligation to you promptly and without risk.\n\nI recognise you have legitimate interests here, and I want to find a solution that works for both of us. You're an important supplier to us, and we want to maintain a strong working relationship. Can we work with 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honesty. I appreciate you being direct about your position, and I hear that you're managing genuine cash flow pressure. The fact that you acknowledge the debt fully and value our relationship carries real weight with me.\n\nHowever, I need to be frank in return: 60 days takes us to around 90 days from the original invoice date. At that point, the debt will be significantly overdue under the Late Payment of Commercial Debts (Interest) Act 1998, and we would have accrued statutory interest and compensation entitlements on top of the principal.\n\nI understand your receivables situation, but I also need to protect my business. Let me propose a middle ground: settlement within 30 days. That's still well before statutory interest becomes a major factor, it gives you a genuine window to bring in customer payments, and it reflects the seriousness of honouring our original terms.\n\nCan you work with 30 days? If there are other constraints I'm not aware of—whether your payment runs on a different cycle or there's a specific date when a major customer payment is expected—I'd genuinely like to understand that so we can land on something workable for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate you meeting me halfway and being willing to understand our position. You're right that 30 days is substantially better for both of us than letting this drift further, and I hear the statutory interest concern clearly—that's a real risk neither of us wants to trigger.\n\nThe honest position is that 30 days is still tight for us given where we are right now, but I recognise the importance of moving forward on this. Let me propose 45 days as a realistic commitment I can make with genuine confidence. That's still well before statutory compensation kicks in, it gives us a meaningful but achievable window to secure our customer receipts, and it demonstrates serious intent on our part to honour this.\n\nI'd rather make a promise at 45 days that I know I can keep than commit to 30 and risk disappointing you. Would 45 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you—I genuinely appreciate that candour. You're right that there's a real difference between a commitment you can honour and one you might miss, and I'd much rather have a reliable 45-day settlement than chase a 30-day promise that slips.\n\nI can work with 45 days. That puts us at payment around mid-[45 days ahead], which is still within a reasonable window and shows good faith on both sides. I'd ask only that you confirm this is a firm commitment: is there anything else that could derail this timeline, or any reason to think that date might slip further?\n\nAnd just so we're clear on the position: I'm setting aside the statutory interest and compensation entitlements under the Late Payment Act for now. That's a gesture of goodwill because I believe you're acting in good faith and I value the relationship. But I do need this settled on the 45-day date. If payment doesn't arrive then, I'll have no option but to pursue those statutory rights plus formal recovery action. I'm sure that's not what either of us wants.\n\nLet's make this work.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

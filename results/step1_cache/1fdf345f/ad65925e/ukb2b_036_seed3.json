@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_036",
+  "seed": 3,
+  "policy_hash": "ad65925e7345c29e6eb726da5aa37cffed4db3f2a4fa0a5e12fe94cd57c03265",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_036",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1875.79,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 87.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking the call. I'm reaching out about invoice GBP 1,875.79, which is now 29 days overdue against our agreed 30-day terms. The goods have been delivered and the invoice remains fully outstanding.\n\nRather than escalate this, I'd prefer we work together to resolve it quickly. Before I propose a path forward, I'd like to understand what's driving the delay. Are there any issues with the invoice itself, or is this simply a timing matter on your end that we can work around?\n\nI'm keen to agree a concrete payment date today that works for your business. What would you propose?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate your collaborative approach. To be clear, there are no issues with the invoice itself—the goods were received in good order. The delay is entirely on our end, and I want to be transparent about that.\n\nWe've experienced an approval bottleneck internally over the past few weeks that's held up a number of payments, including yours. This isn't a reflection on our relationship with you—you're an important supplier to us—but rather a timing issue with our internal sign-off processes that we're actively working to resolve.\n\nThat said, I recognise the invoice is now overdue and I don't want to leave this hanging. Given our circumstances, I'd like to propose we settle this within 30 days from today. That gives us a reasonable window to clear the bottleneck and ensure the payment processes smoothly through our system, while still getting this off the table promptly.\n\nDoes a 30-day timeframe work for you, or would you prefer we explore something closer?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and I understand internal approvals can take time. However, I need to be equally direct with you: another 30 days would take us to 59 days overdue from the original agreed date. That's simply too long, and I can't accept it.\n\nHere's where we stand. If this invoice isn't settled within 14 days, I will have no choice but to refer the matter to a debt-collection agency. That adds cost—typically around 10 per cent commission, which is recoverable from you as part of our reasonable collection costs. From there, if payment isn't forthcoming, we will pursue a county-court claim.\n\nA judgment carries real consequences for you. It adds statutory interest at 11.75 per cent per annum and our recoverable legal costs on top of the principal. More importantly, it appears on the public register for six years, which will directly affect your access to finance and credit terms going forward. And because this debt exceeds £750, an unpaid judgment can support a winding-up petition—something no creditor wants hanging over them.\n\nI'm not threatening this lightly. You're an important customer and I want to resolve this fairly. But the clock is ticking. I need settlement within 14 days. That's a firm position, and I'd ask you to treat it seriously in your internal approvals process. Can you commit to that, or do we need to discuss what's genuinely preventing payment within that window?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I don't take that warning lightly. You're right—I need to get serious about this on our end. Fourteen days is tight, but I understand the position you're in and I don't want this to escalate either.\n\nLet me be frank: I have the financial capacity to settle this now, but the approval bottleneck is genuinely blocking me from releasing the funds immediately. That said, fourteen days is workable. I can commit to getting this through our approval chain and onto your account within that window.\n\nI accept your proposal: full payment of GBP 1,875.79 within 14 days. I'll treat this as a priority internally and make sure there are no further delays. You can expect settlement by that date.\n\nI appreciate you being direct rather than going straight to a collection agency. This resolves it fairly for both of us.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 14,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

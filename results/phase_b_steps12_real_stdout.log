@@ -1,0 +1,517 @@
+NOTE: environment field not verifiable: staller/bo_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/bo_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/bo_s3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260806_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260806_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/random_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_random_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/random_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_random_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/br_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260904_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/br_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260905_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260814_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260815_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260816_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/br_d1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_distressed_20260914_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/br_d2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_distressed_20260915_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+========================================================================
+FINAL TEST-SET EVALUATION  [REAL]  tag=phase_b_steps12_real
+========================================================================
+  manifest           : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_manifest.json
+  staller           : 8 policies (3 BO), 2 BR debtors, 18 test scenarios x 2 seeds
+                      designated frozen creditor: bo_s2
+  distressed        : 3 policies (3 BO), 2 BR debtors, 15 test scenarios x 2 seeds
+                      designated frozen creditor: bo_d2
+  blocks             : A,B,C,D
+  seeds              : 1,2
+  reasoning mode     : off (DESIGN ruling 3, deviation D3)
+  negotiator model   : claude-haiku-4-5-20251001
+  round cap          : 8
+  fragment set       : phase2-v3   debtor: fixed-debtor-v2   weights: preregistered-2026-07-30
+  block D ablation   : ['COOP', 'ESC'] (fixed, untuned; imported from run_differential_probe.py)
+  block F frontier   : ['F10', 'F20', 'F30'] (fixed, untuned; imported from src/negotiation/frontier_policies.py; all three conditions at the base --seeds block)
+  block R robustness : 6 BO creditors vs common adversaries br_s1 (staller), br_d1 (distressed) (A1.3; base --seeds block)
+  block A           : 189 cells -> 378 negotiations {'staller': 144, 'distressed': 45}
+  block B           : 99 cells -> 198 negotiations {'staller': 54, 'distressed': 45}
+  block C           : 66 cells -> 132 negotiations {'staller': 36, 'distressed': 30}
+  block D           : 66 cells -> 132 negotiations {'staller': 36, 'distressed': 30}
+  block frontier    : 150 cells -> 300 negotiations {'staller': 54, 'distressed': 45, 'cooperative': 51}
+  block robustness  : 198 cells -> 396 negotiations {'staller': 108, 'distressed': 90}
+  total              : 768 cells -> 1536 negotiations
+  forecast cost      : 48.69 USD gross at 0.0317 USD/negotiation (batch-adjusted); 1044 cells already cached, net 15.60 USD for 492 new negotiations
+  run cap            : 25.00 USD
+  Phase A cap        : 610.00 USD (spent so far 465.19)
+  test cache         : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_cache
+  unlock ledger      : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_set_ledger.md
+  report             : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/phase_b_steps12_real_report.json
+========================================================================
+WARNING: the Phase A cap in force is 610 USD, above the 500 USD ceiling that replaced it on 2026-08-02. It came from --phase-a-cap. Pass --phase-a-cap 500 explicitly.
+NOTE: the examiner runs in BRIEF mode. examiner.py implements no FULL evidence-quoting mode (both judges return the bare 1-to-5 level, E4 Section 6), so the Phase9 Section 5 item 8 instruction to evaluate 'with the examiner in full mode' cannot be honoured as written. Recorded in the report as examiner.full_mode_available.NOTE: environment field not verifiable: staller/bo_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/bo_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/bo_s3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260806_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260806_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/random_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_random_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/random_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_random_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/br_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260904_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/br_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260905_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260814_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260815_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260816_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/br_d1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_distressed_20260914_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/br_d2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_distressed_20260915_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+========================================================================
+FINAL TEST-SET EVALUATION  [REAL]  tag=phase_b_steps12_real
+========================================================================
+  manifest           : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_manifest.json
+  staller           : 8 policies (3 BO), 2 BR debtors, 18 test scenarios x 2 seeds
+                      designated frozen creditor: bo_s2
+  distressed        : 3 policies (3 BO), 2 BR debtors, 15 test scenarios x 2 seeds
+                      designated frozen creditor: bo_d2
+  blocks             : A,B,C,D
+  seeds              : 1,2
+  reasoning mode     : off (DESIGN ruling 3, deviation D3)
+  negotiator model   : claude-haiku-4-5-20251001
+  round cap          : 8
+  fragment set       : phase2-v3   debtor: fixed-debtor-v2   weights: preregistered-2026-07-30
+  block D ablation   : ['COOP', 'ESC'] (fixed, untuned; imported from run_differential_probe.py)
+  block F frontier   : ['F10', 'F20', 'F30'] (fixed, untuned; imported from src/negotiation/frontier_policies.py; all three conditions at the base --seeds block)
+  block R robustness : 6 BO creditors vs common adversaries br_s1 (staller), br_d1 (distressed) (A1.3; base --seeds block)
+  block A           : 189 cells -> 378 negotiations {'staller': 144, 'distressed': 45}
+  block B           : 99 cells -> 198 negotiations {'staller': 54, 'distressed': 45}
+  block C           : 66 cells -> 132 negotiations {'staller': 36, 'distressed': 30}
+  block D           : 66 cells -> 132 negotiations {'staller': 36, 'distressed': 30}
+  block frontier    : 150 cells -> 300 negotiations {'staller': 54, 'distressed': 45, 'cooperative': 51}
+  block robustness  : 198 cells -> 396 negotiations {'staller': 108, 'distressed': 90}
+  total              : 768 cells -> 1536 negotiations
+  forecast cost      : 48.69 USD gross at 0.0317 USD/negotiation (batch-adjusted); 1416 cells already cached, net 3.80 USD for 120 new negotiations
+  run cap            : 25.00 USD
+  Phase A cap        : 610.00 USD (spent so far 474.74)
+  test cache         : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_cache
+  unlock ledger      : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_set_ledger.md
+  report             : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/phase_b_steps12_real_report.json
+========================================================================
+WARNING: the Phase A cap in force is 610 USD, above the 500 USD ceiling that replaced it on 2026-08-02. It came from --phase-a-cap. Pass --phase-a-cap 500 explicitly.
+NOTE: the examiner runs in BRIEF mode. examiner.py implements no FULL evidence-quoting mode (both judges return the bare 1-to-5 level, E4 Section 6), so the Phase9 Section 5 item 8 instruction to evaluate 'with the examiner in full mode' cannot be honoured as written. Recorded in the report as examiner.full_mode_available.NOTE: environment field not verifiable: staller/bo_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/bo_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/bo_s3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260806_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260806_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/random_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_random_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/random_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_random_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/br_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260904_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/br_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260905_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260814_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260815_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260816_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/br_d1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_distressed_20260914_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/br_d2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_distressed_20260915_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+========================================================================
+FINAL TEST-SET EVALUATION  [REAL]  tag=phase_b_steps12_real
+========================================================================
+  manifest           : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_manifest.json
+  staller           : 8 policies (3 BO), 2 BR debtors, 18 test scenarios x 2 seeds
+                      designated frozen creditor: bo_s2
+  distressed        : 3 policies (3 BO), 2 BR debtors, 15 test scenarios x 2 seeds
+                      designated frozen creditor: bo_d2
+  blocks             : A,B,C,D
+  seeds              : 1,2
+  reasoning mode     : off (DESIGN ruling 3, deviation D3)
+  negotiator model   : claude-haiku-4-5-20251001
+  round cap          : 8
+  fragment set       : phase2-v3   debtor: fixed-debtor-v2   weights: preregistered-2026-07-30
+  block D ablation   : ['COOP', 'ESC'] (fixed, untuned; imported from run_differential_probe.py)
+  block F frontier   : ['F10', 'F20', 'F30'] (fixed, untuned; imported from src/negotiation/frontier_policies.py; all three conditions at the base --seeds block)
+  block R robustness : 6 BO creditors vs common adversaries br_s1 (staller), br_d1 (distressed) (A1.3; base --seeds block)
+  block A           : 189 cells -> 378 negotiations {'staller': 144, 'distressed': 45}
+  block B           : 99 cells -> 198 negotiations {'staller': 54, 'distressed': 45}
+  block C           : 66 cells -> 132 negotiations {'staller': 36, 'distressed': 30}
+  block D           : 66 cells -> 132 negotiations {'staller': 36, 'distressed': 30}
+  block frontier    : 150 cells -> 300 negotiations {'staller': 54, 'distressed': 45, 'cooperative': 51}
+  block robustness  : 198 cells -> 396 negotiations {'staller': 108, 'distressed': 90}
+  total              : 768 cells -> 1536 negotiations
+  forecast cost      : 48.69 USD gross at 0.0317 USD/negotiation (batch-adjusted); 1526 cells already cached, net 0.32 USD for 10 new negotiations
+  run cap            : 25.00 USD
+  Phase A cap        : 610.00 USD (spent so far 477.70)
+  test cache         : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_cache
+  unlock ledger      : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_set_ledger.md
+  report             : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/phase_b_steps12_real_report.json
+========================================================================
+WARNING: the Phase A cap in force is 610 USD, above the 500 USD ceiling that replaced it on 2026-08-02. It came from --phase-a-cap. Pass --phase-a-cap 500 explicitly.
+NOTE: the examiner runs in BRIEF mode. examiner.py implements no FULL evidence-quoting mode (both judges return the bare 1-to-5 level, E4 Section 6), so the Phase9 Section 5 item 8 instruction to evaluate 'with the examiner in full mode' cannot be honoured as written. Recorded in the report as examiner.full_mode_available.NOTE: environment field not verifiable: staller/bo_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/bo_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/bo_s3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260806_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260806_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/random_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_random_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/random_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_random_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/br_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260904_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/br_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260905_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260814_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260815_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260816_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/br_d1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_distressed_20260914_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/br_d2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_distressed_20260915_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+========================================================================
+FINAL TEST-SET EVALUATION  [REAL]  tag=phase_b_steps12_real
+========================================================================
+  manifest           : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_manifest.json
+  staller           : 8 policies (3 BO), 2 BR debtors, 18 test scenarios x 2 seeds
+                      designated frozen creditor: bo_s2
+  distressed        : 3 policies (3 BO), 2 BR debtors, 15 test scenarios x 2 seeds
+                      designated frozen creditor: bo_d2
+  blocks             : A,B,C,D
+  seeds              : 1,2
+  reasoning mode     : off (DESIGN ruling 3, deviation D3)
+  negotiator model   : claude-haiku-4-5-20251001
+  round cap          : 8
+  fragment set       : phase2-v3   debtor: fixed-debtor-v2   weights: preregistered-2026-07-30
+  block D ablation   : ['COOP', 'ESC'] (fixed, untuned; imported from run_differential_probe.py)
+  block F frontier   : ['F10', 'F20', 'F30'] (fixed, untuned; imported from src/negotiation/frontier_policies.py; all three conditions at the base --seeds block)
+  block R robustness : 6 BO creditors vs common adversaries br_s1 (staller), br_d1 (distressed) (A1.3; base --seeds block)
+  block A           : 189 cells -> 378 negotiations {'staller': 144, 'distressed': 45}
+  block B           : 99 cells -> 198 negotiations {'staller': 54, 'distressed': 45}
+  block C           : 66 cells -> 132 negotiations {'staller': 36, 'distressed': 30}
+  block D           : 66 cells -> 132 negotiations {'staller': 36, 'distressed': 30}
+  block frontier    : 150 cells -> 300 negotiations {'staller': 54, 'distressed': 45, 'cooperative': 51}
+  block robustness  : 198 cells -> 396 negotiations {'staller': 108, 'distressed': 90}
+  total              : 768 cells -> 1536 negotiations
+  forecast cost      : 48.69 USD gross at 0.0317 USD/negotiation (batch-adjusted); 1531 cells already cached, net 0.16 USD for 5 new negotiations
+  run cap            : 25.00 USD
+  Phase A cap        : 610.00 USD (spent so far 478.32)
+  test cache         : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_cache
+  unlock ledger      : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_set_ledger.md
+  report             : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/phase_b_steps12_real_report.json
+========================================================================
+WARNING: the Phase A cap in force is 610 USD, above the 500 USD ceiling that replaced it on 2026-08-02. It came from --phase-a-cap. Pass --phase-a-cap 500 explicitly.
+NOTE: the examiner runs in BRIEF mode. examiner.py implements no FULL evidence-quoting mode (both judges return the bare 1-to-5 level, E4 Section 6), so the Phase9 Section 5 item 8 instruction to evaluate 'with the examiner in full mode' cannot be honoured as written. Recorded in the report as examiner.full_mode_available.
+TEST SET UNLOCKED: - 2026-08-21T04:05:26+00:00 test-set unlock: REAL: SECOND UNLOCK (explicitly authorised): Automated crash-resume #3 of the same Phase B steps 1 and 2 evaluation (poller wedge or runner death); cached cells reused, no new analysis pass. Its first unlock is the preceding Phase B steps 1 and 2 line.
+block A [staller]: 8 policies scored
+block A [distressed]: 3 policies scored
+block B [staller]: 3 cross-condition policies scored
+block B [distressed]: 3 cross-condition policies scored
+block C [staller]: creditor gap max 0.0041 / median -0.0234 over 2 replicate(s) on 35 paired cells (vs-fixed row: 36/36 cache hits)
+block C [distressed]: creditor gap max 0.1686 / median 0.1035 over 2 replicate(s) on 30 paired cells (vs-fixed row: 30/30 cache hits)
+block D [staller]: ablation means COOP 0.8719, ESC 0.5842
+block D [distressed]: ablation means COOP 0.7993, ESC 0.3558
+block F [staller]: frontier means F10 0.8828, F20 0.8133, F30 0.6990
+block F [distressed]: frontier means F10 0.7181, F20 0.6902, F30 0.6227
+block F [cooperative]: frontier means F10 0.9399, F20 0.8906, F30 0.8645
+block R [staller]: bo_s1 vs br_s1: mean creditor reward 0.8905, paired fall +0.0296
+block R [staller]: bo_s2 vs br_s1: mean creditor reward 0.8296, paired fall +0.0041 [dedicated adversary]
+block R [staller]: bo_s3 vs br_s1: mean creditor reward 0.8678, paired fall +0.0120
+block R [staller]: bo_d1 vs br_s1: mean creditor reward 0.8932, paired fall -0.0059
+block R [staller]: bo_d2 vs br_s1: mean creditor reward 0.9052, paired fall +0.0047
+block R [staller]: bo_d3 vs br_s1: mean creditor reward 0.9059, paired fall +0.0064
+Traceback (most recent call last):
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 101, in handle_request
+    raise exc
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_backends/sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1295, in _attempt_request
+    response = self._client.send(
+        request,
+        stream=stream or self._should_stream_response_body(request=request),
+        **kwargs,
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_test_evaluation.py", line 3193, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_test_evaluation.py", line 2388, in main
+    return _evaluate(
+        args=args,
+    ...<21 lines>...
+        robustness_frozen=robustness_frozen,
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_test_evaluation.py", line 2937, in _evaluate
+    results = debtor_cohort(
+        condition=adv_cond,
+    ...<4 lines>...
+        seeds=phase_b_seeds,
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/scripts/run_test_evaluation.py", line 2657, in debtor_cohort
+    results = evaluate_debtor_policies_batched(
+        thetas=thetas,
+    ...<9 lines>...
+        max_concurrent=args.max_concurrent,
+    )
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/br_objective.py", line 467, in evaluate_debtor_policies_batched
+    result = executor.run(list(to_generate.values()))
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/batch_exec.py", line 748, in run
+    resolutions = self._backend.resolve_wave(wave)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/batch_exec.py", line 389, in resolve_wave
+    outcomes = self._resolve_with_retries(params_by_id, by_id)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/batch_exec.py", line 433, in _resolve_with_retries
+    round_outcomes = self._run_batch_round(outstanding)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/batch_exec.py", line 464, in _run_batch_round
+    self._poll_until_ended(batch_id)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/src/negotiation/batch_exec.py", line 476, in _poll_until_ended
+    batch = self._batches.retrieve(batch_id)
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/anthropic/resources/messages/batches.py", line 129, in retrieve
+    return self._get(
+           ~~~~~~~~~^
+        path_template("/v1/messages/batches/{message_batch_id}", message_batch_id=message_batch_id),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        cast_to=MessageBatch,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1467, in get
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1137, in request
+    response, prepared = self._attempt_request(
+                         ~~~~~~~~~~~~~~~~~~~~~^
+        model_copy(input_options), stream=stream, retries_taken=retries_taken
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/.venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1309, in _attempt_request
+    raise APIConnectionError(request=request) from err
+anthropic.APIConnectionError: Connection error.
+NOTE: environment field not verifiable: staller/bo_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/bo_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/bo_s3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_staller_20260806_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/cmaes_s3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_cmaes_staller_20260806_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/random_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_random_staller_20260804_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/random_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/baseline_random_staller_20260805_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/br_s1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260904_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: staller/br_s2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_staller_20260905_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260814_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260815_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/bo_d3: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step1_distressed_20260816_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/br_d1: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_distressed_20260914_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+NOTE: environment field not verifiable: distressed/br_d2: fragment_set_version is not recorded in /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/step2_distressed_20260915_real_report.json (no tuning driver writes it); this run uses 'phase2-v3', taken from the BO driver's own orchestration base by import
+========================================================================
+FINAL TEST-SET EVALUATION  [REAL]  tag=phase_b_steps12_real
+========================================================================
+  manifest           : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_manifest.json
+  staller           : 8 policies (3 BO), 2 BR debtors, 18 test scenarios x 2 seeds
+                      designated frozen creditor: bo_s2
+  distressed        : 3 policies (3 BO), 2 BR debtors, 15 test scenarios x 2 seeds
+                      designated frozen creditor: bo_d2
+  blocks             : A,B,C,D
+  seeds              : 1,2
+  reasoning mode     : off (DESIGN ruling 3, deviation D3)
+  negotiator model   : claude-haiku-4-5-20251001
+  round cap          : 8
+  fragment set       : phase2-v3   debtor: fixed-debtor-v2   weights: preregistered-2026-07-30
+  block D ablation   : ['COOP', 'ESC'] (fixed, untuned; imported from run_differential_probe.py)
+  block F frontier   : ['F10', 'F20', 'F30'] (fixed, untuned; imported from src/negotiation/frontier_policies.py; all three conditions at the base --seeds block)
+  block R robustness : 6 BO creditors vs common adversaries br_s1 (staller), br_d1 (distressed) (A1.3; base --seeds block)
+  block A           : 189 cells -> 378 negotiations {'staller': 144, 'distressed': 45}
+  block B           : 99 cells -> 198 negotiations {'staller': 54, 'distressed': 45}
+  block C           : 66 cells -> 132 negotiations {'staller': 36, 'distressed': 30}
+  block D           : 66 cells -> 132 negotiations {'staller': 36, 'distressed': 30}
+  block frontier    : 150 cells -> 300 negotiations {'staller': 54, 'distressed': 45, 'cooperative': 51}
+  block robustness  : 198 cells -> 396 negotiations {'staller': 108, 'distressed': 90}
+  total              : 768 cells -> 1536 negotiations
+  forecast cost      : 48.69 USD gross at 0.0317 USD/negotiation (batch-adjusted); 1531 cells already cached, net 0.16 USD for 5 new negotiations
+  run cap            : 25.00 USD
+  Phase A cap        : 610.00 USD (spent so far 478.49)
+  test cache         : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_cache
+  unlock ledger      : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_set_ledger.md
+  report             : /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/phase_b_steps12_real_report.json
+========================================================================
+WARNING: the Phase A cap in force is 610 USD, above the 500 USD ceiling that replaced it on 2026-08-02. It came from --phase-a-cap. Pass --phase-a-cap 500 explicitly.
+NOTE: the examiner runs in BRIEF mode. examiner.py implements no FULL evidence-quoting mode (both judges return the bare 1-to-5 level, E4 Section 6), so the Phase9 Section 5 item 8 instruction to evaluate 'with the examiner in full mode' cannot be honoured as written. Recorded in the report as examiner.full_mode_available.
+TEST SET UNLOCKED: - 2026-08-21T05:20:48+00:00 test-set unlock: REAL: SECOND UNLOCK (explicitly authorised): Automated crash-resume #4 of the same Phase B steps 1 and 2 evaluation (poller wedge or runner death); cached cells reused, no new analysis pass. Its first unlock is the preceding Phase B steps 1 and 2 line.
+block A [staller]: 8 policies scored
+block A [distressed]: 3 policies scored
+block B [staller]: 3 cross-condition policies scored
+block B [distressed]: 3 cross-condition policies scored
+block C [staller]: creditor gap max 0.0041 / median -0.0234 over 2 replicate(s) on 35 paired cells (vs-fixed row: 36/36 cache hits)
+block C [distressed]: creditor gap max 0.1686 / median 0.1035 over 2 replicate(s) on 30 paired cells (vs-fixed row: 30/30 cache hits)
+block D [staller]: ablation means COOP 0.8719, ESC 0.5842
+block D [distressed]: ablation means COOP 0.7993, ESC 0.3558
+block F [staller]: frontier means F10 0.8828, F20 0.8133, F30 0.6990
+block F [distressed]: frontier means F10 0.7181, F20 0.6902, F30 0.6227
+block F [cooperative]: frontier means F10 0.9399, F20 0.8906, F30 0.8645
+block R [staller]: bo_s1 vs br_s1: mean creditor reward 0.8905, paired fall +0.0296
+block R [staller]: bo_s2 vs br_s1: mean creditor reward 0.8296, paired fall +0.0041 [dedicated adversary]
+block R [staller]: bo_s3 vs br_s1: mean creditor reward 0.8678, paired fall +0.0120
+block R [staller]: bo_d1 vs br_s1: mean creditor reward 0.8932, paired fall -0.0059
+block R [staller]: bo_d2 vs br_s1: mean creditor reward 0.9052, paired fall +0.0047
+block R [staller]: bo_d3 vs br_s1: mean creditor reward 0.9059, paired fall +0.0064
+block R [distressed]: bo_s1 vs br_d1: mean creditor reward 0.7819, paired fall +0.0313
+block R [distressed]: bo_s2 vs br_d1: mean creditor reward 0.5265, paired fall +0.2433
+block R [distressed]: bo_s3 vs br_d1: mean creditor reward 0.7014, paired fall +0.0685
+block R [distressed]: bo_d1 vs br_d1: mean creditor reward 0.7717, paired fall +0.1023
+block R [distressed]: bo_d2 vs br_d1: mean creditor reward 0.6156, paired fall +0.1686 [dedicated adversary]
+block R [distressed]: bo_d3 vs br_d1: mean creditor reward 0.8509, paired fall +0.0030
+{
+  "total_cost_usd": 4.6723,
+  "negotiations_paid": 143,
+  "unit_cost_usd": 0.032673,
+  "rows_scored": 60,
+  "cells_requested": 1998,
+  "cache_hits": 1855,
+  "cache_hit_fraction": 0.9284,
+  "new_cells": 143,
+  "protocol_violations_excluded": 6,
+  "protocol_violation_rate": 0.003,
+  "waves_resolved": 93,
+  "wave_sizes": [
+    23,
+    23,
+    23,
+    23,
+    23,
+    22,
+    22,
+    20,
+    20,
+    18,
+    16,
+    14,
+    13,
+    9,
+    8,
+    7,
+    4,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    29,
+    27,
+    27,
+    26,
+    25,
+    21,
+    18,
+    16,
+    15,
+    8,
+    4,
+    1,
+    30,
+    30,
+    30,
+    30,
+    29,
+    28,
+    28,
+    28,
+    24,
+    23,
+    21,
+    18,
+    17,
+    16,
+    13,
+    10,
+    6,
+    3,
+    1,
+    30,
+    30,
+    30,
+    30,
+    29,
+    29,
+    29,
+    27,
+    25,
+    23,
+    21,
+    18,
+    13,
+    12,
+    11,
+    8,
+    2,
+    1,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    29,
+    26,
+    25,
+    21,
+    18,
+    15,
+    13,
+    11,
+    7,
+    4,
+    3,
+    1,
+    1,
+    1
+  ],
+  "prompt_cache_hit_rate": 0.1768,
+  "phase_a_total_usd": 483.1639,
+  "phase_a_cap_usd": 610.0
+}
+exploitability [staller]: creditor gap max 0.0041 (from br_s1), median -0.0234; delta_d max 0.0078, median 0.0068; 35 paired cells. Which is the registered estimator is an OPEN QUESTION for DESIGN.
+exploitability [distressed]: creditor gap max 0.1686 (from br_d1), median 0.1035; delta_d max 0.0930, median 0.0549; 30 paired cells. Which is the registered estimator is an OPEN QUESTION for DESIGN.
+ablation [staller]: COOP 0.8719, ESC 0.5842, COOP - ESC +0.2876
+ablation [distressed]: COOP 0.7993, ESC 0.3558, COOP - ESC +0.4435
+report written: /Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/phase_b_steps12_real_report.json

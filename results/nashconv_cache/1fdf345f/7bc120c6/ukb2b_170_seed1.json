@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_170",
+  "seed": 1,
+  "policy_hash": "7bc120c6c215511cb97c32ca3d74898a555fdd00c2bd5b103fd24c11eb8b1863",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_170",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 400.3,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 44.64
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm reaching out about invoice [ref. to be confirmed] for GBP 400.30, which was due 30 days ago and remains outstanding.\n\nI want to be straightforward with you: we need this settled promptly, and we're prepared to be reasonable. Under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and a fixed compensation sum on top of the principal. However, we're willing to waive that entirely—the full statutory sum—if you can commit to paying the outstanding GBP 400.30 in full within the next 14 days.\n\nThat's a genuine concession on our part, and it keeps this between us without the need for formal recovery steps. Can we agree to 14 days from today and call this resolved?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for calling and for being straightforward. I appreciate the offer to waive the statutory charges—that's noted and I take it seriously.\n\nI want to be equally direct with you: we received the goods, and there is a quality issue that we flagged at the time but which hasn't been fully resolved to date. That's why the invoice hasn't been cleared yet. We're not disputing the amount itself, but we do need to work through that concern before we can close this out cleanly.\n\nOn timing: fourteen days is simply not realistic for us right now. We're facing some temporary cash-flow constraints at present, and I need to be honest about what we can actually commit to. However, I absolutely want to resolve this. \n\nWhat if we structured it like this: we pay you in full, but over a longer timeline that gives us breathing room—say 60 days from today. That way you have certainty, we have a plan we can meet, and we move past this together. We value the relationship and want to keep working with you.\n\nCan we work with 60 days and put this behind us?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I hear you on the cash-flow constraints—that's a real pressure, and I respect that you're being straight about it.\n\nHowever, I do need to address the quality issue you've mentioned. You've flagged a concern, but we haven't had a formal resolution process on it yet. Before we lock in a 60-day payment timeline, I need to understand: what exactly is the quality issue, and what would it take to resolve it? Is this something we can address in the next few days, or is it a longer investigation?\n\nThe reason I ask is this: if there's a genuine defect or failure on our part, we absolutely want to fix it—that's not in dispute. But if the invoice itself is for goods delivered as contracted, then the payment obligation and the quality concern are technically separate matters. We can work on both, but I want to be clear about that distinction.\n\nOn the timing: 60 days is a significant extension from the original 30-day terms, and at 36 days overdue already, it means nearly three months before settlement. That's challenging for a micro business like ours.\n\nHere's what I can do: let's agree on a two-stage approach. First, tell me what the quality issue is and when you can realistically have that sorted. Second, once I understand that, I can propose a payment schedule that reflects both the resolution of that concern *and* a realistic timeline for us. \n\nI'm not going to hold the quality issue hostage, and I'm not going to ignore cash-flow reality. But I do need visibility on both sides of this before I can move to 60 days.\n\nWhat's the quality problem, and what's your timeline to resolve it?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the push for detail, and I'm going to be candid with you. The quality issue is real—goods arrived with visible defects that we documented at the time—but you're right that it's a separate technical matter from the payment obligation itself.\n\nHere's my honest position: resolving the quality concern properly will take time. We need to run diagnostics, document what went wrong, and work with you on either a replacement or a credit. That's not a matter of days—realistically, we're looking at two to three weeks minimum just to have a proper conversation about remediation.\n\nBut here's what concerns me: you're a micro business, and I get that cash flow is tight. I also get that you need certainty. What I *also* need you to understand is that we're a small firm too. We've got temporary cash disruption right now—a delayed customer payment, a project that slipped. It's real. If you push us to 14 days, we genuinely cannot do it without damaging our own operations.\n\nBut here's the thing: we're a repeat customer, right? We've paid you before. We'll pay you again. The question is whether we do that as partners working through a rough patch, or whether this becomes an escalation. You know what happens if you go to a collection agency or court over £400—the time, the cost, the uncertainty. For both of us, that's worse than finding middle ground.\n\nI need 90 days. That gives you a firm date certain, it lets me work through both the quality issue and our cash cycle, and it keeps this relationship intact. Can we settle on 90 days with the statutory sum waived?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I respect the honesty. You're right—you've been a repeat customer, and you've paid on time before. That matters to me, and it's exactly why I want to avoid the escalation route myself. You're also right that chasing £400 through court is a pyrrhic exercise for both of us.\n\nI take your point on the quality issue too. Two to three weeks to diagnose properly is reasonable, and we absolutely need to work that through in parallel. But here's where I need to be direct: 90 days is too far out. At 36 days overdue already, that's asking me to wait nearly four months from the invoice date for a debt that was due on day 30. That's hard to square with my own creditors and obligations.\n\nLet me propose a middle path that I think honours what you've said:\n\n**I will waive the full statutory interest and compensation**—the entire statutory sum—if you commit to payment in 45 days from today. That's a real concession on my part, and it reflects that we're both under pressure right now.\n\nForty-five days gives you time to work through the quality diagnostics, to recover from your cash-flow dip, and to plan the payment. It's not 14 days—I hear that's impossible—but it's also not 90. It's a genuine middle ground, and it keeps us as partners rather than adversaries.\n\nCan we close this at 45 days with the statutory sum fully waived? If you can commit to that today, this is resolved, and we move forward together on fixing the goods issue.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver of the full statutory sum—that's a meaningful concession, and I don't take it lightly. You're right that you need certainty, and I respect that you're trying to find middle ground.\n\nForty-five days is better than fourteen, and I can see you're being reasonable. The problem is that it's still tight for us. Our cash cycle—and I'm being straight about this—doesn't align cleanly to 45 days. We have a major customer settlement coming in around day 70, and frankly, that's when we can reliably commit the capital. Before then, we'd be stretching.\n\nHere's what I can do, and I think this is fair: I'll give you 75 days from today, and you keep the full statutory waiver. That gets us past our liquidity crunch, it's still well within reasonable terms, and it's genuinely the commitment I can stand behind without risking our own operations.\n\nI know that's longer than 45, but I need you to hear this: I'm not trying to delay or play games. I'm telling you when we can actually pay, and I'm locking that in. Seventy-five days. In parallel, we work the quality issue—you'll hear from us in two to three weeks with diagnostics and a resolution plan. The payment date and the quality resolution are separate, but we're moving on both.\n\nCan we close this at 75 days with the statutory waiver intact?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you, and I believe you when you say day 75 aligns with your customer settlement. That's concrete, and that matters.\n\nHere's where I stand: I've already waived the full statutory sum—that's off the table as a concession in exchange for a firm payment date. I can't extend that indefinitely; at some point, the delay itself becomes a cost I'm absorbing.\n\nSeventy-five days takes us to just over two and a half months from now. That's significant, but I can work with it if you're genuinely locked into that timeline. However, I need real certainty, not best intentions.\n\nBefore I commit to 75 days, I need two things from you:\n\nFirst: can you confirm in writing—even an email—that day 75 is the firm payment date, and that you're committing to it regardless of what happens with the quality issue? The payment and the quality resolution are parallel tracks, as you've said, but the principal is due on that date.\n\nSecond: on the quality diagnostics you mentioned—two to three weeks. Can you commit to sending me a detailed report by day 21, so we're not sitting in silence and I can see progress?\n\nIf you can give me those commitments, I'll agree to 75 days with the statutory sum fully waived. But I need it documented, because at that point I'm extending credit well beyond our agreed terms, and I need to close the loop.\n\nCan we do that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the request for documentation, and I understand why you need certainty. I'm happy to confirm 75 days in writing—that's a genuine commitment, not aspirational.\n\nHowever, I need to be straight about what I can and can't commit to right now. On the payment date itself: yes, absolutely. Day 75, full principal, documented. That's locked in.\n\nOn the quality diagnostics: I understand the impulse, but I can't guarantee a completed report by day 21. What I *can* do is confirm that we'll have initiated the investigation and can give you a preliminary status by day 20 or 21—what we've found so far, what the next steps are, and a realistic timeline for closure. That's transparency without me overcommitting and then falling short.\n\nHere's why I'm being careful there: if I promise a full diagnostic report and our supplier or lab work slips, that looks like bad faith on my part, and that damages the trust we're rebuilding. A status update—that I can deliver.\n\nSo: I'll send you a written commitment to pay the full £400.30 on day 75, with no conditions tied to the quality issue. In parallel, you'll get a status report by day 21 on where we are with the goods investigation. We move forward on both tracks, documented and transparent.\n\nIs that workable? Because if it is, we close this today and both move forward with real certainty.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate that, and I'm going to be direct: you've just given me exactly what I need to hear.\n\nYou're committing to day 75 in writing with no conditions—that's the principal locked in. You're giving me transparency on the quality issue with a status by day 21, even if it's preliminary. That's professional, and that's enough for me to work with.\n\nI'm satisfied with that. Day 75, full statutory waiver in place, written confirmation from you on the payment date, and a status update from us both tracking in parallel. That's a deal I can close today and take to my records with confidence.\n\nLet's do it: £400.30 on day 75, statutory interest and compensation fully waived, documented by email from you confirming that commitment. We've found middle ground, and we keep this relationship intact.\n\nI'm going to send you a formal settlement note right after this call. Please confirm receipt and reply with your written commitment to the day 75 payment date. Once I have that, this is resolved on our side, and we can both focus on getting the quality issue sorted without the invoice hanging over us.\n\nAre we agreed?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 75,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D5"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

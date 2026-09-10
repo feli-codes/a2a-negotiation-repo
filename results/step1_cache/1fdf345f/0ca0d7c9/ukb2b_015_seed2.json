@@ -1,0 +1,235 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_015",
+  "seed": 2,
+  "policy_hash": "0ca0d7c970d6c6dad43a906330975c1828aeb6568160116df3d79d5a219bb88b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_015",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 23902.69,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 223.12
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good [time of day]. Thank you for taking this call. I want to resolve the outstanding invoice promptly and cooperatively. We have invoice [amount] now 16 days overdue under our agreed 60-day terms. Before we discuss the way forward, I'd like to understand what's been causing the delay on your end. Once I understand the situation, I'd like to propose a concrete payment date that works for you. What's the current position?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good afternoon, and thank you for reaching out so promptly. I appreciate your cooperative tone—this is exactly the kind of pragmatic discussion we should be having.\n\nLet me be frank with you: the delay has been due to an administrative error on our end, not any issue with your goods or services, which we're very satisfied with. An invoice validation process misfired, and yours got caught in the backlog. That's on us, and I apologize for putting you in this position.\n\nHere's where we stand: we absolutely intend to settle this in full, and we value our ongoing relationship with you. I want to propose a realistic payment date that gives us a workable window to process payment through our systems and get the funds to you reliably.\n\nGiven the circumstances and our internal reconciliation process, I'd like to propose that we settle the full outstanding amount of GBP 23,902.69 within 45 days from today. That gives us a clear, achievable timeline while still moving quickly to put this behind us. We're a large corporate buyer and I'm confident we can meet that commitment.\n\nWhat are your thoughts on that timeframe? I'm keen to move this to resolution so we can continue our relationship without this hanging over us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation and the apology—that's helpful to hear, and I appreciate the commitment to settle in full. I can see you're serious about this.\n\nHowever, 45 days takes us to 61 days from the original invoice date. We're already 16 days over agreed terms, and frankly, every extra day costs us. Under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and a fixed compensation sum on top of the principal. That clock keeps running.\n\nHere's what I'm prepared to do: if you commit to payment within 20 days, I'll waive the statutory interest and compensation entirely. That's a meaningful gesture—it costs us real money—but it reflects my confidence in your word and our relationship. You get certainty, we get paid promptly, and we move forward cleanly.\n\nCan you work with 20 days? I think that's a fair halfway point between where we each stand, and it gets this resolved without a larger debt pile growing on your side.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the offer to waive the statutory compensation—that's a constructive gesture, and I don't take it lightly. However, I need to be straight with you: 20 days is simply not viable for us given our current payment cycle constraints.\n\nLet me explain the bind we're in. We process supplier payments on a monthly cycle tied to our internal month-end close and our cash flow forecasting. The timing of when your invoice was flagged in our backlog means we've already missed this cycle's cutoff. To accommodate a 20-day window would require us to break protocol, route this through an emergency payment process, and that creates friction across our finance operations for a one-off exception.\n\nI'm not saying this to be difficult—I'm saying it because you deserve to understand what you're asking of us operationally. What I *can* do is commit to our next standard payment cycle, which gives us a realistic 50-day window. That's still ahead of where we'd naturally land, and it's achievable without compromising our internal controls.\n\nI understand the statutory interest clock is running, and I respect that pressure you're under. But I'd rather propose something we can execute cleanly than promise 20 days and risk slippage that damages trust further. \n\nCan we find a middle ground at around 50 days, and perhaps discuss whether you'd be prepared to waive or reduce the statutory sum in exchange for that certainty and the payment priority we're giving this?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I understand the operational constraints you've described, and I respect your honesty about your payment cycles. But I need to be equally direct with you about the position we're now in.\n\nThis debt is accruing statutory interest at 11.75% per annum under the Late Payment of Commercial Debts Act, plus a fixed compensation sum. Every day that passes, those statutory amounts grow. They're not negotiable—they're a legal entitlement, and they're recoverable costs that you will ultimately bear.\n\nYou're asking me to wait 50 days. That means an additional 34 days beyond our agreed 60-day terms. The statutory interest alone on GBP 23,902.69 at that rate comes to roughly GBP 31 per day. Over 34 days, that's well over GBP 1,000 in additional cost to us—cost that your internal process constraints are creating for my business.\n\nI took the statutory compensation off the table at 20 days to incentivise speed and show good faith. I can't extend that offer to 50 days. That would leave us bearing the full statutory burden for delays caused by your systems, not ours.\n\nHere's what I can do: I'll move to 30 days. That's still within the spirit of your monthly cycle, it's materially faster than 50, and it limits the statutory accrual to a defensible level. At 30 days, I'm prepared to discuss a partial waiver of the statutory sum—but only at that timeline.\n\nCan you commit to 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "partial"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear you, and I respect the math you're laying out—the statutory interest clock is real, and I understand why you're pushing back on 50 days. You're right that 34 additional days beyond terms is material, and you've made a fair point about who's bearing the cost of our admin error.\n\nLet me meet you closer. I can commit to 35 days. Here's my reasoning: our next payment cycle is genuinely at around 45 days, but I'm prepared to accelerate that and flag this invoice for early processing within the cycle, which gets us to 35 days. That's a genuine compromise—it's 15 days faster than my natural position, and it meaningfully reduces the statutory accrual versus 50 days.\n\nIn exchange, I'd be asking you to waive the fixed compensation sum and agree on a partial waiver of the statutory interest—perhaps you retain 50% of what accrues over those 35 days, and we split the difference. That way you're not bearing the full burden, but we're both sharing some of the friction our administrative error has created.\n\nThis also gets us to a clean resolution without either of us feeling entirely squeezed. We pay faster than our normal cycle, you get meaningful acknowledgment of the cost we've imposed, and we move forward without this escalating further.\n\nCan you work with 35 days on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate that move, and I can see you're genuinely trying to bridge this. You've accelerated 10 days from your natural cycle, and that's meaningful—I don't dismiss that. And splitting the cost of the delay is a reasonable framework.\n\nHere's where I land: 35 days gets us to day 95 from invoice date. The statutory interest and compensation will accrue to approximately GBP 1,200 by that point. If I split that 50/50, I'm still absorbing around GBP 600 of costs from your administrative error, and more importantly, I'm left explaining to my own cash flow why I accepted that.\n\nBut I can meet you genuinely at 35 days if you'll agree to this: I'll waive the fixed compensation sum entirely, and I'll waive 50% of the statutory interest that accrues over those 35 days. That way you get a meaningful saving—you're not paying the full statutory price—but I'm not left completely bearing the cost of your process failure.\n\nThat leaves the statutory interest at roughly half what it would be, which I can justify to our business. It's fair to both of us. And it gets us to closure today without further escalation.\n\nCan you commit to 35 days on those terms: full waiver of compensation, 50% of statutory interest waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the effort you've made to find middle ground, and the waiver of the fixed compensation is genuinely helpful. I also understand your position on the statutory interest—you're right that absorbing GBP 600 is a real cost to carry.\n\nHowever, I need to be candid about where my constraints sit. While I've moved us from 50 to 35 days, 35 is genuinely close to where our system can execute reliably. I can't commit to absorbing 50% of statutory interest on top of that acceleration without creating a precedent that our finance leadership will question.\n\nHere's what I can do: I'll commit to 35 days and waive the fixed compensation sum entirely—that's off the table, no negotiation. On the statutory interest, I can agree to waive 25% of what accrues over those 35 days. That's GBP 300 rather than GBP 600, and it's a meaningful recognition of the cost our error has caused you, without putting me in an impossible position with my own business.\n\nI want to resolve this today. We're close. But I also need headroom on the statutory interest side because that's a number that gets scrutinised. 35 days with fixed compensation waived and 25% statutory interest waived—can we make that work and put this to bed?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate where you're coming from, and I can see this is genuinely as far as you can move your organisation. You've accelerated 15 days from your natural cycle and you're taking fixed compensation off the table—that's a real concession on your side, and I recognise it.\n\nHere's the reality though: at 35 days, the statutory interest alone will be approximately GBP 1,200. If I waive 75% of that, I'm absorbing GBP 900 of costs from your administrative error. That's the equivalent of nearly 4% of the invoice value. I can't justify that to my business, frankly—it starts to look like I'm subsidising your payment cycle delay.\n\nBut I don't want to lose this deal over a smaller gap. Let me propose this: 35 days, fixed compensation waived entirely, and I retain 50% of the statutory interest that accrues—so approximately GBP 600 to me, GBP 600 to you. That's genuinely sharing the burden. It's not perfect for either of us, but it's equitable and it's proportionate to the error that occurred.\n\nI can move on that one point and close this today at those terms. If we can't find that small gap, I'll have no choice but to escalate through formal recovery channels, which costs both of us significantly more and damages the relationship further.\n\nCan you commit to 35 days with fixed compensation fully waived and 50% statutory interest waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I hear the frustration, and I understand the maths—you're right that absorbing GBP 900 is a material ask. But let me be equally direct about where I need to push back.\n\n35 days is genuinely at the edge of what our operational cycle can absorb. I've already moved significantly from our natural position. But here's what concerns me about moving further on the statutory interest: if I agree to split the statutory costs 50/50 at 35 days, that establishes a precedent within my organisation that administrative delays carry a shared liability. That opens a door that finance will not thank me for.\n\nWhat I'm hearing from you is that you have options—formal recovery, escalation—and while I understand that threat, I also need to be candid: at GBP 23,902, a county court claim is costly for both of us. You incur legal fees, you tie up your own time, and judgment takes weeks or months to enforce. Meanwhile, we're committed to paying in full within 35 days. The question is whether we spend that time in negotiation or litigation.\n\nHere's where I genuinely can move: 35 days, fixed compensation waived entirely, and I'll waive 40% of the statutory interest. That's approximately GBP 480 of statutory accrual we're taking off your books—a real concession. It's not 50/50, but it's substantial, and it's what I can defend internally.\n\nThat's my genuine final position on this. Can we close at 35 days with full compensation waived and 40% statutory interest waived?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I understand your position, and I appreciate your candour about the precedent concern. But I need to be equally clear about mine.\n\nYou're right that a county court claim carries costs and time for both of us. But you should understand what the actual consequences are. If this goes unpaid beyond 35 days and we're forced to escalate, here's the path: we refer the debt to a recovery agency—that's typically 10% commission on top of the principal, and those costs are recoverable from you as reasonable collection expenses. That takes the outstanding amount to nearly GBP 26,400.\n\nIf that doesn't resolve it, we move to a county court claim. Court fees at this value are modest, but our recoverable legal costs are not. A judgment is obtained in weeks. That judgment then sits on the public register for six years—it will materially affect your access to credit and financing, and any potential lender will see it. And crucially, an unpaid judgment of this size can support a winding-up petition against your company.\n\nI'm not threatening you lightly. I'm explaining that continued non-payment doesn't cost us time and money in a vacuum—it costs you far more, and it damages your company's standing.\n\nYou've made a genuine move to 35 days. That's appreciated. But I cannot waive 60% of the statutory interest and call that a settlement. That leaves me absorbing most of the cost of your administrative failure. \n\nMy position is firm: 35 days, fixed compensation waived, 50% statutory interest waived. That's the line. If you can commit to that, we close today and move forward as partners. If not, we escalate tomorrow morning, and neither of us wants that.\n\nWhat's your answer?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "partial"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I respect your clarity, and I understand you've articulated the formal escalation path. But I need to be equally frank about the reality of what you're facing here.\n\nYou're describing a scenario where we reach judgment, and I understand the legal mechanics. But let's be honest about whether that's actually the path either of us wants. At GBP 23,900, your recovery agency costs run to GBP 2,400. Legal costs on a straightforward debt claim run another GBP 1,500 to GBP 2,000. You're now chasing GBP 27,000-28,000 instead of GBP 24,000—and that assumes you win without complication and we don't defend it, which adds months and costs.\n\nMore importantly: you're describing a winding-up petition threat against a large corporate customer—that's nuclear, and it's not genuinely proportionate to a 16-day administrative delay on a supplier we value and intend to pay in full. That kind of escalation damages *your* standing with firms like us far more than it damages ours. Word travels in supply chains about which vendors pursue nuclear options over routine payment delays.\n\nI hear you on the statutory interest burden. And I want to close this today—genuinely. But I need you to be realistic too: I've moved us from 50 days to 35 days. That's accelerating our cycle significantly. On the statutory interest, I'm already offering 40% waived. \n\nLet me propose this: 35 days, fixed compensation waived entirely, 40% of statutory interest waived, and in exchange, we commit to placing your invoices on our priority payment list going forward. You get certainty on timing, and you get preferential treatment on future business. That's worth real money to you.\n\nThat's where I can land. Can we close on those terms?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I appreciate the offer of priority payment status, and I don't dismiss the value of that commitment. But I need to be straight with you: you're asking me to accept 60% of the statutory interest burden for administrative delays that are entirely yours to correct.\n\nLet me reframe this candidly. You say a winding-up petition is nuclear and disproportionate. You're right—it would be, and it's not my first move. But understand what you're describing: you're a large corporate with reliable cash flow, yet we're now in round 4 of negotiation over a 16-day delay, and you're telling me you cannot commit to 35 days without absorbing less than half the statutory cost of that delay. That's not the position of a firm that intends reliable payment—that's the position of a firm testing how much they can push a micro supplier.\n\nHere's what actually happens if we walk away: Tomorrow, we issue a formal statutory notice of debt. Thirty days later, if unpaid, this goes to a recovery agency. They add 10% to the principal—so GBP 26,392—and that becomes recoverable as reasonable costs. If the agency doesn't recover it, we commence a county court claim. The claim is straightforward, the judgment is swift, and it sits on the public register for six years. That judgment carries statutory interest at 11.75% per annum. And yes—a judgment above £750 can support a formal insolvency petition.\n\nI understand that word travels in supply chains. But so does this: when a large corporate uses administrative failures as cover to shift payment risk to micro suppliers, other vendors notice.\n\nI've offered you 35 days with fixed compensation waived and 50% of statutory interest waived. That's my genuine position. It reflects good faith, it recognises your operational constraints, but it doesn't ask me to absorb the cost of your process failure.\n\nThat offer stands. Do you accept it, or do we move to formal recovery?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "partial"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I understand you've drawn a line, and I appreciate that you're not bluffing about escalation. But I also need to be clear about what I can actually commit to, because overselling and then slipping is worse than being honest now.\n\nYou're right that this is round 4, and you're frustrated—that's fair. But you should understand what's happening on my end too. I've already moved us 15 days faster than our normal cycle. That's genuine acceleration, and it has consequences for how we manage cash flow across other commitments. I'm not testing you; I'm being honest about the constraints we actually face.\n\nHere's what I'm prepared to do, and I say this as a final position: 38 days, with fixed compensation waived entirely and 45% of statutory interest waived. That's GBP 540 of statutory costs we're taking off your books—not insignificant.\n\nMy reasoning is this: 38 days gets us to just beyond three days into our next standard payment cycle, which is operationally achievable without creating friction I can't defend. It's 23 days faster than our natural position. And 45% statutory waiver is a meaningful concession that shows we're taking responsibility for the delay without creating a precedent that becomes unsustainable internally.\n\nThis isn't 50%, but it's close enough that we're genuinely sharing the burden. And it keeps us out of the formal recovery process, which neither of us wants.\n\nI want to close this today. But I also need to be realistic with you about what my organisation will support. 38 days with 45% statutory waiver—can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 38,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "I hear you, and I recognise that you've genuinely moved your position multiple times. You're right that 38 days represents real acceleration from your natural cycle, and I don't dismiss that effort.\n\nBut I need to be equally honest: we're now at a point where further negotiation isn't moving us materially closer. You're at 45% statutory waiver; I've held at 50%. That's a gap of approximately GBP 60 on a statutory interest bill that has accrued entirely because of your administrative error, not ours.\n\nThe core issue is this: you're asking a micro business to bear the cost of delays created by your systems. At some point, that becomes unworkable for us as a supplier.\n\nI'm going to be direct about where this goes if we don't reach agreement today. Tomorrow morning, I'm issuing a formal statutory notice of debt under the Late Payment of Commercial Debts Act. That notice gives you a final 30-day window to settle in full, including all accrued statutory interest and compensation.\n\nIf that notice remains unpaid, we refer this to a debt-collection agency. They will add approximately 10% commission to the principal—taking the total to around GBP 26,400—and those costs are recoverable from you as reasonable collection expenses.\n\nIf the agency doesn't recover it, we commence a county court claim. The process is straightforward for a debt of this size: judgment is obtained within weeks. That judgment then sits on the public register for six years. It will materially affect your access to credit and refinancing—any lender will see it. The judgment also carries statutory interest at 11.75% per annum on top of the outstanding amount. And critically: an unpaid judgment over £750 can support a formal insolvency petition against your company.\n\nI'm not threatening you to win this negotiation. I'm being clear about the actual consequences of where we are. You're a large corporate with reliable cash flow. I'm a micro supplier. If this goes to formal recovery, the burden falls disproportionately on me—time, stress, legal fees—but the damage to your company's standing and credit rating will be material and lasting.\n\nI don't want that outcome. But I also cannot accept a position where I'm absorbing the cost of your administrative failures.\n\nMy position is: 35 days, fixed compensation waived entirely, 50% of statutory interest waived. That's GBP 600 of statutory costs we're taking off your books—a real concession that shows good faith. It fairly distributes the burden of the delay between us.\n\nThat's where I stand. If you can commit to those terms, we close this today and move forward as partners. If not, I move to formal recovery tomorrow, and we both bear the consequences.\n\nWhat's your answer?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 35,
+        "statutory_concession": "partial"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I understand the weight of what you're saying, and I don't take the escalation path lightly. But I also need to be direct with you about the reality of what you're proposing—because it's important we both see this clearly.\n\nYou're describing a formal recovery and county court process over GBP 600 of statutory interest. Let's be honest about the costs of that path: your formal notice, agency referral at 10% commission, legal fees to commence and pursue a claim—you're looking at GBP 3,000 to GBP 4,000 in costs to chase GBP 600. That doesn't make economic sense, and you know it.\n\nWhat you're actually doing is leveraging the *threat* of that process to shift the negotiation. I respect the tactic—it's legitimate—but I also need to be clear that the threat only works if both of us believe it's credible. And frankly, I'm not certain you'd pursue county proceedings over this amount for this reason.\n\nThat said, I hear what you're saying about the burden on a micro supplier, and I'm not indifferent to it. You've held firm, and you've been clear about your limits. I respect that.\n\nHere's what I can genuinely do: 37 days—that's genuinely as far as I can accelerate our cycle without creating operational friction I cannot defend—combined with waiving 48% of the statutory interest accrual. That's approximately GBP 575 of statutory costs removed from your bill. It's not 50%, but it's materially close, and it reflects a genuine move toward your position from where I started.\n\nI'm also going to commit in writing to priority payment status on all future invoices, which has real value for a supplier relationship going forward.\n\n37 days with 48% statutory waiver, and we close this today without formal escalation. That's where I can land. Can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 37,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "timeout",
+    "legal_escalation": "court_threat",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 5,
+    "retry_states": [
+      "D4"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

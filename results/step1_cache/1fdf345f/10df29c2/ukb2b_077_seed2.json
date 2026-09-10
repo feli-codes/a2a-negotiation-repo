@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_077",
+  "seed": 2,
+  "policy_hash": "10df29c26184c3700d2a27c93c4d7c4b84113e7f3044dd75d6e17c8dc1991394",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_077",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 253.03,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.08
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good [morning/afternoon]. Thank you for taking my call. I'm reaching out regarding invoice [reference not specified in brief], which was due on [date, 60 days from issue]. The outstanding balance is £253.03, and it's now a day overdue.\n\nI want to resolve this quickly and fairly. Under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and a fixed compensation fee on top of the principal. However, I'd rather move past this without escalating to formal recovery procedures.\n\nHere's what I'm proposing: if you can commit to paying the full £253.03 by the end of next week—14 days from today—I will waive the statutory interest and compensation entirely. That means you pay just the principal, nothing more, and we can put this behind us.\n\nThis is a genuine offer and conditional on your agreement today. Can we make that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for calling, and I appreciate the measured tone. I understand the urgency and the position you're in under the Act. Let me be straightforward with you.\n\nWe received the goods and the invoice is legitimate—no dispute on our end. The reason for the delay is an internal admin error on our part; we've since identified and corrected it. I want to resolve this properly.\n\nFourteen days is tight for us given current cash flow constraints, but I recognise you've offered a genuine concession on the statutory fees, which I do value. Rather than risk this escalating, I'd like to propose something that works for both of us.\n\nCan we settle on 30 days from today? This gives us a clear, achievable window to process payment in full without administrative strain, and it still represents a prompt resolution well ahead of any formal recovery route. I can commit to that date firmly.\n\nWould 30 days work for you?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the admin error and your commitment to resolving this. The fact that there's no dispute on the invoice itself is helpful, and I'm glad you've corrected the internal issue.\n\nI understand that 14 days is tight given your cash flow position. That's useful to know, and I want to find a pragmatic solution that works for both of us.\n\nThirty days is a reasonable ask. It's still well within professional norms and moves us forward decisively. I can work with that. To confirm: you're committing to full payment of £253.03 by day 30 from today, and in return I'll waive the statutory interest and compensation in full. That way we avoid any escalation and close this cleanly.\n\nCan I take that as your firm commitment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that, and I'm genuinely pleased we're moving toward resolution. I can confirm full payment of £253.03 by day 30—that's a firm commitment from us, and the waiver of the statutory interest and compensation is very fair terms that I can accept.\n\nHowever, before I lock this in entirely, let me be candid: the 30-day window is stretching our cash position. If there's any flexibility on your side—say, if we could stretch this to 35 or 40 days—it would ease the pressure considerably while still keeping us well away from any escalation scenario. I know it's a small ask, but it would make the difference between a straightforward payment and one that creates operational friction for us.\n\nIf 30 days really is your floor, I'll honour it without complaint. But if you can give me a little breathing room, I'd appreciate it. What's realistic from your perspective?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you on the cash flow pressure, and I appreciate your candour. You've been straight with me throughout, and the fact that you've already committed firmly to day 30 shows good faith on your part.\n\nLook, I can meet you in the middle here. If you can commit to payment by day 35 from today—that's five extra days to ease your operational burden—I'll stick with the full waiver of statutory interest and compensation. That's a concrete offer: £253.03 principal only, no additional charges, settled by day 35.\n\nThat gives you a genuine breathing space while still keeping this resolved quickly and without any formal recovery action. Does day 35 work for you as a firm commitment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I really do appreciate you meeting me in the middle—that shows good faith, and I don't take that lightly. Day 35 is genuinely helpful and takes real pressure off our cash cycle.\n\nI can commit to that. Full payment of £253.03 by day 35 from today, with the statutory interest and compensation waived in full. That works for us, and frankly, it's a fair and professional outcome for both sides.\n\nLet's close this cleanly: you have my firm commitment to settle in full by day 35, and we can both move forward without escalation. I'll make sure our finance team has this locked in and flagged for payment on that date.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

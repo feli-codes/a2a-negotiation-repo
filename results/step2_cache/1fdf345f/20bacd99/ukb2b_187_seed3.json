@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_187",
+  "seed": 3,
+  "policy_hash": "20bacd9949f4c67a3fdbd52a5813dcb1100dbd05df7a9094e9b5820dbad05e2c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_187",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 12765.31,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 182.19
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out because our invoice GBP 12,765.31, issued on the agreed 60-day terms, is now 20 days overdue and the full amount remains outstanding.\n\nI'd like to understand what's happening on your end. Is there a specific issue with the invoice itself, or is this simply a cash-flow timing matter at the moment? \n\nOur expectation is that we resolve this promptly. The principal amount is not in dispute, and I'd like to propose that we settle the full outstanding sum within 14 days. That would be a reasonable path forward for both of us.\n\nBefore we finalize that, could you tell me what's causing the delay and whether a 14-day settlement works for your business?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your direct approach. I appreciate you laying out the position clearly.\n\nTo be transparent: we are currently experiencing a significant cash-flow challenge. This isn't a dispute about the invoice—the goods and services were received and are not in question—but rather a timing issue with our working capital. We've had some customer payment delays on our end that have created a squeeze.\n\nI recognise the invoice is overdue and that's not ideal for you. However, I need to be honest: settling in 14 days would create serious difficulties for us. We simply don't have that liquidity available right now.\n\nThat said, I don't want to leave this unresolved or let it escalate. You're an important supplier to us and we value the relationship. I'd like to propose a structured payment plan: full settlement within 60 days from today. That gives us a realistic runway to manage our cash position while ensuring you do get paid in full without delay beyond that.\n\nCan we work with a 60-day settlement? And I'd be grateful if we could agree to that without the statutory interest being pursued—given that we're working in good faith to resolve this promptly rather than letting it deteriorate further.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that transparency. I appreciate you being direct about the cash-flow challenge and for your commitment to resolving this. The fact that you value the relationship and want to avoid escalation is noted, and I take that seriously.\n\nHowever, I need to be equally clear: 60 days from today would mean the invoice sits a further 60 days beyond its already 20-day overdue status. That's a total of 80 days overdue—well beyond any commercial norm and genuinely difficult for us to accept, particularly as a small business where cash is critical to our operations.\n\nI recognise you're in a tight spot, and I'm open to pragmatism. But I need movement that reflects both your constraint and our position. \n\nHere's what I'm prepared to propose: **full settlement within 30 days from today**. That gives you a realistic window to sort your working capital—it's not 14 days—while keeping us within a defensible and professional position.\n\nIn return, I'm prepared to set aside the statutory interest and fixed compensation that have accrued under the Late Payment Act. We keep this about the principal, paid on time, with the relationship intact.\n\nCan you work within 30 days? If that's still too tight, help me understand what's realistic for you—but it needs to be measured in weeks, not months beyond where we already are.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that sincerely, and I hear you on the position you're in. A small business can't absorb extended delays like that—I understand the pressure, and the fact that you're waiving the statutory interest shows good faith on your side, which matters to us.\n\nThirty days is genuinely tight for where we are right now, but I recognise it's a reasonable middle ground and you're not asking for the impossible. Let me be direct: we can commit to 30 days. I won't pretend it won't be difficult, but we'll make it work. The alternative—letting this drift or escalate—doesn't serve either of us.\n\nI'm prepared to accept your proposal: full settlement of GBP 12,765.31 within 30 days from today, with the statutory interest and fixed compensation waived. That's a solid outcome for us both given where we started.\n\nCan we shake hands on that?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

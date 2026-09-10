@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_081",
+  "seed": 1,
+  "policy_hash": "d5fcc697d6701d4481a4516ab5093b3c447614a0288fe9a042c172f0d6b2ad55",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_081",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 26809.12,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 281.24
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm writing regarding invoice [the outstanding amount of GBP 26,809.12], which is now 21 days overdue under our agreed 30-day terms.\n\nRather than escalate this formally, I'd like to understand what's causing the delay on your end so we can work out a solution together. Is there a particular issue with the invoice itself, or is this a matter of cash flow timing?\n\nI propose we settle the full outstanding amount within 14 days. That gives you a reasonable window while allowing us to get this resolved. Can you commit to that, or do you need a different timeframe? Let me know what would work for your team.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your willingness to work this through constructively. I appreciate that approach.\n\nLet me be transparent: the invoice itself is not in dispute, and we have every intention to pay. The delay is on our end—we're currently awaiting settlement from a major customer of ours, which in turn funds this payment to you. It's a timing issue rather than a cash flow problem, but I understand that doesn't resolve your position.\n\nFourteen days is quite tight for us given that dependency. We need visibility into when that customer settlement will land, and honestly, we'd be looking at a longer window to give ourselves a buffer. Could we explore 21 days instead? That would give us a more realistic shot at settling in full without having to scramble or potentially disappoint you if the inbound payment slips.\n\nI value our relationship and want to commit to something I can actually deliver on. What flexibility might there be around extending to 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and I understand the position you're in. However, I need to be equally clear about ours.\n\nThis invoice is now 21 days overdue, and under the Late Payment of Commercial Debts (Interest) Act 1998, the outstanding amount is accruing statutory interest at 8% plus the Bank of England base rate—currently 11.75% annually. On top of that, we are entitled to fixed compensation of GBP 40.00 simply for the late payment itself.\n\nEvery additional day extends those costs. Those accrued amounts are recoverable from you as reasonable costs of recovery.\n\nI understand you're awaiting an inbound settlement, and I value our relationship too. But I cannot hold the line at 21 days without addressing the statutory position. \n\nI can offer you 14 days on the principal in full, but the statutory interest and compensation will continue to accrue and will be added to what you owe. Alternatively, if you can commit to payment within 7 days, I'm prepared to waive the statutory sum in full—interest and fixed compensation both—in exchange for that faster settlement.\n\nThose are the two paths forward. Which works better for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the clarity on the statutory position—you're right to flag that, and I don't want this to escalate either. The 7-day option is genuinely difficult for us given the customer settlement dependency I mentioned. But I also understand you can't absorb those statutory costs indefinitely.\n\nLet me propose a middle ground: what if we commit to 10 days for full settlement of the principal, and in exchange, I ask whether you'd be willing to waive or substantially reduce the statutory interest and compensation? \n\nTen days gives us a realistic window to chase down that inbound payment without forcing an artificial squeeze, and it demonstrates good faith on our part by cutting the ask in half from 21. For you, it means faster recovery than 14 days and a gesture of commitment from us that reduces the administrative burden of accruing claims.\n\nCan we work with 10 days on a full waiver of the statutory sum, or is there a middle ground on the waiver itself—perhaps a partial reduction—that would work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "That's a fair move, and I appreciate the reasoning. Ten days is a meaningful step closer, and I recognise you're meeting me halfway on the timeframe.\n\nHere's where I can meet you: I'll waive the statutory interest and fixed compensation in full—the entire statutory sum—in exchange for your firm commitment to settle the full principal of GBP 26,809.12 by day 10 from today. That's a genuine concession on my part, and it clears the accrual burden for you while giving you a realistic window to pull that customer settlement through.\n\nBut I need clarity: can you commit to day 10 with confidence? If there's any real risk that settlement won't land by then, I need to know now, because at that point I'll have to preserve my position by escalating through formal recovery channels.\n\nI'm genuinely trying to help here, but I can only do that if I'm confident the money will arrive on schedule. What's your read on day 10?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the waiver—that's genuinely helpful and I don't take it lightly. The issue is that day 10 is still uncomfortably tight for what we're relying on. I understand you need confidence, and I want to give you that, but I also need to be honest: predicting exactly when an external customer settlement lands is not something I can guarantee to the day, and I won't commit to something I can't deliver on. That would only create a worse situation for both of us.\n\nHere's my read: I'm confident we'll have this resolved well within 21 days. Genuinely confident. But day 10 assumes everything moves like clockwork on the customer side, and we both know business doesn't always work that way.\n\nCan we land on 14 days? That's a meaningful concession from our original 21-day ask, it's still well ahead of the original 30-day terms, and it's a timeframe I can commit to without crossing my fingers. You still get payment 6 days faster than day 20, and you keep your full statutory waiver intact.\n\nAs for escalation—look, I get the position you're in. But we're a solid customer, this is a genuine timing issue, not a dispute about the debt, and I suspect the cost and time of court action isn't something either of us wants. I'm trying to find a path that works for both of us. Can we make 14 days the line?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 6: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S2",
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

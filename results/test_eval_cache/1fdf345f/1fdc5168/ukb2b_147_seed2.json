@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_147",
+  "seed": 2,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_147",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 974.51,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 47.22
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [amount GBP 974.51], which is now 23 days overdue under the agreed 60-day terms.\n\nWe value our working relationship and want to resolve this quickly. Here's what I propose: if you commit to paying the full principal of GBP 974.51 by 14 days from today, we will waive the statutory interest and compensation entitlements we've accrued under the Late Payment of Commercial Debts Act entirely. That's a meaningful concession on our part.\n\nWe need certainty on timing and a firm commitment from you this turn. Can we close this on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your willingness to waive the statutory entitlements. I appreciate that gesture. However, 14 days presents a genuine challenge for us at present. We experienced an administrative processing error that delayed this invoice in our system—it wasn't flagged for payment on schedule. We're working to resolve that internally, but we need a little more runway.\n\nI'd like to move quickly and in good faith. Can we settle this at 30 days from today? That gives us a realistic window to process and clear the payment in full, and it shows genuine progress toward resolution compared to the current position. I'm committed to getting this resolved promptly and maintaining our working relationship.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate you explaining the position, and I'm glad we're in constructive dialogue. An administrative error is understandable—these things happen in larger organizations.\n\nHowever, I need to be direct: 30 days takes us to 53 days from the original due date. That's a significant extension beyond the agreed 60-day terms, and for a micro business, cash flow matters. We've already waited 23 days.\n\nLet me propose a middle ground: 21 days from today. That's still realistic for your processing, it demonstrates genuine urgency, and it keeps this manageable for both of us. In exchange, I'll maintain my offer to waive the statutory interest and fixed compensation in full—meaning you pay only the principal of GBP 974.51, nothing more.\n\nThat's a fair outcome: you get breathing room, we get a commitment within a reasonable timeframe, and we both avoid the costs and friction of formal recovery action. Can we close on 21 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the constructive approach and the full waiver of statutory interest and compensation—that's genuinely helpful. I understand the cash flow pressure on a micro business, and I respect that position.\n\n21 days is tighter than I'd ideally prefer given our internal processes, but I recognize this is a fair middle ground. Let me be transparent: we can commit to 26 days from today. That's a firm, realistic deadline we can deliver against without overextending ourselves operationally. It's only 5 days beyond your proposal, but it makes the difference between a committed payment and one we'd be scrambling to meet.\n\nIf you can meet me at 26 days, we have a deal: you waive the statutory entitlements in full, we pay the principal in clear terms, and we move this off the table cleanly. That preserves our working relationship and gets you payment within a reasonable window. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 26,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your transparency and your commitment to a firm deadline. You're right—26 days is only 5 days beyond my proposal, and if that's the difference between a realistic commitment and operational strain, I hear that. You've moved meaningfully, and I want to show reciprocal good faith.\n\nI'll accept 26 days from today for payment in full of the principal amount, GBP 974.51. And to confirm: we waive the statutory interest and fixed compensation under the Late Payment of Commercial Debts Act in full. You pay only the principal—nothing more.\n\nThat's the deal. Let's get it confirmed and move forward as partners. I'm satisfied with that outcome, and I'd ask for written confirmation of the 26-day deadline so both sides have clear terms we can rely on.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 26,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

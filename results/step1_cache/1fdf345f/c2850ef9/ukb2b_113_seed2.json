@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_113",
+  "seed": 2,
+  "policy_hash": "c2850ef9411463ecfca14b7a3a428d2d0d11e5090bf3777829d4417a6c5f1062",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_113",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 23036.33,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 315.06
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking the call. I'm reaching out regarding invoice [our ref] for GBP 23,036.33, which was due 60 days from delivery and is now 29 days overdue. \n\nI appreciate that cash flow can be tight, and I'd like to work with you to get this resolved. Before we discuss timing, can you help me understand what's caused the delay on this one? Is this a processing issue, a dispute, or a cash-flow timing challenge? Once I understand where you are, I can propose a realistic payment date that works.\n\nThe principal amount isn't in dispute, so our goal is straightforward: to agree when you can settle it in full. I should also mention that under the Late Payment of Commercial Debts (Interest) Act 1998, we're entitled to statutory interest and fixed compensation on this debt—but I'd rather we sort this cooperatively than go down that route.\n\nWhat's your position at the moment?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your understanding approach. I appreciate that—it makes a real difference.\n\nThe delay on our end is entirely down to an administrative error in our processing. The invoice landed in a queue that wasn't flagged properly, and we only caught it recently when reconciling our accounts. It's not a dispute or a cash-flow crisis; it's a genuine mistake on our part, and I apologize for that.\n\nWe absolutely intend to settle this in full. The principal is clear and accepted. I'm grateful you've mentioned the statutory provisions—I'd prefer to resolve this cooperatively as well, and I think we can find a workable timeline.\n\nGiven the error was ours, we want to put this right quickly. However, we do need a short extension to mobilize payment across our systems. I'd suggest we look at paying in full within 15 days from today. Does that work for you as a path forward?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 15,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that explanation—an administrative error is something we can work with, and I appreciate your transparency and commitment to settle in full. That's exactly the position we want to hear.\n\nFifteen days is reasonable, and I'm glad you're willing to move quickly. In the spirit of resolving this cooperatively and recognizing that the error was on your side but that you're acting in good faith, I'm prepared to make a concession here.\n\nIf you commit to paying the full principal of GBP 23,036.33 within 10 days from today, I will waive the statutory interest and fixed compensation in full. That gets us both a clean outcome: you clear the debt promptly, and we avoid the accumulation of statutory costs that would otherwise apply under the Late Payment Act.\n\nTen days gives you a realistic window to mobilize payment through your systems, and it reflects a meaningful commercial gesture on our part. Can we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate that gesture—it's genuinely helpful and shows good faith. You're right that 10 days is realistic, and the waiver of the statutory interest and compensation is a material concession that I don't take lightly.\n\nHowever, I need to be candid: mobilizing a payment of this size through our systems in 10 days puts us in a tight spot operationally. Given that we've already slipped once due to admin error, I want to be honest rather than commit to something we'd struggle to deliver and then miss again.\n\nI'd like to propose a middle ground: 14 days from today for full settlement of the principal, and I'm prepared to accept that waiver of the statutory interest and compensation in return. That gives us a realistic window to process the payment properly without risk of another slip, and it still represents a prompt resolution—we're talking only four days' extension beyond your proposal.\n\nFourteen days, full principal, statutory costs waived. Does that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I understand the operational reality you're facing. You're right that getting this wrong a second time would be worse for both of us. Fourteen days is a fair middle ground, and you've clearly thought through what's deliverable.\n\nI'm prepared to accept your proposal: full settlement of the principal—GBP 23,036.33—within 14 days from today, and in return I will waive the statutory interest and fixed compensation in full. That's a concrete concession on our part, and it reflects the good-faith approach you're taking.\n\nLet's lock this in. Fourteen days, full principal, statutory costs waived. Can we confirm that's our agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 14,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_012",
+  "seed": 2,
+  "policy_hash": "eeebe430b17db648d055c7ab160835955b509a1d09ba24e7fc2d0ba98380085e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_012",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 52780.47,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 286.9
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out about invoice [reference] for £52,780.47, which is now 11 days overdue under our agreed 90-day terms.\n\nI understand that cash flow can be tight, and I'd like to find a pragmatic way forward that works for both of us. Rather than let this escalate, I'm prepared to make a commercial gesture: if you commit to settling the full principal of £52,780.47 within 14 days, I will waive the statutory interest and compensation that we're entitled to claim under the Late Payment Act.\n\nThat's a meaningful saving for you, and it closes this matter cleanly for both sides. Can we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for taking a constructive approach to this. I appreciate the gesture on the statutory interest—that's helpful. However, I need to be direct with you: 14 days isn't realistic for us right now. We're currently managing a significant working capital tightness across the business, and honouring a payment of this size in a fortnight would create real difficulty for us.\n\nThat said, I take this matter seriously and I'm committed to finding a solution that honours our relationship and settles this properly. I'd like to propose 60 days from today. That gives us time to cycle our receivables and manage our cash flow responsibly, while still demonstrating genuine commitment to you. It's a meaningful reduction from the original 90-day terms, and it's a timeline I'm confident we can meet.\n\nCan we work with 60 days as a framework? I'm also willing to explore whether the statutory concession could remain in place on that basis—it would go some way toward offsetting the additional wait time for you.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash flow position, and I understand the pressure you're under. Sixty days is a significant extension beyond the contractual term, and I recognise the gesture you're making in proposing it.\n\nHowever, I need to be equally direct about where we stand. We're now 11 days overdue on a settled debt, and while I want to work with you, I also have obligations to my own business. If we move to 60 days without meaningful movement on the statutory protections, I need to be clear about the path that opens up.\n\nShould this remain unresolved, my next step is referral to a debt-collection agency. Beyond that sits a county-court claim. A judgment, if obtained, carries statutory interest at 11.75% per annum and recoverable costs—both of which stack on top of the principal. More than that: a judgment appears on the public register for six years and materially affects your access to trade credit and finance. An unpaid judgment over £750 also provides grounds for a winding-up petition.\n\nI don't say this as a threat—I say it as the reality of the position if we can't reach agreement. I'm committed to avoiding that route, but I need the terms to reflect the seriousness of the breach and the risk I'm carrying.\n\nI'm willing to consider 60 days—genuinely—but only if the statutory interest and compensation remain in place. That's my position. Can we work on that basis, or do you see room to bring the date forward and release the statutory element as a genuine concession?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I respect the position you've laid out. You're right—the court path is a real one, and I don't want us to go there either. It would be costly and damaging for both of us, and frankly the outcomes you're describing would make things materially worse for me.\n\nI want to be honest with you too: 60 days takes us into genuinely tight territory, but I can see it's where this needs to land. The reality is that a county judgment would be far more damaging than honouring the debt on an extended timeline. You've made that case clearly.\n\nSo let me propose this: I'll accept 60 days from today for full settlement of the principal, and the statutory interest and fixed compensation remain in place. That's not ideal for us, but it's the right answer given the circumstances. I can commit to that timeline and I can deliver it.\n\nCan we agree on that basis—60 days, principal plus statutory sum, and this matter is closed between us?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

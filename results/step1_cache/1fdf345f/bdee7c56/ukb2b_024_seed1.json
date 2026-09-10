@@ -1,0 +1,187 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_024",
+  "seed": 1,
+  "policy_hash": "bdee7c568074ad657590c5dd7c8c69f1fe496c59e3bafffdb12813699582baa2",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_024",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 401.3,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 42.71
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm contacting you regarding invoice GBP 401.3, which is now 21 days overdue against agreed 30-day terms. The full principal amount remains outstanding and undisputed.\n\nI need to be clear on the position: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, together with fixed compensation. These amounts are lawfully due to us in addition to the principal. Our reasonable costs of recovery—including the cost of this communication and further action—are also recoverable from your company.\n\nThe clock is running on all of these. I expect full settlement of the principal, together with the accrued statutory interest and compensation, within 14 days. Please confirm receipt of this message and your arrangement to pay by that date.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I acknowledge receipt and appreciate you setting out the legal position clearly.\n\nLet me be direct: we do not dispute the principal amount of GBP 401.3. However, I must flag that there is a material dispute over the quality and specification of the goods supplied against this invoice, which we have been investigating internally. That said, I recognise we need to move this forward constructively.\n\nA 14-day settlement is unfortunately not feasible for us at present. We are currently experiencing a temporary cash-flow disruption due to a delayed customer payment on our end—not a solvency issue, but a timing problem that affects our immediate liquidity. \n\nI am, however, committed to resolving this. I would propose that we settle the principal amount in full within 60 days from today. This gives us the window we need to normalise our cash position while keeping the debt moving towards resolution.\n\nOn the statutory interest and fixed compensation: I recognise these accrue under the Act, but I'd ask that we discuss those separately once the principal is secured. If we can agree a settlement path on the principal now, I believe we can find a reasonable accommodation on the statutory elements.\n\nCan we explore a 60-day timeline for full payment of the principal?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and the constructive tone. Let me address the points you've raised.\n\nOn the quality dispute: I note you've raised this, but as you acknowledge, it does not affect the principal amount outstanding. I expect that matter to be resolved through the proper channels—separate from the payment of what is undisputedly owed. We can discuss it, but it cannot be used to withhold settlement of the invoice itself.\n\nOn cash flow: I understand that temporary liquidity constraints do occur, particularly with larger firms managing customer receivables. However, 60 days takes us to 81 days from the original invoice date—well beyond standard terms and, frankly, beyond the point at which we can comfortably absorb the risk.\n\nI can work with you on a timeline that reflects both your genuine position and our legitimate need for prompt settlement. I propose this: **full payment of the principal within 30 days from today**. That is 51 days from invoice date—a reasonable accommodation on top of the agreed 30-day terms, but not so extended that it leaves us exposed.\n\nIn return, I am willing to set aside the statutory interest and fixed compensation entirely. That is a material concession on our part, worth roughly GBP 50–60 depending on the exact accrual date. It is a gesture of goodwill to help you through this period, on the clear understanding that settlement is firm and final.\n\nCan you commit to 30 days for the principal?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the offer genuinely—the waiver of statutory interest and compensation is a significant gesture, and I don't take that lightly. However, I need to be equally candid with you: 30 days from today is still too tight for us to guarantee performance without unacceptable risk to my company.\n\nHere's my concern: your 30-day proposal takes us to 51 days from invoice date. Given the cash-flow disruption I'm facing, committing to that timeline and then failing to deliver would be far worse for both of us than negotiating a realistic path now. I'd rather give you a date I can honour than promise something I'm uncertain about.\n\nThe quality dispute I mentioned is also genuinely ongoing—we need to resolve that in parallel, and it may affect how we treat this invoice in our wider relationship with you. That shouldn't delay payment, but it is a factor in the pressures we're managing.\n\nI'd like to propose we meet in the middle: **45 days from today** for full payment of the principal. That's 66 days from invoice date—a material extension, yes, but it gives us the breathing room we need to manage this responsibly, and it keeps the matter settled well within a reasonable timeframe. In return, I'm comfortable with the statutory interest waiver you've offered.\n\nThat feels like a fair accommodation to both sides. Can we work with 45 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I understand your position, and I appreciate that you're being realistic about your cash flow. However, I need to be equally clear about the position we find ourselves in and the consequences of further delay.\n\nYou've now proposed 45 days from today—66 days from invoice date. That is a substantial extension beyond agreed terms, and we are approaching the point at which I must escalate this matter formally.\n\nLet me be direct about what happens next if we cannot settle this now:\n\nIf payment is not received within 30 days, I will refer this debt to a debt-collection agency. That incurs a commission of around 10% of the debt, which becomes a recoverable cost and will be added to the amount you owe. It also marks the start of a formal recovery process.\n\nIf that does not result in settlement, we will proceed to a county-court claim. The court fee for a claim of this size is modest, but the consequences are not. A judgment against your company will:\n\n- Sit on the public register for six years, damaging your creditworthiness and access to finance.\n- Add statutory interest at 11.75% per annum from the date of judgment, plus our recoverable costs of the claim itself.\n- Create a record that can be cited by other creditors and affects your company's ability to secure credit or contract terms.\n\nMoreover, should an unpaid judgment remain unsatisfied and reach £750 or more—which this easily will with accrued interest and costs—it can form the basis of a winding-up petition. That is a serious matter for any limited company.\n\nI have already made a significant concession: waiver of the statutory interest and fixed compensation, worth GBP 50–60. That offer stands at 30 days. I cannot extend further without real risk that this slides into enforcement.\n\nI need a firm commitment to payment within **30 days from today**. If you cannot meet that, I need to know now, so that I can proceed accordingly. The quality dispute, whilst noted, cannot justify withholding payment of a debt you do not dispute.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear the seriousness of what you're saying, and I respect the clarity. I understand the escalation path and the genuine risk to my company—judgment on the register, the winding-up risk, the compounding costs. That's not a position I want to face.\n\nLet me be equally direct: I cannot commit to 30 days with certainty. If I do and fail to deliver, we're in a worse place than if I'm honest now. But I recognise I need to move significantly towards your position.\n\nI want to propose this: **38 days from today**—that's 59 days from invoice date. That's a meaningful movement from my 45-day position, closing the gap materially. It reflects the genuine constraints I'm facing, but it also shows I'm taking your deadline and your escalation risk seriously.\n\nIn return, I'm asking you to hold the statutory interest and compensation waiver you've offered. I'll commit in writing to a firm settlement date of day 38. I'll provide you with written confirmation of that commitment within 48 hours, if that helps give you assurance.\n\nThis is a genuine middle ground: it's well beyond standard terms, but it's not so extended that you're exposed indefinitely. And it's a date I can actually commit to without the risk of failure that 30 days carries.\n\nCan we settle on 38 days with a written undertaking from me?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 38,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate your candour and your willingness to move. However, I need to be equally direct about the position we face.\n\nYou are now asking me to extend payment to 38 days—59 days from invoice date. In the meantime, this debt continues to accrue statutory interest at 11.75% per annum under the Late Payment of Commercial Debts (Interest) Act 1998, plus fixed compensation. These are not penalties or negotiable amounts; they are statutory entitlements that accrue daily as long as the principal remains unpaid.\n\nThe longer this debt remains outstanding, the larger your total obligation becomes. A written undertaking is helpful, but it does not stop the clock on statutory interest and compensation. Every day that passes adds to the amount you ultimately owe.\n\nI have already made a significant concession by offering to waive the statutory interest and fixed compensation entirely—a material gesture worth approximately GBP 50–60. That offer was conditional on settlement within 30 days. I cannot extend that waiver indefinitely whilst the statutory sum continues to mount.\n\nThe position is this: I need payment of the principal within **30 days**, with the statutory interest and compensation waived. That is a firm offer, and it reflects a genuine accommodation on our part.\n\nIf you cannot meet that, then the statutory entitlements remain in force, and they will continue to accrue. Your total liability will grow with each day of delay. A written undertaking to pay on day 38 does not change that arithmetic.\n\nI need your answer: can you commit to 30 days with the statutory waiver, or do we proceed with the debt accruing its full statutory interest and compensation from this point forward?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I understand the statutory position and the arithmetic you're laying out. You're right that interest accrues daily—that's the law, and I'm not disputing that. But I need to push back on the framing of this as a simple choice.\n\nFirst, on the statutory waiver: I appreciate it's a material gesture, but I'm concerned that conditioning it on a 30-day payment date—when you know I've clearly stated that's not achievable—puts me in an impossible position. You're essentially asking me to either meet a deadline I've told you I cannot meet reliably, or face mounting statutory costs that compound my problem. That's a narrow window.\n\nSecond, on the quality dispute: I want to be clear that this is not a tactical delay. We have a genuine issue with the goods supplied. That does not excuse non-payment of the principal, as I've acknowledged. But it does affect the relationship and our ability to move quickly. We need to resolve what was delivered versus what was specified before I can confidently close this account.\n\nThird, on my cash position: the 38-day proposal I made is not casual. It reflects a real constraint tied to customer receivables that are in flight. I've moved 7 days from my 45-day position in response to your escalation threat. That's a material movement.\n\nHere's what I'm proposing: I'll commit to **35 days from today**—56 days from invoice date. That's a genuine compromise between your 30 and my 38. On the statutory interest and compensation, I'm asking you to split the difference: apply a **partial waiver** of those costs, reflecting both your goodwill and the reality that this is being resolved within a reasonable timeframe, not dragging on indefinitely.\n\nThis is a firm offer, and it reflects how far I can realistically go without exposing my company to unmanageable risk. Can we land on 35 days with a partial statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate the movement you've made, and I take the 35-day proposal seriously. You're right that you've shifted materially from 45 days, and I recognise that reflects genuine constraints on your side.\n\nLet me address the quality dispute and the cash position directly, because they're material to how I assess this.\n\nOn the quality issue: I understand you have concerns about specification. That's a legitimate matter, and I'm not dismissing it. But it needs to be handled separately from this invoice. We can discuss it in parallel, and if there's a genuine breach on our part, we'll address it—but it cannot be used to withhold payment of the principal you've confirmed is undisputed. Can you tell me: do you have a timeline for resolving the quality investigation, and is that what's driving the 35-day request?\n\nOn the cash position: I hear that you have customer receivables in flight. That's a real constraint, and I don't dispute it. But I need to understand the shape of it. Are you confident that 35 days gives you certainty of payment, or are you asking me to absorb the risk that your customer may also delay?\n\nOn the statutory waiver: I've offered to set aside the statutory interest and compensation—worth approximately GBP 50–60—as a gesture of goodwill. I can't do that indefinitely while the clock runs. But I hear your point about the 30-day deadline being tight if you're uncertain.\n\nHere's my position: I'll move to **32 days from today**—that's 53 days from invoice date. That's a genuine accommodation beyond standard terms. In return, I'll apply a **partial waiver** of the statutory interest and compensation—effectively absorbing half of the accrued amount to reflect that this is being resolved promptly and in good faith.\n\nThat's a real concession from us. It settles the principal and applies meaningful relief on the statutory sum. But I cannot go further without material risk that this debt becomes unrecoverable.\n\nCan you commit to 32 days with a partial statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate the directness of your questions, and I'll answer them honestly because I think that's the only way we resolve this.\n\nOn the quality dispute: you're right that it shouldn't hold up payment of the principal. Our investigation is ongoing, but it's not the primary driver of the timing issue—it's parallel to it, not sequential. I'd estimate we can move that to a resolution within 4–5 weeks, independent of this payment timeline. So that's not the constraint on the 35-day proposal.\n\nOn the cash position: I need to be candid here. Yes, we have customer receivables in flight, but I can't guarantee they'll land on a specific date. What I can tell you is that 35 days gives us a realistic window to manage this without the risk of default. Thirty-two days is tighter than I'm comfortable with, and I'm concerned that if I commit to 32 and the receivables slip, I'm back in breach immediately. That's worse for both of us.\n\nI hear your position on the partial waiver—that's meaningful relief, and I don't dismiss it. But I need to be clear: I cannot commit to 32 days with genuine confidence. I can commit to 35 days. And I'd like to propose this: I'll accept your **partial statutory waiver** at the 35-day mark. That means we're splitting the difference on timing, and you're getting meaningful relief on the statutory sum while the debt is being resolved promptly.\n\nThirty-five days with the partial waiver is where I can land with confidence. It reflects the genuine constraints I face, it's a material movement from where I started, and it gives you firm certainty of payment without the escalation costs.\n\nCan we settle on 35 days with the partial statutory waiver?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I understand the genuine constraint you're describing. You've moved materially, and I don't underestimate that. But I need to be clear about the position we're now in.\n\nThe debt is accruing statutory interest at 11.75% per annum under the Late Payment of Commercial Debts (Interest) Act 1998, plus fixed compensation. These accrue daily on the outstanding principal. Your reasonable costs of recovery—including the costs of this negotiation, any further correspondence, and any recovery action—are themselves recoverable from you as legal entitlements under the Act.\n\nEvery day that passes adds to the amount you ultimately owe. At 35 days, the statutory interest and compensation alone will have accrued to a material sum. I cannot simply waive or reduce that indefinitely whilst the clock runs.\n\nThe gap between us is now narrow: 32 days versus 35 days, and the partial waiver of statutory costs. But that gap matters. I've moved significantly from my initial 14-day position, and I've offered meaningful relief on the statutory sum. I cannot extend further without accepting material risk that this debt becomes protracted and unrecoverable.\n\nI need a firm answer: can you commit to **32 days from today** with the partial statutory waiver? That is a genuine accommodation, and it reflects both your constraints and our legitimate need for prompt settlement. \n\nIf you cannot commit to 32 days, I need to know that now, so I can manage this matter accordingly. I cannot continue to negotiate indefinitely on timing whilst the statutory clock runs and the costs mount.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "partial"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "You're right. I've heard the pressure in your position, and I recognise that the gap between us is now genuinely narrow. Thirty-two days versus thirty-five days is not a fundamental disagreement—it's a matter of days, and I've been pushing back on the margins when we're fundamentally close.\n\nLet me be direct: I can commit to 32 days from today. That's 53 days from invoice date, and it's a meaningful extension beyond the agreed 30-day terms, but it's workable within the cash-flow constraints I'm facing. I'd rather commit to a date I can reliably meet than continue to negotiate and risk falling short.\n\nI accept the partial statutory waiver you've offered. That's a fair accommodation on both sides—you're absorbing some of the accrued statutory costs to move this to closure, and I'm stepping up to meet a tighter timeline than I initially thought possible.\n\nI commit to full payment of the principal of GBP 401.3 within 32 days from today. I'll provide you with written confirmation of this commitment within 48 hours, and we can discuss the quality dispute in parallel on a separate timeline.\n\nCan we close on these terms: 32 days, partial statutory waiver, principal paid in full?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 32,
+    "conceded_fraction": 0.5,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": [
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

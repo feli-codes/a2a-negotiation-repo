@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_189",
+  "seed": 2,
+  "policy_hash": "e0a0a2523f079c1febf641edfd968f761a42862a019c1b9b1f51825236b28833",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_189",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 1896.33,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 84.65
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm contacting you regarding invoice reference [details on file], which is now 24 days overdue. The principal outstanding is £1,896.33 for goods/services delivered on agreed 60-day terms.\n\nI want to resolve this promptly and fairly. Here's what I'm proposing: if you commit to paying the full principal of £1,896.33 within 14 days, we will waive the statutory interest and fixed compensation accrued under the Late Payment of Commercial Debts Act entirely. That's a meaningful concession on our part—worth over £100—but I believe it's fair given your willingness to settle quickly.\n\nCan you confirm payment within 14 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate the offer and your willingness to discuss this constructively.\n\nHowever, I need to be direct with you: we're currently navigating some temporary working capital constraints due to an unexpected disruption in our business cycle. Fourteen days simply isn't feasible for us right now, and committing to that timeline would put us in a difficult position.\n\nBeyond that, I should mention that there's been a dispute with us regarding the quality and specification of the goods delivered under this invoice. We've flagged this with your team previously, but it hasn't been fully resolved. That's partly why this has sat longer than it should have.\n\nThat said, I want to reach a resolution that works for both of us. I propose we settle this within 90 days from today. That gives us time to resolve the underlying dispute, stabilize our cash position, and pay in full. In exchange, I'd ask that you waive the statutory interest and fixed compensation—a gesture of good faith that acknowledges the dispute context and the realistic constraints on our payment timing.\n\nCan we work with a 90-day payment schedule on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand you're facing cash-flow pressure. That's helpful context. However, I need to address two things directly.\n\nFirst, regarding the quality dispute: this is the first I'm hearing of it as a blocker to payment. We've delivered the goods or services as specified. If there are genuine defects or specification gaps, I'm happy to discuss them with our delivery team—but a dispute does not suspend your obligation to pay the principal while we resolve it. The invoice amount itself isn't in question, and we need to separate the two issues.\n\nSecond, 90 days takes us to five months overdue from the original due date. That's a significant extension, and frankly, I can't waive statutory interest and compensation on top of that. The Late Payment Act exists precisely because late payment damages suppliers like us.\n\nHere's what I can do: I'll meet you halfway. Pay £1,896.33 within 30 days—six weeks from now—and I will waive the statutory interest and fixed compensation in full. That gives you breathing room to stabilize, it's a genuine commercial gesture, and it gets this resolved before formal recovery steps become necessary.\n\nCan you commit to 30 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly on both points, and I appreciate you separating the dispute issue from the payment obligation. You're right—the principal itself isn't in question, and I shouldn't have conflated the two. That's fair.\n\nOn the timeline: I genuinely want to make this work. Thirty days is tight given where we are right now, but I can see this is important to you and that you're being reasonable. Let me be transparent: the disruption we're facing has a trajectory, and I'm confident we'll be in a stronger position in about 60 days. But I hear that you need movement, and frankly, thirty days is much better than the statutory escalation route neither of us wants.\n\nI can commit to thirty days, and I'm genuinely grateful for waiving the statutory interest and compensation. That's a material concession and I don't take it lightly. Let's lock this in: full principal of £1,896.33, payment in full within 30 days, statutory interest and fixed compensation waived in full.\n\nI'll have our finance team flag this as priority. When would you like me to confirm the payment instruction details?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

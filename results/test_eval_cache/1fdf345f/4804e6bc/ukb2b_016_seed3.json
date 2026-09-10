@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_016",
+  "seed": 3,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_016",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 600.88,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking my call. I'm reaching out about invoice [reference details] for £600.88, which was due 30 days ago and remains outstanding. \n\nI appreciate that things can sometimes cause a delay, so I wanted to speak with you directly first. Can you help me understand what's held up payment on your end? \n\nLooking ahead, I'd like to propose we settle this by the 14th of next month – that gives you some breathing room while ensuring we can get this resolved. The principal amount isn't in dispute, and I'm sure we can work this out between us.\n\nWhat would make that timing work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for calling, and I appreciate you reaching out directly. I want to be straightforward with you: we've received the goods/services and the invoice amount isn't in dispute. The delay is on our side, and I'm going to be honest about that.\n\nWe're currently in a tight cash position. We've got a significant customer invoice we're awaiting settlement on, and that's directly impacting our ability to clear our own payables at the moment. It's a timing issue rather than a dispute, but it's real.\n\nFourteen days is challenging for us right now, I'm afraid. We wouldn't be able to honour that commitment, and I'd rather tell you that directly than miss a deadline and damage our relationship further. \n\nWhat I can realistically commit to is a longer timeframe – I'm thinking something in the region of 60 to 90 days would give us the breathing room we need to bring in our customer funds and clear this properly. I know that's longer than you'd ideally like, but it's a date I can genuinely commit to, and it keeps us on good terms rather than creating further friction.\n\nWhat flexibility do you have around that sort of timeline?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being so direct – that's genuinely helpful. I understand you're facing a timing mismatch with a customer receivable, and I appreciate you being upfront about it rather than promising something you can't deliver.\n\nSixty to ninety days is a significant extension beyond our agreed 30-day terms, and I'd be understating it if I said that works well for us. We're a small business too, and cash flow matters to us as much as it does to you. That said, I recognize you're being honest about your position.\n\nHere's what I can do: I'm willing to move to 45 days from today. That gets you well past your customer payment window – assuming a reasonable collection cycle – while keeping us closer to a sustainable position. It's a genuine middle ground.\n\nCan you work with 45 days? And if not, help me understand: is there a specific date you're expecting that customer settlement, and could we tie this to that instead of a calendar date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the movement to 45 days – that shows you're willing to work with us, and I don't take that lightly. The problem is, 45 days still lands us short of when we can realistically expect our customer settlement to clear and be available for deployment to creditors like you.\n\nOur customer collection cycle is longer than that – we're looking at a 10–12 week window realistically before those funds flow through to us. I know that's not what you want to hear, but pretending I can hit 45 days and then missing it would only make this worse for both of us.\n\nI hear you on cash flow pressure – believe me, I understand that acutely. But I need to be honest: pushing me to commit to 45 days puts me in a position where I'm very likely to fail, and that's not a foundation for a working relationship.\n\nWhat I can do is this: I'll commit to 90 days firm. That gives your money a clear landing date, tied to a realistic view of when our receivables actually come in. It's a material extension, yes, but it's one I can actually honour.\n\nI also want to raise something practical: I notice you've mentioned statutory interest and compensation under the 1998 Act. I understand that's technically available to you, but invoking that now – when we're actively negotiating and I'm being transparent about the constraint – feels like it would only escalate things unnecessarily. Is there a way we can resolve this on the basis of the principal and a reasonable extension, without adding those additional claims on top?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate the clarity. You're right – a missed deadline would damage us both far more than an honest extension would. I can see you're committed to being realistic about what you can deliver.\n\nHere's what I'm prepared to do: I'll waive the statutory interest and compensation in full if you commit to payment in 60 days from today. That's a genuine concession on my part – those rights are worth something, and I'm setting them aside to get this resolved fairly and keep our working relationship intact.\n\nSixty days sits between where you've been pushing and where I need to be. It's still some breathing room for your receivable cycle, but it's a firmer commitment that works for my cash position too. And crucially, it's a date I believe you can actually honour without the risk of another miss.\n\nCan we close this at 60 days with the statutory sum fully waived? That way you get relief on what would otherwise compound your obligation, and I get certainty on timing and a clear settlement date.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I genuinely appreciate that concession on the statutory interest and compensation – that's meaningful, and I don't dismiss it. You're clearly trying to find a path that works for both of us, and I respect that.\n\nBut I need to be honest: 60 days still doesn't align with our realistic cash position. I understand the pressure you're under on your side – truly – but if I commit to 60 and then we miss it, we're not just back to square one, we're worse off. The relationship breaks, and you end up escalating this, which serves neither of us.\n\nOur customer settlement window realistically extends beyond that. I can't magic money we don't have yet, and I won't commit to a date I'm uncertain about.\n\nWhat I can do is hold firm at 90 days. That's a commitment I can actually keep, and it's a date your money reaches you with genuine confidence. I know that's a longer runway than you'd prefer, but it's honest, and it's deliverable.\n\nHere's what I want to propose: I'll accept your waiver of the statutory sum – that's a real gesture of goodwill that I value. And in return, I commit to 90 days, firm. That way you get certainty, relief on the statutory claims, and a clear date in the diary. We both move forward without the risk of broken commitments or escalation.\n\nCan we find a way to work with 90 days on that basis?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear your point about the customer settlement cycle, and I believe you when you say 90 days is more realistic for you. Let me be direct: I've waived the statutory sum entirely – that's a material gesture on my part. But I need you to meet me somewhere closer to the middle.\n\nHere's the reality from my side: 90 days is a full three-month extension on already-overdue terms. For a small business like ours, that's a serious cash-flow hit. I've already moved from 14 days to 60, and waived statutory interest and compensation. I need to show some return on that flexibility.\n\nWhat I want to propose is this: 75 days from today, with the statutory sum fully waived. That's a genuine compromise – it gives you meaningful additional time beyond 60, it reflects your customer cycle more fairly than my original ask, and it's a date I can actually work with from a business perspective.\n\nCan we settle on 75 days? That's my best move, and I genuinely believe it's a fair landing point for both of us. You get the breathing room you need, I get a date that works, and we avoid the escalation that would hurt you far more than it hurts me.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the movement to 75 and the waiver of the statutory sum – genuinely. You've made concessions, and I'm not dismissing that. But I need to push back on the framing here.\n\nYou're right that 90 days is a long extension. It is. But let's be clear about what's actually happening: you're facing a four-day overdue invoice. Yes, it's material to you, but this isn't a collapsed relationship or a customer who's ghosting you. I'm here, I'm transparent, and I'm committing to a firm date based on real cash flow, not vague promises.\n\nFrom my perspective, 75 days still lands me short. Our customer cycle genuinely extends further than that. If I commit to 75 and miss it, I'm not just letting you down – I'm inviting county court action, statutory costs, judgment on my record, and the kind of escalation that damages both of us far more than it helps either. You'd spend months in court process, you'd add costs to a debt that's otherwise straightforward, and you'd put a mark on me that makes it harder for me to secure credit or keep other supplier relationships stable.\n\nI'm a customer to you – presumably a repeat customer, hopefully a valuable one. That relationship has to count for something here. Destroying it over the difference between 75 and 90 days seems disproportionate when I'm being straight with you about what I can actually deliver.\n\nI'll move to 85 days. That's a genuine compromise on my side, and it's a date I can stand behind. But I can't stretch to 75. What does 85 do for you?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 85,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "You're making a fair point about the relationship, and I don't dismiss it. You've been straight with me throughout, and that counts for something – genuinely. I also hear you that 75 still leaves you exposed to a miss, and the consequences of that would be serious for both of us.\n\nI can see we're close. Let me make a final offer that reflects the ground we've covered: I'll hold the full waiver of statutory interest and compensation, and I'm prepared to move to 80 days from today. That's a genuine split between 75 and 85.\n\nEighty days gives you meaningful additional time beyond where I started, it sits much closer to your customer cycle reality, and it's a date I can actually commit to without the cash-flow strain that makes this unsustainable for my business.\n\nI need to be honest with you: I can't stretch further than 80 without putting myself in a position where I'm absorbing costs I can't manage. But at 80 days with the statutory sum fully off the table, I think we have a deal that works for both of us and preserves the relationship going forward.\n\nCan we close on 80 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 80,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I hear you, and I can see you've moved genuinely. Eighty days is closer, and I don't take that lightly. But I need to be candid with you: we're still not quite there.\n\nHere's my position: I can commit to 85 days. That's my firm number, and it reflects the genuine timing of our customer receivable. I know you're under pressure on your side – you've made that clear – but I'm also under real pressure on mine. If I commit to 80 and we miss it, the consequences for me are severe: county court judgment, statutory costs piling on top, a CCJ that sits on my record for six years and damages my access to credit. That's not just inconvenience – that's existential risk for a small business like us.\n\nLet me ask you directly: would you really pursue court action over £600.88? Because that's what happens if we agree to 80 and I miss it. You'd spend months in the process, you'd add legal costs that exceed what you're chasing, and you'd put me in a position where my options narrow to insolvency or defending the claim – neither of which helps you get paid faster.\n\nWhereas at 85 days, with the statutory sum waived, you have certainty, you get your money, and we stay on good terms as a customer relationship.\n\nCan we close on 85 days? I genuinely believe that's the fair landing point here, and it's a date I can honour without creating risk for either of us.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 85,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "You're right – I hear you on the real consequences of a miss, and I understand the CCJ risk isn't abstract for you. You've been straight throughout, and I respect that you're not promising what you can't deliver.\n\nHere's where I land: I'll accept 85 days from today. That's a firm commitment on my side, and I'm holding the full waiver of statutory interest and compensation in place. You get the time you genuinely need based on your customer cycle, I get certainty on a date, and we both avoid the escalation that would cost us both far more than we're negotiating over.\n\nEighty-five days. Principal of £600.88, no statutory sum added. Can we close on that?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 85,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 80,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D5"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

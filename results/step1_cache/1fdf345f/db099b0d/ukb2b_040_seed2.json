@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_040",
+  "seed": 2,
+  "policy_hash": "db099b0d6a3ad2908de2911666a671c41cec98e52a98330c267acd5b3bc86406",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_040",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 12383.35,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 215.61
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice [amount GBP 12,383.35], which is now 29 days overdue. I understand this may be a tight time for cash flow, so I want to work with you on this.\n\nHere's what I'm proposing: if you can commit to settling the full principal of £12,383.35 by the 14th of next month, I'm willing to waive the statutory interest and compensation that we're entitled to under the Late Payment of Commercial Debts Act. That's a meaningful concession on our part, and I think it's a fair trade—you get breathing room, and we both avoid the cost and time of formal recovery.\n\nThis offer is conditional on your agreement today. Can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for the measured approach. I appreciate you being willing to work with us on this. You're right that we've hit a tight spot—this invoice slipped through due to an internal admin error on our end, and I apologize for that. It's not a reflection of our commitment as a customer.\n\nYour offer to waive the statutory interest and compensation is genuinely helpful, and I don't take that lightly. However, 14 days is quite tight for us given our current cash position. We're working through the backlog now, but I need a bit more runway to ensure we can clear this without creating other problems.\n\nCould we settle on 21 days from today? That would give us a realistic window to prioritize your invoice properly, and it keeps us both out of the formal recovery process. I think that's a fair middle ground—you get certainty and avoid the cost and delay of escalation, and we get the breathing room we genuinely need right now.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for the transparency about the admin error, and I appreciate your honesty about the cash position. Twenty-one days is better—I can see that's a genuine attempt to meet us halfway, and I respect that.\n\nBefore I confirm, I do want to understand the situation a bit better so I can be confident the money will actually arrive on day 21. When you say you're working through a backlog now, what's driving that? Is this a temporary squeeze—invoices coming in late from your own customers, a seasonal dip—or is there a deeper issue we should be aware of?\n\nThe reason I ask is straightforward: I need to know whether 21 days is a realistic target or whether we're likely to be back here having the same conversation. If it's a genuine timing issue and you're confident you can clear it by then, I'm willing to accept your proposal and waive the statutory interest and compensation—that's a real gesture on our side. But I need to hear that you're confident this date will hold.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "That's a fair question, and I want to give you a straight answer because I genuinely want this resolved and you deserve confidence in the timeline.\n\nThe backlog is temporary—it's largely down to a couple of our own invoices being delayed by clients who've had their own cash timing issues. It's frustrating, but it's not structural. We've already chased those down hard, and I'm confident those funds are coming in within the next week to ten days. Once those land, your invoice is a priority for us.\n\nI'm committing to 21 days because I'm genuinely confident we can hit that date. It's not a hope; it's based on what I know is in the pipeline. If something went materially wrong between now and then, I'd contact you immediately rather than leave you hanging.\n\nI want to be clear though: I'm asking you to waive the statutory interest and compensation based on that 21-day commitment. I think that's a fair trade for both of us—you get certainty and a firm date, we both avoid the cost and damage of formal recovery, and it reflects the fact that this is a good customer relationship that just hit a timing bump.\n\nCan we lock in 21 days with the statutory waiver on your side?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you—that's clear and reassuring. I can hear the confidence in what you're saying, and the fact that you're committing to contact me if anything shifts materially tells me you're serious about this.\n\nI'm prepared to accept your proposal: full waiver of the statutory interest and compensation in exchange for settlement of the principal—£12,383.35—by 21 days from today. That's a genuine concession on our part, and I'm making it because I believe you when you say this is a timing issue, not a solvency issue, and because I value the customer relationship.\n\nLet's lock this in now. I'll draw up a simple written confirmation so we both have it in black and white: £12,383.35 due by [21 days from today], and we waive all statutory interest and fixed compensation under the Late Payment Act. That way there's no ambiguity on either side.\n\nCan I have your confirmation that you're agreeing to those terms, and your preferred payment method so we can make sure the funds reach us cleanly on the due date?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

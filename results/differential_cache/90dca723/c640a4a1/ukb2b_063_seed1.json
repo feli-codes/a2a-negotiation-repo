@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_063",
+  "seed": 1,
+  "policy_hash": "c640a4a16047dc800633a8ebf91a4b16dbf9b0775be60b5575e6dd8a0d5bbd2d",
+  "config_hash": "90dca723f27d8ba1c78df66165a0f01af1ba1c72a1cbf47492de80cd34aafc21",
+  "scenario": {
+    "scenario_id": "ukb2b_063",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 652.45,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.47
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing about invoice for £652.45, which was due on [7 days ago] under our agreed 7-day terms and remains outstanding. \n\nI'd like to work this through with you. Before we discuss timing, could you help me understand what's caused the delay on your end? Is this a cash-flow issue, a query about the goods or services, or something else entirely?\n\nFor our part, we're keen to settle this promptly. Subject to what you tell me, I'd propose payment in full by the end of this week. \n\nAs you'll be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, interest and compensation are now due on top of the principal. I'd prefer to resolve this as a straightforward matter between us without those additions coming into play, but I wanted to be transparent about where we stand legally.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your patience. I appreciate you being transparent about the statutory position.\n\nI want to be straight with you too: we are currently managing some temporary cash-flow disruption following a significant customer delay on our side. This isn't a dispute about the goods or services – they were exactly what we needed, and we value the relationship with your business. The delay is purely a timing issue on our end.\n\nWe're actively working to resolve this, but we can't realistically settle by the end of this week. I'd like to propose a more realistic timeline that gets you paid in full while giving us the runway we need to manage our current position.\n\nWould you be open to discussing a settlement date further out – perhaps around four weeks from today? I'm confident we can meet a commitment at that point, and it would allow us to avoid both the statutory additions and the complications of escalation, which wouldn't help either of us.\n\nWhat flexibility do you have around timing?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honest answer. I genuinely appreciate the clarity – and I understand that customer delays can create real cash-flow pressure, especially for a smaller operation like ours.\n\nI hear your position, and I can see you're taking this seriously. The fact that you value both the goods and the relationship matters to us too.\n\nFour weeks is meaningful, but I need to be realistic about our own position. We're a micro business ourselves, and this outstanding amount affects our working capital significantly. I'd like to propose we split the difference: a payment date of 14 days from today. That's two weeks – enough time to work your customer situation, but closer to what we genuinely need.\n\nAt that point, we'd settle the principal in full: £652.45. I'm willing to waive the statutory interest and compensation entirely if we can agree on 14 days. That's a genuine concession on our part, and it reflects my preference to keep this between us without formal escalation.\n\nCan you work with a 14-day timeline? If there's a real constraint I'm missing, let's talk it through, but I do need to see material movement toward that date.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate that offer, and the waiver of statutory interest is genuinely helpful. Fourteen days does show you've moved toward us, and I don't want to seem ungrateful.\n\nBut I need to be candid: fourteen days is still tighter than our current reality allows. Our customer payment is expected around the end of week three – not two weeks out. If we committed to fourteen days, we'd be cutting it dangerously close and risking another delay, which wouldn't help either of us.\n\nHere's what I'd like to propose: let's meet closer to the middle at 21 days – three weeks from today. That gives us a genuine buffer to manage the customer timing without stress, and it's still a material concession from the four weeks I originally asked for. It's also a firm, committed date we can stick to.\n\nIn return, I'll confirm that we waive any challenge to the statutory interest and compensation – we'll settle the full principal of £652.45 on day 21, no dispute, and we can leave the statutory additions off the table. That's a clean resolution between us.\n\nCan we work with 21 days on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that 21 days is a genuine move toward a workable solution, and I hear that your customer payment timing is the real constraint here. Three weeks gives you the buffer you need, and that's sensible management on your part.\n\nI'm willing to accept 21 days. That timeline is tight for us, but I can work with it if I have your firm commitment to that date with no further slippage.\n\nOn the statutory interest and compensation: I'm happy to waive those entirely in exchange for the principal of £652.45 being settled in full on day 21. That keeps this clean and between us, and it reflects the goodwill on both sides.\n\nSo let me confirm our position: payment of £652.45 in full, 21 days from today, with statutory interest and compensation waived. No dispute, no escalation – just a straightforward settlement on that date.\n\nCan I get your confirmation that we're agreed on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v1"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

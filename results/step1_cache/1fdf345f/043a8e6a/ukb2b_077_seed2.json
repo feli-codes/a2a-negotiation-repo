@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_077",
+  "seed": 2,
+  "policy_hash": "043a8e6a5a97af3182937242b0d19c4f0f276a57896be4c748f9d7035f7a0d6a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_077",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 253.03,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.08
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing about invoice [reference: as stated], which is now overdue. The principal amount due is GBP 253.03, and it's been outstanding for 1 day beyond our agreed 60-day terms.\n\nI value our working relationship and want to resolve this fairly and quickly. Here's what I propose: if you commit today to paying the full principal of GBP 253.03 within the next 14 days, I'm prepared to waive the statutory interest and fixed compensation in full. That's a genuine concession on my part—one I'm offering in exchange for a firm, dated commitment right now.\n\nCan you confirm payment within 14 days on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for the goodwill gesture on the statutory interest and compensation—I appreciate that.\n\nI want to be straightforward with you: the reason this invoice hasn't been settled yet is an administrative oversight on our end, not a cash flow issue. We're in a healthy position financially, and I'm keen to resolve this promptly. \n\nHowever, 14 days is quite tight for us given our current payment scheduling and commitments. I'd like to propose 30 days from today instead. That gives us a reasonable window to process this through our system without strain, and it's still a meaningful acceleration from the original 60-day terms. \n\nI'm genuinely committed to settling this and maintaining our working relationship. Can we find common ground at 30 days, with the statutory interest and compensation waived as you've offered?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being upfront about this. I'm genuinely glad to hear it's an administrative matter rather than a cash flow concern—that's helpful context and it's exactly the kind of thing we can work through together.\n\nI hear you on the 30-day window. Given that you've confirmed the invoice isn't disputed, you're in a healthy financial position, and this is simply a scheduling matter on your end, I can work with that. Thirty days is a fair and reasonable timeframe, and it shows clear commitment from both sides to resolution.\n\nI'm happy to accept your proposal: GBP 253.03 in full within 30 days from today, with the statutory interest and compensation waived in full as I've offered. That protects both of us—you get certainty without the additional statutory burden, and we can move forward cleanly.\n\nCan I confirm we have a deal on those terms?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

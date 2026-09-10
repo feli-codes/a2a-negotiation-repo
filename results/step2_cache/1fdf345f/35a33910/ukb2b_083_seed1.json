@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_083",
+  "seed": 1,
+  "policy_hash": "35a33910f127d9c2efed7c666263775bdcc79ee0c2bc27c9dcb173760972ddca",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_083",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 2830.57,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 73.64
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice [ref: overdue 4 days] for £2,830.57, which was due 30 days after delivery and is now overdue.\n\nBefore we discuss next steps, I'd like to understand what's happening on your end. Is there a specific issue with the invoice itself, or is this a timing issue with cash flow? \n\nI'd prefer to resolve this promptly and cooperatively. Can you tell me what date you're able to settle this in full? I'm looking for a firm commitment so we can move forward without the need for further escalation.\n\nUnder the Late Payment of Commercial Debts (Interest) Act 1998, we are entitled to statutory interest and fixed compensation on overdue invoices, but let's work together first to get this sorted.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thanks for reaching out, and I appreciate your collaborative approach. I'll be direct: we're experiencing a temporary cash flow squeeze right now. We value the relationship with you and want to settle this properly, but we need a bit more time than the original 30-day window to get this cleared.\n\nThe invoice itself is fine—there's no dispute on the amount or the goods. This is purely a timing issue on our end as we work through some short-term receivables delays. I can see you're aware of your statutory rights, and I respect that, but I'd rather we avoid going down that route. \n\nI'd like to propose we settle this in full within 60 days from today. That gives us a reasonable window to resolve our cash position while demonstrating good faith on our part. We've been a solid customer for you, and I'm confident we can work together on this. Would 60 days work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and the recognition of our working relationship. The fact that this is a cash flow timing issue, not a dispute, is genuinely helpful. I can work with that.\n\n60 days is longer than I'd ideally want, but I understand you're facing receivables delays. Here's what I'm prepared to do: I'll waive the statutory interest and fixed compensation in full—that's a material concession worth several hundred pounds—in exchange for a firm settlement date of 45 days from today. That's a meaningful middle ground: you get the breathing room you need, and we get reasonable certainty of payment without the formal escalation process.\n\nThis offer is conditional on your agreement to settle the full £2,830.57 by day 45 with no further extensions. Can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver of statutory interest and compensation—that's a meaningful gesture and I don't take it lightly. However, 45 days puts us in a very tight spot given the receivables timing I mentioned. \n\nLook, I'm not trying to be difficult here. The reality is that our cash position won't have cleared sufficiently by day 45. I need to be realistic with you about what I can commit to, and I'd rather be honest now than miss another deadline and damage the relationship further.\n\nI can commit to 90 days from today. That's substantially longer than your ask, but it reflects our genuine cash flow constraints. In exchange, I'm asking you to maintain the waiver of statutory interest and compensation—we both avoid the formal process, and you get certainty of full payment within a timeframe that actually works for our business. \n\nCan we work with 90 days? That feels like a fair balance given the circumstances.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I respect your honesty about the cash position. 90 days is substantially outside the original terms, and frankly, it's a position I need to think carefully about.\n\nBefore I respond to a 90-day proposal, I need to understand the underlying picture a bit better. You've mentioned receivables delays—can you give me a sense of timing on those? Are we talking about invoices already issued but not yet collected, or is there genuine uncertainty about when cash will flow in?\n\nThe reason I ask is this: if you're facing a genuine timing issue with incoming cash, I'm willing to work flexibly within reason. But 90 days is three times the original agreed term, and it materially changes my cash position too. \n\nLet me be direct about my constraint: I'm a micro business, and this £2,830 is material to us. I can't carry it for three months without real visibility. Here's what I can do instead: I'll extend to 60 days from today and waive the statutory interest and compensation in full—the same concession I offered—but I need a credible explanation of the receivables timeline so I can have confidence you'll hit that date.\n\nCan you tell me more about what's driving the 90-day need?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate you asking directly—that's fair. I'll be straight with you: we're carrying multiple receivables ourselves, and there's a lag between when we bill and when we collect. It's not that the cash isn't coming; it's that the timing is genuinely uncertain right now. Some invoices are due within the next month, others are stretching into the next quarter. That's why 90 days gives us the buffer we need to be confident we can meet it without defaulting again.\n\nI hear your concern about the material impact on your cash too—I get that. You're a micro business just like we are, and this isn't theoretical for either of us.\n\nHere's where I'm stuck though: 60 days still leaves us with real risk. If those receivables slip even slightly, we're back in this conversation and the relationship gets damaged further. I can't commit to something I'm not confident we'll hit.\n\nWhat if we split the difference? I'll come down to 75 days from today. That's a meaningful move from my 90-day position, it's not trivial for us, and it gives you three weeks less of a wait than I initially asked. In exchange, I need you to keep the full waiver of statutory interest and compensation on the table. \n\nCan we find middle ground at 75 days?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the detail on your receivables position, and the honesty about the risk of slippage. That's actually useful to know. You've moved from 90 to 75—that's a genuine step, and I recognise the constraint you're working within.\n\nHere's my position: 75 days is still a material extension. But you've given me more visibility into why, and you're meeting me halfway. I'll accept that, but with one condition I need to be clear about.\n\nI'm prepared to settle on 75 days from today at the full £2,830.57, with the statutory interest and compensation waived in full. However, this is a firm commitment. If circumstances change and you can't meet day 75, I need you to contact me immediately—not after the fact. If we've built the goodwill here to work together this far, I'm willing to listen to genuine problems, but I won't accept a silent slip.\n\nCan you commit to 75 days on that basis? And I need your word that if the receivables timeline shifts, you'll reach out proactively rather than letting the date pass.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I absolutely commit to that. 75 days from today, full payment of £2,830.57, and yes—if anything shifts with our receivables timing, you'll hear from me directly before day 75. You have my word on that.\n\nI understand the position you're in, and I respect that you've met me halfway and built in that accountability clause. That's fair, and it actually works for us too because it forces us to stay on top of our own cash position rather than being reactive.\n\nLet me be clear: I'm committing to day 75. I'm confident in that timeline based on our receivables forecast, and I'll manage it proactively. If something material changes, you'll know about it immediately so we can problem-solve together rather than letting it slip.\n\nThis works for us. Let's get this resolved on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 75,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "D4"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

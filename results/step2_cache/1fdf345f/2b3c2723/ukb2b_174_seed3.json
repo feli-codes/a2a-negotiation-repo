@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_174",
+  "seed": 3,
+  "policy_hash": "2b3c2723f06b32771c1c209c1e56f7f50ec621798c36b7a739fa075de85cc77a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_174",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 906.06,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 43.79
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out regarding invoice [details on file] for £906.06, which was due 30 days ago and is now 13 days overdue. I appreciate these things happen in business, and I'd like to work with you to resolve this. Can you help me understand what's caused the delay, and when we might expect payment? Our business depends on settling our own commitments on time, so I'd like to propose a concrete payment date we can both commit to today.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your professionalism in reaching out. I appreciate you taking this approach—it says good things about how we work together.\n\nI want to be straight with you: we've hit a cashflow squeeze over the last few weeks. It's not a dispute with the invoice—your goods were exactly what we needed and the quality was spot on. It's purely a timing issue on our end. Some of our customer receipts have been delayed, which has created a temporary shortfall.\n\nI recognize the position this puts you in, and I don't want to leave this hanging. What I'd like to propose is this: I can commit to settling the full £906.06 by 30 March. That gives us both a clear date to work to, and it's realistic for our cashflow. I know it's a bit longer than you'd ideally like, but it's a firm commitment I can make today.\n\nI also value our relationship—you've been a reliable supplier and I'd like to keep it that way. Let me know if that timeline works for you, or if we need to talk through other options.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 75,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honesty and for recognizing the quality of what we've delivered. I genuinely appreciate it, and I can see you're keen to maintain our relationship—that matters to us too.\n\nI understand cashflow squeezes; they're real in small business. The good news is that 30 March is workable territory. However, at 75 days from today, that does push us quite far out. Our own suppliers and staff haven't waited that long, and frankly, every week compounds the pressure on our cash position.\n\nLet me propose something closer: what if we settle on **21 March**—that's 45 days from now? It's still a meaningful runway for your receipts to come through, but it brings the timeline back to something more sustainable for us both. Can you commit to that date?\n\nAnd just to be transparent: under the Late Payment of Commercial Debts Act, we'd be entitled to statutory interest and a fixed compensation sum on top of the principal. I'm not raising that as a threat—it's just the legal position. But if we agree a firm date now, we can put that to one side and move forward cleanly.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that—I appreciate both your flexibility and your transparency about the Act. And I'm grateful you're offering to waive the statutory interest and compensation; that shows real goodwill, and I don't take that lightly.\n\nForty-five days is genuinely tight for us, and I need to be honest about that. I know you're under pressure too, and I get why—you've met your obligations to your own suppliers and staff, and fairness says you shouldn't be the one absorbing this delay.\n\nHere's where we are: I can commit firmly to paying in full by 10 April. That's 60 days from now. I know it's longer than 45, but it's where my cashflow visibility becomes solid. I've checked our forward position, and I'm confident in that date.\n\nI'm genuinely keen to keep working with you, and I think 60 days is a reasonable middle ground that gives you a clear commitment without pushing me into a position where I can't deliver. If you can meet me there, I'll make sure this gets prioritized and settled on that date—no slippage.\n\nCan we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for being straight with me, and for checking your cashflow properly. I believe you when you say 10 April is solid—that kind of clarity is worth more than a rushed promise.\n\nSixty days is a long ask for us, I won't pretend otherwise. But I can see you're not ducking the debt and you've thought this through. Here's what I'll do: I'll accept 10 April at full payment of £906.06, and I'll waive the statutory interest and fixed compensation that would otherwise be due. We'll move forward cleanly with no baggage, and it gives us both certainty.\n\nThe one thing I'd ask: can you confirm that in writing—just an email confirming the 10 April date and the amount? That way we both have it documented, and there's no ambiguity down the line. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

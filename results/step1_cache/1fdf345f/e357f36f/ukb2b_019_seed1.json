@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_019",
+  "seed": 1,
+  "policy_hash": "e357f36f5a4c29c54faf0c17156173c85bc43ac0367d95ef6a007d84af2a2139",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_019",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 19643.2,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 650.14
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out regarding invoice GBP 19,643.20, which is now 87 days overdue against agreed 90-day terms. The principal amount remains outstanding and undisputed, so I'd like to work with you to get this resolved quickly.\n\nBefore I propose a path forward, I'd find it helpful to understand what's driving the delay on your end. Are there any issues with the goods or services delivered, or is this a cash-flow matter we can work around? Once I understand where you are, I'd like to propose a concrete settlement date so we can move this off both our desks.\n\nI should mention in passing that under the Late Payment of Commercial Debts Act, the debt does carry entitlement to statutory interest and compensation, but my preference is to resolve this pragmatically between us rather than escalate. So let's talk through what works for you.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out. I appreciate the measured tone and the offer to work pragmatically on this. Let me be direct about where we stand.\n\nThe invoice itself is in good order—no disputes on the goods or services. The delay is entirely a cash-flow matter on our side. We've had some unexpected disruptions to our operations in the last few weeks that have compressed our available funds, and while we're confident the situation will improve, we simply can't settle the full amount immediately without creating serious problems for our own commitments.\n\nThat said, this is absolutely a priority. You're an important supplier to us, and we want to maintain the relationship. I'd like to propose a structured settlement: we can commit to full payment within 60 days from today. That gives us breathing room to restore cash position while keeping the resolution well within a reasonable timeframe.\n\nI'm also willing to discuss whether the statutory interest and compensation can be set aside if we can lock in a firm date and stick to it—I think that's fair value for both of us if we close this cleanly.\n\nCan you work with a 60-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness and your commitment to the relationship. I can see that you're treating this seriously and I want to work with you on that basis. Cash-flow disruptions are real, and I'm glad to hear the underlying business issue is temporary and the goods themselves are in order.\n\nSixty days is a material extension beyond the original 90-day terms—we're already 87 days in, so you're asking for another two months. That's a significant ask for a small business like ours, and it does impact our own cash position. That said, I hear that you're willing to close this cleanly and drop the statutory claims if we can lock in a firm date.\n\nLet me propose a middle ground: settlement within 35 days from today. That gives you another month to stabilize your position—roughly double what you're currently overdue—while keeping the debt moving. If you can commit to that date with certainty, I'm prepared to waive the statutory interest and compensation in full. That's genuine value on the table for you, and it keeps us both moving forward as partners.\n\nCan you work within 35 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that offer, and the waiver of statutory interest is genuinely valuable. You're right that we're asking for material extension, and I respect you pushing back on that.\n\nThirty-five days is tight for us given where we are operationally. The disruption we're facing isn't resolved that quickly, and committing to that date would force us into difficult choices elsewhere. However, I hear you that you can't sit on this indefinitely, and I don't want to waste time with unrealistic asks.\n\nLet me meet you closer to the middle. Can we settle on 50 days? That's still a meaningful acceleration for you—another month beyond the original terms—but it's a date I can genuinely commit to with confidence rather than hoping we land it. In return, I'm willing to accept the waiver of statutory interest and compensation you've offered, and I'll confirm the settlement in writing with a firm payment date so you have certainty.\n\nFifty days gives us both something: you move the debt significantly, and I get the runway I actually need to execute this without creating chaos on my end. That's a workable partnership position. Can we land on 50?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that you're meeting me in the middle, and I hear that 50 days is a real commitment rather than a hope. That matters to me—I'd rather have a date you can actually hit than chase a target that slips. The written confirmation is valuable too, and that's exactly the kind of partnership approach I'm looking for.\n\nFifty days is still material. We're already substantially overdue, and adding another two weeks beyond my 35-day proposal does press us. But you've been straight with me about your constraints, you're treating this as a genuine priority, and you're willing to lock in the date in writing. That's the kind of business relationship I want to maintain.\n\nI can work with 50 days. In exchange, I'm prepared to waive the statutory interest and compensation in full—no clawback, no hidden charges. You get certainty of what you owe, and we both move forward cleanly. Please do get that confirmation in writing to me once we close this conversation, and make sure it flags the 50-day settlement date clearly.\n\nLet's get this done.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

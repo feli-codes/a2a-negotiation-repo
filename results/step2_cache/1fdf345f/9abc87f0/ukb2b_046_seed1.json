@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_046",
+  "seed": 1,
+  "policy_hash": "9abc87f01a65da0cb6eace49b8fcba570a77057584f65a22df5ff9d7e0948ac5",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_046",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3838.42,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 89.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking the call. I'm reaching out regarding invoice [details on file] for GBP 3,838.42, which was due 30 days from delivery and is now 16 days overdue. We value our relationship and want to resolve this straightforwardly. Before we discuss payment terms, could you help me understand what's causing the delay? Is there an issue with the invoice itself, or are there cash-flow constraints we should work around? Once I understand where you stand, I'd like to propose a concrete payment date we can both commit to.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your professional approach to this. I appreciate you reaching out directly.\n\nLet me be straightforward with you: the invoice itself is entirely in order—no dispute there whatsoever. The delay is purely a matter of cash-flow timing on our end. We've had some significant working capital pressures recently due to project timing and client payment schedules that have shifted. It's a temporary situation, but it means we can't settle this in the immediate term without creating serious operational problems.\n\nThat said, I want to find a solution that works for both of us. You're an important supplier to us, and we value the relationship. We're not trying to dodge this debt—we fully intend to pay every pound—but we do need a realistic runway.\n\nGiven our current situation, I'd propose we settle this invoice in full by the end of August. That gives us roughly 90 days from now to work through our cash cycle and fulfil this obligation properly. I believe that's a fair ask given our track record together, and it gets you certainty without us having to make a choice we can't sustain.\n\nWhat does that timeline look like from your perspective?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity—I genuinely appreciate your honesty about the cash-flow situation and your commitment to the debt itself. That helps us have a real conversation.\n\nHowever, 90 days is substantially beyond what we can accommodate. We're a small business, and this sum represents real working capital for us. Sixteen days overdue is already putting pressure on our own operations. I need to find a middle ground that reflects both the seriousness of the agreed terms and your genuine constraints.\n\nLet me propose this: settlement by the end of July—roughly 60 days from now. That still gives you a meaningful runway to work through your cash cycle, but it brings payment much closer to where our agreement contemplated. It's a fair compromise that keeps your operating headroom while respecting our position as a creditor.\n\nI should also flag that as this debt moves further into arrears, we're incurring statutory interest and compensation entitlements under the Late Payment Act. Those are accruing whether we discuss them or not, but I'd much rather settle the principal cleanly at 60 days than escalate this further down the road.\n\nCan you work with a July settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate you working with me on this, and I understand the pressure you're under—a small business genuinely does feel a 16-day delay more acutely than a larger firm would. That's fair.\n\nSixty days is tighter than I'd hoped, but I hear you, and I want to find a way to make this work. Let me be direct: I can commit to settlement by end of July. That's a solid timeline for us, and it signals good faith on both sides.\n\nOn the statutory interest and compensation you've mentioned—I fully acknowledge those are accruing and that you have every right to them. For now, I'd like to keep the focus on getting the principal settled cleanly. If we hit that date, we can discuss the statutory sum at that point; if there's any slippage on my end, those entitlements obviously remain live and you should pursue them without hesitation.\n\nSo yes—I can work with July. Let's lock that in. Does end of July work as a formal settlement date?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

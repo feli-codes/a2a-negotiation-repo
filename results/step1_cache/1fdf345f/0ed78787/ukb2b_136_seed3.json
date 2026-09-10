@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_136",
+  "seed": 3,
+  "policy_hash": "0ed787879ed9d9608e011dde795c18ee6af07168123997d653b900f00fa5508e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_136",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 1370.58,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.29
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm writing regarding invoice [Reference] for £1,370.58, which was due 60 days ago and is now 12 days overdue. We've not yet received payment. I'd like to work with you to resolve this promptly. Can you help me understand what's causing the delay on your end, and when we can expect settlement? I'd propose paying within the next 14 days—that would be fair to both of us and get this sorted quickly.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your professional approach to this. I understand your position—the invoice is indeed overdue, and I want to resolve this with you. Let me be candid: we're currently working through a significant cashflow challenge that's affected our payment cycle across several obligations. However, this is temporary, and we're actively managing our position.\n\nFourteen days isn't realistic for us right now, but I don't want this to become a protracted issue for either side. We value your supply partnership and want to keep this relationship intact. I'd like to propose a more workable timeline: could we agree to settle this within 90 days? That gives us time to manage our immediate pressures while demonstrating our good faith commitment to clear the debt. \n\nI'm keen to find a solution that works for both of us without escalation—let's see if we can find middle ground here.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cashflow challenge, and I do value our partnership too. Ninety days is too long—at that point we'd be looking at a quarter of a year with no recovery, and the debt would be nearly four months overdue. That's not sustainable for a business our size.\n\nHowever, I hear that you're managing through a difficult patch and want to keep this relationship. So here's what I'm prepared to do: I'll waive the statutory interest and fixed compensation in full—that's a material concession worth recognizing—but I need a firm commitment to settle the principal of £1,370.58 within 30 days. That's a genuine middle ground: you get immediate relief from the statutory sum, and we get a prompt resolution that's realistic for your position without leaving us in limbo.\n\nThirty days from today. Can we agree on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that concession on the statutory interest and compensation—that's substantial and it doesn't go unrecognized. And I hear your point about the timeline; you're right that four months overdue creates real strain on a micro business.\n\nThirty days is tight for us, but I recognize we need to move toward closure here. Our cashflow position should improve materially within that window, and I'd rather commit to something I'm confident we can deliver than make a promise I might struggle to keep. \n\nI can commit to full settlement within 30 days from today. Let's get this resolved on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

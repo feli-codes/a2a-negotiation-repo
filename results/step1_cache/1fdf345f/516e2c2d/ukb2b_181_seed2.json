@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_181",
+  "seed": 2,
+  "policy_hash": "516e2c2d0d11cdb419b029852e820653fc4a4628d978f29f9ca88283fcf7c00a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_181",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 1889.71,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 99.2
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding our invoice of GBP 1889.71, now 48 days overdue on agreed 60-day terms.\n\nThe full principal remains outstanding. As you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum from the due date, plus a fixed compensation sum. These amounts are now accumulating daily.\n\nMoreover, our reasonable costs of recovery—correspondence, administration, and the like—are themselves recoverable from you as part of the debt.\n\nWe need payment in full, comprising the principal, accrued statutory interest, and the fixed compensation. I am prepared to discuss timing, but the statutory entitlements will not be waived or reduced.\n\nWhat is your position on settling this matter?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for bringing this to my attention. I acknowledge the invoice and the debt. I fully understand the position under the Late Payment Act and the accruing statutory interest and compensation—that's not in dispute and I take it seriously.\n\nI want to be straightforward with you: we are currently experiencing a temporary disruption to our cash flow, which is why payment hasn't been made on schedule. This is a near-term situation, not a structural problem. We remain a reliable customer and partner, and I'm keen to resolve this in a way that works for both of us.\n\nI'm not in a position to settle the full amount immediately, but I can commit to a structured repayment. I'd like to propose payment in full—principal, accrued statutory interest, and the fixed compensation due to you under the Act—within 90 days from today. That gives us a reasonable runway to stabilize our position while ensuring you receive what you're owed without further delay beyond that point.\n\nI think that's a fair middle ground. Can we work with a 90-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your acknowledgement of the debt and the statutory position. That's helpful and sets a constructive tone.\n\nI hear that you're facing a temporary cash-flow disruption. That's a real constraint and I understand the position. However, 90 days takes us to nearly four months from the original due date—which is a long window for us to wait, particularly given that the debt is already 48 days late and the statutory interest continues to accrue daily.\n\nLet me ask: what is the realistic runway for your cash position to stabilize? Is there a sooner point at which you could settle the full amount—say, within 45 days, or even 60 days from today? That would still give you meaningful breathing room while demonstrating good faith on your side and reducing the cost to you of further accrual.\n\nIf 90 days is truly the minimum you can commit to, I'll need to understand more about what's driving that timeline, because at this stage I need to be confident that we'll reach settlement and not face further slippage.\n\nWhat would 45 or 60 days look like for your cash position?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you engaging directly on this—it's the right way forward.\n\nYou're right to push back on 90 days, and I hear the concern about further accrual and delay beyond the original due date. That's fair.\n\nLet me be honest about our runway: a 45-day settlement is genuinely difficult for us given the nature of our current disruption. We've had a significant client payment delayed unexpectedly, which has compressed our liquidity more sharply than anticipated. However, 60 days from today is achievable. That takes us to late September, and by that point our position should have stabilized sufficiently for us to settle the full amount—principal, accrued statutory interest, and the fixed compensation due under the Act.\n\nI recognize that's still longer than you'd ideally prefer, but it's materially better than 90 days, and it's a date I can genuinely commit to without risk of further slippage. We're a small firm, like you, and I value this relationship; I'm not going to over-commit and then ask for more time.\n\nWould you be willing to settle on 60 days from today? That demonstrates real progress toward resolution while giving us the certainty we need to deliver on our commitment.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the realism. A delayed client payment is exactly the kind of near-term disruption you described, and I can see why that compresses your runway. I also value the relationship and the fact that you're committing to a specific date without hedging—that carries weight with me.\n\nSixty days from today is materially better than 90, and it's a workable settlement point. You'll have the certainty you need, and we'll have a clear commitment to full payment of principal, accrued statutory interest, and the fixed compensation due.\n\nI'm prepared to accept 60 days from today for full payment. One thing I'd ask: please confirm that you're committing to the full amount including all accrued statutory interest and the fixed compensation sum as it stands on settlement day. I want to avoid any ambiguity on that front.\n\nCan you confirm that understanding, and shall we nail down the terms in writing?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 60,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

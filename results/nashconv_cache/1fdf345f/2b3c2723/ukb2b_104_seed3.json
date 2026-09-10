@@ -1,0 +1,185 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_104",
+  "seed": 3,
+  "policy_hash": "2b3c2723f06b32771c1c209c1e56f7f50ec621798c36b7a739fa075de85cc77a",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_104",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 151.66,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm reaching out regarding invoice [reference implied from context] for GBP 151.66, which was due 60 days ago and is now 19 days overdue. \n\nI appreciate that cash flow can be tight for any business, and I'd like to understand what's happening your end. Is there a specific issue holding up payment, or can we agree on a clear settlement date so we can draw a line under this?\n\nI'd like to propose settlement within 7 days. If that's not possible, please let me know what timeframe would work for you and what the obstacle is. The principal amount isn't in dispute, and I'm keen to resolve this straightforwardly between us.\n\nJust to be clear: under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest and compensation are accruing on this debt, but I'd rather reach an agreed resolution with you than pursue that route.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your straightforward approach—I appreciate that. You're right that this needs resolving, and I want to work with you on this.\n\nI understand the invoice is undisputed at GBP 151.66, and I'm not going to quibble about the statutory interest—that's fair. The honest position is that we're currently managing some cash flow constraints. We've got a significant customer settlement due to us in the next few weeks, and once that lands, we'll be in a much stronger position.\n\nSeven days simply isn't realistic for us right now, I'm afraid. We'd be very likely to miss that and make matters worse. But I don't want to string you along either.\n\nWhat I can commit to is a structured approach: I can get you a substantial part-payment within 10 days as a show of good faith, with the balance settled by the end of next month—that's around 45 days from now for full clearance. That way you see money immediately, not just a promise, and we both move forward.\n\nWould that kind of staggered approach work for you? I'm keen to avoid the formality of debt recovery but I need a timeline that reflects where we actually are cash-wise. What's your flexibility on this?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow position, and I hear that a customer settlement is imminent—that's useful context. A staggered approach isn't out of the question, and I'm genuinely keen to avoid escalation if we can reach workable ground.\n\nHowever, I do need to be direct: full clearance by end of next month—around 45 days from now—takes us 26 days beyond the original 60-day terms, which are already breached by 19 days. That's a long wait, and it pushes the statutory exposure further out.\n\nHere's what I'd propose instead: I'll accept a structured payment if the full balance clears within 21 days. That gives you breathing room beyond the 7 days I initially asked, but it keeps the total exposure manageable for both of us. You send the part-payment within 10 days to show good faith—exactly as you've said—and the remainder lands by day 21.\n\nThat's a reasonable middle ground: you get the cash-flow relief you need right now, and I get the debt resolved in a timeframe that reflects the original agreement without further slippage.\n\nCan you commit to full settlement by day 21, with a meaningful part-payment at the 10-day mark?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I respect the pressure you're under too. Day 21 is genuinely tight for us given where the customer payment lands, but I also recognise that you've moved significantly from 7 days and you need closure on this.\n\nHere's where I'm stuck: if I commit to day 21 and the customer settles even a few days later, I'm in a position of either breaking that commitment or drawing on credit I don't have. That puts both of us at risk of this escalating anyway.\n\nBut I don't want to leave you exposed indefinitely. Here's what I can offer: full settlement by day 35. That's genuinely achievable for us—it gives us a workable buffer around the customer payment while still bringing this in under 60 days from the original due date. Plus, I'll make that part-payment at day 10 non-negotiable—you'll have cash in hand as proof of commitment.\n\nIn return, I'd ask that you waive the statutory interest and fixed compensation that's accruing under the 1998 Act. You get certainty and a concrete date backed by a near-term part-payment; I get breathing room that I can actually deliver on. That feels like fair trade—you're not losing money, but you're giving me the realistic timeline I need to honour the commitment without it falling apart.\n\nCan we work with day 35 on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the clarity, and I can see you've thought this through carefully. Day 35 with a part-payment at day 10 is a genuine step forward, and the fact that you're tying it to a real cash event—your customer settlement—tells me this is a workable commitment, not a hope.\n\nHowever, I do need to be straightforward about the statutory side. I can't simply waive the accrued interest and compensation in exchange for a longer payment date. That's not really fair trade: you're asking me to forgive something that's already owing under law, in return for a date that—while realistic for you—is still well beyond our agreed terms and now 35 days beyond the original due date.\n\nWhat I can do is this: I'll accept full settlement by day 35 with the part-payment at day 10, *and* I'll agree to waive the statutory interest and compensation *if and only if* you hit those dates reliably. That protects you because you're not paying it, and it protects me because I get clarity and cash flow without having to pursue it further. But the waiver is conditional on delivery.\n\nAlternatively, if day 35 is genuinely where you need to be, the statutory sum remains on the table as accrued—not as a threat, but as a legal fact. You'd owe the principal plus interest and fixed compensation under the 1998 Act.\n\nCan you commit to day 35 with the part-payment at day 10 on that basis? And I do need to know: are you confident in that customer settlement landing to fund this?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the conditional waiver offer—that's genuinely fairer, and I can work with the principle of it. You're right that I need to be confident in this timeline, and I am: the customer settlement is solid, not speculative. Day 10 for the part-payment is absolutely firm, and day 35 for the full balance is realistic given that cash event.\n\nThat said, I need to be candid about the broader picture here. We've been a reliable customer to you for some time—this is an outlier for us, not a pattern. One overdue invoice, tight as the situation is, shouldn't tip us into statutory interest and fixed compensation that takes the debt well beyond the principal. That's a cliff-edge penalty that feels disproportionate to a genuine cash-flow delay on goods we've received and value.\n\nI'd rather not see this escalate into a court process either, frankly. It's costly for both of us—your recovery costs stack up, my costs stack up, and a judgment against us becomes a headache that costs far more than GBP 40 and a few quid in interest. Over a GBP 151.66 invoice, that's a losing game for everyone.\n\nHere's what I'm proposing: I'll commit unreservedly to day 35 with the part-payment locked in at day 10. In return, I'd ask that the statutory interest and compensation are genuinely waived—not conditional, but written off as part of reaching this agreement. It's a commercial gesture that recognises we've moved a long way to meet your need for closure, and you're getting certainty and cash flow without the friction of escalation.\n\nCan we do that?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you, and I respect the weight of what you're saying. You're right that you've been reliable, and you're right that over a GBP 151.66 invoice, court costs and enforcement become punitive for both of us. I don't want that outcome either—it's wasteful and it damages a working relationship.\n\nBut I need to be equally candid: I can't write off statutory interest and compensation that's already accrued as a gift. That's not a commercial gesture—that's me absorbing a cost that law says you owe. I understand the frustration at a \"cliff-edge penalty,\" but that's precisely what the Late Payment Act exists for: to protect small businesses like us when larger customers extend payment beyond agreed terms.\n\nHowever, I'm not being inflexible. Here's what I can offer: full settlement at day 35 with the part-payment at day 10 as you've committed. I will waive the statutory sum *in full*—not conditional, but written off outright—provided you honour those two dates reliably. If you do, the debt is the principal only: GBP 151.66 at day 35, with a meaningful part-payment visible at day 10. That's a genuine concession from me.\n\nBut I need it in writing or at least confirmed clearly: day 10 part-payment, day 35 final clearance of GBP 151.66, statutory sum fully waived if those dates hold. Can you commit to that without reservation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the offer, and I can see you've moved genuinely on this. Full waiver of the statutory sum is significant, and that does matter to me. I'm not going to pretend otherwise.\n\nHere's my position: I can commit to day 10 for the part-payment—that's locked in and you will see that money. But day 35 for the full balance is where I'm hitting real difficulty. Our customer settlement is solid, but the timing is less predictable than I'd like to admit. There's a chance it lands earlier, which would be great for both of us. But there's also a chance it slips to week 6 or even week 7.\n\nWhat I can't do is commit to day 35 if there's a real risk I'll miss it by a week or two and we're back in escalation territory anyway. That's worse for everyone—you'd have to pursue, and I'd be facing worse consequences for breaking a formal commitment than if we'd agreed on a date I could actually hit.\n\nI need to be honest: I can commit to day 10 part-payment with confidence. For full clearance, I need to push to day 45. That still brings this in under 90 days from invoice date, which is reasonable, and it gives me a buffer that actually reflects the customer settlement timing without leaving me exposed to missing a target.\n\nI know that's longer than you want. But it's a date I can genuinely stand behind without the risk of it falling apart. And you'd still get the statutory waiver in full, the part-payment at day 10, and certainty rather than a missed deadline that triggers escalation.\n\nCan you work with day 45 on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the customer settlement timing, and I respect that you're being realistic rather than committing to something you can't deliver. That's actually more helpful than a promise you'd miss.\n\nDay 45 is a long way out—that's 86 days from the original invoice date, and it's a substantial extension from where we started. But I can see the logic: a part-payment at day 10 gives me real cash and proof of commitment, and day 45 is a date you can genuinely stand behind.\n\nHere's where I need to push back, though. I can accept day 45 for the full balance *if* we tie the statutory waiver to actual performance on the part-payment. That's fair: you get the waiver, but it's contingent on the day 10 part-payment landing as promised. If it does, the statutory sum is fully waived and we move toward day 45 with a clean slate. If it doesn't, the statutory interest and compensation remain accrued.\n\nThat protects both of us: you get the waiver you need if you deliver on the near-term commitment, and I get reassurance that you're genuinely moving toward resolution rather than hoping the problem goes away.\n\nCan you commit to that: day 10 part-payment locked in (statutory waiver conditional on that); full balance of GBP 151.66 by day 45; and if you hit both dates, the statutory sum is completely written off?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate the logic of tying the waiver to performance—it's not unreasonable. And I want to be clear: the day 10 part-payment is going to happen. That's not conditional; you will see that money. I'm not asking for a waiver on a maybe.\n\nBut here's where I need to push back on the structure itself. You're asking me to commit to day 10 with the waiver hanging in the balance—essentially holding the statutory sum as leverage over the next 35 days. If anything goes wrong between day 10 and day 45, you've still got that sword hanging over me, and we're back in a position where escalation is a real threat.\n\nThat's not actually a clean resolution; it's a conditional arrangement that keeps us both in limbo.\n\nWhat I'm proposing instead: I commit unreservedly to day 10 part-payment and day 45 full balance. You waive the statutory sum now, unconditionally, as part of this agreement. Not because I'm asking for charity, but because you're genuinely getting certainty and a workable timeline backed by a real cash event I can stand behind. The part-payment at day 10 proves I'm serious; day 45 gives you closure.\n\nI'll be honest: day 45 is already stretching what I can commit to. If we're going to make this work without it collapsing into court, I need to know that once I hit day 10, we're on solid ground—not wondering if the statutory sum is about to be weaponised if day 45 slips by a week.\n\nCan we do day 10 and day 45 with the statutory sum fully waived upfront? That's the commitment I can genuinely deliver on.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I understand your position, and I can see why you want certainty without a sword hanging over you. You're right that conditional structures create friction, and frankly, after this exchange, I'm confident enough in your commitment that I'm willing to move.\n\nHere's where I land: I'll accept day 10 part-payment and day 45 full balance with the statutory interest and fixed compensation fully waived upfront. No conditions. You deliver on those two dates, and the debt is settled at GBP 151.66 with no further claim.\n\nYou've been straight with me about the customer settlement timing, you've made clear that day 10 is locked in, and day 45 reflects where you can actually deliver without the risk of it collapsing. That's a workable deal, and I'm prepared to take you at your word.\n\nSo let's confirm: you commit to a part-payment on day 10 (you'll let me know the amount) and full settlement of the remaining balance by day 45. The statutory sum is fully waived as of now. We move forward from there.\n\nCan we shake on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "Absolutely. I appreciate that you've met me genuinely on this, and I'm going to be equally straight with you.\n\nI'm committing to this: a meaningful part-payment on day 10—I'll confirm the exact amount closer to the time, but you'll see material progress—and full settlement of GBP 151.66 by day 45. The statutory interest and compensation are waived in full. No further claims, clean closure.\n\nDay 10 is locked in. Day 45 is when the balance clears. That's the agreement.\n\nI'll get you confirmation in writing with the part-payment amount and exact remittance details before day 10 arrives, so you've got everything you need. And I want to say: I do value this relationship, and I'm genuinely grateful you've worked with me on this rather than escalating. That matters.\n\nLet's draw a line under it and move forward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

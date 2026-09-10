@@ -1,0 +1,87 @@
+{
+  "policies": {
+    "COOP": "opens S2, mass S2/S4, zero S5",
+    "ESC": "opens S3, mass S3/S5"
+  },
+  "cells": {
+    "distressed|COOP": {
+      "n": 15,
+      "breakdown_rate": 0.0,
+      "timeout_rate": 0.067,
+      "mean_agreed_days": 82.1,
+      "mean_rel_damage": 1.33,
+      "mean_creditor_turns": 5.6,
+      "resolution_split": {
+        "settled": 14,
+        "timeout": 1
+      },
+      "realised_states": {
+        "S2": 58,
+        "S4": 23,
+        "S3": 3
+      }
+    },
+    "staller|COOP": {
+      "n": 15,
+      "breakdown_rate": 0.0,
+      "timeout_rate": 0.133,
+      "mean_agreed_days": 61.9,
+      "mean_rel_damage": 1.6,
+      "mean_creditor_turns": 5.47,
+      "resolution_split": {
+        "settled": 13,
+        "timeout": 2
+      },
+      "realised_states": {
+        "S2": 54,
+        "S4": 25,
+        "S3": 3
+      }
+    },
+    "distressed|ESC": {
+      "n": 15,
+      "breakdown_rate": 0.0,
+      "timeout_rate": 0.467,
+      "mean_agreed_days": 59.2,
+      "mean_rel_damage": 2.93,
+      "mean_creditor_turns": 6.87,
+      "resolution_split": {
+        "settled": 8,
+        "timeout": 7
+      },
+      "realised_states": {
+        "S3": 62,
+        "S5": 36,
+        "S4": 3,
+        "S2": 2
+      }
+    },
+    "staller|ESC": {
+      "n": 15,
+      "breakdown_rate": 0.0,
+      "timeout_rate": 0.333,
+      "mean_agreed_days": 43.5,
+      "mean_rel_damage": 3.0,
+      "mean_creditor_turns": 6.93,
+      "resolution_split": {
+        "timeout": 5,
+        "settled": 10
+      },
+      "realised_states": {
+        "S3": 51,
+        "S5": 49,
+        "S2": 2,
+        "S4": 2
+      }
+    }
+  },
+  "distressed_contrast_checks": [
+    "----  breakdown +0.10: ESC 0.0 vs COOP 0.0, delta +0.000 (need >= 0.1)",
+    "PASS  timeout +0.10: ESC 0.467 vs COOP 0.067, delta +0.400 (need >= 0.1)",
+    "PASS  rel-damage +0.5: ESC 2.93 vs COOP 1.33, delta +1.600 (need >= 0.5)",
+    "----  agreed-days +20: ESC 59.2 vs COOP 82.1, delta -22.900 (need >= 20)"
+  ],
+  "acceptance_passed": true,
+  "total_cost_usd": 4.3967,
+  "timestamp": "2026-07-30T15:45:42.926896+00:00"
+}

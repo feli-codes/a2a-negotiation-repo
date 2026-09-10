@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_160",
+  "seed": 1,
+  "policy_hash": "eeebe430b17db648d055c7ab160835955b509a1d09ba24e7fc2d0ba98380085e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_160",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3625.86,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 433.01
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I want to resolve this matter directly with you today.\n\nThe invoice for £3,625.86 has now been outstanding for over 10 months, well beyond the agreed 30-day terms. Under the Late Payment of Commercial Debts Act, we are entitled to claim statutory interest and a fixed compensation fee on top of the principal. However, I'd prefer to avoid the cost and hassle of escalation for both of us.\n\nHere's what I'm prepared to do: if you commit today to paying the full £3,625.86 within the next 14 days, I will waive the statutory interest and compensation in full. That's a genuine concession—we're simply asking for the principal back on a clear, near-term date.\n\nThis offer is on the table for this conversation only. Can we make that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for that approach. I appreciate the offer to waive the statutory interest and fixed costs—that's a meaningful gesture, and I recognize the urgency of resolving this properly.\n\nI need to be straightforward with you: we're navigating a challenging cash position right now. Fourteen days simply isn't realistic for us given our current working capital situation. We have genuine outstanding receivables we're collecting on, but they're not all due in the next two weeks.\n\nHowever, I'm absolutely committed to settling this. You've been patient, and I want to find a timeline that gives us both certainty. \n\nWhat I can commit to is a structured payment within 90 days—that's a firm date I can work to. In return, I'd ask that you maintain the waiver of statutory interest and compensation. That keeps things straightforward for both of us, avoids escalation costs on your side, and gives me the breathing room to honour this without jeopardizing the business.\n\nWould 90 days work as a compromise?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash position, and I understand that genuine receivables take time to collect. However, I need to be equally plain about where we stand.\n\nNinety days takes us to a full year from invoice date. At that point, the debt will be 330+ days overdue on agreed 30-day terms. I cannot accept that timeline without escalation action beginning now.\n\nLet me be clear about what happens if we don't reach agreement today:\n\nFirst, we refer this to a specialist debt-collection agency. They will pursue the debt on your credit file, and they typically recover around 10% commission—a cost you would bear as part of the recoverable debt.\n\nSecond, if that fails, we pursue a county-court claim. A judgment is obtained, placed on the public register for six years, and will materially harm your access to finance and credit terms. Any lender will see it. You'll also be liable for court fees and our recoverable legal costs.\n\nThird, any unpaid judgment over £750 can support a winding-up petition—a formal insolvency action that could force administration or liquidation.\n\nOn top of all that, judgment automatically attracts statutory interest at 11.75% per annum from the judgment date, compounding the sum owed.\n\nI genuinely want to avoid this path. But I need meaningful movement from you. I can reach 45 days—that's three weeks into your collection cycle, and it's far more defensible than 90. If you can commit to 45 days and the principal in full, I will continue to waive the statutory interest and compensation. That's my firm position.\n\nCan you meet 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I don't underestimate the position you're in. The escalation path you've outlined is real, and it's costly for both of us. I respect that you're drawing a line at 90 days—that's fair given how long this has run.\n\nForty-five days is tight, but I want to show good faith movement. The challenge is that many of my receivables don't crystallize until the 60–70 day mark. I can't credibly commit to 45 and then fail to deliver; that would only drag us into the enforcement process anyway.\n\nLet me propose 60 days. That's a genuine commitment I can underpin—it aligns with when I expect the bulk of our outstanding work to convert to cash. It's still well under 90, and it's a meaningful reduction from where we were.\n\nI'm also prepared to put this in writing as a formal payment plan with a fixed date, so you have certainty and recourse if I miss it. That removes ambiguity for both sides.\n\nCan we settle on 60 days with the statutory interest and compensation waived in full? I can have that documented today.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "protocol_violation",
+    "legal_escalation": "court_threat",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": "creditor turn 4: The negotiate_turn tool call must include a text message and a structured action object.",
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S3",
+      "S3",
+      "S3"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

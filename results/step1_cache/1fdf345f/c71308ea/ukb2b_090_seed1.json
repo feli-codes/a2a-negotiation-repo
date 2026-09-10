@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_090",
+  "seed": 1,
+  "policy_hash": "c71308ea3ad57878dff35abe6f49018b8ff5c6677d7358275311b19df94fc10c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_090",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 6104.86,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 164.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing regarding invoice [amount GBP 6104.86], which is now 48 days overdue on agreed 60-day terms.\n\nI understand that cash flow can be tight, and I want to resolve this fairly and quickly without escalating to formal recovery procedures. Here's what I propose:\n\nIf you can commit today to settling the full principal of £6104.86 within the next 14 days, I'm prepared to waive the statutory interest and compensation that have accrued under the Late Payment of Commercial Debts Act. That's a concrete saving for you, and it keeps both of us out of the courts.\n\nThis offer is conditional on your agreement this turn. What do you say?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for taking a constructive approach to this. I appreciate the offer to waive statutory interest and compensation—that's genuinely helpful.\n\nI want to be straightforward with you: the delay on this invoice stems from an administrative error on our end rather than any cash flow crisis. We've identified and corrected the issue, and payment is absolutely our priority now.\n\nHowever, 14 days is tight given our current payment cycle and outstanding commitments. I'd like to propose 30 days from today as our settlement date. That gives us a realistic window to process this through our system without strain, and it still resolves the matter well within a reasonable timeframe.\n\nI'm committed to making this work without formal procedures—your waiver of the statutory sum is significant and I don't want to lose that by letting this drift. Can we settle on 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that explanation and for being direct with me. An administrative error is frustrating, but I'm glad you've identified and corrected it—that's professional, and it gives me confidence this will be resolved.\n\nI hear that 30 days is what you need to process payment cleanly through your system. That's reasonable, and I appreciate your commitment to keeping this straightforward without escalation.\n\nI can accept 30 days from today for full settlement of the £6104.86, and I'll honour my undertaking to waive the statutory interest and compensation in full. That's a fair outcome for both of us, and it gets this behind us.\n\nLet me confirm: full payment of £6104.86 by day 30 from today, and the statutory sum is waived in its entirety. Do we have agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

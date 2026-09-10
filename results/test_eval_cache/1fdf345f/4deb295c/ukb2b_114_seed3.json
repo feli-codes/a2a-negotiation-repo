@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_114",
+  "seed": 3,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_114",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 14059.19,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 140.73
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm contacting you regarding invoice [amount GBP 14,059.19], which was due 60 days from delivery and is now 9 days overdue. We value our business relationship and want to resolve this promptly. Before we discuss next steps, could you help me understand what's causing the delay? Once I understand the situation, I'd like to propose a concrete payment date so we can move forward together.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out professionally. I appreciate your constructive approach. We do value the relationship as well. \n\nI'll be straightforward with you: we're currently navigating a temporary cash-flow disruption that's affected our payment schedule across several commitments. It's not a dispute over the goods or services—those were exactly what we needed and well-delivered. It's purely a timing issue on our end.\n\nWe're actively working to stabilise the position, but we need a realistic window to get there. Rather than promise something we might struggle to meet and damage the relationship further, I'd like to propose we set a payment date that gives us breathing room while still respecting your position.\n\nWould a payment date of 90 days from the original invoice date work for you? That gives us time to resolve the cash-flow pressure while keeping this matter settled within a defined timeframe. I'm genuinely keen to get this resolved without escalation.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for your candour—that's helpful. I appreciate you acknowledging the quality of what we delivered and being honest about the cash-flow issue rather than disputing the debt.\n\nI understand the pressure you're under, and I don't want to add to it unnecessarily. However, 90 days from the original invoice date takes us to around 30 days from now, which is still quite far out given the invoice is already 9 days overdue. That's a total of 99 days from invoice date, which stretches well beyond standard terms.\n\nHere's what I'd propose: let's split the difference in a way that acknowledges both our positions. Could you manage payment within 45 days from today? That's still a meaningful extension—taking you to roughly 54 days past the original due date—but it brings this into a more contained window and shows momentum on your part.\n\nIf that's genuinely unworkable, help me understand: when do you realistically expect cash position to stabilise? Is there a date within the next 4–6 weeks where you can see a material improvement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the way you've framed that—it's fair and shows real understanding of where we both stand. Forty-five days from today is genuinely workable for us. Our cash position should stabilise materially within that window, and frankly, committing to that date gives us the clarity we need to plan around it.\n\nI'm comfortable accepting 45 days from today. That's a realistic timeline for us, and it's a responsible commitment I'm confident we can meet. Thank you for working with us on this rather than going straight down the enforcement route—it speaks well of you and the relationship.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

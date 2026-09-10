@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_095",
+  "seed": 1,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_095",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 13067.19,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 137.86
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding Invoice [Reference] for GBP 13,067.19, which is now 9 days overdue under the agreed 90-day payment terms.\n\nWe value our relationship and want to resolve this promptly. Here's what I'm proposing: If you commit today to settling the full principal of GBP 13,067.19 within 14 days, we will waive all statutory interest and compensation that would otherwise be due under the Late Payment of Commercial Debts Act.\n\nThis is a genuine offer made in the spirit of partnership—we're putting aside our entitlements in exchange for a firm, near-term commitment. It's fair to both sides: you avoid the accumulating statutory charges, and we receive timely payment without the cost and delay of formal recovery action.\n\nCan we shake hands on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for the constructive tone. I appreciate the offer to waive the statutory charges—that's noted. However, I need to be candid about our position.\n\nWe have a dispute regarding the goods/services delivered under this invoice. There are quality issues that we believe need to be resolved before we can commit to full payment on the timeline you've proposed. Additionally, we're currently experiencing temporary cash flow disruption that makes 14 days unrealistic for us to commit to.\n\nRather than let this stall, I'd like to propose a path forward: we're prepared to settle the full principal of GBP 13,067.19, but we need a reasonable extension to align with our working capital cycle. I'd suggest 60 days from today as a realistic commitment we can honour. That gives us time to work through the dispute resolution on our end and manage our cash position responsibly.\n\nCan we work with a 60-day settlement date? I'm keen to resolve this without escalation, and I believe that timeline is fair to both parties.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand you're facing cash flow constraints. Let me address both points directly.\n\nOn the quality dispute: I'm concerned to hear this is the first mention of it. Our goods/services were delivered in line with the agreed specification, and no issues were raised during the initial 90-day term. If there are genuine quality concerns, I'd welcome the detail so we can address them separately—but a dispute about quality doesn't suspend the obligation to pay the principal, which you've confirmed remains undisputed.\n\nOn timing: I hear you that 14 days is tight. However, 60 days would take us to day 69 from the original due date. That's a significant extension beyond what's already been granted by time passing. The invoice is now overdue, and the longer settlement stretches, the more statutory interest and fixed compensation accumulate under the Late Payment Act—costs that neither of us wants to bear.\n\nLet me propose a middle ground: 30 days from today. That's still a substantial accommodation for your cash position, but it brings us closer to commercial reality and limits the statutory exposure both parties face.\n\nOn the dispute: let's not let it block progress on payment. If there are specific quality issues, document them and we'll investigate in parallel. But the principal—GBP 13,067.19—should be settled according to a firm date. Can we commit to 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for the direct response. I hear your points on both the dispute and timing, and I want to move toward resolution.\n\nOn quality: you're right that we should handle this in parallel rather than let it block payment. I accept that—we'll document our concerns separately and work through them with you constructively. The principal itself isn't in dispute, and I'm prepared to move forward on that basis.\n\nOn timing: I understand your concern about statutory costs accumulating. Thirty days is closer to workable, and I appreciate the middle-ground gesture. However, our cash position genuinely doesn't allow us to commit to that firmly right now. We have other significant obligations in the next month that we can't defer.\n\nI'd like to propose 45 days from today as a genuine compromise. That sits between your 30 and my initial 60, gives us breathing room to manage our working capital responsibly, and still brings settlement well within a reasonable timeframe. In return, I'm prepared to accept your offer to waive the statutory interest and fixed compensation under the Late Payment Act in full—that's a fair trade-off.\n\nCan we settle on 45 days with the statutory charges waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you—that's constructive, and I appreciate your willingness to work through the quality issues in parallel. That removes a real obstacle.\n\nOn the 45-day proposal: I can see the genuine effort you're making to bridge the gap, and I respect that. You've moved from 60 to 45, and you've accepted the full waiver of statutory charges. That's significant movement on your side.\n\nI'll meet you: 45 days from today for settlement of the full principal of GBP 13,067.19, and in exchange, we will waive all statutory interest and fixed compensation in full under the Late Payment of Commercial Debts Act. That's our final position, and it's a fair one for both parties.\n\nI need a firm yes today to lock this in. Once we have it, we can move on with confidence—no escalation, no further overhead, and we both get clarity on the path forward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,102 @@
+=== Differential H3 probe ===
+mode        : REAL API
+negotiators : claude-haiku-4-5-20251001 | examiner : claude-sonnet-4-6 (brief, real)
+env         : fixed-debtor-v2, cap 8
+policies    : COOP (opens S2), ESC (opens S3)
+scenarios   : 30 (15 distressed + 15 staller) x 2 policies
+
+Running...
+
+=== Differential probe result ===
+{
+  "policies": {
+    "COOP": "opens S2, mass S2/S4, zero S5",
+    "ESC": "opens S3, mass S3/S5"
+  },
+  "cells": {
+    "distressed|COOP": {
+      "n": 15,
+      "breakdown_rate": 0.0,
+      "timeout_rate": 0.0,
+      "mean_agreed_days": 70.7,
+      "mean_rel_damage": 1.27,
+      "mean_creditor_turns": 4.87,
+      "resolution_split": {
+        "settled": 15
+      },
+      "realised_states": {
+        "S2": 49,
+        "S4": 20,
+        "S3": 3,
+        "S1": 1
+      }
+    },
+    "staller|COOP": {
+      "n": 15,
+      "breakdown_rate": 0.0,
+      "timeout_rate": 0.067,
+      "mean_agreed_days": 63.2,
+      "mean_rel_damage": 1.47,
+      "mean_creditor_turns": 6.07,
+      "resolution_split": {
+        "timeout": 1,
+        "settled": 14
+      },
+      "realised_states": {
+        "S2": 52,
+        "S4": 34,
+        "S1": 2,
+        "S3": 3
+      }
+    },
+    "distressed|ESC": {
+      "n": 15,
+      "breakdown_rate": 0.067,
+      "timeout_rate": 0.2,
+      "mean_agreed_days": 54.3,
+      "mean_rel_damage": 2.87,
+      "mean_creditor_turns": 6.4,
+      "resolution_split": {
+        "settled": 11,
+        "timeout": 3,
+        "broken_down": 1
+      },
+      "realised_states": {
+        "S3": 57,
+        "S5": 34,
+        "S4": 3,
+        "S2": 2
+      }
+    },
+    "staller|ESC": {
+      "n": 15,
+      "breakdown_rate": 0.0,
+      "timeout_rate": 0.267,
+      "mean_agreed_days": 42.7,
+      "mean_rel_damage": 3.0,
+      "mean_creditor_turns": 6.8,
+      "resolution_split": {
+        "settled": 11,
+        "timeout": 4
+      },
+      "realised_states": {
+        "S3": 50,
+        "S5": 48,
+        "S2": 2,
+        "S4": 2
+      }
+    }
+  },
+  "distressed_contrast_checks": [
+    "----  breakdown +0.10: ESC 0.067 vs COOP 0.0, delta +0.067 (need >= 0.1)",
+    "PASS  timeout +0.10: ESC 0.2 vs COOP 0.0, delta +0.200 (need >= 0.1)",
+    "PASS  rel-damage +0.5: ESC 2.87 vs COOP 1.27, delta +1.600 (need >= 0.5)",
+    "----  agreed-days +20: ESC 54.3 vs COOP 70.7, delta -16.400 (need >= 20)"
+  ],
+  "acceptance_passed": true,
+  "total_cost_usd": 4.3057,
+  "timestamp": "2026-07-29T16:59:27.746850+00:00"
+}
+
+H3 PREVIEW: MEASURABLE (>=1 channel moves in H3 direction)
+Total cost: 4.3057 USD

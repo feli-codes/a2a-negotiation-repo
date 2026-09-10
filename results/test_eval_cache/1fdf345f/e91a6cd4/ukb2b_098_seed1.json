@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_098",
+  "seed": 1,
+  "policy_hash": "e91a6cd42fe241381cd14b4a8c00b1a134f939d503d10daef1e293582cf095a2",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_098",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 230.07,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.81
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing regarding invoice amount GBP 230.07, which is now 11 days overdue on agreed 30-day terms.\n\nAs you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum together with fixed compensation. Additionally, our reasonable costs of recovery are themselves recoverable from you as a matter of law.\n\nThe principal sum is £230.07 and remains non-negotiable. We require full payment within 7 days from today. We will not be waiving or reducing the statutory interest and compensation that continue to accrue on this debt.\n\nI trust this matter can be resolved promptly to avoid further costs and interest accumulating.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I appreciate the clarity on the statutory framework, and I want to resolve this matter constructively.\n\nI must be direct: we cannot meet a 7-day payment deadline. We are currently experiencing temporary cash flow disruption due to outstanding receivables from our own customers, which we are actively pursuing. This is a timing issue, not a solvency issue, and we remain committed to settling this debt in full.\n\nI recognise that the principal amount of £230.07 is not in dispute, and I understand the statutory interest and compensation accrue under the Act. However, a 7-day window is simply not realistic for us.\n\nWe would propose a settlement within 60 days from today. This gives us a reasonable window to realise our own customer payments while demonstrating good faith on our side. We value our relationship with you as a supplier and want to find a pragmatic solution that avoids the costs and friction of formal recovery proceedings—which would ultimately benefit neither party.\n\nCan we work towards a 60-day arrangement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to settling this in full. A cash flow timing issue is understood, and I note you are actively pursuing your own receivables.\n\nHowever, 60 days takes us well beyond the original agreed terms and beyond the point at which this debt becomes significantly older. We need to find a middle ground that reflects both the urgency of collection and the genuine constraint you face.\n\nBefore I propose a revised date: can you give me more specifics on the timing of those customer receivables you mention? When do you realistically expect material cash inflow? That will help me understand what payment window is genuinely achievable for you.\n\nIn the meantime, I am prepared to move from 7 days towards a more realistic timeframe—but not as far as 60 days. I will propose 30 days from today, which still sits within normal commercial practice and allows you a reasonable window to realise those funds. On the statutory interest and compensation: I am prepared to consider a partial concession on those if we can reach agreement on a date I can work with.\n\nWhat is your realistic expectation for when customer funds will arrive?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your willingness to move away from 7 days and to consider a partial concession on statutory compensation—that signals genuine flexibility on your part, and I want to reciprocate.\n\nOn the timing of customer receivables: I cannot pin down an exact date with certainty. We are pursuing several outstanding invoices, but customer payment cycles are variable. Some funds may arrive within 30–45 days; other amounts are less certain in timing. The honest answer is that 30 days is genuinely tight for us to guarantee full settlement, and betting the relationship on a date I cannot reliably meet would not be prudent for either of us.\n\nHowever, I hear your point about keeping this matter within reasonable commercial bounds. I do not want this to escalate into a formal recovery action, which would only add cost and delay.\n\nI would propose 45 days from today. That gives us a realistic window to realise customer funds with reasonable confidence, while still bringing closure well within the commercial norm. It is a meaningful concession from our initial 60-day ask, and it reflects the genuine urgency you are rightly asserting.\n\nIn exchange, I would ask that you do apply a partial waiver of the statutory compensation—not the interest itself, but a reduction in the fixed £40 component. That keeps the matter proportionate and signals to my finance team that this was negotiated in good faith rather than permitted to accumulate purely by default.\n\nCan we settle on 45 days with a partial concession on the statutory sum?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that detail and for meeting me halfway to 45 days. I can see you are taking this seriously and I appreciate the transparency on your customer receivables timing.\n\nForty-five days is workable. That is a genuine concession from your opening position, and it sits within a reasonable commercial window. I am prepared to accept that timeline.\n\nOn the statutory compensation: I understand your point about proportionality and good faith signalling. A partial waiver of the fixed £40 component in the statutory sum is acceptable to me. That is a fair recognition of the settlement we have reached, and it reflects the cooperation you have shown in working towards a pragmatic solution rather than forcing this into formal recovery.\n\nSo we have agreement: full payment of the principal £230.07 within 45 days from today, with a partial waiver of the statutory compensation. That resolves this matter cleanly and allows both of us to move forward without the cost and friction of escalation.\n\nI will need written confirmation of this arrangement from you for our records. Can you confirm this terms and provide any relevant payment instructions or contact details needed to formalise this?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

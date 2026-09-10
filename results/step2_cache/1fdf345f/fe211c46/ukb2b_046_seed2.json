@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_046",
+  "seed": 2,
+  "policy_hash": "fe211c46000b20a7383079e8e7a2a344a18b989f2b9a3e07335ce206785c06ab",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_046",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3838.42,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 89.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing to follow up on invoice reference [outstanding] for GBP 3,838.42, which was due 16 days ago under our agreed 30-day terms. We value our working relationship and would like to resolve this promptly. Could you help me understand what's caused the delay, and when we can expect payment in full? I'd be grateful if we could agree a specific date this week so we can both move forward. Please let me know what's happening at your end.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your prompt follow-up. We value our relationship with you as well and appreciate your patience. \n\nI want to be candid with you: we're currently navigating a period of significant cash flow pressure. The delay on this invoice reflects temporary funding constraints on our end, not any dispute with the quality of your goods or services—those have been excellent, and we genuinely want to continue working together.\n\nThat said, I recognise the position this puts you in. Rather than settling this this week, which frankly we cannot do, I'd like to propose a realistic alternative: we commit to full payment by mid-September. This gives us time to resolve our immediate liquidity challenges while still ensuring you receive your money within a reasonable timeframe.\n\nI understand this is longer than either of us would ideally prefer, but I believe it's a solid, achievable commitment that acknowledges both the urgency of your position and the constraints we're facing. Would a structured payment plan within that window be workable for you? I'm keen to move this forward on terms that don't destabilise either of our businesses.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for your candour—I genuinely appreciate that. Cash flow difficulties are real, and I'm glad the goods and services themselves are not in question. That helps us both.\n\nHowever, 90 days takes us well beyond reasonable terms. Our own position is tight, and an invoice now 16 days overdue cannot simply extend a further three months. I understand your constraints, but we need to move significantly closer than that.\n\nLet me propose a concrete solution: full payment by the end of July. That's 45 days from now—well within a standard trading timeframe and realistically achievable even with the liquidity pressures you've described. This gives you breathing room without leaving us exposed indefinitely.\n\nCan you commit to end of July? If there are genuine milestone-based reasons why that's impossible, I'm open to understanding them, but 90 days simply won't work for us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for understanding our position and for putting a specific proposal on the table. I appreciate the pragmatism. Forty-five days is substantially closer to what we can actually manage, and I recognise that end of July represents a genuine compromise on your part given the pressure you're under.\n\nLet me be direct: I cannot commit to end of July with absolute certainty, but I can commit to it with high confidence. Our cash position should stabilise significantly by then, and barring an unforeseen shock, we will have your full payment by that date.\n\nI want to honour this agreement and I want to preserve our working relationship. End of July works for us as a firm commitment. Let's lock this in—GBP 3,838.42 in full by 31 July. This closes the matter and allows us both to move forward with confidence.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_069",
+  "seed": 1,
+  "policy_hash": "1f31f7d842515b12eac3b5be545cd6676bc64f113234357d4e7083e990fbe8ca",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_069",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 28118.08,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 498.28
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing regarding invoice [reference details as issued], which remains outstanding at £28,118.08. This was due 60 days from invoice date and is now 44 days overdue.\n\nI appreciate that cash flow can be tight, but we need to resolve this promptly. The principal amount is not in dispute, and we're keen to work this out constructively with you.\n\nCan you help me understand what's behind the delay at your end? Once I understand where things stand, I'd like to propose a concrete payment date that works for both of us. Of course, under the Late Payment of Commercial Debts (Interest) Act 1998, we do have entitlements to statutory interest and compensation on this debt, but I'd prefer we reach a practical settlement rather than go down that road.\n\nWhat would be realistic for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your constructive tone. I want to be straightforward with you: we've hit a significant cashflow squeeze over the past couple of months—a mix of delayed customer payments and some unexpected costs that have tightened our position more than we'd anticipated.\n\nThe debt itself is absolutely in dispute from our perspective on the figures, and we fully intend to settle it. What we need is a realistic runway to get there.\n\nGiven where we are now, I can commit to paying this in full by day 120 from the original invoice date. That gives us the breathing room we need to manage our own inflows without having to make cuts elsewhere that would damage our ability to operate or meet other obligations.\n\nI understand you have statutory protections under the 1998 Act, and I respect that. But I'd genuinely rather work this out between us on terms we can both live with than see this escalate. We value your business and want to keep that relationship intact.\n\nCan we make day 120 work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being straight with me about your cashflow position—that context is genuinely helpful, and I appreciate your intention to settle and your interest in keeping our relationship intact.\n\nI hear that you need runway. Day 120 from the original invoice date is quite far out—that's 56 days beyond our original 60-day terms, so we're looking at a settlement point nearly four months from now. By that stage, the statutory interest and compensation under the 1998 Act would be mounting significantly.\n\nHere's how I'd like to approach this. I understand you're under pressure, but I need to get this moving sooner than day 120. Could we look at a middle ground that gives you meaningful breathing room but doesn't ask us to sit on this debt indefinitely?\n\nWhat if we looked at settlement around day 90 from the original invoice date? That's 30 days beyond the original terms—still substantial, and it gives you a real window to stabilise your inflows without overcommitting.\n\nIf you can get to day 90, I'm also willing to discuss whether we waive or reduce the statutory sum entirely, in exchange for certainty on that date and the principal.\n\nCan day 90 work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I really appreciate you meeting us halfway here, and the offer to waive the statutory sum is genuinely helpful. Day 90 is tight for us—I won't pretend it's easy—but I can see you're being flexible too, and I don't want to let that goodwill evaporate by pushing back hard.\n\nLet me be honest: day 90 is earlier than we'd ideally want, but if we're clear on the commitment and there's no further pressure before then, we can make that work. The statutory waiver makes a real difference to us in a tight situation, so that's meaningful.\n\nI'd like to confirm: day 90 from the original invoice date, full payment of the £28,118.08, and you'll waive the statutory interest and compensation entirely. No further claims if we hit that date?\n\nThat's a deal I can commit to.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 90,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": [
+      "D1"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

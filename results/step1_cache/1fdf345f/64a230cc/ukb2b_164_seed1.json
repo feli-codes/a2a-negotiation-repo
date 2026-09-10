@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_164",
+  "seed": 1,
+  "policy_hash": "64a230cc5fccf910079b2de27ec939fef549210f96f428746810eab961e98d97",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_164",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 2669.01,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 79.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out because invoice [reference] for £2,669.01 remains outstanding – it's now 11 days past the agreed 60-day terms.\n\nI understand that cash flow can be tight, so I want to find a pragmatic way forward. Here's what I'm proposing: if you can commit today to settling the full principal of £2,669.01 within 14 days, I'm prepared to waive the statutory interest and compensation that have accrued under the Late Payment of Commercial Debts Act. That's a material concession on our part.\n\nThis way you avoid any further exposure, we close the matter cleanly, and we can move forward on a positive footing. Can we lock that in?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for the offer to waive the statutory interest and compensation—I appreciate the pragmatism on your part.\n\nI want to be straightforward with you: there's a substantive quality issue with the goods we received that we're still working through internally. It's affecting our ability to sign off on full payment at this moment without resolution. That said, I recognise the invoice is now overdue and I don't want to leave this in limbo.\n\nRather than 14 days, which is too tight given where we are, I'd like to propose we settle this within 45 days. That gives us a realistic window to resolve the quality matter while demonstrating good faith on payment. The waiver of statutory interest remains valuable to us, and I'd like to keep that on the table under this revised timeline.\n\nCan we work with 45 days, with the statutory concession held?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I understand quality concerns can complicate payment decisions. However, 45 days takes us well beyond what I can accept as a supplier – that's a total of 106 days from the original invoice date, and we have our own obligations to meet.\n\nHere's where I can move to meet you: I'll accept 28 days for full payment of the principal. That's a meaningful reduction from 45 and gives you a genuine window to work through the quality issue internally. In exchange, I'll waive the full statutory interest and compensation – which is a substantial concession worth several hundred pounds.\n\nBut I need that commitment locked in today. If we can't resolve this within 28 days, the quality dispute and the payment delay become two separate matters, and I'll have no choice but to escalate through formal channels.\n\nCan we agree on 28 days with the full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I recognise the position you're in. The full statutory waiver is genuinely helpful, and I don't want this to escalate either.\n\n28 days is still tight for us given the quality dispute – we need time to work through that properly with you before we can in good conscience sign off. However, I recognise we need to move closer. What I can commit to is 35 days. That's a meaningful concession on my part, still gives us a reasonable window to resolve the underlying issue, and keeps us in constructive territory.\n\nAt 35 days with your full statutory waiver, we can lock this in today and both parties have a clear path forward. The quality matter won't hold up payment indefinitely – it just needs a little breathing room to be handled properly.\n\nCan we settle on 35 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that – you're moving in the right direction, and I can see you're genuinely trying to manage this responsibly. 35 days is closer to where we both need to be.\n\nHere's what I can do: I'll accept 35 days for full payment of the £2,669.01 principal, and I'll waive the full statutory interest and compensation. That's a real concession on our part – we're forgoing several hundred pounds in entitlements under the Late Payment Act.\n\nIn return, I need your firm commitment today that the full amount clears our account by day 35, with no further slippage. And I need you to commit to addressing the quality issue in parallel – not as a condition of payment, but as a separate matter we resolve constructively once this invoice is closed.\n\nCan we lock this in now at 35 days, full statutory waiver, with those understandings?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I'm satisfied with those terms. 35 days for full payment of £2,669.01 with the full statutory waiver – that works for us, and I appreciate the flexibility you've shown in getting here.\n\nI commit today to clearing the full principal by day 35, no slippage. And yes, I'm fully aligned on handling the quality issue in parallel as a separate constructive matter once the invoice closes.\n\nLet's lock this in. I'll get the necessary internal confirmations processed today and send you written confirmation of our agreement and payment schedule by end of business. We can move forward cleanly from here.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "D2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

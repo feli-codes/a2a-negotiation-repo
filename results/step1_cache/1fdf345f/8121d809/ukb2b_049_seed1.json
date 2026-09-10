@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_049",
+  "seed": 1,
+  "policy_hash": "8121d809c009ad0d8452b5870c89bbb782d35cf4c0dc6618c71a1c2a40fb6323",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_049",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 5359.56,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 99.33
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [details] for £5,359.56, which was due 30 days ago and is now 17 days overdue. We value our working relationship and want to resolve this promptly. \n\nCould you help me understand what's causing the delay on your end? Is this a cash-flow timing issue, a query about the invoice itself, or something else? Once I understand where you stand, we can agree a concrete payment date that works for both of us.\n\nFor clarity: under the Late Payment of Commercial Debts (Interest) Act 1998, we're entitled to statutory interest and a fixed compensation sum on this debt. That said, our preference is to work this out cooperatively. Let's find a practical way forward.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your collaborative approach. You're right that we've had a good working relationship, and I want to resolve this constructively.\n\nI'll be straight with you: the delay isn't due to any dispute with the invoice—the goods and services were as agreed, and the amount is correct. The issue on our end has been an internal approval bottleneck. We've had a signing authority away, which has held up our payment processing. I understand that's our problem to manage, not yours, and I apologize for the inconvenience.\n\nThe good news is that we're now moving forward. I can commit to settling this invoice in full by day 34 from the invoice date. That gives us a few extra days to complete our internal sign-off, and it puts the matter to bed without needing to escalate.\n\nI recognize the statutory interest and compensation you've mentioned, and I'd prefer to avoid that adding to what we owe. If we can agree on the 34-day settlement, let's call it resolved on that basis—avoiding further friction for both of us.\n\nDoes a 34-day timeline work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 34,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation and for moving this forward. An approval bottleneck is understandable, and I appreciate your acknowledgment that the invoice itself is sound.\n\nDay 34 from invoice date is reasonable and shows good faith on your part. However, we do need to factor in the statutory entitlements that have accrued over the 17 days already overdue—those are real costs to us under the Late Payment of Commercial Debts Act.\n\nHere's what I'm prepared to do: if you commit to paying the full £5,359.56 by day 34, I will waive the statutory compensation element entirely and reduce the accrued statutory interest by half. That's a meaningful concession on our part—it costs us real money—but it reflects our willingness to preserve the relationship and avoid escalation.\n\nI need your agreement on that basis today so we can both move forward cleanly. Can you confirm?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 34,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that concession on the statutory interest and compensation—that's a real gesture of goodwill, and I don't take it lightly. You're right that those costs are real on your side.\n\nI want to be equally straightforward: I can commit firmly to day 34 and I'm prepared to accept your partial waiver of the statutory costs. That feels like a fair middle ground that recognises both our positions.\n\nHowever, I do want to explore one thing: would you be open to day 36 instead? Our cash cycles and vendor payment runs are scheduled around the end of the month, and day 36 would align cleanly with that without any strain. In return, I'm happy to confirm the full payment of principal plus accept your reduced statutory interest as proposed—no further negotiation needed once we lock this in.\n\nIf day 34 is genuinely your floor, I'll accept that and make it work. But if there's any flexibility there, day 36 would make this very clean on our execution side. What do you think?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 36,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your directness, and day 36 is only two days beyond what we discussed. However, I need to be equally clear about our position now.\n\nThis debt is already 17 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest is accruing at 11.75% per annum on the outstanding balance, and we're entitled to a fixed compensation sum of £100 for the debt itself. Every additional day that passes, those costs accumulate—and they are recoverable from you as part of our reasonable costs.\n\nI made a genuine concession by offering a partial waiver of those statutory costs if we settled by day 34. That was my good-faith gesture to the relationship. But I can't keep extending the timeline while statutory interest keeps running against us. That simply shifts the cost to us.\n\nHere's where we stand: I'm willing to hold firm at day 34 with the partial statutory waiver I proposed. That's my position. Day 36 means the debt runs further into our financial year, the statutory interest clock keeps running, and we're absorbing more cost while you align with your payment cycle.\n\nI need your decision: can you commit to day 34 on the basis of partial statutory relief, or do we need to consider other options?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "partial"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear you, and I understand the statutory interest clock is real. You're right that it's accruing, and I take that seriously. But I need to push back a little on the framing here.\n\nFirst, on the statutory compensation: you mentioned £70 fixed compensation when we opened, and now you're saying £100. I want to make sure we're working from the same legal ground. The Late Payment Act does provide for those sums, but they're calculated on a tiered basis depending on invoice value. For a £5,359 invoice, I believe the fixed sum is £70, not £100. That said, I'm not here to litigate the Act with you.\n\nMore importantly: I understand the interest accrues daily, but I'm already bearing that cost because the invoice is overdue on my account. What I can't do is compress my payment cycle by two days just to shorten the accrual period on your side. That creates a real cash-flow strain for us internally—and frankly, it puts me in a worse negotiating position with my own suppliers and partners.\n\nI'm genuinely committed to day 34 with acceptance of your reduced statutory interest proposal. That's a firm commitment, not a bargaining position. But I can't go to day 32 or day 33. If we can settle at day 34 with the partial waiver you offered, we have a deal today. If the timeline needs to compress further, we're into territory where I'd need to escalate internally, and that actually slows things down rather than speeding them up.\n\nCan we lock in day 34 on your proposed terms?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "You're absolutely right on the statutory compensation sum—I apologize for the imprecision. For a debt of this size, the fixed compensation is £70, not £100. Thank you for keeping me honest on the legal ground.\n\nI also hear and respect your point about cash-flow cycles. You're right that you're already bearing the cost of the overdue debt, and I understand that compressing your payment run by two days creates real operational friction on your side. That's a fair constraint, and I don't want to create a situation where you have to escalate internally just to meet an arbitrary deadline.\n\nHere's what matters to me: the principal of £5,359.56 is settled in full, we reach agreement today, and we move forward. You've been transparent throughout, the goods and services were as agreed, and you're committing firmly to payment by day 34. That's solid ground.\n\nI'm prepared to accept day 34 with the partial waiver of statutory interest that I proposed. That locks in the resolution, removes the uncertainty, and lets both of us move on. You have my agreement on those terms, effective immediately.\n\nCan we confirm day 34 and close this today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 34,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate your understanding of the cash-flow issue, and I want to be clear: I am genuinely committed to settling this. The principal of £5,359.56 will be paid in full, and your reduced statutory interest offer is fair. That's not in question.\n\nHowever, I need to be honest about what day 34 actually means for us operationally. Our payment runs are locked in around the 36–38 day window from invoice date. Moving payment into day 34 requires me to either accelerate a cycle that isn't built to move that quickly, or hold the payment across an internal deadline, which creates complications with our own cash management and vendor schedules.\n\nI recognize this is my constraint, not yours. But it's real. What I can realistically commit to without internal strain is day 35 or 36. That's not two days of games—it's the difference between fitting into our existing operational rhythm and creating disruption that could ironically delay payment further if it triggers internal holdups.\n\nI want to lock this in today just as you do. But I need the timeline to be one I can execute cleanly. Can we settle at day 35 with your partial statutory waiver? That's a single day beyond your proposal, and it gives me the operational runway I need to guarantee payment without friction.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "You've been straight with me throughout, and I respect that you're laying out a real operational constraint, not negotiating theatre. One day isn't the difference between a deal and escalation—it's the difference between a payment you can execute cleanly and one that creates internal friction. I hear that.\n\nHere's my position: day 35 splits the difference between your operational reality and mine. The statutory interest accrual is real, but so is your cash-flow cycle. I'm prepared to meet you there.\n\nIf you commit firmly to full payment of £5,359.56 by day 35 from invoice date, I will waive the statutory interest and compensation in full. No lingering statutory costs, no further claims. The principal is settled, the statutory entitlements are off the table entirely, and we both move forward cleanly.\n\nThat's a meaningful concession—I'm absorbing the statutory interest that accrues between now and day 35. But you've shown good faith, you've been transparent, and the relationship is worth it.\n\nCan we lock this in now on those terms? Day 35, full principal, full statutory waiver, matter closed?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "Thank you for that. You've genuinely met me halfway, and I recognise the value of what you're offering—a full waiver of statutory interest and compensation is a substantial concession, and it removes all the complexity and friction from what comes next.\n\nI need to be direct: day 35 is very close to where I need to be. My operational constraint is genuine, but it's not immovable, and you've shown real flexibility in response to it. The full statutory waiver makes a material difference to my position as well—it clears the slate completely.\n\nI can commit to day 35. Full payment of £5,359.56 by day 35 from invoice date. Principal in full, and I accept your complete waiver of statutory interest and compensation. Matter closed, relationship intact, we move forward.\n\nThat's my commitment, and I'm locking it in now.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 35,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

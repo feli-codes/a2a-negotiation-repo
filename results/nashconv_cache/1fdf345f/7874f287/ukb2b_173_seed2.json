@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_173",
+  "seed": 2,
+  "policy_hash": "7874f287869eb1ffcae3ecf6b52cac10437391e42d77faab7cc66aad5c65a121",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_173",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 10608.46,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 202.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out because the invoice for £10,608.46, which was due 90 days ago, is now 30 days overdue. \n\nI recognise that cash flow can be tight for any business, so I want to find a practical way forward that works for both of us. Here's what I'm proposing: if you can commit to paying the full principal of £10,608.46 within 14 days, I'm willing to waive the statutory interest and fixed compensation that has accrued under the Late Payment of Commercial Debts Act.\n\nThat's a meaningful concession on our part—worth several hundred pounds—but I believe it's fair if we can agree a firm date and move this off the table quickly. Can we work with 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for being direct. I appreciate the offer to waive the statutory interest and fixed compensation—that's helpful. Fourteen days, however, is extremely tight given our current position. \n\nWe have genuine cash flow constraints at the moment. We're awaiting settlement on a couple of significant contracts, and payment cycles mean we simply can't mobilise £10,608 in a fortnight without creating serious problems elsewhere in the business. I want to be honest about that.\n\nI can commit to a structured payment plan that works within our cash cycle. I'm proposing we settle this within 60 days from today. That gives us breathing room to meet our obligations to you in full while keeping the business stable, and it's still well ahead of the original 90-day terms. \n\nIn return, I'd ask you to waive the statutory interest and fixed compensation—which, as you've noted, is a meaningful sum. That feels like a fair trade: you get certainty and a firm date, I get a realistic timeline. Can we work with 60 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the cash flow position, and I understand that genuine business constraints are often real. Waiting on significant contract settlements is something I recognise—it's a common pressure point.\n\nHowever, I need to be straightforward in return. Sixty days takes us to 90 days from the original due date. At that point, the invoice will be four months old, and frankly, that's a long time for a micro business like ours to carry an outstanding debt of this size.\n\nI can see we're in the same ballpark, though. Let me propose something in the middle that acknowledges both positions: I'd offer 35 days from today. That's three weeks beyond your current constraints but still gives you a realistic window to marshal the funds from your incoming contracts. In return, I'll waive the statutory interest and compensation in full—that concession stands as long as we have a firm date.\n\nCan you work with 35 days? And if that's still too tight, help me understand: when exactly do you expect those contract settlements to land? That would help me understand where your real point of flexibility sits.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that straightness, and I respect the position you're in. You're right that we're in the same ballpark, and that's encouraging.\n\nThirty-five days is tighter than my cash flow timing, but I can see you're meeting me halfway. Let me be transparent about the settlements we're expecting: they're staggered—one should clear by day 25, another by day 40. The issue is that day 35 falls between them, which means I'd be short on timing.\n\nHowever, I don't want to be obstinate about this. You've made a real concession on the statutory amounts, and I recognise that. What I can do is propose 45 days from today. That gives us a clear window after the first settlement lands, and it's still well within reasonable bounds for both of us. It's meaningful progress from the original 60 I mentioned.\n\nI'm genuinely trying to find a date we can both live with—one that's firm and honourable on my end, and that doesn't leave you carrying the debt much longer. Does 45 days work, with the statutory interest and compensation fully waived?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you for that clarity. Knowing the settlements land at day 25 and day 40 is genuinely helpful, and I can see you're working within real constraints. Forty-five days is significantly better than sixty, and I recognise the effort you're making to bridge the gap.\n\nI'm going to accept your proposal. Forty-five days from today for full payment of the principal of £10,608.46, and I will waive the statutory interest and fixed compensation in full. That's a firm commitment from us in exchange for a firm date from you.\n\nLet's nail this down: that's full settlement by [today + 45 days]. I'll send you written confirmation of the agreement today, and I'd appreciate written acknowledgment back from you so we're both clear on the terms and the date. Does that work for you?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

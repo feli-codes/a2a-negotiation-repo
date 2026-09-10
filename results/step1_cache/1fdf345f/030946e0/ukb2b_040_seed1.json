@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_040",
+  "seed": 1,
+  "policy_hash": "030946e0e2f8d4f021e33601748ec5552de4dbc2fa23c3438d64174874dc2f22",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_040",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 12383.35,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 215.61
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I am writing regarding invoice £12,383.35, which is now 29 days overdue beyond the agreed 30-day payment terms.\n\nAs you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% per annum above the Bank of England base rate—currently 11.75% per annum. In addition, we are entitled to claim fixed statutory compensation of £70.00 for the debt itself.\n\nThe debt principal remains £12,383.35 and is not negotiable. However, the statutory interest and compensation accrue daily and are now becoming material. These costs, together with our reasonable costs of recovery, are all recoverable from you under the Act.\n\nWe need full payment of the outstanding amount by 14 days from today. At that point we will review our position on the statutory sums in light of your compliance. I trust you will treat this matter with the urgency it requires.\n\nWhat is your position on settlement within that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message and for bringing this matter to my attention formally. I appreciate the clarity on the statutory position.\n\nI want to be straightforward with you: the reason this invoice remains unpaid is an administrative oversight on our part, not a cash-flow problem. We have received the goods/services and we recognise our obligation. There is no dispute about the principal amount owed.\n\nHowever, 14 days is tighter than we can realistically manage given our current payment processing cycle and the need to process this through our approval system at the moment. I recognise that time is working against both of us here, and I want to find a solution that allows us to settle this properly without incurring unnecessary additional costs for either side.\n\nWould you be willing to consider a settlement by day 25 from today? This gives us a realistic window to process and authorise the payment, while still representing a meaningful acceleration from where we sit now. I'm keen to resolve this promptly and avoid the escalation that neither of us benefits from.\n\nWhat are your thoughts on that timeframe?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 25,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness and your acknowledgement of the debt. Administrative oversight is more manageable than a fundamental cash-flow issue, and I'm glad there's no dispute on the principal itself.\n\nDay 25 is closer to what we can work with, and I recognise that you're making a genuine effort to meet us. However, we need some movement on both sides here. Twenty-five days still takes us significantly beyond the original 30-day term, and our exposure to statutory interest continues to mount daily.\n\nHere's what I'm prepared to do: if you commit to payment by day 20 from today, I will waive the statutory interest and the fixed compensation entirely. That means you pay only the principal of £12,383.35 with no additional statutory sums—a clean settlement. This removes the accruing costs for both of us and reflects your good faith in resolving this without escalation.\n\nDay 20 gives you a reasonable processing window while keeping us both out of the cost spiral that lengthens from here. Can you commit to settlement by that date on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 20,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate that offer genuinely—waiving the statutory interest and compensation is a meaningful concession, and I don't take that lightly. It reflects a constructive spirit on both sides.\n\nDay 20 is still quite tight for us operationally. Our payment authorisation process and the admin cycle we need to work through typically run to around 22–23 days in our current situation. I'm not trying to push back unreasonably; I'm being honest about our constraints.\n\nHowever, I recognise you've moved significantly by offering to waive the statutory sums entirely. In that spirit, let me propose day 22 from today. That gives us a realistic processing window, keeps us within touching distance of your day 20 position, and still avoids any further accrual of statutory interest or compensation. It's a genuine effort to meet you without overcommitting on something we can't deliver.\n\nCan we settle on that basis—full payment of £12,383.35 by day 22, with the statutory sums waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 22,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty about your processing cycle, and I can see you're genuinely trying to close the gap here. Day 22 is only two days beyond my position, and given that you've confirmed there's no cash-flow issue and no dispute on the principal, I'm confident this will be settled.\n\nI'm prepared to accept day 22 with the statutory interest and compensation waived in full. That's a clean deal: £12,383.35, no additional costs, settled by day 22. It's fair to both of us and allows you to work within your genuine operational constraints.\n\nI'll need a formal confirmation from you in writing—email is fine—that commits to payment by close of business on day 22. Once I have that in hand, this matter is resolved and we can move forward as normal trading partners.\n\nCan you provide that commitment now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 22,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

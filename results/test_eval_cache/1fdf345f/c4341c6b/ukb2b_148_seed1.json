@@ -1,0 +1,233 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_148",
+  "seed": 1,
+  "policy_hash": "c4341c6b5eea5f481bbf1dbd4c70536659419dbad3572c4e1c6d21693290daef",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_148",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1056.94,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.1
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm reaching out about invoice reference [number], which was due 30 days ago for the goods/services we supplied. The outstanding balance is £1,056.94, and it's now 15 days overdue.\n\nBefore we discuss next steps, I'd like to understand what's holding up payment on your end. Is this a processing issue, a query about the invoice itself, or a cash-flow matter? \n\nI'm keen to work this through with you, but I do need to understand the situation. Once I do, I'd like to propose a concrete payment date so we can get this resolved quickly.\n\nAs you may be aware, under the Late Payment of Commercial Debts (Interest) Act, the principal now carries an entitlement to statutory interest and compensation, but I'd much rather we settle this directly between us without that becoming necessary.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out directly. I appreciate your professional approach to this. You're right that the invoice is overdue, and I want to be transparent about where we stand.\n\nThis is an administrative error on our side—the invoice wasn't flagged through our approval process as quickly as it should have been. There's no dispute about the goods or services; they were received and are satisfactory. It's purely a processing delay that's fallen through the cracks in our system.\n\nI understand the position you're in, and I'm not looking to create friction here. We value our relationship with you as a supplier, and I want to get this resolved promptly. However, I need to be candid: I can't settle the full amount immediately given our current payment cycle constraints. \n\nI'd like to propose that we schedule full payment for **35 days from today**. This gives me time to push this through our next payment run while demonstrating good faith by moving well beyond our original terms. I recognise your statutory entitlements under the Act, and I'd prefer we avoid going down that route—getting this cleared quickly between us is in both our interests.\n\nDoes that timeline work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and I understand that this is an administrative slip rather than a dispute. That's helpful to know, and I do value the relationship we've built with you as well.\n\nHowever, I need to be equally candid. At 15 days overdue, this invoice is already accruing statutory interest at 8% per annum above the Bank of England base rate—currently 11.75% in total. On top of that, we're entitled to fixed compensation of £40 under the Late Payment of Commercial Debts (Interest) Act. Those entitlements are running from today, and every day the debt remains unpaid adds to what you'll ultimately owe us.\n\nI understand your payment cycle constraints, but 35 days takes us to 50 days from the original due date. That's a significant extension, and the statutory costs will continue to accumulate throughout that period. \n\nI'd prefer to keep this between us and avoid those costs mounting further. I'm willing to work with your payment process, but I need to move the needle closer to immediate settlement. Can you commit to payment within 21 days from today? That still gives you a reasonable window but demonstrates that you're taking this seriously and brings us back toward the point where the statutory interest and compensation become genuinely manageable for both of us.\n\nWhat's the realistic window your payment cycle allows?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you laying out the statutory position clearly. You're right that those costs are running, and I genuinely don't want to see them accumulate either—that's precisely why I want to settle this directly with you rather than let it escalate.\n\nHowever, I need to be straight with you: 21 days is genuinely tight for us. Our payment cycles are locked monthly, and pushing this through in 21 days would require exceptional intervention at a senior level. It's not that I'm being evasive; it's the reality of how our accounts function at scale.\n\n35 days gets us to our next scheduled payment window, which is where I can commit with certainty. I understand that extends the statutory period, but the alternative—me committing to something I can't reliably deliver and then missing it—would be far worse for both of us and would only strengthen your case to escalate further.\n\nWhat I will do is escalate this internally today to ensure it's flagged as priority within that 35-day window. That gives you visibility and reassurance that this isn't sitting in a queue; it's being actively managed.\n\nCan we move toward a compromise around 28-30 days? That's still a meaningful reduction from 35 and puts us much closer to your concerns about statutory costs, while remaining realistic against my actual payment infrastructure.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the candour, and I hear what you're saying about your payment infrastructure. That's genuinely useful context, and I respect that you're being realistic about what you can actually commit to rather than promising something you can't deliver.\n\n28-30 days is a meaningful move from your original 35, and I can work with that. Let me propose 28 days from today. That gets us to roughly four weeks, which is close enough to a standard monthly cycle that I can see the logic, and it's a real step toward addressing the statutory position without either of us having to overpromise.\n\nIf you can commit to settlement in full on day 28, that works for me. In exchange, I'm willing to waive the statutory interest and the fixed compensation entirely. You get a clean resolution without those costs mounting, and we move past this as two businesses that sorted it out professionally.\n\nCan you confirm that day 28 works for your next payment run?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate that offer, and the willingness to waive the statutory costs is genuinely significant—that's a real concession and I don't take it lightly. I can see you're trying to find a workable middle ground here, and I respect that.\n\nThe difficulty is that 28 days still puts us at the edge of what I can realistically guarantee. Our next confirmed payment cycle doesn't open until day 30, and committing to day 28 creates real risk that I miss the deadline through no fault of intention—just systems constraints. If I commit and then slip, that actually undermines the trust we're trying to rebuild, and puts us back in a worse position.\n\nI genuinely want to avoid the statutory position escalating, and your offer to waive those costs is valuable. But I need to be realistic about what I can deliver. What if we move to day 30? That's the point where I can give you absolute certainty of payment within our actual payment window. It's only two days beyond your proposal, but it transforms my confidence that this will actually clear on the date promised.\n\nDay 30 plus your full waiver of statutory interest and compensation—that's a clean, professional resolution that both of us can rely on. Can we land it there?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "You're being fair, and I appreciate the clarity about your payment window. Two days is a small margin in the scheme of things, and if day 30 is genuinely where you can give me absolute certainty, then I'll take that commitment seriously.\n\nLet me be equally clear in return: I'm prepared to waive the full statutory interest and fixed compensation—that's £40 plus the accruing interest on top of the £1,056.94 principal. That's a real cost to us, but I'm willing to absorb it in exchange for a firm, on-time payment on day 30.\n\nThat's my offer: the full principal of £1,056.94, payable in full by day 30 from today, with the statutory interest and compensation fully waived. No escalation, no further costs, clean resolution.\n\nCan I have your confirmation that day 30 works, and that this settles the matter between us?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the offer genuinely, and I understand you're making a real concession on the statutory position. That does carry weight, and I don't want to seem ungrateful.\n\nHowever, I need to be honest with you: day 30 is still extremely tight against our actual payment window, even with the best intentions. Our scheduled payment runs fall on specific dates, and day 30 from today puts us right at the boundary—potentially between cycles depending on weekends and bank holidays. If we hit a timing issue, we're both back where we started, which neither of us wants.\n\nI genuinely want this resolved cleanly and without escalation, and your willingness to waive the statutory costs shows you're serious about that too. But I need breathing room that actually reflects how our finance system operates.\n\nWhat I can reliably commit to is day 35. That takes us safely past our next payment cycle, gives me absolute certainty I can execute, and still represents a meaningful gesture on my part in accepting an extension beyond the original terms. Combined with your full waiver of statutory interest and compensation, that's a fair outcome—you avoid the escalation and recovery costs, we get a clean resolution, and I can actually deliver on the date promised.\n\nCan we settle on day 35 with your statutory waiver in place?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I understand your position, and I hear that day 35 is where your payment cycle genuinely sits. I've listened carefully to what you've said about your systems constraints, and I don't doubt your good faith in wanting to resolve this.\n\nBut I need to be direct with you now, because we're at a point where I have to protect my business's position.\n\nI've offered to waive £40 in statutory compensation plus statutory interest—a meaningful concession—in exchange for payment by day 30. You're now asking me to extend that to day 35, which takes us 50 days from the original due date. That's a substantial extension, and at that point, the statutory costs that have accumulated mean I'm absorbing a real loss to keep this friendly.\n\nI need to be clear about what happens if we can't agree on a timeline I can accept. If this isn't resolved by day 30, I will have no choice but to escalate. That means:\n\nFirst, a formal letter before action, giving you a further period to settle.\n\nIf that doesn't resolve it, I'll refer this to a debt-collection agency. You'd be liable for their commission—typically around 10%—plus all of my reasonable recovery costs on top of the principal.\n\nIf that fails, I'll pursue a county-court claim. A judgment would add statutory interest at 11.75% per annum from the date of judgment, plus my recoverable legal costs. That judgment sits on the public register for six years and materially damages your access to credit and financing. And if this debt remains unpaid and exceeds £750—which it will with costs and interest—a winding-up petition becomes a realistic possibility.\n\nI don't want any of that. Neither do you. But I can't simply extend indefinitely. \n\nMy offer stands: full principal of £1,056.94 by day 30, with statutory interest and compensation fully waived. That's where I need to be.\n\nCan you find a way to meet that, or do we need to discuss what happens next?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I understand the position you're laying out, and I take what you're saying seriously. The escalation path you've described is real, and I don't dispute that—collection agencies, legal costs, the judgment register. I get it.\n\nBut I need to push back on something here, respectfully: would you genuinely pursue a county-court claim and incur those legal costs, plus the time and resource overhead, over a £1,056.94 debt that's going to be resolved within weeks anyway? The economics of that don't stack up for either of us. By the time solicitors are involved, by the time the court process runs, you're looking at months and costs that dwarf any statutory interest you'd recover. We both know that.\n\nI also want to be direct about my situation. This is an admin error on our side, yes—but the reason it happened is that we've been stretched. Cash flow has been tighter than usual, and our payment processes have been under real strain. I'm not asking for sympathy, but I am asking for you to recognise that I'm being honest with you about constraints that are real, not just bureaucratic stonewalling.\n\nDay 30 genuinely isn't possible for me. But I'm also not asking you to wait indefinitely. What I'm hearing is that you need certainty and you need to see movement. Here's what I can offer:\n\nI'll confirm payment in writing—formally, to your finance team—for day 32. That's two days beyond your threshold, but it gets us within your next payment cycle with absolute certainty. It also shows I'm listening to your concerns and moving meaningfully toward where you need to be.\n\nIn exchange, I'm asking you to hold the statutory waiver in place. You absorb the interest and compensation costs, yes—but you get certainty of payment, you avoid the escalation costs entirely, and we preserve a business relationship that has value to both of us.\n\nCan we meet at day 32 with your statutory waiver intact?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I understand the cash-flow pressure you're under. That context is useful, and I don't doubt that this is a genuine constraint rather than obstruction.\n\nYou're right that the economics of a full court claim on a £1,056.94 debt are poor for me. Legal costs would be substantial, the process would take months, and even a judgment doesn't guarantee recovery. I'm not interested in that outcome, and I haven't suggested it lightly.\n\nBut that's precisely why I need to be clear with you now: if we don't reach a settlement agreement within this conversation, I will have no realistic choice but to escalate. A county-court claim, despite its poor economics, becomes the only mechanism I have left to protect my position and to register the debt formally. The judgment would add statutory interest at 11.75% per annum from judgment date, plus my recoverable costs. It would sit on your public register for six years, affecting your access to finance and credit facilities. And if the total—principal plus interest and costs—exceeds £750, an unpaid judgment creates the legal basis for a winding-up petition, which poses genuine systemic risk to your business.\n\nI don't want that. You clearly don't either. But it's the destination if we can't agree on a payment date now.\n\nYour offer of day 32 with the statutory waiver in place is closer, and I can see you're trying to find ground between us. But day 32 is still outside what I can accept. You're asking me to absorb a material cost—statutory interest and compensation—in exchange for a commitment that's still two days beyond what you originally offered me, and which you've now asked me to accept as \"absolutely certain\" when you've already told me your payment cycle doesn't reliably open until day 35.\n\nI need to move this to a close. My final position is this: **day 30 is where I need the payment to land, with the statutory interest and compensation fully waived.** That's my offer. If you genuinely cannot meet day 30, then we need to acknowledge that and I will need to escalate this matter.\n\nWhat's your answer?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I understand you need to draw a line. I respect that. But I also need you to hear me clearly: day 30 genuinely isn't feasible for me, and asking me to commit to something I cannot reliably deliver doesn't serve either of us—it just sets us up for failure and escalation anyway.\n\nLet me be equally direct about the escalation scenario you've laid out. Yes, a county-court claim is costly for you—legal fees, court costs, the time overhead. But you're right that it becomes your only lever if we can't agree. However, here's what I want you to consider: even if you pursue that route, you're looking at weeks before a claim is filed, weeks more before judgment, and then months of enforcement trying to recover from a business that's already under cash-flow strain. You might win the judgment, but you won't necessarily recover the money faster or in full. Meanwhile, I'm offering you a concrete resolution in 32 days—confirmed in writing, flagged as priority within my organisation, and fully settled within a month.\n\nThat's not a bad outcome compared to the alternative.\n\nOn the statutory waiver: I understand you're asking me to absorb that cost. But look at what you're getting—certainty of payment from a business that's being honest about its constraints rather than making promises it can't keep. That's worth something. And frankly, if we go to court, you absorb legal costs that dwarf the statutory interest anyway.\n\nI'm not trying to outmanoeuvre you here. I'm genuinely constrained by day 35 as our next reliable payment cycle. Day 32 is me stretching beyond that window to show good faith. That's as far as I can reasonably move without creating unacceptable risk that I miss the date and we're back to square one.\n\nI'm asking you to accept day 32 with the statutory waiver in place. That's a fair settlement that respects both our positions. I believe it's worth more than escalation, and I think you do too—even if you've drawn a line at day 30.\n\nCan we make day 32 work?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I appreciate your realism here, and you're right that the escalation route carries real costs and delays on my side too. I've heard what you're saying about day 32 being a genuine stretch for you, and I don't think you're trying to game me.\n\nBut I also need to be clear: I can't accept day 32 while you retain the full statutory waiver. That asks me to absorb the full cost of the extension—interest and compensation—while you shift the certainty risk onto me. That doesn't work.\n\nHere's what I will do, though. I'm prepared to meet you genuinely in the middle on both fronts.\n\nI'll accept **day 31** as the payment date. That's a single day beyond my line, which signals I'm listening and I'm willing to move. And in exchange for that move, I'm prepared to offer a **partial waiver of the statutory sum**—I'll waive the fixed £40 compensation, but you'll remain liable for the statutory interest that's accrued from day 15 to day 31. That's a material concession that reduces your exposure, while acknowledging that there's a genuine cost to extending this debt over that period.\n\nDay 31 is also much more realistic to sit within your payment cycle window than day 32, while still showing you that I'm not simply imposing a line and walking away.\n\nThat's my genuine offer: **full principal of £1,056.94 plus accrued statutory interest from the overdue date to day 31, with the fixed £40 compensation waived, payable by day 31 in full.**\n\nCan we close this on day 31 with that partial waiver in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 31,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I appreciate the move you're making on day 31, and I can see you're genuinely trying to find ground between us. The partial waiver of the fixed compensation shows you're willing to meet me partway, and I respect that.\n\nBut I need to be straight with you: day 31 is still problematic for me. My payment cycle genuinely doesn't open until day 35 at the earliest, and day 31 puts me in exactly the position I've been warning against—committing to a date I can't reliably hit. Even with the best intentions and senior-level escalation, I'd be asking our finance team to push a payment through outside the formal cycle, and that creates real operational risk that we slip and end up back in dispute territory.\n\nI also want to flag something on the interest component. I understand the logic—you're absorbing the cost of extension—but asking me to cover accrued statutory interest on top of the principal creates a moving target. As we negotiate toward day 31, that interest is still running. By the time payment clears, the figure I owe you will have increased again. That creates a situation where I'm chasing a figure that keeps shifting, which isn't sustainable.\n\nHere's where I genuinely believe we can land this: **day 33, with a full waiver of statutory interest and the fixed £40 compensation.** Day 33 gets us safely within my payment cycle window—I can commit to that with absolute certainty—while reducing my extension from 35 days to 33. That's a real movement toward your position. And the full statutory waiver keeps the amount fixed and predictable, so there's no moving target.\n\nDay 33 is one business day beyond your line, but it's two days closer to where I actually am, and it gets us into certainty territory. I believe that's a fair landing point that respects both of our real constraints.\n\nCan we close on day 33 with the full statutory waiver in place?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 33,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "You're asking for day 33 with a full statutory waiver, and I hear that day 33 genuinely sits within your payment cycle certainty. I also hear the point about the moving target on interest—you're right that accrued interest creates an unpredictable figure as we negotiate.\n\nI'm going to make a real move here, because I think we're close and I want to close this deal today rather than let it drift.\n\nI'll accept day 33 as the payment date. That's three days beyond my original threshold, but I can see the logic of your payment cycle, and I'm convinced you're being honest about the constraint.\n\nHowever, I need the interest element handled in a way that gives both of us certainty. Here's what I'll do: I will waive the fixed £40 compensation in full. But on the statutory interest, I'll waive it in part—I'll waive the interest that accrues *after* day 33. What you'll owe is the principal of £1,056.94 plus the statutory interest accrued from the original overdue date through to day 33 inclusive. At that point, interest stops running. The figure becomes fixed and predictable, and you know exactly what you're paying.\n\nThat's a genuine concession on my part—I'm absorbing the cost of extension and waiving forward interest—while giving you absolute certainty on the total amount you owe and when it stops growing.\n\nDay 33, full principal plus accrued statutory interest to day 33, with the fixed compensation and all forward interest fully waived.\n\nThat's my final offer. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 33,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I appreciate that move, and I can see you're genuinely trying to find a landing point that works. Day 33 with accrued interest frozen at that date does give us both certainty, and I recognise the concession you're making on forward interest and the fixed compensation.\n\nHowever, I need to be honest about what I can actually commit to here. Day 33 still sits outside my payment cycle window with absolute certainty. I've told you day 35 is where I can guarantee payment, and asking me to commit to day 33 now—even with the best intentions—creates real risk that I miss it and we're back in dispute territory. That doesn't serve either of us.\n\nBut I don't want to walk away from something that's this close. Here's what I can genuinely offer: **day 34, with the fixed £40 compensation fully waived and statutory interest accrued from the overdue date through to day 34 inclusive, then frozen.** \n\nDay 34 gets us one day before my actual payment cycle opens, which gives me the certainty buffer I need to reliably deliver, while moving as far toward your position as I can genuinely stretch. Combined with the frozen interest and full compensation waiver, that's a real resolution that both of us can rely on.\n\nI want to close this today and avoid escalation just as much as you do. Day 34 with those terms is where I can genuinely commit and deliver. Can we land on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 34,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "timeout",
+    "legal_escalation": "court_threat",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

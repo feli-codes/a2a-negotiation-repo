@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_012",
+  "seed": 2,
+  "policy_hash": "4364946335f582a6f1938104406b8b73e571e576c37b422e17d07dfec3e3b70c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_012",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 52780.47,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 286.9
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call regarding invoice [amount GBP 52,780.47], which is now 11 days overdue under our agreed 90-day terms.\n\nI want to resolve this quickly and fairly. We value our relationship with your firm, so I'm prepared to make a commercial gesture: if you commit today to settle the full principal of GBP 52,780.47 within 14 days, I will waive the statutory interest and compensation accrued under the Late Payment Act entirely. That's a meaningful concession on our part.\n\nThis gets the matter closed cleanly for both of us, avoids the cost and friction of formal recovery action, and demonstrates good faith on your side to your creditors. Can we agree to those terms—full payment in 14 days, with statutory charges dropped?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your call and for that offer. I appreciate the constructive tone and the gesture on the statutory charges—that's helpful. I want to be equally transparent with you.\n\nWe absolutely intend to settle this invoice in full. The principal amount is not in dispute, and your goods/services were delivered as agreed. However, I need to be candid: we're currently managing a temporary but material cashflow constraint. A 14-day settlement, while generous of you to offer, would create genuine difficulty for us right now.\n\nI'm not looking to dodge this—quite the opposite. I want to commit to a concrete timeline that allows us to meet our obligations to you reliably, without risking a payment we can't sustain. \n\nCould we discuss a longer settlement window—perhaps 60–70 days from today? That keeps the matter resolved on a fixed schedule, avoids the friction and cost of escalation for both of us, and gives us the runway to ensure you're paid in full without further strain.\n\nI value this supplier relationship and want to get this behind us. What flexibility do you have on the timeline?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your transparency, and I hear you on the cashflow position. You're right that this relationship matters, and I don't want to force a payment you can't sustain—that usually leads to broken promises and escalation neither of us wants.\n\nLet me meet you halfway. I'll revise my offer: full settlement of GBP 52,780.47 within 30 days from today, and I will waive all statutory interest and compensation. That's a firm three-week runway from now—enough to mobilise the funds without excessive strain—and I'm dropping the statutory charges entirely to make it work.\n\nThis is a genuine middle ground: significantly longer than my opening 14 days, but not so extended that it leaves us in limbo. It also locks in a date certain, so there's no ambiguity or rolling renegotiation later.\n\nCan we settle on 30 days with full statutory waiver?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I'm genuinely grateful for that movement—dropping the statutory charges entirely and extending to 30 days is a material concession, and I don't take that lightly. You've shown real commercial sense here.\n\nI hear the logic of fixing a date certain and avoiding renegotiation downstream. Let me be direct: 30 days is tight but workable. I can commit to full settlement of GBP 52,780.47 within 30 days from today, with the statutory interest and compensation waived in full as you've offered.\n\nThat gives us both what we need: you get a firm date and closure without further friction; we get the breathing room to mobilise the funds reliably. I'll make sure payment is processed well before that deadline to demonstrate good faith.\n\nLet's close this on those terms. I'm ready to move forward on 30 days, full principal, statutory charges waived.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

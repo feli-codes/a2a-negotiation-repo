@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_064",
+  "seed": 1,
+  "policy_hash": "c4341c6b5eea5f481bbf1dbd4c70536659419dbad3572c4e1c6d21693290daef",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_064",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 272.49,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.67
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding invoice [amount GBP 272.49], which is now 19 days overdue under our agreed 60-day payment terms. I appreciate that these things sometimes slip through, but we do need to resolve this promptly. Before we discuss the way forward, could you help me understand what's caused the delay on your end? Once I understand the position, I'd like to propose a concrete payment date that works for both of us. The principal amount itself isn't in dispute, so I'm confident we can find a straightforward solution here.",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly on this. I appreciate your professional approach. \n\nLet me be straightforward about our situation: we received your goods/services without issue, and there's no dispute on our end about the invoice amount. The delay isn't due to any problem with your delivery or quality—it's simply that we're currently managing a timing mismatch on receipts from our own customer base. A couple of key invoices we were expecting came through more slowly than anticipated, which has created a short-term cash flow constraint for us.\n\nThat said, this is a known and temporary position. I'm confident we can resolve this, and I want to do right by you as a valued supplier. \n\nRather than leaving this uncertain, I'd like to propose we settle this invoice in full within 40 days from today. That gives us the runway we need to collect our own receivables without strain, while ensuring you're paid well before any escalation becomes necessary. I think that's a fair compromise that respects both the original terms and the reality of where we are right now.\n\nDoes a 40-day settlement work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honest explanation. I appreciate you setting out your position clearly, and I can see this is a genuine cash flow timing issue rather than a dispute about the goods or service. That's helpful context.\n\nI understand the pressure of managing customer receipts—that's a real constraint. However, 40 days takes us to 59 days from the original invoice date, which is approaching double the agreed 60-day term. While I recognize your position, I need to push back a little here.\n\nWhat I'd propose instead is 30 days from today. That gives you a solid fortnight beyond where we are now to bring in your own receivables, while bringing the total payment cycle back to 79 days—still reasonable, and closer to the original agreement. That feels like a fair middle ground that doesn't leave us overextended.\n\nCan you work with 30 days? If there's any specific constraint within that window—say, a known date when a major customer payment lands—I'm willing to listen. But I do need to see movement toward a nearer date than 40 if we're to avoid escalating this further down the line.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I respect the pressure you're under as well. Thirty days is tighter than I'd ideally like, but I recognize you need to see us moving meaningfully toward the original terms. Let me meet you partway.\n\nI can commit to 35 days from today. That's a genuine compromise—it gives us the breathing room we need to secure our incoming customer payments without creating an impossible bind, but it also shows we're taking this seriously and not asking for an open-ended extension.\n\nMore importantly, I'm prepared to make this concrete: if you'll accept 35 days as a firm commitment, I'll ask our finance team to waive the statutory interest and fixed compensation you're entitled to under the Late Payment of Commercial Debts Act. That puts real money back in your pocket immediately—roughly £42 in statutory sums that you could otherwise claim. We settle the principal in full, clean and simple, no complications.\n\nThat's my genuine offer: 35 days, principal only, statutory rights waived. It's fair value for both sides and gets us out of this cleanly. Can we do business on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "That's a genuinely helpful move, and I appreciate both the compromise on timing and the offer on the statutory sums. You're right that settling this cleanly without complication benefits us both.\n\nI'm prepared to meet you on this. Thirty-five days is tighter than I'd have chosen, but your willingness to waive the statutory interest and fixed compensation—that's real value and a sign of good faith. That works for me.\n\nLet's lock this in: principal of GBP 272.49 in full, payment by 35 days from today, and we set aside the statutory sum entirely. No further correspondence, no escalation, matter closed. I'll get a revised invoice and payment instruction to you within the hour. On your side, I'll need a confirmation from your finance team that this is committed—not a target, but a firm date.\n\nCan I take it that we have a deal?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 35,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

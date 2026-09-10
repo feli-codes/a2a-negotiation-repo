@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_109",
+  "seed": 1,
+  "policy_hash": "31423f17c58e2315b3354b8fb1836784baf349970f67b4a6715f8124bf1aeee7",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_109",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 500.57,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing about invoice [reference] for £500.57, which is now 9 days overdue under agreed 90-day terms.\n\nAs you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum from the due date, together with fixed compensation of £40. These sums are accruing daily and form part of what you owe us.\n\nWe also have the right to recover our reasonable costs of pursuing payment, which will be added to the amount outstanding if this matter is not resolved promptly.\n\nWe need settlement in full—principal plus all accrued statutory interest and compensation—by close of business on [14 days from today]. Please confirm receipt of this message and your commitment to payment by that date.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your message. I acknowledge receipt and appreciate you setting out the position clearly.\n\nI understand the statutory position and recognise the principle of the debt. However, 14 days is not a timeline I can realistically commit to. We have healthy business operations overall, but like many SMEs we manage cash flow carefully against our own payment obligations to staff and suppliers.\n\nI recognise the invoice is overdue and we do want to resolve this promptly and in good faith. I'm proposing we settle the full principal amount of £500.57 within 30 days from today. This gives us a realistic window to sequence the payment without disrupting essential operations, while ensuring you receive full settlement well within a reasonable timeframe.\n\nOn the statutory interest and compensation: I'd like to discuss whether there's room for a partial waiver or freeze on these sums in recognition of a committed, fixed payment date. That would be a reasonable commercial gesture from both sides—you get certainty and payment, and we avoid the escalation costs that would hurt us both.\n\nCan we work with a 30-day settlement plus discussion on the statutory sums?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about cash flow, and I take your point that 30 days is more realistic for you. However, I cannot agree to partial waiver or freeze of the statutory interest and compensation.\n\nLet me be clear about what is accruing daily. Under the Late Payment of Commercial Debts (Interest) Act 1998, you now owe not only the £500.57 principal but statutory interest at 11.75% per annum from the original due date, plus fixed compensation of £40. These are not discretionary—they are statutory entitlements that accrue regardless. Every day that passes, that statutory sum grows.\n\nAdditionally, if this matter progresses beyond amicable settlement—if we incur costs in pursuing recovery—those costs are recoverable from you as reasonable expenses under the same Act. Those costs mount quickly.\n\nI understand your cash position is tight, and I recognise that 30 days is a firmer commitment than 14. I can work with that timeline. But the statutory interest and compensation remain due in full. There is no room to negotiate those away or freeze them in exchange for a payment date.\n\nMy position is: full settlement of principal plus all accrued statutory interest and compensation by 30 days from today. That is the basis on which we can close this matter fairly and avoid further costs escalating what you owe.\n\nCan you commit to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your clarity on the statutory position, and you're right—those sums are what they are, and I'm not going to dispute the law. I accept that the interest and the £40 compensation are due in full; I wasn't asking you to waive them entirely, but I understand your position and I respect it.\n\n30 days is workable for me. I can commit to full settlement—principal plus all accrued statutory interest and compensation—within 30 days from today. That gives us a clear, achievable timeline and resolves this matter cleanly without further escalation costs on either side.\n\nI'm ready to confirm that commitment now if you are. Full payment within 30 days. Can we agree on that basis and close this?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

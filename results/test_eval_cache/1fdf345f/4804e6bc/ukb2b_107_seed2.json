@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_107",
+  "seed": 2,
+  "policy_hash": "4804e6bc730c811975b5f8b533bd96004fdad91fa862ca8eb1485cbd2a3fa168",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_107",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 4351.11,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 107.82
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking the call. I'm reaching out about invoice [details withheld for privacy], which remains outstanding at £4,351.11. The goods/services were delivered as agreed, and our standard terms are 14 days – the invoice is now 27 days overdue.\n\nI'd like to understand what's causing the delay so we can work together to get this resolved. Are there any issues with the delivery or invoice itself, or is this a cash-flow matter on your end? \n\nRather than let this drift further, I'd like to propose we settle the full amount within 10 days. That gives you a reasonable window while getting this off both our plates. What would work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your patience. I appreciate you reaching out directly – that's exactly the right approach.\n\nI want to be straight with you: this is an internal admin error on our end rather than any issue with the invoice or delivery. There's been a processing delay in our accounts that's entirely our fault, and I'm treating it as a priority to resolve.\n\nI understand 10 days is your preference, but I need to be realistic about our cash position right now. We have some committed outflows over the next week and several customer invoices pending in that same window. However, I'm absolutely committed to settling this in full.\n\nWould you be able to work with us on a timeline of 21 days from today? That gives us a realistic window to clear the processing backlog and coordinate the payment without pushing us into a corner. I recognise you've already been more than patient, and I want to find a date we can both stick to without either of us being at risk.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the admin error, and I'm glad you're treating this as a priority. However, I need to be equally straight with you: at 27 days overdue, this debt is now accruing statutory interest at 11.75% per annum under the Late Payment of Commercial Debts (Interest) Act 1998, plus fixed compensation of £40. That's running daily, and those costs are entirely recoverable from you.\n\nTwenty-one days takes us to 48 days past the agreed 14-day term. I understand your cash-flow constraints, but I can't absorb another three weeks of interest and costs building on top of an already-breached obligation.\n\nI'm willing to meet you halfway: I can offer 14 days from today. That's reasonable, it respects the urgency, and it stops the statutory clock from running further. The interest and compensation already accrued will of course remain due alongside the principal. Can you commit to 14 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you on the statutory interest and the costs – you're right, and I don't dispute that. Those are accumulating, and I understand the pressure that puts on you. I want to be clear: I'm not asking you to absorb that. The interest and fixed compensation accrued to date remain fully due, and I accept that.\n\nThe challenge is that 14 days is genuinely tight for us given the cash commitments we have in the pipeline over the next fortnight. That said, I recognise you're at the limit of what you can accept, and I don't want this to escalate into formal recovery action that costs us both more.\n\nLet me propose 18 days from today. That's meaningfully better for you than the 21 I mentioned – it keeps the further accrual of interest and costs much tighter – and it gives us a realistic window to execute the payment without leaving us overextended. It's a genuine compromise on my side.\n\nCan we work with 18 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that, and I respect your willingness to find middle ground. Eighteen days is genuinely better positioned than 21, and I can see you're being realistic about your constraints. I also note – and this matters – that you've explicitly accepted the statutory interest and compensation accrued to date, which tells me you're taking this seriously.\n\nHere's where I land: 18 days is workable. I can accept that timeline provided the full amount – principal plus all accrued statutory interest and compensation – is cleared in a single payment on day 18. No phasing, no follow-up instalments.\n\nIn exchange, I'm prepared to waive any further statutory interest or compensation that accrues between now and that payment date. That's a meaningful gesture on my side, and it stops the meter from running further.\n\nCan you commit to that: full settlement on day 18, principal plus accrued statutory sum, in one payment?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 18,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate that genuinely – the offer to waive further statutory interest and compensation going forward is a meaningful concession, and I recognise that you're meeting me more than halfway here. That's fair dealing.\n\nI can commit to full settlement on day 18 – principal plus the accrued statutory interest and compensation – in a single payment. No phasing, no follow-up. That's clear and executable for us.\n\nHowever, I do want to flag one practical point: can we confirm the exact amount of the accrued statutory interest and fixed compensation so there's no ambiguity when we settle? I want to ensure the payment clears everything and there are no disputes post-payment. I assume you have that calculation already – if you can share the figure, we can lock this down and I'll confirm payment instructions for day 18.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 18,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 18,
+    "conceded_fraction": 0.5,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

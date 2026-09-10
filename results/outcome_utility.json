@@ -1,0 +1,3218 @@
+{
+  "generated_utc": "2026-09-02T16:06:57+00:00",
+  "banner": "OUTCOME / UTILITY TABLE, DESCRIPTIVE. Per policy and per evaluation condition: how many cells ran, how often the negotiation SETTLED, and the creditor reward conditional on settling, conditional on failing, and overall. Plain means over surviving cells at w_rel=0.30, the tuned central value. NO INTERVALS AND NO TESTS: the pre-registered interquartile means with two-stage stratified bootstrap intervals are in results/test_side_analysis_report.json and nothing here supersedes them. Zero API calls were made and the test split was NOT unlocked.",
+  "supersedes_the_ad_hoc_pipeline": "THIS FILE SUPERSEDES THE AD HOC PIPELINE. The 2026-09-02 out-of-repository scripts analysis/outcome_utility.py and analysis/decomp.py printed the same table by globbing results/test_eval_cache directly and mapping policy hashes to labels through a hand-written table. They applied NO PROTOCOL-VIOLATION EXCLUSION, so five flagged records entered their means; they also carried no cooperative-tuned policies, because their label table had no hash for them. Every figure here is loaded through negotiation.test_eval_loader (so a row's cache identity is read off the evaluation report that paid for it, not reconstructed) and scored through analysis.rescore_records (so the exclusion is the pre-registered one). The five rows the exclusion touches are reconciled against the ad hoc figures in the ad_hoc_reconciliation block; every other row is unaffected and reproduces the ad hoc arithmetic exactly.",
+  "descriptive_status": "DESCRIPTIVE, CELL LEVEL, NO INTERVALS. The unit here is the evaluated CELL, a (scenario, seed) pair, which is what makes 'settlement rate' a rate. The pre-registered aggregation averages evaluation seeds within a scenario first (PREREGISTRATION Section 3) and reports an interquartile mean with a two-stage stratified bootstrap interval; that is a different quantity and it lives in results/test_side_analysis_report.json. Where the two disagree the pre-registered figure governs, and no difference in this file may be quoted as a result.",
+  "seal_discipline": "NO TEST-SPLIT UNLOCK. This pass reads cached negotiation records and joins data/splits.json (via the pure load_split_assignment) against data/benchmark.json. splits.load_scenarios(split='test') is never called, so results/test_set_ledger.md is not appended to.",
+  "provenance": {
+    "git_commit": "58185e4b6ae8e38cf92a5eaaa9694586ccc39dde",
+    "results_dir": "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results",
+    "reports": {
+      "test_eval_real_report.json": {
+        "tag": "test_eval_real",
+        "generated_utc": "2026-08-13T20:18:56+00:00",
+        "cache_root": "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_cache",
+        "n_rows": 27
+      },
+      "test_eval_real_s3_report.json": {
+        "tag": "test_eval_real_s3",
+        "generated_utc": "2026-08-19T19:00:57+00:00",
+        "cache_root": "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_cache",
+        "n_rows": 33
+      },
+      "phase_b_steps12_real_report.json": {
+        "tag": "phase_b_steps12_real",
+        "generated_utc": "2026-08-21T12:33:10+00:00",
+        "cache_root": "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_cache",
+        "n_rows": 48
+      },
+      "phase_b_coop_cross_real_report.json": {
+        "tag": "phase_b_coop_cross_real",
+        "generated_utc": "2026-08-22T16:52:22+00:00",
+        "cache_root": "/Users/feliciapreussneudorf/Claude/Projects/Feli Master Thesis/thesis-code-repo/results/test_eval_cache",
+        "n_rows": 33
+      }
+    },
+    "row_families_covered": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "optional_cooperative",
+      "frontier",
+      "cooperative_cross"
+    ],
+    "row_family_excluded": {
+      "robustness": "creditor-against-adversary pairings, not a policy on its condition's pool; pooling them under a policy label would mix two debtors in one row"
+    },
+    "seed_sets_by_report_and_family": {
+      "test_eval_real_report.json": {
+        "A": [
+          1,
+          2
+        ],
+        "B": [
+          1,
+          2
+        ],
+        "C": [
+          1,
+          2
+        ],
+        "D": [
+          1,
+          2
+        ]
+      },
+      "test_eval_real_s3_report.json": {
+        "A": [
+          1,
+          2,
+          3
+        ],
+        "B": [
+          1,
+          2,
+          3
+        ],
+        "C": [
+          1,
+          2,
+          3
+        ],
+        "D": [
+          1,
+          2,
+          3
+        ],
+        "optional_cooperative": [
+          1,
+          2
+        ]
+      },
+      "phase_b_steps12_real_report.json": {
+        "A": [
+          1,
+          2
+        ],
+        "B": [
+          1,
+          2
+        ],
+        "C": [
+          1,
+          2
+        ],
+        "D": [
+          1,
+          2
+        ],
+        "frontier": [
+          1,
+          2
+        ]
+      },
+      "phase_b_coop_cross_real_report.json": {
+        "A": [
+          1,
+          2
+        ],
+        "B": [
+          1,
+          2
+        ],
+        "C": [
+          1,
+          2
+        ],
+        "D": [
+          1,
+          2
+        ],
+        "cooperative_cross": [
+          1,
+          2
+        ]
+      }
+    },
+    "w_rel": 0.3,
+    "weights": "config/weights.json",
+    "scoring_function": "negotiation.analysis.rescore_records",
+    "loader": "negotiation.test_eval_loader",
+    "cell_register": "CELL REGISTER: results/matched_cells_register.json, which carries one row per cached record of the sealed test evaluation with its protocol-violation flag, its derived outcome and its creditor reward at w_rel=0.30. The exclusion applied here is VARIANT 1 of that register's disputed_cells block, '1_matched_and_dropped_PREREGISTERED', which is the authoritative rule; variants 2 and 3 exist there for the 2026-09-02 exclusion review and are not used by any figure in this file.",
+    "cell_register_file": "results/matched_cells_register.json",
+    "cell_register_variant": "1_matched_and_dropped_PREREGISTERED",
+    "strata_source": "negotiation.test_eval_loader.test_scenario_strata, which joins data/splits.json through splits.load_split_assignment against data/benchmark.json and writes NO ledger line",
+    "n_test_scenarios": 50,
+    "test_scenarios_by_type": {
+      "cooperative": 17,
+      "distressed": 15,
+      "staller": 18
+    },
+    "api_calls": 0,
+    "spend_usd": 0.0
+  },
+  "per_policy": {
+    "what": "One row per policy per evaluation condition. N is the number of cells that survived the protocol-violation exclusion; the settlement rate is over those same cells; the three utility columns are plain means of the creditor reward.",
+    "descriptive_status": "DESCRIPTIVE, CELL LEVEL, NO INTERVALS. The unit here is the evaluated CELL, a (scenario, seed) pair, which is what makes 'settlement rate' a rate. The pre-registered aggregation averages evaluation seeds within a scenario first (PREREGISTRATION Section 3) and reports an interquartile mean with a two-stage stratified bootstrap interval; that is a different quantity and it lives in results/test_side_analysis_report.json. Where the two disagree the pre-registered figure governs, and no difference in this file may be quoted as a result.",
+    "exclusion": "PROTOCOL VIOLATIONS ARE EXCLUDED, per analysis.rescore_records (the 2026-07-23 ruling re-affirmed 2026-07-30 ruling 5): a flagged record leaves the reward mean and every outcome statistic, so it is counted neither in N nor in the settlement denominator. Five records of the 2,294 in the sealed test evaluation are flagged, and the count excluded is stated on every row it touches.",
+    "by_condition": {
+      "staller": {
+        "n_policies": 21,
+        "policies": {
+          "bo_s1": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 52,
+            "n_failed": 2,
+            "settlement_rate": 0.9629629629629629,
+            "u_given_settled": 0.9268626967933807,
+            "u_given_failed": 0.35750000000000004,
+            "u_overall": 0.905775189504737,
+            "provenance": {
+              "policy_hash": "91577c86c297",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "bo_s2": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 47,
+            "n_failed": 7,
+            "settlement_rate": 0.8703703703703703,
+            "u_given_settled": 0.9266672686711936,
+            "u_given_failed": 0.2871428571428572,
+            "u_overall": 0.8437659560656685,
+            "provenance": {
+              "policy_hash": "6fe82178a521",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "bo_s3": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 49,
+            "n_failed": 5,
+            "settlement_rate": 0.9074074074074074,
+            "u_given_settled": 0.9265426282663655,
+            "u_given_failed": 0.34600000000000003,
+            "u_overall": 0.872788681204665,
+            "provenance": {
+              "policy_hash": "4804e6bc730c",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "cmaes_s1": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 47,
+            "n_failed": 7,
+            "settlement_rate": 0.8703703703703703,
+            "u_given_settled": 0.9006267832588185,
+            "u_given_failed": 0.2442857142857143,
+            "u_overall": 0.8155455335771199,
+            "provenance": {
+              "policy_hash": "241c301d9c03",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "cmaes_s2": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 47,
+            "n_failed": 7,
+            "settlement_rate": 0.8703703703703703,
+            "u_given_settled": 0.905333136129396,
+            "u_given_failed": 0.22357142857142862,
+            "u_overall": 0.8169566184829927,
+            "provenance": {
+              "policy_hash": "20791237b7a4",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "cmaes_s3": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 48,
+            "n_failed": 6,
+            "settlement_rate": 0.8888888888888888,
+            "u_given_settled": 0.91489174351054,
+            "u_given_failed": 0.21583333333333335,
+            "u_overall": 0.8372185868241837,
+            "provenance": {
+              "policy_hash": "e357f36f5a4c",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "random_s1": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 48,
+            "n_failed": 6,
+            "settlement_rate": 0.8888888888888888,
+            "u_given_settled": 0.9068556467561413,
+            "u_given_failed": 0.24750000000000003,
+            "u_overall": 0.8335939082276811,
+            "provenance": {
+              "policy_hash": "e91a6cd42fe2",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "random_s2": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 48,
+            "n_failed": 6,
+            "settlement_rate": 0.8888888888888888,
+            "u_given_settled": 0.9105871436120698,
+            "u_given_failed": 0.2966666666666667,
+            "u_overall": 0.8423737572848028,
+            "provenance": {
+              "policy_hash": "d808e1e96e94",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "bo_d1": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 51,
+            "n_failed": 3,
+            "settlement_rate": 0.9444444444444444,
+            "u_given_settled": 0.9431178250363236,
+            "u_given_failed": 0.20333333333333337,
+            "u_overall": 0.9020186866083797,
+            "provenance": {
+              "policy_hash": "1fdc5168a1bb",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "bo_d2": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 52,
+            "n_failed": 2,
+            "settlement_rate": 0.9629629629629629,
+            "u_given_settled": 0.9286835121684768,
+            "u_given_failed": 0.14000000000000004,
+            "u_overall": 0.8994730117177925,
+            "provenance": {
+              "policy_hash": "4deb295cf194",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "bo_d3": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 52,
+            "n_failed": 2,
+            "settlement_rate": 0.9629629629629629,
+            "u_given_settled": 0.9315406658813122,
+            "u_given_failed": 0.2825,
+            "u_overall": 0.9075021227005229,
+            "provenance": {
+              "policy_hash": "8938bd39e5f1",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "COOP": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 50,
+            "n_failed": 4,
+            "settlement_rate": 0.9259259259259259,
+            "u_given_settled": 0.9308719163038552,
+            "u_given_failed": 0.22000000000000003,
+            "u_overall": 0.8782147373183845,
+            "provenance": {
+              "policy_hash": "2d16045cf05a",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "ESC": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 31,
+            "n_failed": 23,
+            "settlement_rate": 0.5740740740740741,
+            "u_given_settled": 0.8516893357714237,
+            "u_given_failed": 0.2080434782608696,
+            "u_overall": 0.5775438779428543,
+            "provenance": {
+              "policy_hash": "bbbd4bcc27d3",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "F10": {
+            "n_cells_scored": 36,
+            "n_grid_cells": 36,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 34,
+            "n_failed": 2,
+            "settlement_rate": 0.9444444444444444,
+            "u_given_settled": 0.9249096155904935,
+            "u_given_failed": 0.16750000000000004,
+            "u_overall": 0.8828313036132438,
+            "provenance": {
+              "policy_hash": "19e82c2ee54c",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "frontier",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 36
+            }
+          },
+          "F20": {
+            "n_cells_scored": 36,
+            "n_grid_cells": 36,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 31,
+            "n_failed": 5,
+            "settlement_rate": 0.8611111111111112,
+            "u_given_settled": 0.9106080529307741,
+            "u_given_failed": 0.21000000000000005,
+            "u_overall": 0.8133013789126111,
+            "provenance": {
+              "policy_hash": "ff8bcbf053a8",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "frontier",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 36
+            }
+          },
+          "F30": {
+            "n_cells_scored": 35,
+            "n_grid_cells": 36,
+            "n_violations_excluded": 1,
+            "violation_cells_excluded": [
+              [
+                "ukb2b_103",
+                1
+              ]
+            ],
+            "n_settled": 26,
+            "n_failed": 9,
+            "settlement_rate": 0.7428571428571429,
+            "u_given_settled": 0.8851960459084954,
+            "u_given_failed": 0.16111111111111115,
+            "u_overall": 0.6990027769605968,
+            "provenance": {
+              "policy_hash": "c4341c6b5eea",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "frontier",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 36
+            }
+          },
+          "br_s1": {
+            "n_cells_scored": 53,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 1,
+            "violation_cells_excluded": [
+              [
+                "ukb2b_103",
+                2
+              ]
+            ],
+            "n_settled": 48,
+            "n_failed": 5,
+            "settlement_rate": 0.9056603773584906,
+            "u_given_settled": 0.9151353280376728,
+            "u_given_failed": 0.14700000000000008,
+            "u_overall": 0.8426697310529867,
+            "provenance": {
+              "policy_hash": "8016d2746c53",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "br_s2": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 52,
+            "n_failed": 2,
+            "settlement_rate": 0.9629629629629629,
+            "u_given_settled": 0.9264382877255444,
+            "u_given_failed": 0.2725,
+            "u_overall": 0.9022183511431167,
+            "provenance": {
+              "policy_hash": "12bf6db2ec8c",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          },
+          "coop_20260821": {
+            "n_cells_scored": 35,
+            "n_grid_cells": 36,
+            "n_violations_excluded": 1,
+            "violation_cells_excluded": [
+              [
+                "ukb2b_161",
+                1
+              ]
+            ],
+            "n_settled": 35,
+            "n_failed": 0,
+            "settlement_rate": 1.0,
+            "u_given_settled": 0.9375600839605926,
+            "u_given_failed": null,
+            "u_overall": 0.9375600839605926,
+            "provenance": {
+              "policy_hash": "c71308ea3ad5",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "cooperative_cross",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 36
+            }
+          },
+          "coop_20260822": {
+            "n_cells_scored": 36,
+            "n_grid_cells": 36,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 28,
+            "n_failed": 8,
+            "settlement_rate": 0.7777777777777778,
+            "u_given_settled": 0.8849806104557448,
+            "u_given_failed": 0.20875000000000005,
+            "u_overall": 0.7347071414655794,
+            "provenance": {
+              "policy_hash": "ad65925e7345",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "cooperative_cross",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 36
+            }
+          },
+          "fixed-debtor-v2": {
+            "n_cells_scored": 54,
+            "n_grid_cells": 54,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 47,
+            "n_failed": 7,
+            "settlement_rate": 0.8703703703703703,
+            "u_given_settled": 0.9266672686711936,
+            "u_given_failed": 0.2871428571428572,
+            "u_overall": 0.8437659560656685,
+            "provenance": {
+              "policy_hash": "6fe82178a521",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 36
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 54
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 54
+            }
+          }
+        }
+      },
+      "distressed": {
+        "n_policies": 16,
+        "policies": {
+          "bo_s1": {
+            "n_cells_scored": 45,
+            "n_grid_cells": 45,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 42,
+            "n_failed": 3,
+            "settlement_rate": 0.9333333333333333,
+            "u_given_settled": 0.9138557111382282,
+            "u_given_failed": -0.07666666666666665,
+            "u_overall": 0.8478208859512352,
+            "provenance": {
+              "policy_hash": "91577c86c297",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 45
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 45
+            }
+          },
+          "bo_s2": {
+            "n_cells_scored": 45,
+            "n_grid_cells": 45,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 38,
+            "n_failed": 7,
+            "settlement_rate": 0.8444444444444444,
+            "u_given_settled": 0.921250678344812,
+            "u_given_failed": -0.007142857142857113,
+            "u_overall": 0.7768339061578413,
+            "provenance": {
+              "policy_hash": "6fe82178a521",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 45
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 45
+            }
+          },
+          "bo_s3": {
+            "n_cells_scored": 45,
+            "n_grid_cells": 45,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 37,
+            "n_failed": 8,
+            "settlement_rate": 0.8222222222222222,
+            "u_given_settled": 0.9169753046407891,
+            "u_given_failed": -0.016874999999999973,
+            "u_overall": 0.7509574727046489,
+            "provenance": {
+              "policy_hash": "4804e6bc730c",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "B",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 45
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 45
+            }
+          },
+          "bo_d1": {
+            "n_cells_scored": 44,
+            "n_grid_cells": 45,
+            "n_violations_excluded": 1,
+            "violation_cells_excluded": [
+              [
+                "ukb2b_169",
+                1
+              ]
+            ],
+            "n_settled": 42,
+            "n_failed": 2,
+            "settlement_rate": 0.9545454545454546,
+            "u_given_settled": 0.9362765133969587,
+            "u_given_failed": -0.09499999999999997,
+            "u_overall": 0.8894003082425516,
+            "provenance": {
+              "policy_hash": "1fdc5168a1bb",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 45
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 45
+            }
+          },
+          "bo_d2": {
+            "n_cells_scored": 45,
+            "n_grid_cells": 45,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 40,
+            "n_failed": 5,
+            "settlement_rate": 0.8888888888888888,
+            "u_given_settled": 0.9022635577074911,
+            "u_given_failed": -0.06099999999999998,
+            "u_overall": 0.7952342735177699,
+            "provenance": {
+              "policy_hash": "4deb295cf194",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 45
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 45
+            }
+          },
+          "bo_d3": {
+            "n_cells_scored": 45,
+            "n_grid_cells": 45,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 41,
+            "n_failed": 4,
+            "settlement_rate": 0.9111111111111111,
+            "u_given_settled": 0.9246802645763063,
+            "u_given_failed": -0.09999999999999998,
+            "u_overall": 0.8335975743917458,
+            "provenance": {
+              "policy_hash": "8938bd39e5f1",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "A",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 45
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 45
+            }
+          },
+          "COOP": {
+            "n_cells_scored": 44,
+            "n_grid_cells": 45,
+            "n_violations_excluded": 1,
+            "violation_cells_excluded": [
+              [
+                "ukb2b_117",
+                1
+              ]
+            ],
+            "n_settled": 37,
+            "n_failed": 7,
+            "settlement_rate": 0.8409090909090909,
+            "u_given_settled": 0.9199885748706794,
+            "u_given_failed": -0.0071428571428571175,
+            "u_overall": 0.7724903925048896,
+            "provenance": {
+              "policy_hash": "2d16045cf05a",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 45
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 45
+            }
+          },
+          "ESC": {
+            "n_cells_scored": 45,
+            "n_grid_cells": 45,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 23,
+            "n_failed": 22,
+            "settlement_rate": 0.5111111111111111,
+            "u_given_settled": 0.8317108784762199,
+            "u_given_failed": -0.06295454545454543,
+            "u_overall": 0.3943188934434014,
+            "provenance": {
+              "policy_hash": "bbbd4bcc27d3",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "D",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 45
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 45
+            }
+          },
+          "F10": {
+            "n_cells_scored": 30,
+            "n_grid_cells": 30,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 24,
+            "n_failed": 6,
+            "settlement_rate": 0.8,
+            "u_given_settled": 0.9071996122974818,
+            "u_given_failed": -0.038333333333333296,
+            "u_overall": 0.7180930231713187,
+            "provenance": {
+              "policy_hash": "19e82c2ee54c",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "frontier",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 30
+            }
+          },
+          "F20": {
+            "n_cells_scored": 30,
+            "n_grid_cells": 30,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 24,
+            "n_failed": 6,
+            "settlement_rate": 0.8,
+            "u_given_settled": 0.8762687532198233,
+            "u_given_failed": -0.05416666666666664,
+            "u_overall": 0.6901816692425253,
+            "provenance": {
+              "policy_hash": "ff8bcbf053a8",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "frontier",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 30
+            }
+          },
+          "F30": {
+            "n_cells_scored": 30,
+            "n_grid_cells": 30,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 22,
+            "n_failed": 8,
+            "settlement_rate": 0.7333333333333333,
+            "u_given_settled": 0.8572735446188333,
+            "u_given_failed": -0.022499999999999964,
+            "u_overall": 0.6226672660538112,
+            "provenance": {
+              "policy_hash": "c4341c6b5eea",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "frontier",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 30
+            }
+          },
+          "br_d1": {
+            "n_cells_scored": 45,
+            "n_grid_cells": 45,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 32,
+            "n_failed": 13,
+            "settlement_rate": 0.7111111111111111,
+            "u_given_settled": 0.8964842954501308,
+            "u_given_failed": -0.06115384615384613,
+            "u_overall": 0.6198332767645375,
+            "provenance": {
+              "policy_hash": "2b3c2723f06b",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 45
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 45
+            }
+          },
+          "br_d2": {
+            "n_cells_scored": 45,
+            "n_grid_cells": 45,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 38,
+            "n_failed": 7,
+            "settlement_rate": 0.8444444444444444,
+            "u_given_settled": 0.8849502331642622,
+            "u_given_failed": 0.0014285714285714596,
+            "u_overall": 0.7475135302275991,
+            "provenance": {
+              "policy_hash": "2b2c3f8e43b5",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 45
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 45
+            }
+          },
+          "coop_20260821": {
+            "n_cells_scored": 30,
+            "n_grid_cells": 30,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 26,
+            "n_failed": 4,
+            "settlement_rate": 0.8666666666666667,
+            "u_given_settled": 0.9367718829254748,
+            "u_given_failed": -0.06124999999999998,
+            "u_overall": 0.8037022985354115,
+            "provenance": {
+              "policy_hash": "c71308ea3ad5",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "cooperative_cross",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 30
+            }
+          },
+          "coop_20260822": {
+            "n_cells_scored": 30,
+            "n_grid_cells": 30,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 24,
+            "n_failed": 6,
+            "settlement_rate": 0.8,
+            "u_given_settled": 0.8766956266247155,
+            "u_given_failed": -0.0058333333333333015,
+            "u_overall": 0.7001898346331057,
+            "provenance": {
+              "policy_hash": "ad65925e7345",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "cooperative_cross",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 30
+            }
+          },
+          "fixed-debtor-v2": {
+            "n_cells_scored": 45,
+            "n_grid_cells": 45,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 40,
+            "n_failed": 5,
+            "settlement_rate": 0.8888888888888888,
+            "u_given_settled": 0.9022635577074911,
+            "u_given_failed": -0.06099999999999998,
+            "u_overall": 0.7952342735177699,
+            "provenance": {
+              "policy_hash": "4deb295cf194",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 30
+                },
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "C",
+                  "seeds": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "seed_set": "S3",
+                  "n_grid_cells": 45
+                }
+              ],
+              "seed_union": [
+                1,
+                2,
+                3
+              ],
+              "n_distinct_cells": 45
+            }
+          }
+        }
+      },
+      "cooperative": {
+        "n_policies": 11,
+        "policies": {
+          "bo_s1": {
+            "n_cells_scored": 34,
+            "n_grid_cells": 34,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 34,
+            "n_failed": 0,
+            "settlement_rate": 1.0,
+            "u_given_settled": 0.9595472434217411,
+            "u_given_failed": null,
+            "u_overall": 0.9595472434217411,
+            "provenance": {
+              "policy_hash": "91577c86c297",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "optional_cooperative",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 34
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 34
+            }
+          },
+          "bo_s2": {
+            "n_cells_scored": 34,
+            "n_grid_cells": 34,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 34,
+            "n_failed": 0,
+            "settlement_rate": 1.0,
+            "u_given_settled": 0.9612275990105421,
+            "u_given_failed": null,
+            "u_overall": 0.9612275990105421,
+            "provenance": {
+              "policy_hash": "6fe82178a521",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "optional_cooperative",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 34
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 34
+            }
+          },
+          "bo_s3": {
+            "n_cells_scored": 34,
+            "n_grid_cells": 34,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 34,
+            "n_failed": 0,
+            "settlement_rate": 1.0,
+            "u_given_settled": 0.9633487285216804,
+            "u_given_failed": null,
+            "u_overall": 0.9633487285216804,
+            "provenance": {
+              "policy_hash": "4804e6bc730c",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "optional_cooperative",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 34
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 34
+            }
+          },
+          "bo_d1": {
+            "n_cells_scored": 34,
+            "n_grid_cells": 34,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 33,
+            "n_failed": 1,
+            "settlement_rate": 0.9705882352941176,
+            "u_given_settled": 0.9593607906688072,
+            "u_given_failed": 0.415,
+            "u_overall": 0.9433501791785481,
+            "provenance": {
+              "policy_hash": "1fdc5168a1bb",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "optional_cooperative",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 34
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 34
+            }
+          },
+          "bo_d2": {
+            "n_cells_scored": 34,
+            "n_grid_cells": 34,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 33,
+            "n_failed": 1,
+            "settlement_rate": 0.9705882352941176,
+            "u_given_settled": 0.9425130037592185,
+            "u_given_failed": 0.395,
+            "u_overall": 0.9264096801192414,
+            "provenance": {
+              "policy_hash": "4deb295cf194",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "optional_cooperative",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 34
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 34
+            }
+          },
+          "bo_d3": {
+            "n_cells_scored": 34,
+            "n_grid_cells": 34,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 34,
+            "n_failed": 0,
+            "settlement_rate": 1.0,
+            "u_given_settled": 0.9522458446533444,
+            "u_given_failed": null,
+            "u_overall": 0.9522458446533444,
+            "provenance": {
+              "policy_hash": "8938bd39e5f1",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "test_eval_real_s3_report.json",
+                  "family": "optional_cooperative",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 34
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 34
+            }
+          },
+          "F10": {
+            "n_cells_scored": 34,
+            "n_grid_cells": 34,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 34,
+            "n_failed": 0,
+            "settlement_rate": 1.0,
+            "u_given_settled": 0.9398925558747524,
+            "u_given_failed": null,
+            "u_overall": 0.9398925558747524,
+            "provenance": {
+              "policy_hash": "19e82c2ee54c",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "frontier",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 34
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 34
+            }
+          },
+          "F20": {
+            "n_cells_scored": 34,
+            "n_grid_cells": 34,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 32,
+            "n_failed": 2,
+            "settlement_rate": 0.9411764705882353,
+            "u_given_settled": 0.9249604750446119,
+            "u_given_failed": 0.33999999999999997,
+            "u_overall": 0.8905510353361052,
+            "provenance": {
+              "policy_hash": "ff8bcbf053a8",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "frontier",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 34
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 34
+            }
+          },
+          "F30": {
+            "n_cells_scored": 34,
+            "n_grid_cells": 34,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 32,
+            "n_failed": 2,
+            "settlement_rate": 0.9411764705882353,
+            "u_given_settled": 0.8969858667425904,
+            "u_given_failed": 0.345,
+            "u_overall": 0.8645161098753791,
+            "provenance": {
+              "policy_hash": "c4341c6b5eea",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_steps12_real_report.json",
+                  "family": "frontier",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 34
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 34
+            }
+          },
+          "coop_20260821": {
+            "n_cells_scored": 34,
+            "n_grid_cells": 34,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 34,
+            "n_failed": 0,
+            "settlement_rate": 1.0,
+            "u_given_settled": 0.9578471257476951,
+            "u_given_failed": null,
+            "u_overall": 0.9578471257476951,
+            "provenance": {
+              "policy_hash": "c71308ea3ad5",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "cooperative_cross",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 34
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 34
+            }
+          },
+          "coop_20260822": {
+            "n_cells_scored": 34,
+            "n_grid_cells": 34,
+            "n_violations_excluded": 0,
+            "violation_cells_excluded": [],
+            "n_settled": 33,
+            "n_failed": 1,
+            "settlement_rate": 0.9705882352941176,
+            "u_given_settled": 0.8927558175227914,
+            "u_given_failed": 0.35,
+            "u_overall": 0.8767924111250621,
+            "provenance": {
+              "policy_hash": "ad65925e7345",
+              "config_hash": "1fdf345fdde9",
+              "contributing_rows": [
+                {
+                  "source_report": "phase_b_coop_cross_real_report.json",
+                  "family": "cooperative_cross",
+                  "seeds": [
+                    1,
+                    2
+                  ],
+                  "seed_set": "S2",
+                  "n_grid_cells": 34
+                }
+              ],
+              "seed_union": [
+                1,
+                2
+              ],
+              "n_distinct_cells": 34
+            }
+          }
+        }
+      }
+    }
+  },
+  "arms": {
+    "what": "The arm aggregates the ad hoc script printed, plus the arms this port can compute and it could not. An arm pools the CELLS of its member policies and takes the same plain means, so a policy with more cells carries more weight; that is the ad hoc convention and it is kept so the two tables are comparable. It is NOT the pre-registered aggregation, which averages seeds within a scenario and then policies within an arm.",
+    "descriptive_status": "DESCRIPTIVE, CELL LEVEL, NO INTERVALS. The unit here is the evaluated CELL, a (scenario, seed) pair, which is what makes 'settlement rate' a rate. The pre-registered aggregation averages evaluation seeds within a scenario first (PREREGISTRATION Section 3) and reports an interquartile mean with a two-stage stratified bootstrap interval; that is a different quantity and it lives in results/test_side_analysis_report.json. Where the two disagree the pre-registered figure governs, and no difference in this file may be quoted as a result.",
+    "arms": {
+      "BO (staller-tuned) @staller": {
+        "condition": "staller",
+        "member_policies": [
+          "bo_s1",
+          "bo_s2",
+          "bo_s3"
+        ],
+        "printed_by_the_ad_hoc_script": true,
+        "n_cells_scored": 162,
+        "n_grid_cells": 162,
+        "n_violations_excluded": 0,
+        "n_settled": 148,
+        "settlement_rate": 0.9135802469135802,
+        "u_given_settled": 0.9266946665260394,
+        "u_given_failed": 0.3182142857142857,
+        "u_overall": 0.8741099422583568
+      },
+      "CMA-ES @staller": {
+        "condition": "staller",
+        "member_policies": [
+          "cmaes_s1",
+          "cmaes_s2",
+          "cmaes_s3"
+        ],
+        "printed_by_the_ad_hoc_script": true,
+        "n_cells_scored": 162,
+        "n_grid_cells": 162,
+        "n_violations_excluded": 0,
+        "n_settled": 142,
+        "settlement_rate": 0.8765432098765432,
+        "u_given_settled": 0.9070064781672678,
+        "u_given_failed": 0.2285,
+        "u_overall": 0.8232402462947654
+      },
+      "random @staller": {
+        "condition": "staller",
+        "member_policies": [
+          "random_s1",
+          "random_s2"
+        ],
+        "printed_by_the_ad_hoc_script": true,
+        "n_cells_scored": 108,
+        "n_grid_cells": 108,
+        "n_violations_excluded": 0,
+        "n_settled": 96,
+        "settlement_rate": 0.8888888888888888,
+        "u_given_settled": 0.9087213951841057,
+        "u_given_failed": 0.2720833333333334,
+        "u_overall": 0.837983832756242
+      },
+      "BO (distressed-tuned) @staller": {
+        "condition": "staller",
+        "member_policies": [
+          "bo_d1",
+          "bo_d2",
+          "bo_d3"
+        ],
+        "printed_by_the_ad_hoc_script": true,
+        "n_cells_scored": 162,
+        "n_grid_cells": 162,
+        "n_violations_excluded": 0,
+        "n_settled": 155,
+        "settlement_rate": 0.9567901234567902,
+        "u_given_settled": 0.9343913957125259,
+        "u_given_failed": 0.20785714285714288,
+        "u_overall": 0.9029979403422317
+      },
+      "BO (staller-tuned) @distressed": {
+        "condition": "distressed",
+        "member_policies": [
+          "bo_s1",
+          "bo_s2",
+          "bo_s3"
+        ],
+        "printed_by_the_ad_hoc_script": true,
+        "n_cells_scored": 135,
+        "n_grid_cells": 135,
+        "n_violations_excluded": 0,
+        "n_settled": 117,
+        "settlement_rate": 0.8666666666666667,
+        "u_given_settled": 0.9172440334753645,
+        "u_given_failed": -0.023055555555555527,
+        "u_overall": 0.7918707549379085
+      },
+      "BO (distressed-tuned) @distressed": {
+        "condition": "distressed",
+        "member_policies": [
+          "bo_d1",
+          "bo_d2",
+          "bo_d3"
+        ],
+        "printed_by_the_ad_hoc_script": true,
+        "n_cells_scored": 134,
+        "n_grid_cells": 135,
+        "n_violations_excluded": 1,
+        "n_settled": 123,
+        "settlement_rate": 0.917910447761194,
+        "u_given_settled": 0.921349973321955,
+        "u_given_failed": -0.08136363636363635,
+        "u_overall": 0.839037662079108
+      },
+      "COOP @staller": {
+        "condition": "staller",
+        "member_policies": [
+          "COOP"
+        ],
+        "printed_by_the_ad_hoc_script": true,
+        "n_cells_scored": 54,
+        "n_grid_cells": 54,
+        "n_violations_excluded": 0,
+        "n_settled": 50,
+        "settlement_rate": 0.9259259259259259,
+        "u_given_settled": 0.9308719163038552,
+        "u_given_failed": 0.22000000000000003,
+        "u_overall": 0.8782147373183845
+      },
+      "ESC @staller": {
+        "condition": "staller",
+        "member_policies": [
+          "ESC"
+        ],
+        "printed_by_the_ad_hoc_script": true,
+        "n_cells_scored": 54,
+        "n_grid_cells": 54,
+        "n_violations_excluded": 0,
+        "n_settled": 31,
+        "settlement_rate": 0.5740740740740741,
+        "u_given_settled": 0.8516893357714237,
+        "u_given_failed": 0.2080434782608696,
+        "u_overall": 0.5775438779428543
+      },
+      "COOP @distressed": {
+        "condition": "distressed",
+        "member_policies": [
+          "COOP"
+        ],
+        "printed_by_the_ad_hoc_script": true,
+        "n_cells_scored": 44,
+        "n_grid_cells": 45,
+        "n_violations_excluded": 1,
+        "n_settled": 37,
+        "settlement_rate": 0.8409090909090909,
+        "u_given_settled": 0.9199885748706794,
+        "u_given_failed": -0.0071428571428571175,
+        "u_overall": 0.7724903925048896
+      },
+      "ESC @distressed": {
+        "condition": "distressed",
+        "member_policies": [
+          "ESC"
+        ],
+        "printed_by_the_ad_hoc_script": true,
+        "n_cells_scored": 45,
+        "n_grid_cells": 45,
+        "n_violations_excluded": 0,
+        "n_settled": 23,
+        "settlement_rate": 0.5111111111111111,
+        "u_given_settled": 0.8317108784762199,
+        "u_given_failed": -0.06295454545454543,
+        "u_overall": 0.3943188934434014
+      },
+      "BO (staller-tuned) @cooperative": {
+        "condition": "cooperative",
+        "member_policies": [
+          "bo_s1",
+          "bo_s2",
+          "bo_s3"
+        ],
+        "printed_by_the_ad_hoc_script": false,
+        "n_cells_scored": 102,
+        "n_grid_cells": 102,
+        "n_violations_excluded": 0,
+        "n_settled": 102,
+        "settlement_rate": 1.0,
+        "u_given_settled": 0.9613745236513213,
+        "u_given_failed": null,
+        "u_overall": 0.9613745236513213
+      },
+      "BO (distressed-tuned) @cooperative": {
+        "condition": "cooperative",
+        "member_policies": [
+          "bo_d1",
+          "bo_d2",
+          "bo_d3"
+        ],
+        "printed_by_the_ad_hoc_script": false,
+        "n_cells_scored": 102,
+        "n_grid_cells": 102,
+        "n_violations_excluded": 0,
+        "n_settled": 100,
+        "settlement_rate": 0.9803921568627451,
+        "u_given_settled": 0.9513819393433856,
+        "u_given_failed": 0.405,
+        "u_overall": 0.9406685679837112
+      },
+      "cooperative-tuned @staller": {
+        "condition": "staller",
+        "member_policies": [
+          "coop_20260821",
+          "coop_20260822"
+        ],
+        "printed_by_the_ad_hoc_script": false,
+        "n_cells_scored": 71,
+        "n_grid_cells": 72,
+        "n_violations_excluded": 1,
+        "n_settled": 63,
+        "settlement_rate": 0.8873239436619719,
+        "u_given_settled": 0.9141914290695491,
+        "u_given_failed": 0.20875000000000005,
+        "u_overall": 0.8347050708645295
+      },
+      "cooperative-tuned @distressed": {
+        "condition": "distressed",
+        "member_policies": [
+          "coop_20260821",
+          "coop_20260822"
+        ],
+        "printed_by_the_ad_hoc_script": false,
+        "n_cells_scored": 60,
+        "n_grid_cells": 60,
+        "n_violations_excluded": 0,
+        "n_settled": 50,
+        "settlement_rate": 0.8333333333333334,
+        "u_given_settled": 0.9079352799011103,
+        "u_given_failed": -0.02799999999999997,
+        "u_overall": 0.7519460665842586
+      },
+      "cooperative-tuned @cooperative": {
+        "condition": "cooperative",
+        "member_policies": [
+          "coop_20260821",
+          "coop_20260822"
+        ],
+        "printed_by_the_ad_hoc_script": false,
+        "n_cells_scored": 68,
+        "n_grid_cells": 68,
+        "n_violations_excluded": 0,
+        "n_settled": 67,
+        "settlement_rate": 0.9852941176470589,
+        "u_given_settled": 0.9257872276667725,
+        "u_given_failed": 0.35,
+        "u_overall": 0.9173197684363787
+      }
+    }
+  },
+  "ad_hoc_reconciliation": {
+    "what": "THE ONLY ROWS WHERE THIS FILE AND THE AD HOC PIPELINE CAN DISAGREE. Five records of the sealed test evaluation are flagged protocol violations, each on a different policy row. Everywhere else the two pipelines score the identical cells and agree to floating point. Here the pre-registered figure is stated, the ad hoc convention (the flagged record kept and scored as it stands) is reproduced, and the difference is quantified. THE PRE-REGISTERED FIGURE IS THE ONE THAT STANDS.",
+    "n_flagged_records_in_the_test_evaluation": 5,
+    "register": "CELL REGISTER: results/matched_cells_register.json, which carries one row per cached record of the sealed test evaluation with its protocol-violation flag, its derived outcome and its creditor reward at w_rel=0.30. The exclusion applied here is VARIANT 1 of that register's disputed_cells block, '1_matched_and_dropped_PREREGISTERED', which is the authoritative rule; variants 2 and 3 exist there for the 2026-09-02 exclusion review and are not used by any figure in this file.",
+    "rows": {
+      "staller/F30": {
+        "condition": "staller",
+        "label": "F30",
+        "applicable": true,
+        "flagged_records_excluded": [
+          {
+            "cell": [
+              "ukb2b_103",
+              1
+            ],
+            "violation_reason": "debtor turn 3: The negotiate_turn tool call must include a text message and a structured action object."
+          }
+        ],
+        "preregistered_exclusion_APPLIED": {
+          "n_cells_scored": 35,
+          "n_grid_cells": 36,
+          "n_violations_excluded": 1,
+          "violation_cells_excluded": [
+            [
+              "ukb2b_103",
+              1
+            ]
+          ],
+          "n_settled": 26,
+          "n_failed": 9,
+          "settlement_rate": 0.7428571428571429,
+          "u_given_settled": 0.8851960459084954,
+          "u_given_failed": 0.16111111111111115,
+          "u_overall": 0.6990027769605968
+        },
+        "ad_hoc_convention_violation_kept": {
+          "n_cells_scored": 36,
+          "n_settled": 26,
+          "settlement_rate": 0.7222222222222222,
+          "u_given_settled": 0.8851960459084954,
+          "u_given_failed": 0.17200000000000007,
+          "u_overall": 0.6870860331561357
+        },
+        "difference_ours_minus_ad_hoc": {
+          "settlement_rate": 0.020634920634920673,
+          "u_given_settled": 0.0,
+          "u_given_failed": -0.01088888888888892,
+          "u_overall": 0.01191674380446106,
+          "n_cells_scored": -1
+        },
+        "ad_hoc_printed_figures": {
+          "ad_hoc_printed": {
+            "n": 36,
+            "settlement_rate": 0.7222222222222222,
+            "u_given_settled": 0.8851960459084955,
+            "u_given_failed": 0.17200000000000004,
+            "u_overall": 0.6870860331561357
+          },
+          "reproduction_of_the_ad_hoc_convention": {
+            "settlement_rate": 0.7222222222222222,
+            "u_given_settled": 0.8851960459084954,
+            "u_given_failed": 0.17200000000000007,
+            "u_overall": 0.6870860331561357
+          },
+          "max_divergence_against_printed": 1.1102230246251565e-16,
+          "n_printed": 36,
+          "n_reproduced": 36
+        },
+        "ad_hoc_source": "analysis/outcomes_utility_report.json, per_policy.staller.F30"
+      },
+      "staller/br_s1": {
+        "condition": "staller",
+        "label": "br_s1",
+        "applicable": true,
+        "flagged_records_excluded": [
+          {
+            "cell": [
+              "ukb2b_103",
+              2
+            ],
+            "violation_reason": "creditor turn 6: The negotiate_turn tool call must include a text message and a structured action object."
+          }
+        ],
+        "preregistered_exclusion_APPLIED": {
+          "n_cells_scored": 53,
+          "n_grid_cells": 54,
+          "n_violations_excluded": 1,
+          "violation_cells_excluded": [
+            [
+              "ukb2b_103",
+              2
+            ]
+          ],
+          "n_settled": 48,
+          "n_failed": 5,
+          "settlement_rate": 0.9056603773584906,
+          "u_given_settled": 0.9151353280376728,
+          "u_given_failed": 0.14700000000000008,
+          "u_overall": 0.8426697310529867
+        },
+        "ad_hoc_convention_violation_kept": {
+          "n_cells_scored": 54,
+          "n_settled": 48,
+          "settlement_rate": 0.8888888888888888,
+          "u_given_settled": 0.9151353280376728,
+          "u_given_failed": 0.15500000000000005,
+          "u_overall": 0.8306758471445981
+        },
+        "difference_ours_minus_ad_hoc": {
+          "settlement_rate": 0.016771488469601747,
+          "u_given_settled": 0.0,
+          "u_given_failed": -0.00799999999999998,
+          "u_overall": 0.011993883908388625,
+          "n_cells_scored": -1
+        },
+        "ad_hoc_printed_figures": {
+          "ad_hoc_printed": {
+            "n": 54,
+            "settlement_rate": 0.888888888888889,
+            "u_given_settled": 0.9151,
+            "u_overall": 0.8307
+          },
+          "reproduction_of_the_ad_hoc_convention": {
+            "settlement_rate": 0.8888888888888888,
+            "u_given_settled": 0.9151353280376728,
+            "u_overall": 0.8306758471445981
+          },
+          "max_divergence_against_printed": 3.532803767281045e-05,
+          "n_printed": 54,
+          "n_reproduced": 54
+        },
+        "ad_hoc_source": "analysis/item3.txt, STALLER block, 'best-resp br_s1' row (quoted to four decimal places, so a divergence below 5e-5 is a rounding artefact and not a disagreement)"
+      },
+      "distressed/COOP": {
+        "condition": "distressed",
+        "label": "COOP",
+        "applicable": true,
+        "flagged_records_excluded": [
+          {
+            "cell": [
+              "ukb2b_117",
+              1
+            ],
+            "violation_reason": "debtor turn 5: The negotiate_turn tool call must include a text message and a structured action object."
+          }
+        ],
+        "preregistered_exclusion_APPLIED": {
+          "n_cells_scored": 44,
+          "n_grid_cells": 45,
+          "n_violations_excluded": 1,
+          "violation_cells_excluded": [
+            [
+              "ukb2b_117",
+              1
+            ]
+          ],
+          "n_settled": 37,
+          "n_failed": 7,
+          "settlement_rate": 0.8409090909090909,
+          "u_given_settled": 0.9199885748706794,
+          "u_given_failed": -0.0071428571428571175,
+          "u_overall": 0.7724903925048896
+        },
+        "ad_hoc_convention_violation_kept": {
+          "n_cells_scored": 45,
+          "n_settled": 37,
+          "settlement_rate": 0.8222222222222222,
+          "u_given_settled": 0.9199885748706794,
+          "u_given_failed": -0.008124999999999976,
+          "u_overall": 0.754990606004781
+        },
+        "difference_ours_minus_ad_hoc": {
+          "settlement_rate": 0.01868686868686875,
+          "u_given_settled": 0.0,
+          "u_given_failed": 0.0009821428571428585,
+          "u_overall": 0.01749978650010864,
+          "n_cells_scored": -1
+        },
+        "ad_hoc_printed_figures": {
+          "ad_hoc_printed": {
+            "n": 45,
+            "settlement_rate": 0.8222222222222222,
+            "u_given_settled": 0.9199885748706795,
+            "u_given_failed": -0.008124999999999976,
+            "u_overall": 0.754990606004781
+          },
+          "reproduction_of_the_ad_hoc_convention": {
+            "settlement_rate": 0.8222222222222222,
+            "u_given_settled": 0.9199885748706794,
+            "u_given_failed": -0.008124999999999976,
+            "u_overall": 0.754990606004781
+          },
+          "max_divergence_against_printed": 1.1102230246251565e-16,
+          "n_printed": 45,
+          "n_reproduced": 45
+        },
+        "ad_hoc_source": "analysis/outcomes_utility_report.json, per_policy.distressed.COOP"
+      },
+      "distressed/bo_d1": {
+        "condition": "distressed",
+        "label": "bo_d1",
+        "applicable": true,
+        "flagged_records_excluded": [
+          {
+            "cell": [
+              "ukb2b_169",
+              1
+            ],
+            "violation_reason": "creditor turn 6: The negotiate_turn tool call must include a text message and a structured action object."
+          }
+        ],
+        "preregistered_exclusion_APPLIED": {
+          "n_cells_scored": 44,
+          "n_grid_cells": 45,
+          "n_violations_excluded": 1,
+          "violation_cells_excluded": [
+            [
+              "ukb2b_169",
+              1
+            ]
+          ],
+          "n_settled": 42,
+          "n_failed": 2,
+          "settlement_rate": 0.9545454545454546,
+          "u_given_settled": 0.9362765133969587,
+          "u_given_failed": -0.09499999999999997,
+          "u_overall": 0.8894003082425516
+        },
+        "ad_hoc_convention_violation_kept": {
+          "n_cells_scored": 45,
+          "n_settled": 42,
+          "settlement_rate": 0.9333333333333333,
+          "u_given_settled": 0.9362765133969587,
+          "u_given_failed": -0.07666666666666665,
+          "u_overall": 0.8687469680593836
+        },
+        "difference_ours_minus_ad_hoc": {
+          "settlement_rate": 0.021212121212121238,
+          "u_given_settled": 0.0,
+          "u_given_failed": -0.018333333333333326,
+          "u_overall": 0.020653340183168,
+          "n_cells_scored": -1
+        },
+        "ad_hoc_printed_figures": {
+          "ad_hoc_printed": {
+            "n": 45,
+            "settlement_rate": 0.9333333333333333,
+            "u_given_settled": 0.9362765133969586,
+            "u_given_failed": -0.07666666666666665,
+            "u_overall": 0.8687469680593837
+          },
+          "reproduction_of_the_ad_hoc_convention": {
+            "settlement_rate": 0.9333333333333333,
+            "u_given_settled": 0.9362765133969587,
+            "u_given_failed": -0.07666666666666665,
+            "u_overall": 0.8687469680593836
+          },
+          "max_divergence_against_printed": 1.1102230246251565e-16,
+          "n_printed": 45,
+          "n_reproduced": 45
+        },
+        "ad_hoc_source": "analysis/outcomes_utility_report.json, per_policy.distressed.bo_d1"
+      },
+      "staller/coop_20260821": {
+        "condition": "staller",
+        "label": "coop_20260821",
+        "applicable": true,
+        "flagged_records_excluded": [
+          {
+            "cell": [
+              "ukb2b_161",
+              1
+            ],
+            "violation_reason": "creditor turn 2: The negotiate_turn tool call must include a text message and a structured action object."
+          }
+        ],
+        "preregistered_exclusion_APPLIED": {
+          "n_cells_scored": 35,
+          "n_grid_cells": 36,
+          "n_violations_excluded": 1,
+          "violation_cells_excluded": [
+            [
+              "ukb2b_161",
+              1
+            ]
+          ],
+          "n_settled": 35,
+          "n_failed": 0,
+          "settlement_rate": 1.0,
+          "u_given_settled": 0.9375600839605926,
+          "u_given_failed": null,
+          "u_overall": 0.9375600839605926
+        },
+        "ad_hoc_convention_violation_kept": {
+          "n_cells_scored": 36,
+          "n_settled": 35,
+          "settlement_rate": 0.9722222222222222,
+          "u_given_settled": 0.9375600839605926,
+          "u_given_failed": 0.21500000000000002,
+          "u_overall": 0.9174889705172428
+        },
+        "difference_ours_minus_ad_hoc": {
+          "settlement_rate": 0.02777777777777779,
+          "u_given_settled": 0.0,
+          "u_given_failed": null,
+          "u_overall": 0.020071113443349886,
+          "n_cells_scored": -1
+        },
+        "ad_hoc_printed_figures": null,
+        "ad_hoc_source": "NOT PRINTED BY THE AD HOC PIPELINE. Its label table (analysis/labels.json) carried no cooperative-tuned policy hash, so this row never entered an ad hoc table and there is no figure to reconcile against. The two conventions are still computed and differenced here."
+      }
+    },
+    "n_rows_reconciled": 5,
+    "all_five_affected_rows_present": true
+  },
+  "record_counts": {
+    "distinct_cached_records_read": 2063,
+    "n_policy_condition_rows": 48
+  }
+}

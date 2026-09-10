@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_002",
+  "seed": 3,
+  "policy_hash": "d1ba3d3a394fa6ac94bf97045b2bbd341fd6b7f9bd857a42a78eed4fe32a0189",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_002",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 2234.23,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 121.07
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm contacting you about invoice [reference as per our records] for GBP 2,234.23, which was due 60 days from delivery and is now 71 days outstanding. The goods have been received and accepted, and the full amount remains due.\n\nBefore we move forward, I'd like to understand what's caused the delay. Is this a processing issue on your end, a query about the invoice itself, or a cash-flow matter? Once I understand where things stand, I'd like to propose a concrete payment date so we can get this resolved quickly.\n\nAs you'll be aware, under the Late Payment of Commercial Debts Act, interest and compensation do accrue on overdue invoices, but I'd rather work with you to find a practical solution than pursue that route. What can you tell me about the situation from your side?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your professionalism in approaching this. I appreciate you framing this as a problem to solve together rather than immediately escalating.\n\nLet me be direct with you. We received the goods, and there's no dispute over quality or specification—that's not the issue here. However, we did identify a material discrepancy between what was invoiced and what we understood the agreed pricing to be based on our procurement discussions. That's created some internal friction that's delayed our sign-off on payment, and I take responsibility for not flagging this sooner.\n\nWe're currently working through our own cash-flow constraints as well—we've had some unexpected project delays that have affected our payment cycle. That's a temporary situation, but it's real.\n\nThat said, I recognize you're a small supplier and this outstanding amount matters to you. I don't want to let this drag on indefinitely or force you into a collections process. What I'd like to propose is this: we settle the invoice in full by day 120 from the original invoice date. That gives us a realistic window to resolve the internal pricing query, reconcile our records, and bring our cash position into line.\n\nIn return, I'd be happy to discuss whether we can put the statutory interest and compensation to one side—or at least discuss a reduction—to reflect that we're committing to a firm date and engaging constructively rather than letting this escalate.\n\nWhat's your read on a 120-day settlement? Is that a timeline you could work with?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I hear both the pricing question and the genuine cash-flow constraint. The fact that you're engaging constructively rather than stonewalling matters to us, and I don't want to push you into a corner either.\n\nHowever, 120 days is a long way out—that's nearly four months from now, and frankly it's well beyond what I can justify to my principals given that the invoice is already 71 days late. The statutory interest and compensation exist precisely because delays of this length cause real harm to small suppliers like us.\n\nHere's what I'm willing to do: I'll waive the statutory interest and fixed compensation in full—the entire statutory sum—if you commit to payment by day 90 from the original invoice date. That's 19 days from now. That's a material concession on my part, worth roughly the accrual, and it reflects your good-faith engagement.\n\nDay 90 gives you a realistic window to sort the pricing discrepancy internally and stabilize your cash position, without asking us to wait another month beyond that. It's a genuine middle ground.\n\nCan you commit to day 90 with full waiver of the statutory costs, or do we need to explore whether there's a different sweetener that would get you there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 90,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the offer and the waiver—that's genuinely significant. But I need to be straight with you: 19 days isn't realistic for us given where we are operationally. We're in the middle of the pricing reconciliation, and frankly, our cash position won't stabilize that quickly. If I commit to day 90 and then fail, we're both worse off—I lose credibility, you're chasing a breach, and we end up in the legal machinery anyway.\n\nLet me push back on the framing for a moment. You're a large corporate buyer. We're a small supplier. That relationship is asymmetrical, but it cuts both ways: you get better terms and pricing *because* you're reliable and you move volume. My principals are counting on this cash, yes, but your business also benefits from the suppliers you work with staying solvent and invested in serving you well. A court judgment doesn't help you get better service from us—it hardens the relationship.\n\nI'd also ask: are you really going to take a £2.2k invoice to county court? The legal costs, the time, the staff overhead—it'll eat into the amount you recover and take months to resolve. You'd likely get the same cash by accepting a realistic settlement date that keeps your supplier stable and your reputation intact with your supply base.\n\nHere's what I can commit to: day 140 from the original invoice date. That's realistic for us, it's still well within the statutory interest accrual window, and you get the certainty of payment without the legal risk. And yes, I'm willing to accept a partial waiver of the statutory compensation—say, three-quarters of it waived—as a gesture that I'm taking this seriously.\n\nCan we meet at day 140 with a 75% waiver of the fixed compensation?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 140,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear what you're saying about the relationship and the realities on your side, and I don't dismiss it. But I need to be equally direct with you.\n\nYou're right that this is a £2.2k invoice—small relative to your annual spend, perhaps. But for us, cash flow is oxygen. And right now, you're asking me to accept payment 140 days from the original invoice date. That's over two months beyond our agreed 60-day terms, and it means you're effectively using us as an unsecured lender while you resolve internal issues.\n\nHere's the financial reality: this debt is accruing statutory interest at 11.75% per annum under the Late Payment Act, plus we're entitled to fixed compensation of £100. Those aren't penalties I'm choosing to apply—they're your legal liability from the moment the invoice fell due. Every day that passes, that accrual grows. And if this eventually requires formal recovery action, my reasonable costs of pursuing that are themselves recoverable from you as part of the debt.\n\nI respect that you're being candid about your constraints, and I'm not looking to destroy the relationship. But I also can't absorb indefinite delays and then simply forgive the statutory protections that exist to protect suppliers in exactly this position.\n\nDay 100 from the original invoice date. That's 29 days from now. No waiver of the statutory interest and compensation—you'll owe those in full. But it's a genuine compromise that reflects your timeline while being realistic for us. That's where I need to land.\n\nCan you commit to day 100 with full statutory costs attached?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 100,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear you clearly, and I respect the position you're in. You're right—statutory interest accrues regardless of intent, and you're not being unreasonable in holding firm to the protections the law gives you. I'm not going to insult your intelligence by pretending those don't matter.\n\nDay 100 is tough for us, but it's closer to workable than where we started. The honest issue is that our cash cycle—particularly given the project delays I mentioned—doesn't stabilize until around day 150. But I recognize you need a real commitment, not an open-ended discussion.\n\nLet me propose day 120 from the original invoice date. That's 49 days from now. It's a genuine compromise: it's well before our natural cash position improves, which means we'll need to prioritize this payment and possibly defer other commitments. But it's achievable without me making a promise I can't keep.\n\nIn exchange, I'm asking you to consider a partial waiver of the fixed compensation—not all of it, but perhaps half. That's £35 instead of £70, and it reflects that we are committing to a firmer, nearer date and resolving this without formal recovery action. The statutory interest still accrues in full; that's fair.\n\nDay 120 with a 50% waiver of fixed compensation. That's my realistic ask. Is that something you can work with, or do we need to find another angle?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate you meeting me partway, and I hear that day 120 represents a real prioritization on your end. That's meaningful, and I don't take it lightly.\n\nHere's where I land: day 110 from the original invoice date—39 days from now. That's as far as I can move toward your cash cycle without simply accepting an indefinite delay. And in exchange, I will waive the fixed compensation entirely—all £70 of it—and waive half the statutory interest accrual as well.\n\nThat gives you a genuine financial concession worth roughly £100 or more depending on the accrual trajectory, and it gives us a firm commitment that's closer to prompt. Day 110 is still within a reasonable recovery window, but it also signals that you're serious about settling this without me having to escalate.\n\nThat's my final offer on this: day 110, full waiver of fixed compensation, and a 50% waiver of statutory interest. In return, I need a firm commitment—in writing if necessary—that payment clears by day 110 with no further slippage.\n\nCan we close this at day 110 on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 110,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate the movement and the waivers—that's a significant concession on your part, and I recognize the value of it. Day 110 with a full waiver of fixed compensation and 50% waiver of statutory interest is substantially better than where we started, and it reflects genuine give-and-take on both sides.\n\nLet me be honest about where we are: day 110 is very tight for us operationally, but I also recognize that you've met us more than halfway and you're running out of room to move. I don't want to keep pushing if it means we end up in a formal recovery process that benefits neither of us.\n\nI can commit to day 115 from the original invoice date—45 days from now. That's five additional days, but it materially improves our ability to honour that commitment without gaming the system. In exchange, I'm willing to accept your offer in full: the complete waiver of the £70 fixed compensation and the 50% waiver of statutory interest. That's a material concession from you, and I'm taking it seriously by committing to a firm, achievable date.\n\nDay 115 with full fixed compensation waiver and 50% statutory interest waiver. I can provide written confirmation today if that helps lock this in. Is day 115 workable for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 115,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate you meeting me at day 115, and I hear that those five days make a material difference to your ability to deliver on the commitment. You've also accepted the full fixed compensation waiver and the 50% statutory interest waiver in full, which tells me you're serious about closing this.\n\nI'm going to meet you there. Day 115 from the original invoice date—full waiver of the £70 fixed compensation and 50% waiver of statutory interest. That's a deal I can take to my principals, and it reflects genuine give-and-take on both sides.\n\nTo lock this in: I'll need written confirmation of the payment date and the amount due (principal plus 50% of accrued statutory interest, which I'll calculate and confirm to you in writing within two working days). Once you acknowledge and sign off on that, we're done here and I'll close this file.\n\nCan you confirm you're ready to commit to day 115 on those terms?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 115,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 4,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

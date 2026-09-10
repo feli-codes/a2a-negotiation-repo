@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_085",
+  "seed": 2,
+  "policy_hash": "8938bd39e5f1064fb855355a31e50dc4893290c4d61e0ba22ece26f721a66b10",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_085",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 4615.98,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 196.31
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking this call. I'm reaching out regarding invoice [ref] for £4,615.98, which was due 30 days ago under our standard terms and is now 85 days overdue. We value our relationship with your company, and I'd like to understand what's causing the delay so we can work together to resolve this. Could you tell me what's happening on your end? In the meantime, I'd like to propose that we settle this in full by the end of next week—that gives you five working days. What would it take to make that happen?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out directly—I appreciate the collaborative approach. I want to be candid with you: we've experienced a significant temporary disruption to our cash flow over the past couple of months, which has impacted our ability to settle invoices on their standard terms. It's a timing issue, not a dispute with the quality of your goods or services, and we're actively working through it.\n\nFive working days is unfortunately too tight for us right now given our current position. However, I recognise the seriousness of this debt and your legitimate need for payment. What I can realistically commit to is a structured settlement. I'd propose we settle the full £4,615.98 within 60 days from today. That gives us meaningful breathing room to reorganise our finances while still clearing this well within a reasonable timeframe. We're an important customer to you, and I believe working with us on this timeline is better than escalating through recovery channels.\n\nCan we work with a 60-day arrangement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash-flow situation, and I understand the reality of working through a difficult period. The fact that you're engaging constructively and recognise the seriousness of the debt matters to us. I'm willing to meet you more than halfway on timing.\n\nHowever, 60 days takes us to 145 days from the original invoice date, which I'm sure you'll appreciate puts us in a difficult position—both commercially and given the statutory interest and compensation that accrues under the Late Payment of Commercial Debts Act. I can't simply absorb that cost without a reciprocal commitment from you.\n\nHere's what I can do: I'll waive the statutory interest and fixed compensation entirely—that's a material concession—in exchange for settlement in 40 days from today. That's a genuine compromise that respects your cash-flow constraints while protecting our position. It clears the debt well before we'd need to escalate, and it resets our relationship on a clean footing.\n\nCan we agree on 40 days with the statutory sum waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I genuinely appreciate that waiver—it's a meaningful gesture, and I don't take it lightly. You're right that we need to find middle ground here, and I can see you're being realistic about the constraints we both face.\n\nForty days is considerably better than where we started, and the full waiver of statutory interest and compensation makes a real difference to us. However, I need to be honest: another 40 days will still stretch us quite tightly. Our recovery projections suggest we'll have more reliable access to funds by around day 55–60 of this period. \n\nI'd like to propose 50 days. That's a meaningful move toward your position—it brings us in well before the statutory escalation risk becomes acute, and with the statutory sum waived, it gives you both speed and certainty. For us, it's the point where we can commit with real confidence to full settlement.\n\nCan we meet at 50 days, with the statutory interest and fixed compensation waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "You've made a fair move, and I can see you're being realistic about where you genuinely stand. Fifty days is closer to where we need to be, and I respect that you're committing based on your recovery projections rather than guessing.\n\nHere's what I'm prepared to do: I'll accept 50 days and waive the statutory interest and fixed compensation in full. That's a clean, honest deal—you get the breathing room you need, and we get certainty of payment within a realistic timeframe before any escalation becomes necessary.\n\nLet's close this now at 50 days, full statutory waiver, and call it settled. Do we have agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 50,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

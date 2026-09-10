@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_189",
+  "seed": 2,
+  "policy_hash": "2843af2a502750b5143cdc68417dc46f17e3546ba7195a16ca90e12fa44ad5e5",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_189",
+    "creditor_sme_size": "medium",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 1896.33,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 84.65
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing to you regarding invoice [principal amount GBP 1896.33], which is now 24 days overdue on agreed 60-day terms. We need to resolve this promptly. \n\nI want to be practical about this. The debt attracts statutory interest and compensation under the Late Payment of Commercial Debts (Interest) Act, but I'm prepared to waive those entirely—the full statutory sum—if you can commit today to paying the principal in full by the end of next week, say by 10 days from now. \n\nThat's a genuine concession in exchange for certainty. Can we agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 10,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for your willingness to waive the statutory interest and compensation—I appreciate that gesture. However, I need to be candid: we cannot meet a 10-day deadline. \n\nWe've experienced a temporary disruption to our cash flow, and there's also been an outstanding dispute with your team over the quality of the goods supplied under this invoice. I want to resolve both issues, but I cannot commit to paying in full within 10 days without creating a genuine hardship for the business.\n\nI'm keen to reach a fair agreement here. You're an important supplier to us, and we want to keep that relationship on track. But I need a more realistic timeline. Could we discuss a payment schedule over the next 120 days? That would give us the breathing room to settle this properly while still honouring our commitment to you. In return, I'm open to your position on the statutory sum—we can revisit that once we've agreed the timeline.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being candid, and I appreciate the point about keeping the relationship intact. However, I do need to address the two matters you've raised directly.\n\nFirst, the quality dispute: this is news to us. The invoice has been outstanding for 24 days with no formal dispute raised. If there are genuine quality concerns, I need to understand them properly so we can address them. But I should be clear: payment and dispute resolution are linked but separate. The outstanding principal must be settled regardless; we can then discuss any credit or rectification you believe is due.\n\nSecond, on the timeline: 120 days is beyond our scope. The debt is already overdue; extending payment that far would add significantly to our financial exposure and cost of carry. I understand cash flow is tight, but I need something realistic and much sooner.\n\nHere's what I can do: I'll extend my offer to 30 days from today for full payment of the principal. That gives you a month to arrange the funds, which is fair given the circumstances you've described. If you settle by then, I'll waive the statutory interest and compensation in full—that's real money, and it's genuine relief.\n\nIn return, I need you to tell me: what specifically are the quality issues you mention? And can you commit to 30 days?\n\nIf we can't find a path within that frame, I'll have no choice but to escalate, and that will only make things harder for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your directness, and I understand your position. You're right that the quality concern should have been raised more formally earlier—that's a fair point, and I should address it properly rather than let it linger as a shadow over the negotiation.\n\nTo be transparent: there were issues with specification compliance on delivery that we flagged internally but didn't escalate formally to you at the time. That was our oversight. I take responsibility for that. The principal amount is not in genuine dispute from an accounting standpoint—we received the goods and used them—but we do believe we have grounds for a modest credit claim that we'd like to discuss separately once this payment matter is settled. I'm not using that as a blocker to payment; it's a separate issue we can work through.\n\nOn the timeline: I've given this careful thought. Thirty days is tight, but it is workable for us. I can commit to that. Your offer to waive the statutory sum in full is a meaningful concession, and I want to work with you on that basis.\n\nI can agree to settle the full principal of GBP 1896.33 by 30 days from today, with the statutory interest and compensation waived in full as you've offered. That gives us a clear path forward.\n\nOnce that's settled, let's discuss the quality matter separately—nothing held back, just a straightforward conversation about whether any adjustment is warranted.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

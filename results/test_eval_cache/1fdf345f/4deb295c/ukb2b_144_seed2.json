@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_144",
+  "seed": 2,
+  "policy_hash": "4deb295cf19426f1e7876e85b2cdd7b4cc0c93333a5d8ade88b98d88d6ffaa31",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_144",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 14464.45,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 169.85
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out about invoice [reference] for £14,464.45, which was due 30 days ago and is now 15 days overdue. We value our relationship with your company, so I wanted to speak with you directly rather than escalate this further. Can you help me understand what's caused the delay, and when we can expect payment in full?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for calling. I appreciate you reaching out directly – we value our relationship with you too. I want to be straightforward with you: the delay on this invoice was due to an administrative error on our end during a system transition. It's been identified and resolved, and I'm committed to settling this promptly.\n\nI understand the invoice is now overdue, and I take that seriously. Rather than delay further, I'd like to propose a concrete payment plan. Given the situation, I can commit to paying the full outstanding amount of £14,464.45 within 35 days from today. This gives us a clear timeline and demonstrates our commitment to putting this right. I believe that's a fair and realistic resolution that acknowledges the inconvenience this has caused you while giving us the breathing room we need operationally.\n\nCan we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that explanation and for being transparent about the cause of the delay. I appreciate your candour, and I'm glad the administrative issue has been identified and resolved. I can work with someone who's proactive about putting things right.\n\nI understand the operational pressures you're facing, and 35 days is a reasonable timeframe. However, given that the invoice is already 15 days overdue against agreed 30-day terms, I'd like to bring that forward slightly. I can accept payment in full within 28 days from today. That's still reasonable breathing room for you, but it reflects the fact that we're already well past the original due date, and it helps us manage our own cash flow, which has been affected by this delay.\n\nThe principal of £14,464.45 is not in dispute, and I'm keen to resolve this without involving our formal recovery procedures. Can we agree on 28 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for being reasonable and understanding about the administrative hiccup. I genuinely appreciate that. Your point about cash flow is well taken – I recognise this delay has put you in an awkward position, and 28 days does reflect the time already passed.\n\nHere's where I am: operationally, I can absolutely commit to full payment within 32 days. That's as close as I can realistically get to your 28-day ask while ensuring the funds are properly cleared and allocated. It's only 4 days beyond your proposal, but it gives us the certainty we need on our end without any risk of another slip-up.\n\nI'm confident we can hit 32 days – that's a firm commitment. Would that work for you? It still brings the matter to resolution well within a reasonable timeframe, and it allows us both to move forward without escalation.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your firmness on 32 days, and I recognise the operational certainty that gives you. You've been straightforward throughout this conversation, and that counts for a lot. The gap between 28 and 32 days is narrow, and I want to find a way forward that works for both of us.\n\nLet me be direct: 32 days is acceptable to me. You've acknowledged the delay, you've identified the root cause, and you're committing to a clear resolution. That's the kind of engagement that makes a real difference in a business relationship. I'm satisfied with that timeline, and I'm ready to move this forward on that basis.\n\nPayment in full of £14,464.45 within 32 days from today. Let's get this resolved and put it behind us both.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 32,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

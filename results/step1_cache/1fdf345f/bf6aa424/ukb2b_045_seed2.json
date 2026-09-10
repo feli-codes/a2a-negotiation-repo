@@ -1,0 +1,173 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_045",
+  "seed": 2,
+  "policy_hash": "bf6aa424d6721ee64e15dd469f5e1526fdea78dfe773a7c42a3c53542960fa70",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_045",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 15381.03,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 104.95
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing about invoice [£15,381.03], which was due on [120-day terms] and is now 1 day overdue. The goods/services have been delivered in full, and the principal amount is not in dispute.\n\nI'd like to work with you to resolve this promptly. Before we discuss timing, could you tell me what's causing the delay on your end? Is this a cash-flow matter, a processing issue, or something else?\n\nIn the meantime, I'd like to propose that we settle the full outstanding amount by [30 days from today]. That gives you a reasonable window while keeping things moving.\n\nOf course, you should know that under the Late Payment of Commercial Debts (Interest) Act 1998, this invoice now carries an entitlement to statutory interest and fixed compensation—but I'm keen to resolve this constructively with you rather than pursue that route. \n\nWhat can we do to make this work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out and for your constructive tone. I appreciate that you're keen to resolve this without escalation, and I want to reciprocate that spirit.\n\nI should be upfront: we are currently experiencing a temporary disruption to our cash position. This is not a dispute over the goods or services—those were delivered satisfactorily—but rather a timing issue on our end that has affected our ability to settle on the original 120-day cycle.\n\nThat said, I recognise we need to move forward. A 30-day settlement is challenging given our current position, but I don't want to leave this unresolved either. \n\nI'd like to propose we settle the full outstanding amount of £15,381.03 within 60 days from today. This gives us a realistic window to regularise our position while still demonstrating our commitment to clear the debt promptly. I also note the statutory interest and compensation entitlement you've mentioned—I'd be grateful if we could waive or defer that on the basis of a firm commitment to this timeline.\n\nCan we work with a 60-day settlement? That would enable us to clear this while both of us avoid the complications of formal recovery proceedings.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candid explanation—temporary cash-flow disruption is something we can work with, and I appreciate your clear commitment to settling the full amount. That's helpful.\n\nA 60-day timeline is more realistic than 30 days given what you've described, and I can see the logic. However, I do need to flag something: we're already one day overdue, and at 60 days from today you'd be 59 days past the original 120-day term. For a micro business like ours, that length of deferral does create real cash-flow pressure on our end too.\n\nThat said, I'm not wedded to 30 days if there's a genuine operational reason for 60. What I'd like to understand better is: are you confident the 60-day window is realistic, or is there any risk of further slippage? And is there anything we could do to tighten the timeline—for example, if you could settle by day 45 instead, that would ease things considerably on our side.\n\nOn the statutory interest and compensation: I'm willing to set that aside entirely—waive it in full—in exchange for a firm commitment to pay the principal in full by an agreed date. That removes friction and keeps us both out of formal recovery. But I do need a date I can rely on.\n\nWhat does day 45 look like for you? Or if that's genuinely not feasible, let's lock in day 60 with absolute clarity on what that means.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your willingness to waive the statutory interest and compensation entirely—that's a significant concession and demonstrates real good faith on your part. I don't take that lightly.\n\nOn day 45: I understand the logic and I want to be straight with you. The reality is that our disruption runs a bit deeper than 45 days. We're working through a material cash-flow constraint that won't resolve in that timeframe. I could commit to 45 days, but the risk of slippage would be real, and that would damage both our positions—neither of us wants that.\n\nDay 60 is where I can give you genuine confidence. That's a realistic, lockable date for us. I can commit to that without hedging.\n\nI also want to reflect your point about pressure on your side. You're right—a micro business doesn't have the same cushion a large corporate does. I get that. But I'd ask you to consider: the alternative here is formal recovery action, which costs you money, time, and creates a public judgment record. You'd recover the statutory interest (about £5) and the fixed fee (£100), but you'd spend considerably more than that in legal costs and management time. Even if you win in court, you're out of pocket.\n\nWhereas at day 60 with full principal plus waived statutory sums, you recover £15,381.03 clean, with certainty and no legal expense. \n\nIs there any flexibility to move with us on the 60-day timeline? Or shall we explore whether there's anything else we can adjust to ease your position while keeping the core commitment realistic?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I genuinely appreciate your honesty about the depth of the cash-flow constraint. You're right that day 60 is more realistic for you, and I respect that you won't hedge—that matters to me.\n\nYour point about formal recovery also lands: you're absolutely correct that the statutory sums (interest and fixed fee) total roughly £105, and legal costs would dwarf that. That's not a route I want either.\n\nHere's where I want to land with you. I'll waive the statutory interest and compensation in full—that's off the table entirely—in exchange for a firm, locked commitment to settle the principal of £15,381.03 by day 50 from today.\n\nDay 50 is my genuine middle ground: it's materially better for our cash position than day 60, but it's only 10 days shorter than your proposal and reflects a real compromise on both sides. It signals to me that you're moving meaningfully to meet our constraint, and it gives you enough room to deliver without the risk of slippage you mentioned around day 45.\n\nIf you can commit to day 50 with the same confidence you've given me around day 60, we have a deal, and this is resolved cleanly today. No statutory sums, no escalation, just the principal paid on a date you can trust.\n\nCan we lock that in?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 50,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I genuinely appreciate where you're coming from, and I respect the logic of day 50 as a middle ground. You've been fair-minded throughout this conversation, and that matters to me.\n\nBut I need to be honest: day 50 puts real pressure on us. The cash-flow disruption I mentioned doesn't fully resolve until around day 60. If I commit to day 50, I'm taking on material execution risk—and if we slip, it damages the trust we've built here and likely triggers the formal process neither of us wants.\n\nI hear your point about signalling genuine movement, and I want to show that too. So let me propose this: I commit to day 55—that's a meaningful halfway point between where I am and where you are. It shows I'm moving materially to meet your constraint, but it gives me the breathing room to deliver with real confidence, not hope.\n\nDay 55, full waiver of statutory interest and compensation, principal paid in full. That's a deal I can execute and you can rely on.\n\nI know it's not quite day 50, but it's close. And I'd rather lock in a date I can genuinely deliver than promise something I might slip on. That serves us both better.\n\nCan you work with day 55?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 55,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "You're right, and I appreciate the honesty. Day 55 is genuinely close to where we've landed, and more importantly, you're committing to a date you can actually deliver—not one you're hoping to hit. That matters far more to me than squeezing another five days.\n\nI can work with day 55. That's a fair middle ground, you've shown real movement, and you've given me confidence that you'll execute. I'd rather have a locked commitment on day 55 that you can trust yourself to meet than a tighter date you might slip on.\n\nSo let's do this: full principal of £15,381.03 settled by day 55 from today. Statutory interest and compensation waived in full. No escalation, no formal process—just a clean resolution.\n\nI'll expect payment by close of business on day 55. If there's anything you need from us to facilitate that—invoice reference, payment instructions, anything at all—let me know now and we can sort it.\n\nAre we agreed on day 55?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate your fairness and the path we've found here. Day 55 is genuinely workable for us, and I value that you're prioritising a realistic, lockable commitment over squeezing us for a few more days.\n\nHowever, before I confirm, I do want to raise one final point—and I hope you'll see it as practical rather than obstructive. Given the scale of our cash-flow disruption, there's a material risk that even with best intent, day 55 could be tight. I'd like to propose day 60 as our final settlement date, with the same full waiver of statutory interest and compensation.\n\nI recognise this is asking for five more days, but here's my reasoning: we're a valued customer of yours, and this dispute—if it escalates—creates friction in a relationship that presumably has been good and could be again. Day 60 gives me genuine confidence I can execute without risk, which protects both of us from the scenario where we hit day 56 and there's a shortfall.\n\nAlternatively, if day 55 is genuinely your floor, I can commit to that—but I'd want to explore whether there's any flexibility on payment method or phasing that might ease execution. Could we look at anything like that?\n\nI want to close this today, but I want to close it on terms we both trust we can deliver.",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I hear you, and I respect that you're thinking about relationship and realism rather than just squeezing time. That's fair-minded.\n\nHere's where I need to be direct though: we've moved from your opening 60-day ask to 55 days together. That's already the compromise. Day 60 would put us back where you started, and I'd have given ground twice without meeting in the middle—that doesn't work for a micro business with genuine cash-flow pressure.\n\nBut I don't want to lose this deal over five days either. So here's what I'm willing to do: I'll hold at day 55, but I'll make a real concession on the statutory side to reflect the relationship and your good faith.\n\nI'm prepared to waive the statutory compensation in full—that's the £100 fixed fee—but I'll retain the statutory interest accrual as a gesture that we both remain accountable. That's a meaningful waiver (the fixed fee is what bites), and it shows I'm valuing the relationship and your commitment to work through this.\n\nFull principal of £15,381.03 by day 55, statutory compensation waived, interest position held. That's my final offer on timing and statutory terms.\n\nIf you can confirm day 55 on those terms right now, we're done and this is resolved today. If not, we'll need to revisit, and I'm afraid that would put us into formal recovery territory.\n\nWhat do you say?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 55,
+        "statutory_concession": "partial"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate the directness, and I understand you're holding firm on day 55. You're right that we've moved together, and I don't want to lose this deal either.\n\nHowever, I need to push back gently on one point. You've mentioned formal recovery territory, but I think we both know that's costly and uncertain for you too. A micro business pursuing a county court claim on a £15k debt runs up significant legal costs, management time, and all you recover is £105 in statutory sums—you lose money on the deal. And if judgment is entered, you're waiting weeks or months for collection, not weeks for payment from us.\n\nOn that basis, I'd like to propose day 57 as our final position. That's only two days beyond where you are, and it's a genuine halfway point from where this conversation started. I can give you absolute confidence on day 57—not hope, not risk, but genuine execution certainty.\n\nOn statutory terms, I'll accept your partial waiver: full waiver of the £100 fixed compensation, with interest accrual retained. That's fair.\n\nPrincipal of £15,381.03 by day 57, statutory compensation waived in full, interest position held, no escalation.\n\nThis is a workable outcome for both of us. Can we close on day 57?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 57,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "You're making a fair point about the costs of formal recovery, and I don't dispute the logic. You're right that a county court claim would be costly and uncertain for us too, and day 57 is only two days beyond day 55.\n\nI've thought about this carefully, and I can see that day 57 is a genuine halfway point from where we opened. You've moved materially throughout this conversation, you're offering absolute execution certainty rather than hope, and you're accepting the partial statutory waiver.\n\nI'm going to meet you on day 57. That's a realistic date you can deliver, it's a fair compromise, and it keeps us both out of the formal recovery process that serves neither of us.\n\nSo we're agreed: principal of £15,381.03 to be paid in full by day 57 from today, statutory compensation (the £100 fixed fee) waived in full, statutory interest position retained, and no escalation.\n\nI'll send you formal payment instructions and an updated invoice reflecting the waived compensation. Please confirm receipt and that day 57 works for your systems, and we'll treat this as closed.\n\nThank you for working through this constructively with me.",
+      "action": {
+        "type": "accept",
+        "proposed_days": 57,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 57,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 3,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

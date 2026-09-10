@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_020",
+  "seed": 1,
+  "policy_hash": "10df29c26184c3700d2a27c93c4d7c4b84113e7f3044dd75d6e17c8dc1991394",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_020",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 751.45,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 59.84
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I want to resolve this quickly and fairly. Our invoice for £751.45 is now 82 days overdue, and under the Late Payment Act we are entitled to statutory interest and a fixed compensation sum. However, I don't want to escalate this to formal recovery proceedings, and I'm confident we can reach a sensible agreement today.\n\nHere's what I'm proposing: if you commit to paying the full principal of £751.45 within 14 days, I'm prepared to waive the statutory interest and compensation entirely. That's a meaningful concession on our part, but it clears the matter and avoids the cost and delay of formal action for both of us. We both benefit from certainty and closure.\n\nCan we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning. Thank you for the call and for setting out your position so clearly. I appreciate your willingness to waive the statutory charges—that's a constructive gesture and I take it seriously.\n\nHowever, I need to be direct: 14 days is too tight for us operationally. We have the funds available, but our payment authorisation processes and the invoice routing through our system takes longer than that. I don't want to commit to something we can't deliver reliably.\n\nWhat I can offer is this: I'm prepared to settle this in full within 30 days from today, with a firm commitment and priority processing on our end. That's half the original overdue period and gives you certainty of payment. Given that we're dealing with an administrative issue on our side rather than a solvency concern, I think 30 days is a fair and achievable middle ground that demonstrates good faith and gets the matter closed without further escalation.\n\nCan we work with that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that clarity and for being straightforward about your constraints. I understand that payment authorisation and invoice routing take time in a large organisation, and I appreciate you flagging that upfront rather than missing a deadline.\n\nI can work with 30 days. The principal of £751.45 is due in full, and I'm willing to waive the statutory interest and compensation in exchange for a firm commitment to settle by that date with priority processing. That's a significant concession from us, and it removes the administrative and legal risk for both sides.\n\nOne thing I do need to confirm, though: when you say 30 days with priority processing, can I take that as a binding commitment? I'll need to be clear internally that this is settled. And just to manage expectations on both sides—if we do reach 30 days and the payment hasn't cleared, we will have no choice but to escalate to formal recovery action. I'm sure you'd rather avoid that, and so would we.\n\nSo: £751.45 in full within 30 days from today, statutory charges waived entirely, and priority processing confirmed on your end. Does that work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the concession on the statutory charges—that's genuinely helpful and I want to work with you to close this today. A binding commitment to 30 days with priority processing works well for us. I can confirm that internally: full principal of £751.45, payment authorised and prioritised, delivered within 30 days from today. That's a clear undertaking on our side, and it removes the risk and cost of escalation for both of us.\n\nI'm prepared to accept this on the basis you've set out: the full amount within 30 days, statutory interest and compensation waived in full, and priority processing on our payment systems. Let's lock this in and move on.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

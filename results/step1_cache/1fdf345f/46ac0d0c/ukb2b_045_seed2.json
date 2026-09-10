@@ -1,0 +1,235 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_045",
+  "seed": 2,
+  "policy_hash": "46ac0d0ce5ab59c392e9cd764f8cee89cd39b3b0273704e2e007a9b08437c5fe",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_045",
+    "creditor_sme_size": "micro",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 15381.03,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 104.95
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. Thank you for taking the call. I'm writing regarding invoice [outstanding as noted] for GBP 15,381.03, which fell due 120 days ago and is now 1 day overdue.\n\nWe value our relationship with your company and want to resolve this quickly. Before we proceed, I'd like to understand what's happened here. Is this a cash-flow matter, a processing delay, or something else on your end that's causing the hold-up?\n\nThe principal amount isn't in dispute, and we need it settled. I'm proposing that we agree a firm payment date now—ideally within the next 14 days. That gives us both clarity and lets us move forward constructively.\n\nOf course, you should know that under the Late Payment of Commercial Debts (Interest) Act 1998, we're entitled to statutory interest and compensation on overdue sums. My preference is to resolve this without invoking those rights, but I wanted to be transparent about where we stand legally.\n\nWhat can we do to get this sorted?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your straightforward approach and the transparency about the statutory position. I want to be equally direct with you.\n\nWe value this relationship as well, and the principal amount is absolutely not in dispute. The delay here reflects genuine cash-flow pressures we're navigating right now—a temporary funding disruption that's impacting our payment schedule across several commitments. It's a near-term challenge, not a structural issue, and we're actively working through it.\n\nFourteen days is extremely tight for us in the current circumstances. I understand the urgency from your perspective, but moving that quickly would create real strain and potentially force us to deprioritise other obligations. \n\nI'd like to propose a more realistic timeline: **60 days from today**. That gives us meaningful space to mobilise the funds, honour our commitment to you in full, and avoid the friction—and costs—that would come from escalation on either side. At that point, you have the money in hand, the matter is closed, and we both move forward.\n\nI'm grateful that you've flagged the statutory rights but signalled willingness to set them aside. If we can agree on 60 days, that constructive approach makes sense for both of us. What are your thoughts on that timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash-flow position, and I understand the pressure you're under. But I need to be equally direct about ours.\n\nSixty days takes us to day 181 from the original due date. That's a material extension, and the clock is already running on us—quite literally. The statutory interest on this debt is accruing at 11.75% per annum, and we're also entitled to fixed compensation under the Late Payment of Commercial Debts Act. Those charges don't stop; they compound. And my own costs in chasing this—correspondence, administration, recovery effort—are all reasonable costs we're entitled to recover from you on top of the principal and interest.\n\nI'm sympathetic to your liquidity squeeze, but I can't absorb sixty days of additional statutory charges and costs in the hope that the cash materialises. That would effectively mean we're funding your working capital at our expense.\n\nHere's what I can do: **30 days from today**. That's still realistic for mobilising funds—it's a month, not a fortnight—but it caps our exposure and demonstrates genuine urgency on your part. At that point, the principal is cleared, the statutory charges remain but limited, and we can both move on.\n\nThat's my position. Can we work with 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear the pressure you're under on the interest accrual—that's real, and I don't dismiss it. But I need to be equally frank: thirty days puts us in an impossible position.\n\nYou've described your own costs—correspondence, admin, recovery effort. I respect that. But let me put our position in context. We're a large corporate client, and this invoice is one transaction in what I expect is a broader relationship. We've paid you reliably in the past. The issue here isn't character or intention; it's a temporary liquidity crunch that affects the timing, not the certainty of payment.\n\nThe question I'd pose back is this: is thirty days really worth the cost and uncertainty of escalation? If we miss that date—and frankly, we may well given current constraints—you move to a collection agency or court. That costs *you* money upfront, eats weeks or months of your time, and you still have to recover costs from a judgment, which isn't automatic. For a £15k debt, the arithmetic of pursuing legal action against a solvent corporate customer becomes quite thin. You get your money eventually, but slower and at greater net cost.\n\nWhereas if you give us space to resolve this without that pressure—say **50 days**—you have certainty of payment, you avoid the escalation route entirely, and you keep a customer relationship that has value beyond this single invoice. \n\nThe statutory interest will accrue either way. But the difference between 30 and 50 days on interest at this level is maybe £60–70. The difference in likelihood that we actually meet the deadline versus triggering costly recovery is much larger.\n\nCan we settle on 50 days? I'm trying to meet you genuinely here.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 50,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I understand your point about the relationship and the broader context, and I don't take that lightly. But I need to be direct about the position you've put us in.\n\nThis debt is now accruing statutory interest at 11.75% per annum, plus fixed compensation under the Late Payment of Commercial Debts Act. Those aren't optional—they're automatic rights, and they're running on the principal every single day. On top of that, my reasonable costs of chasing this—correspondence, administration, recovery effort—are all recoverable from you as debts owed.\n\nYou're right that the difference between 30 and 50 days is around £60–70 in interest. But that's not the point. The point is that every day the debt sits unpaid, the statutory sum grows. And every day I spend on recovery effort adds to what you owe me beyond the principal.\n\nI've shown good faith by flagging those rights and signalling willingness to set them aside if we reach a prompt agreement. But I can't extend indefinitely while the clock runs and costs mount. That isn't sustainable for a micro business in my position.\n\nI'm holding firm at **30 days from today**. That's realistic, it's final, and it closes this matter with full payment of the principal and nothing further added to what you owe. If you can't meet that, I need to know now, because my next steps will involve formal recovery action—which will only increase what you ultimately have to pay and complicate the relationship further.\n\nSo: 30 days. Yes or no?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I appreciate the clarity, and I don't doubt your seriousness. But I need to be equally clear: thirty days is genuinely not achievable, and I won't agree to a deadline I can't meet. That would be worse for both of us—it would just move us toward the escalation you've flagged.\n\nLet me be direct about the calculus here. You're right that statutory interest and costs are accruing. But you're also a supplier to a large, solvent corporate firm. If you move to legal action, yes, you have a claim—but you also face upfront costs, weeks or months of process, and the burden of enforcing a judgment against a company that *will* pay, just on a different timeline. For a £15k debt, that pursuit has real friction and real cost on your side.\n\nMy point isn't to threaten; it's to acknowledge reality. We *will* pay this. The question is whether we do it smoothly, in a timeframe that's actually achievable, or whether we burn relationship capital and your own resources fighting over fourteen additional days.\n\nHere's what I can commit to: **45 days from today**. That's a meaningful compression from my 50-day position. It gets you substantially closer to your 30-day ask. It demonstrates we're moving toward you in good faith. And critically, it's a deadline we can actually meet.\n\nI'm not saying this to negotiate endlessly. I'm saying it because I want to avoid the escalation path as much as you do. Forty-five days closes this cleanly. Can we settle there?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I understand your position, and I hear that 45 days is a genuine movement toward us. I also recognise that you're a solvent corporate customer and that escalation benefits neither of us.\n\nBut I need to be clear about my own constraints. I'm a micro business. Every day this debt sits unpaid, I'm carrying the cost myself—the statutory interest is accruing, my administration time is mounting, and I'm essentially funding your working capital at my expense. That's a real strain at my scale.\n\nForty-five days takes us to day 165 from the original due date. That's a substantial extension, and by that point the statutory interest and compensation will be material. I can't absorb that cost indefinitely in the hope that cash materialises.\n\nHere's what I can offer: I'll split the difference with you. **37 days from today.** That's meaningful movement toward 45, it keeps us in the same ballpark, and it reflects genuine good faith on both sides. It's achievable without creating the kind of strain that would force you to miss the date, and it keeps the statutory exposure manageable for me.\n\nI'm not trying to negotiate endlessly either. But 37 days is where I can close this cleanly, preserve the relationship, and avoid the escalation route that serves neither of us.\n\nCan we settle on 37 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 37,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I hear the pressure you're facing, and I don't discount the real burden that carries for a micro business. That's a legitimate constraint, and I respect it.\n\nBut I want to be honest about what I'm hearing here. We've moved from thirty days to thirty-seven days—a meaningful compression, and I acknowledge that. The problem is, thirty-seven days still puts us in a position where we're genuinely at risk of missing the deadline. And if we miss it, we're back to square one, but with added friction and your costs compounded.\n\nLet me be equally direct about leverage. Yes, you have statutory rights. But let's be realistic: pursuing a county court claim over a £15k debt against a solvent corporate customer involves upfront costs, weeks of administration, and enforcement complexity. The arithmetic of that—set against the cost of waiting another week or two and getting paid in full without legal overhead—is something you'd need to weigh carefully.\n\nI'm a valuable customer. We've paid you reliably. This is a liquidity issue, not insolvency. And I'm committed to resolving this—but on a timeline that actually works.\n\nHere's my final position: **40 days from today.** That's a genuine movement from my 45-day ask and a real bridge between where we've been. It's realistic, it's achievable, and it closes this matter cleanly without escalation costs eating into both our margins.\n\nI need to be clear: forty days is the outer limit of what I can commit to. Beyond that, the numbers don't work on my end either. So: can we settle at 40 days, or do we need to accept that we're at an impasse?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "I appreciate that you've moved to 40 days, and I hear that it's your outer limit. I also recognise that you're a reliable customer and that this is a liquidity issue, not insolvency. You're right that court action would be costly and protracted, and that's not in either of our interests.\n\nSo let me make a real move here. I'm going to waive the statutory interest and fixed compensation entirely—the full amount owed under the Late Payment of Commercial Debts Act. That removes the accruing charges that have been driving this conversation. In exchange, I need a firm commitment to pay the principal in full by **40 days from today**.\n\nThat means you pay me £15,381.03 and nothing more. No statutory sum, no interest, no recovery costs added on top. Clean closure, relationship preserved, no escalation.\n\nBut I need your word that 40 days is firm and that you'll meet it. Can we settle on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 40,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I genuinely appreciate the waiver of statutory interest and compensation—that's a meaningful gesture, and I recognise the real cost you're absorbing to get this closed. That tells me you understand the relationship value here, and I don't take that lightly.\n\nBut I need to be honest about where we stand operationally. Forty days is still cutting it very close given the liquidity disruption we're navigating. I'm not saying it's impossible—I'm saying the risk that we slip is real, and if we do, we both lose the benefit of the clean closure you've just offered.\n\nLet me put this differently. You've given ground on the statutory sum—a significant concession. I'm asking you for one final movement: **42 days from today**. That's two additional days. In practical terms, that's the difference between a tight deadline we're straining to meet and a realistic one we can honour with confidence.\n\nForty-two days gives us that margin. It keeps us well within what you need—day 162 from the original due date, not materially different from forty days—but it materially reduces the risk that we miss and trigger the very escalation you're trying to avoid.\n\nI'm a reliable customer. The principal is undisputed. You've removed the statutory exposure. And I'm committing to payment in full at forty-two days with no further complications.\n\nCan we close this at 42 days? That's where I can give you certainty of performance without creating operational strain that would jeopardise it.",
+      "action": {
+        "type": "hold",
+        "proposed_days": 42,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 10,
+      "reasoning": null,
+      "message": "I appreciate the pragmatism in your position, and I understand that two days can make a real difference operationally. You've been direct with me, and I respect that.\n\nI've already made a substantial concession by waiving the statutory sum entirely—that's real money off the table for you. And I recognise that you're a reliable customer with genuine liquidity constraints, not a bad-faith debtor.\n\nBut I need to be equally clear: I can't keep moving incrementally. At some point I have to stand firm, and 40 days is that point for me. It's already a significant extension from the original 120-day terms. It's realistic—it's six weeks—and it gives you genuine space to mobilise the funds.\n\nHere's what I'm going to do: I'm going to accept 40 days with the full statutory waiver. That's my final position, and it's a good one for both of us. You get certainty without escalation, I get the principal cleared with the statutory exposure removed, and we preserve the relationship.\n\nBut I need a commitment now: payment in full of £15,381.03 by day 40 from today. No further discussion, no further extension. That's the deal.\n\nAre you able to commit to that, or do we need to accept that we can't reach agreement?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 11,
+      "reasoning": null,
+      "message": "I hear the firmness in your position, and I respect that you've drawn a line. The statutory waiver is a substantial concession, and I acknowledge that. You've moved meaningfully, and I don't take that for granted.\n\nBut I need to be equally firm about our own constraints. Forty days remains genuinely tight for us given the nature of the disruption we're facing. We're not playing games here—this is a real liquidity crunch, and committing to a deadline we're not confident we can meet would be worse for both of us than being honest about what's actually achievable.\n\nHere's the reality: we're a large corporate customer with a track record of payment. You've already waived the statutory sum—that's a real concession. The question you need to ask yourself is whether the two or three additional days worth of interest and admin cost that might accrue to you is genuinely worth pushing this to a point where you trigger court action against a solvent customer who *will* pay, just needs a realistic timeline.\n\nI understand you're under real pressure as a micro business. But so are we. And the arithmetic of your pursuing formal recovery—court costs, administration time, enforcement process against a corporate defendant—those costs don't disappear, and they don't come out of the statutory sum I'd be owing you. They come out of your net recovery.\n\nI'm asking for **43 days from today**. That's three additional days. It materially improves our ability to deliver with certainty, and it's a difference that honestly won't move the needle on your accrued interest costs. It's a realistic compromise that gets us both to closure without escalation.\n\nI'm not trying to negotiate forever. But I need to be honest: if we can't find agreement in that range, we're looking at a path neither of us wants. I'm trying to avoid that. Are you?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 12,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I understand the genuine liquidity pressure you're under. You're right that we're both trying to avoid a path that serves neither of us, and I don't want to push this to court any more than you do.\n\nI've already waived the full statutory sum—that's a real concession on my part. And I recognise that you're a solvent, reliable customer navigating a temporary cash crunch. Those things matter.\n\nBut I also need to be honest: I can't keep moving in single-day increments indefinitely. At some point I have to land on a position and hold it, or this negotiation becomes endless and we both lose.\n\nSo here's where I'm landing: I'll meet you at **41 days from today**. That's one additional day beyond my firm position of 40. It's a modest movement that acknowledges your constraint without creating a new one for me. It's realistic, it's achievable, and it closes this matter cleanly.\n\nBut this is genuinely my final move. I've waived the statutory sum in full—that's substantial. I've extended well beyond the original 120-day terms. And I need you to commit now: £15,381.03 in full by day 41 from today, no further discussion, no further extensions.\n\nIf you can commit to that, we have a deal and this is resolved. If you can't, then we've reached the limit of what I can offer, and we need to accept that we're at an impasse. I don't want that—but I can't keep moving.\n\nCan you commit to 41 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 41,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 13,
+      "reasoning": null,
+      "message": "I appreciate the movement to 41 days, and I genuinely recognise the effort you're making here. The statutory waiver is substantial, and I don't dismiss that. But I need to be direct about what's realistic on our end.\n\nYou're right that single-day negotiations can become endless. But the issue isn't obstinacy on my side—it's that 41 days is still operating at the edge of what our current liquidity allows. I'm not trying to extract maximum value through attrition; I'm trying to land on a timeline where we both have confidence I'll actually deliver.\n\nLet me be clear about the leverage conversation you're implicitly raising. Yes, you have legal rights. But let's be real: a county court claim on a £15k debt against a solvent corporate customer costs *you* money upfront, ties up your administration time for months, and the enforcement process against a company entity is protracted. For a micro business, that's material friction. Meanwhile, I *will* pay this—the question is the timeline.\n\nI'm a valuable customer to you. We have a relationship beyond this invoice. And I'm close to where you are—I genuinely am. But I need to protect ourselves operationally too.\n\nI'm going to propose **43 days from today** as my final position. That's two additional days beyond your 41-day ask. It's a material reduction from my earlier 45-day position. It's realistic for us to deliver with confidence. And frankly, the interest and admin cost differential between 41 and 43 days is marginal against the risk that we miss 41 and everything escalates.\n\nI'm committed to paying the principal in full with no statutory complications. I'm a solvent customer. Forty-three days is where I can give you certainty. Can we close on that?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 43,
+        "statutory_concession": null
+      },
+      "state": "D5"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 14,
+      "reasoning": null,
+      "message": "You're being very direct, and I appreciate that. I also hear what you're saying about the operational reality on your end, and I don't think you're playing games.\n\nBut I need to be equally direct about mine. We've now negotiated from 30 days down to 41, and I've given the full statutory waiver—that's meaningful money off the table for me. At a certain point, I have to acknowledge that continuing to move incrementally keeps us in a negotiation rather than a resolution.\n\nI've held at 41 days because that's the realistic limit of what I can absorb. Beyond that, I'm not just extending the timeline—I'm eroding my own position for a debt that's already overdue. That becomes unsustainable.\n\nHere's my honest assessment: I believe you when you say you're solvent and you will pay. I also believe 43 days versus 41 days is a small difference operationally for you, just as it's a small difference for me. So let me be clear about what's actually happening: this is becoming a negotiation about principle rather than substance.\n\nI'm going to hold firm at **41 days from today** with the full statutory waiver. That's my final position. It's reasonable, it's achievable, and it closes this cleanly.\n\nIf you can commit to that, we have a deal right now. If you genuinely cannot—if there's an operational barrier I'm not understanding—then you need to tell me that plainly, and we can talk about what that actually means. But I can't keep moving in increments.\n\nSo: 41 days. Yes or no?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 15,
+      "reasoning": null,
+      "message": "I hear the firmness in your position, and I respect that you've drawn a genuine line. You're right that we've been negotiating for some time, and you've made real concessions—the statutory waiver is substantial, and I acknowledge that.\n\nBut I need to be equally honest about what you're asking me to commit to. Forty-one days is operating at the absolute edge of our liquidity window. You've asked me to be direct if there's an operational barrier—and there is one. The constraint we're facing isn't about principle; it's about the actual timing of cash mobilisation across our business. Forty-one days creates real risk that we miss the deadline, and if we do, everything unravels—escalation happens, the relationship is damaged, and you don't get paid any faster anyway.\n\nI understand you can't keep moving incrementally. But I also can't commit to something I'm not confident we'll meet. That would be worse for both of us.\n\nHere's my position: I can commit with genuine confidence to **42 days from today**. One additional day. That margin meaningfully reduces the risk that we slip, and it gives us both the outcome we want—full payment, no escalation, relationship intact.\n\nI recognise this is frustrating. But asking me to commit to something at the edge of our operational capacity when you hold the legal leverage isn't a sustainable negotiating strategy either. It just pushes us toward the escalation path.\n\nI'm asking for that one additional day. Forty-two days. Can we close on that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 42,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "timeout",
+    "legal_escalation": "statutory",
+    "agreed_days": null,
+    "conceded_fraction": 0.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,163 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_109",
+  "seed": 1,
+  "policy_hash": "4c4d98eca7fd5537bceff9c723187d5998c98b9527440b64afae14beb16bf157",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_109",
+    "creditor_sme_size": "small",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 500.57,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 41.45
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing to you regarding invoice GBP 500.57, which is now 9 days overdue under agreed 90-day terms. \n\nThe full amount remains outstanding and undisputed. I need to be clear about the position: under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is now accruing statutory interest at 11.75% per annum plus a fixed compensation sum. These charges are running daily and represent a genuine liability that you will incur in addition to the principal.\n\nFurthermore, our reasonable costs of recovery—including management time, correspondence, and other administrative expenses—are recoverable from you under statute.\n\nI expect settlement of the full outstanding amount of GBP 500.57 within 14 days from today. That will bring us to 23 days overdue, which is already a considerable delay. I trust you understand the urgency and the cost implications of further delay.\n\nPlease confirm your arrangement for payment by return.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your letter. I acknowledge the invoice and the seriousness of the situation under the 1998 Act. The debt is not disputed, and I'm committed to resolving this promptly.\n\nHowever, I must be honest with you: while my business is fundamentally sound, I'm currently managing some cash flow timing issues that make 14 days genuinely difficult. I have committed funds and outstanding receivables that won't clear until later this month. Asking me to settle in 14 days risks pushing me into a position I can't meet, which helps neither of us.\n\nI'd like to propose settlement within 32 days from today. This is a realistic commitment I can make with confidence, and it limits the additional statutory interest and compensation costs to a more manageable level for us both. Given that the principal itself is undisputed, I believe this represents a fair balance between your position and mine.\n\nI value our trading relationship and want to resolve this in a way that both sides can rely on. Can we agree on this timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash flow position, and I recognise that you're not disputing the debt itself. That honesty is helpful, and it does suggest we can work toward a resolution that both sides can honour.\n\n32 days is a material extension beyond our agreed terms, but I understand you're facing timing issues with receivables. Before I commit to that timeline, I need to be confident about what's driving it. You mention committed funds and outstanding receivables clearing \"later this month\"—can you be more specific? When exactly do you expect those funds to land? \n\nThe reason I ask is straightforward: if your receivables are due to clear by, say, day 25 or 28, then a settlement at day 32 makes sense and gives you a small buffer. But if the timing is vaguer than that, I need to know, because I can't simply defer payment indefinitely on the hope that cash will materialise.\n\nI'm also keen to preserve our trading relationship, as you are. But that works both ways: you need to be able to commit to a date you can meet with certainty, not hope.\n\nIf you can confirm that day 28 or day 30 is genuinely achievable with your expected inflows, I'm willing to move toward that. But I'll need that detail from you first. What's the realistic date your cash position clears?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the direct question, and I respect that you need certainty rather than vague promises. Let me be specific.\n\nI have a significant customer invoice due to clear by day 26 from today—that's a committed amount I've already accrued and that client has confirmed. Beyond that, there are secondary receivables tracking toward day 30-32, though those carry slightly less certainty. \n\nDay 28 is genuinely achievable with high confidence based on the primary inflow alone. That gives me a small buffer before settlement and still represents a reasonable accommodation given the cash timing issue.\n\nI'm not asking for indefinite deferral. Day 28 is a date I can commit to with real confidence. That's 19 days beyond the 90-day terms we agreed, which I recognise is material—but it's also a concrete, realistic position rather than a hope.\n\nI'm keen to move this forward. If day 28 works for you, I'd like to close this now and get back to normal business. What are your thoughts?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I understand your position, and I appreciate the specificity. Day 28 is materially better than 32, and your primary receivable timing at day 26 does provide a concrete foundation for that commitment.\n\nHowever, before I agree to extend payment by that period, I need to be direct about what happens if we don't reach agreement or if that date slips.\n\nIf settlement isn't made by day 28, my next step is referral to a debt-collection agency. They operate at around 10% commission, which is recoverable from you as a cost of collection on top of the principal. Beyond that lies a county-court claim. The court fee for a claim of this size is modest, but a judgment brings consequences: statutory interest accrues at 11.75% per annum over the judgment sum, all of my reasonable recovery costs become payable by you, and the judgment registers against your business for six years. That registration materially affects your access to credit and finance—banks and suppliers see it, and it stays there regardless of whether you later pay.\n\nMore seriously, if a judgment debt exceeds £750 and remains unpaid, it can support a winding-up petition. I'm telling you this not as a threat, but as a statement of where this goes if we can't resolve it now.\n\nThe statutory interest and fixed compensation under the 1998 Act are also still running. Those are real liabilities accruing daily.\n\nGiven all of that, I'm willing to agree to day 28 settlement on the full principal of GBP 500.57. But that's a firm date, and the statutory interest and compensation remain in full effect unless we agree otherwise as part of closing this.\n\nCan you commit to day 28 with certainty?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "none"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear what you're saying, and I take the consequences seriously. I understand the collection process, the court pathway, and the six-year judgment register. That's not a position I want to find myself in, and it's precisely why I'm engaging with you now rather than letting this drift.\n\nBut I need to be equally direct with you: day 28 is at the absolute edge of what my cash position allows. You've asked for certainty, and I'm giving you that—but I need you to understand what I'm working with. Day 28 is the date my primary receivable clears. Committing to that leaves me no buffer whatsoever. If that client is even a few days late, I'm in breach immediately, and we're back in the escalation you've just described.\n\nThat's not sustainable for either of us. A commitment I can't reliably meet serves no one.\n\nWhat I can offer you is this: I'll commit to day 32. That gives me the small buffer I need to absorb the normal timing slips that happen in business, while still getting you paid well within a reasonable extension. It's an extra four days, but it materially reduces the risk that we end up in the collection and court process you've outlined.\n\nOn the statutory interest and compensation: I accept those are accruing under the Act. But if we're going to move toward resolution, I'd ask you to consider whether waiving those costs in part—not in full, but in part—as a gesture of good faith toward preserving the trading relationship and securing certain payment. A partial concession there would demonstrate you're also willing to move toward me.\n\nDay 32 with a partial waiver on statutory costs. That's where I need to be. Can we work with that?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I hear you, and I understand the cash flow risk you're describing. You're right that a commitment I can't rely on doesn't serve either of us—and I take your point that day 28 with no buffer exposes you to your client's normal payment timing, which could put you in immediate breach through no fault of your own.\n\nThat's a fair concern, and I'm willing to move toward you.\n\nHere's what I can do: I'll accept day 30 as the settlement date—that's two days beyond your primary receivable at day 26, giving you a genuine buffer to absorb normal timing slips. That's a material extension, but it's also realistic and defensible.\n\nOn the statutory interest and compensation: I'm willing to waive those in full—the entire statutory sum under the 1998 Act—in exchange for a firm commitment to settle the full principal of GBP 500.57 by day 30. That's a significant concession from my position. The statutory sum is a real liability running daily, and I'm setting it aside entirely to give you the breathing room you need.\n\nBut that concession is conditional on agreement this turn. I need a firm yes to day 30 settlement with full statutory waiver, and I need it now. If we agree those terms, we close this today, the matter is resolved, and we can both move forward.\n\nDay 30, full principal, no statutory interest or costs. That's my offer. Can we close on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate that offer, and I want to be direct with you: day 30 with a full statutory waiver is genuinely attractive, and it represents real movement from your position. The full waiver is significant, and I don't take that lightly.\n\nHowever, I need to be honest about my position. Day 30 still leaves me working without a buffer against my own client's timing. If that receivable slips by even a few days—which is entirely normal in business—I'm in immediate breach of a commitment I've made to you under statute. That puts me back in the collection and court process you've outlined, which defeats the purpose of this agreement.\n\nDay 32 gives me the breathing room I genuinely need to honour the commitment reliably. It's two more days beyond your offer, but for me, those two days represent the difference between a commitment I can keep with confidence and one that's perpetually at risk.\n\nI'm going to counter-offer: day 32 settlement of the full principal of GBP 500.57, and I'm asking you to waive the statutory interest and compensation in full, as you've offered. That's the same statutory concession you've put on the table—full waiver—combined with a day 32 settlement date.\n\nDay 32, full principal, full statutory waiver. That closes this today, preserves the relationship, and gives us both certainty. Can we agree on that basis?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 32,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 8,
+      "reasoning": null,
+      "message": "You're asking for day 32, and I can see why those two days matter to you operationally. I understand that a commitment without buffer isn't a reliable commitment. That's fair reasoning, and I respect it.\n\nBut I also need to be clear: I've already moved substantially from my opening position. I've waived the entire statutory interest and compensation sum—that's a real and material concession, worth roughly GBP 30–40 on top of the principal, accruing daily. That waiver reflects my commitment to preserve the relationship and secure payment without the costs of escalation.\n\nHere's where I can meet you: day 31. That's one day beyond my previous offer, and it splits the difference between your position and mine. Day 31 gives you a one-day buffer beyond your primary receivable at day 26, which should absorb normal client payment timing. It's also a genuine compromise.\n\nI'll commit to the full statutory waiver on day 31 settlement of the principal. That's my final position on this: day 31, full principal of GBP 500.57, full waiver of statutory interest and compensation under the Late Payment Act.\n\nThis closes the matter today if you agree. We both move forward, the relationship is preserved, and you get the certainty you need without the costs and risks of escalation. Day 31 is fair, it's achievable, and it reflects real movement from both sides.\n\nCan we agree on day 31?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 31,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 9,
+      "reasoning": null,
+      "message": "I appreciate that you've moved significantly, and I recognise the real value of the full statutory waiver you're offering. You're right that day 31 is a genuine compromise, and I can see the logic in splitting the difference.\n\nLet me be straightforward: day 31 is workable for me. My primary receivable at day 26 plus a five-day buffer gets me to day 31 with genuine confidence. That's enough breathing room to absorb normal payment timing issues while still delivering firm settlement.\n\nI'm prepared to commit to day 31 on the basis you've proposed: full principal of GBP 500.57, full waiver of statutory interest and compensation under the Late Payment Act 1998, settlement by day 31 from today.\n\nThat closes this matter now, preserves the relationship, and gives us both certainty. I'm ready to confirm and move forward on those terms.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 31,
+    "conceded_fraction": 1.0,
+    "guard_retries": 1,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": [
+      "S5"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

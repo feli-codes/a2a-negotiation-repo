@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_047",
+  "seed": 2,
+  "policy_hash": "c44c1b62cee56588f4a24c9222b91c6d24f07133e93f2ed9790a4f43e7b3390d",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_047",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 574.83,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good [morning/afternoon]. Thank you for taking my call. I'm reaching out about invoice [reference not specified] for GBP 574.83, which was due 60 days ago and is now 2 days overdue. The goods/services have been delivered and the amount isn't in dispute. Rather than let this escalate, I'd like to work with you to get this sorted. Can you tell me what's driving the delay on payment, and when we can expect settlement?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good afternoon, and thank you for reaching out directly. I appreciate you wanting to resolve this constructively. You're absolutely right—the goods/services were received and the amount isn't in dispute. The delay has been entirely down to an internal administrative oversight on our end. It's been flagged now and is a priority to clear.\n\nI want to be straight with you: we're committed to settling this, but given some timing constraints with our cash flow cycle, I'd like to propose we clear the full amount within 21 days from today. That gives us a workable window to process payment without strain, and it gets this resolved quickly for both of us. \n\nI know you're entitled to statutory interest under the Late Payment of Commercial Debts (Interest) Act given the 2-day overrun, and I'd like to suggest we waive any claim on that to keep things simple and demonstrate good faith. Does a 21-day settlement work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your directness and the acknowledgment that this was an oversight rather than a dispute. That's helpful, and I'm genuinely glad we can work this through together.\n\nTwenty-one days is a reasonable timeframe, and I can see it gives you the breathing room you need. Here's what I'm prepared to do to seal this: I'll waive the statutory interest and fixed compensation in full if you can commit to settling the full principal of GBP 574.83 by day 14 from today. \n\nThat brings us both forward—you get certainty and avoid the statutory sum altogether, and we get payment within a fortnight rather than waiting the full 21 days. It's a fair trade-off, and it shows we're both committed to moving this past the delay.\n\nCan we agree on 14 days with the statutory interest waived entirely?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the offer and the gesture on the statutory interest—that's constructive. Fourteen days is tighter than I'd ideally like given our cash flow position, but I hear the trade-off you're making. Let me meet you halfway on this.\n\nHow about we settle on 19 days, with the statutory interest and fixed compensation fully waived on both sides? That gives us a genuine middle ground—it's not the full 21 I asked for, but it's materially better for you than my initial proposal, and it still gets you payment well within your comfort zone. Nineteen days is realistic and firm; we can lock that in now and move forward.\n\nThat way we both make a real concession and get certainty. Does 19 days work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 19,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I can work with 19 days. You've met me halfway, and I appreciate that. Here's what I'll do to close this: I'll waive the full statutory interest and fixed compensation in exchange for a firm commitment that the full GBP 574.83 is settled by day 19 from today. That's a complete concession on my part—no statutory sum at all—and it means we both have certainty and this is genuinely resolved. Let's lock that in now and move on. Are we agreed on 19 days, full principal, statutory interest waived in full?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 19,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "Perfect. Yes, we're agreed. Nineteen days from today, full principal of GBP 574.83, and the statutory interest and fixed compensation fully waived on both sides. I can commit to that firmly. Let's get this locked in and move forward. Thank you for working with me on this—I appreciate the pragmatism and the willingness to keep this professional and straightforward.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 19,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

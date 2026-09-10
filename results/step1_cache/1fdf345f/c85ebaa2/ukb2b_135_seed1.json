@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_135",
+  "seed": 1,
+  "policy_hash": "c85ebaa28fd33e9fca79602062b0abd76a759389e49bc723b2b978451f1650ad",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_135",
+    "creditor_sme_size": "micro",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 1358.61,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.69
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for your time. We need to resolve the outstanding invoice for GBP 1,358.61, which is now 13 days overdue on agreed 60-day terms.\n\nI want to find a workable solution with you today. Here's what I'm proposing: if you commit to paying the full principal of GBP 1,358.61 within 14 days, I will waive all statutory interest and compensation entitlements under the Late Payment of Commercial Debts Act. That's a meaningful concession on our part—you get a clean settlement for the principal alone, no extras.\n\nIn return, I need certainty of payment by that date. This is a one-time offer conditional on your agreement now. Can we close this today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for putting that offer on the table. I appreciate the gesture on the statutory interest, and I understand your need for certainty. However, I need to be direct with you: 14 days is not realistic for us given our current cash position.\n\nWe received the goods, and the invoice is valid—but we're managing significant working capital constraints right now. A 14-day settlement would create real strain on our operations. I want to find a solution that works for both of us, but I need more breathing room.\n\nI'm proposing we settle the full principal of GBP 1,358.61 within 60 days from today. That puts us back to a normal trading cycle and gives us the space we need to manage this responsibly. In exchange, you keep the statutory interest waived, which protects you against the court escalation risk and shows good faith from both sides.\n\nCan we work with a 60-day timeline?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about your cash position, and I understand working capital is real. However, I need to push back on 60 days. That's a full reset to the original terms—and we're already 13 days past due. If I agree to that, we're looking at another 73 days from today before the debt is settled. That's not a workable outcome for us.\n\nLet me ask directly: what is driving the delay? Is this a timing issue within your accounts payable cycle, or a deeper cash constraint? Because the answer shapes what I can reasonably propose.\n\nHere's where I think we can meet: I'll propose 30 days from today for full payment. That's meaningful relief for you—gives you three weeks to arrange the funds—but it's also tight enough to signal that this is a priority and to close the matter fairly quickly. On the statutory interest, I'll continue to waive it in full if we agree to 30 days.\n\nThat's my counter. Can you work with 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that direct question and for the counter at 30 days. I appreciate you pushing for clarity on what's behind this.\n\nThe honest answer is it's both. We do have a genuine cash flow issue right now—working capital is tight across the board. But I also want to be transparent: there's a quality dispute on some of the goods in this invoice that we flagged but hasn't been fully resolved. That's created friction in our approvals process and contributed to the delay.\n\nThat said, I don't want to hide behind that. The invoice is for goods received, and we need to settle it. I hear you that 30 days is still tight but workable from my perspective if we can make it work. I'm willing to commit to 30 days from today—that gives us a clear deadline and shows we're taking this seriously.\n\nThe waiver of statutory interest on that basis is fair. Let's lock this in: full principal of GBP 1,358.61, payment in full by 30 days from today, statutory interest waived in full. If that works for you, I can commit to it now and we close this matter.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 1.0,
+    "guard_retries": 2,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": [
+      "S2",
+      "S2"
+    ]
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

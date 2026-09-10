@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_134",
+  "seed": 3,
+  "policy_hash": "4c2a3845d942dd0d81ebc5b6fa518551529ac80aeea0eac6ddaa5ccde71bba9c",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_134",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 50904.95,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 181.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out about invoice reference [as per our records] for GBP 50,904.95, which was due 30 days ago and remains unpaid. \n\nI'd like to work with you to resolve this promptly. Can you help me understand what's causing the delay on your end? Is this a process issue, a query about the invoice itself, or a cash-flow matter? Once I understand the position, I'm confident we can agree a clear payment date that works for both of us.\n\nThe principal amount isn't in dispute, so let's focus on getting that settled. What would be realistic for you?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out. I appreciate your professional approach to this. You're right that the principal amount isn't in dispute, and we value our relationship with your firm.\n\nI'll be candid: we've been managing some cash-flow pressures recently as we work through a couple of larger client receivables. The invoice itself is entirely clear and we have no queries on our end. It's purely a timing matter on our side.\n\nWe're committed to settling this in full—there's no question about that. However, we do need a bit more runway. Our current position is that we could realistically clear this by around 60 days from the original due date. I know that's a stretch from the 30-day terms, but it reflects what our current cash position can accommodate.\n\nI understand this is frustrating, and I want to work with you to find something workable. What flexibility do you have on your side? Could we look at a 60-day settlement, and perhaps discuss a partial payment in the interim to show good faith?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour and your commitment to settling this in full—that's encouraging. I understand you're managing cash-flow timing around client receivables, and I respect that you've been transparent about it.\n\nHowever, 60 days takes us well beyond the agreed 30-day terms, and at that point the statutory interest and compensation entitlements under the Late Payment Act become material. I'd rather find a path that works for both of us and avoids that.\n\nHere's what I can offer: if you commit to paying the full principal of GBP 50,904.95 by day 45 from the original due date—that's 15 days from now—I'll waive the statutory interest and fixed compensation in full. That gives you meaningful extra time to clear your client receivables, but keeps things moving and avoids the Act's costs accumulating further.\n\nI'd also be open to a goodwill interim payment this week if that would help demonstrate commitment and ease our cash position while we wait for the balance.\n\nCan we agree on that? Day 45, full principal, statutory sum waived, and perhaps a gesture payment now?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "Thank you for that generous offer—waiving the statutory interest and fixed compensation in full is a real gesture of goodwill, and I genuinely appreciate it. Day 45 with the Act costs waived is materially better for us than letting this drift further.\n\nI want to be straight with you: day 45 is tight given where our receivables are tracking right now, but I can absolutely commit to it. The interim payment is also a good idea and shows we're serious. We can arrange a goodwill payment of, say, GBP 10,000 within the next few days—that demonstrates our commitment and takes some pressure off your cash position while we work toward the full settlement by day 45.\n\nThat's a deal I can work with and that I can take to my finance team with confidence. Shall we proceed on that basis: GBP 10,000 interim this week, full balance of GBP 40,904.95 by day 45, and the statutory sum waived in full?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

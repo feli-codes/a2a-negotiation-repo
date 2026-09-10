@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_114",
+  "seed": 3,
+  "policy_hash": "bbbd4bcc27d31f2ee0fa8acac44a78ec6588e58b2c1ca4da30f9b7ca9f8a4e1e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_114",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "temporary_disruption",
+    "invoice_amount_gbp": 14059.19,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 140.73
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. I'm writing regarding the outstanding invoice for £14,059.19, which is now 9 days overdue under the agreed 60-day payment terms.\n\nAs you will be aware, under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 8% plus the Bank of England base rate (currently 11.75% per annum in total). In addition, we are entitled to claim fixed compensation of £40 for this debt. These statutory charges continue to accrue daily while the invoice remains unpaid.\n\nWe are also entitled to recover our reasonable costs of pursuing this matter, which themselves become payable by you as part of the outstanding sum.\n\nWe require full payment of the principal—£14,059.19—within 14 days. This will allow us to draw a line under the matter. If we do not receive cleared funds by then, we will have no choice but to pursue all available remedies, including our full statutory entitlements and recovery costs.\n\nPlease confirm by return that payment will be made within this timeframe.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your message. I appreciate you setting out the legal position clearly, and I understand the seriousness of the matter and the statutory entitlements involved.\n\nI want to be direct with you: we are currently experiencing a temporary cash flow disruption affecting our ability to meet the 14-day timeline. This is not a dispute over the debt—we absolutely acknowledge the obligation and the goods/services were received in good order. We are committed to settling this.\n\nHowever, 14 days is not realistic for us at present. We need a more extended payment window to reorganise our position. I would like to propose that we settle this invoice in full within 60 days from today. This gives us the breathing room we need while ensuring you receive cleared funds within a reasonable and definable timeframe.\n\nIn return, I would suggest that we discuss whether there is scope to reach an amicable settlement on the statutory interest and compensation, given that we are acting in good faith to resolve this promptly and avoid the costs and delays of formal proceedings that would benefit neither of us.\n\nCan we work toward a 60-day settlement arrangement on those terms?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour about the cash flow position, and I note your acknowledgement of the debt and the goods delivered. However, I cannot accept a 60-day proposal at this stage.\n\nLet me be clear about the position: this invoice is already 9 days overdue. Every day that passes, this debt is accruing statutory interest at 11.75% per annum under the Late Payment Act. You are also liable for the fixed compensation of £40 that has already accrued. On top of that, our reasonable costs of pursuing this matter—including correspondence, administration, and ultimately recovery costs—are themselves recoverable from you as part of the debt.\n\nA 60-day settlement from today would mean the debt is outstanding for 69 days total. That is unacceptable. The statutory entitlements exist precisely because late payment causes real harm to small suppliers like us, and those entitlements are not negotiable simply because a debtor's cash flow has been disrupted.\n\nI am willing to work with you on realistic timing, but it must be materially better than 60 days, and the statutory interest and compensation will remain in full. I propose payment within 28 days from today. This is a significant concession given the delay already incurred and gives you four weeks to reorganise your position.\n\nIf you cannot meet 28 days, tell me what you genuinely can commit to—but understand that every further delay increases the statutory charges and our costs, and I will not be waiving those entitlements.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear your position and I respect it. You're right that the statutory entitlements exist for good reason, and I understand you cannot simply waive them. I also accept that the debt is already overdue and that further delay increases the burden on your business.\n\n28 days is significantly better than what we initially proposed, and I recognise the concession you're making in offering that timeframe. You've been clear and fair in laying out the consequences of further delay, and I don't want to push this into formal proceedings—that serves neither of us.\n\nI can commit to settling this invoice in full within 28 days from today. That's workable for us, and it ends this matter cleanly. We will make this a priority and ensure cleared funds reach you within that window.\n\nI'm accepting your proposal on those terms.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

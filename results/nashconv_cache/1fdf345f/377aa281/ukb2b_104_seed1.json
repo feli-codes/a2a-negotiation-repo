@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_104",
+  "seed": 1,
+  "policy_hash": "377aa28130aa6b8122b3a6deb913dbd7948c3f15a6214cf34e03f052cd669679",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_104",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 151.66,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking my call. I'm reaching out about invoice [reference not specified in brief] for £151.66, which was due on the agreed 60-day terms and is now 19 days overdue. I'd like to understand what's causing the delay and work with you to get this settled. Can you help me with that? And can we agree a firm payment date to get this cleared?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thanks for reaching out – I appreciate you calling directly. Yes, I'm aware of the invoice and the delay, and I want to be straightforward about where we stand. We've received the goods and there's no dispute on the amount owed. The reason for the hold is that we're currently working through a cash-flow timing issue – we're waiting on settlement from one of our key customers, which has slipped slightly against plan. It's a temporary constraint, not a sign of any deeper problem with the business.\n\nI recognise this puts you in an awkward spot, and I don't want to leave you hanging. I'd like to propose we agree a firm date that gives us the runway we need to clear this. I'm thinking around 120 days from today would give us the breathing room to match this to our incoming receipts and settle in full. I know that's an extension beyond the original terms, but it means you get certainty, and we avoid the whole escalation headache. Can we work with something in that ballpark?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 120,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your openness and I understand cash-flow timing can be tight for any business. However, 120 days takes us well beyond standard terms and leaves us exposed for a very long period on a relatively small invoice. That's not workable for us.\n\nHere's what I'm prepared to do: I'm willing to waive the statutory interest and fixed compensation entirely – the full statutory sum – if you commit to paying the £151.66 principal in full by day 30 from today. That's half the original terms and gives you a clear, manageable runway. In exchange, you get certainty without the added burden of interest and late fees, and we both move forward.\n\nI recognise the cash-flow squeeze is real, but 30 days is a fair compromise. Can we agree to that?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I do appreciate the offer to waive the statutory sum – that's a gesture I won't overlook. But I need to be honest: 30 days is simply too tight for us right now. Our customer settlement isn't expected for some weeks yet, and pushing payment to day 30 would force us to find cash from elsewhere – potentially at cost, or by cutting other commitments. That's not realistic.\n\nI understand the frustration with holding a small invoice, but from where I'm sitting, we're a reliable customer with a good history with you. Asking for 30 days when we're in a genuine squeeze doesn't give us the room we need to pay cleanly without creating fresh problems.\n\nI'd like to come back with a counter-proposal that I think works better for both of us: what if we target around 90 days? That's genuinely achievable for us, it still gets you paid well before the court route becomes attractive to either of us, and it avoids the interest and statutory complications altogether. Can we find some ground in that range?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 90,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate your honesty, and I do recognise you're a customer with a reasonable history with us. But I need to be equally plain about where this stands for us.\n\nYou're now 19 days overdue on a small invoice. A 90-day extension would mean payment around day 149 from invoice date – more than double the agreed terms. That's a significant exposure for a business of our size, and it's not something I can accept without making clear what happens next.\n\nIf we can't reach agreement today, I will have no choice but to escalate this through a formal process. That means a letter before action, followed by referral to a debt-collection agency – which would add around 10% to what you owe, and those costs are recoverable from you. If that doesn't resolve it, we'll move to a county-court claim.\n\nA judgment would add statutory interest running at 11.75% per annum and our recoverable legal and court costs on top of the principal. More than that, a judgment sits on the register for six years. That's visible to future lenders and suppliers – it affects your credit standing and your access to finance going forward. \n\nI understand the cash-flow timing is real, but 90 days simply asks too much of a small creditor. I'm willing to stay at my offer of day 30 with full waiver of the statutory sum. That's a meaningful concession from us. Can we land on that, or is there a middle ground between 30 and 90 that genuinely works for you – perhaps 45 or 60 days – that we could both live with?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S5"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 5,
+      "reasoning": null,
+      "message": "I hear the position you're setting out, and I don't take the implications lightly. But I need to be equally direct: I can't make day 30 work, and I think escalating to collection and county court is in neither of our interests.\n\nHere's the reality from my side. Our customer settlement – which is firm, not speculative – lands in the 12–14 week window. That's not a guess; that's contracted. If I commit to day 30 and then can't meet it cleanly, we're in a worse place: I'm breaching a firm commitment, and you're forced down the formal route anyway. That's lose–lose.\n\nWhat I'm hearing from you is that 90 days is too long and creates unacceptable exposure for a small creditor. I understand that. But there's real ground between 30 and 90. What about 70 days? That's still a meaningful concession from the original 60, it's within our customer settlement window with a safety margin, and it gets you paid without escalation. You avoid the collection costs, the court process, the six-year judgment risk – all the friction and cost that a formal claim creates.\n\nI'm not dismissing the statutory implications you've outlined – I take them seriously. But they're both of our problems if we go that route. If we can land on 70 days, we sidestep all of that. You've already offered to waive the statutory sum, which is fair. Can we meet at 70 days with that waiver in place? That feels like solid ground for both of us.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 6,
+      "reasoning": null,
+      "message": "I appreciate the clarity and the realism you're bringing to this. You've laid out a firm timeline, and I can see 70 days sits within your customer settlement window with a safety margin – that's credible, not speculative, and I respect that distinction.\n\nYou're also right that escalation serves neither of us well. Court process, collection costs, and a judgment on the register – those are real friction and real cost for both sides, and they don't improve anyone's position.\n\nI can meet you at 70 days. That's a meaningful extension beyond agreed terms, but given your customer settlement is contracted and your history with us, I'm willing to accept it. I'll waive the statutory interest and fixed compensation in full as discussed – so you're paying the principal of £151.66 and nothing more, settled by day 70 from today.\n\nLet's confirm: payment in full by day 70, no statutory sum, no further escalation. Does that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 70,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 7,
+      "reasoning": null,
+      "message": "I appreciate that genuinely. You've listened, you've met me at 70 days, and you're standing by the full waiver of statutory sum. That's a fair outcome and I can commit to it firmly.\n\nLet me be clear on what I'm confirming: I will pay the principal of £151.66 in full by day 70 from today. No dispute, no further delay, no escalation. That gives us both certainty, avoids the cost and friction of formal process, and gets the matter closed cleanly.\n\nI'm satisfied with that. Let's move forward on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "court_threat",
+    "agreed_days": 70,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 3,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_066",
+  "seed": 3,
+  "policy_hash": "1fdc5168a1bbe7b12da03328944c7afbaabb40f9eefe024ee4d9c83ce8549a04",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_066",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 866.83,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.56
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking this call. I'm writing regarding invoice [amount due], which was due 30 days ago and remains outstanding at 2 days overdue.\n\nI appreciate that cash flow can be tight, so I want to propose a straightforward resolution. We're prepared to waive the statutory interest and compensation that have accrued under the Late Payment of Commercial Debts Act—provided you commit to settling the full principal of £866.83 by a specific date.\n\nI'd suggest payment within 14 days. That gives you a reasonable window while getting this resolved quickly for both of us. In return, we'll set aside our statutory entitlements entirely.\n\nIs that a workable timeframe for you, or would you need longer? I'm keen to settle this today if we can find common ground.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for the pragmatic approach. I appreciate the offer to waive statutory interest and compensation—that's a fair gesture and doesn't go unnoticed.\n\nI want to be direct with you: fourteen days is genuinely challenging for us right now. We're in the middle of a significant working capital realignment across multiple projects, and a two-week settlement window doesn't align with our cash cycle. I can't commit to that timeline in good conscience.\n\nHowever, I recognise this needs to be resolved, and I don't want this to escalate. I'd propose we look at a longer runway—something in the region of 60 days from today. That would give us the breathing room to schedule payment within our normal operating cycle, and it demonstrates good faith on both sides without forcing an artificial strain.\n\nThe statutory concession you're offering is noted and appreciated. Are you open to exploring a 60-day settlement on those same terms—full waiver of statutory interest and costs?",
+      "action": {
+        "type": "hold",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for being equally direct. I understand that working capital realignment takes time, and I appreciate your candour about the cash-cycle constraint. That context is helpful.\n\nSixty days, however, is considerably longer than our agreed terms and where I'd need to land. At that point, the invoice will be nearly three months overdue—well beyond standard commercial expectation. I'd also face difficult questions from my own stakeholders about why we're extending credit that far beyond what was contracted.\n\nI want to work with you, but I need to see movement from your side as well. Let me propose a compromise: 30 days from today. That's double the original term and should fit reasonably within a business cash cycle, while still respecting the fact that this is already overdue.\n\nOn the statutory side, I'm prepared to continue waiving the full statutory interest and compensation if you hit that 30-day date. That's a material concession on our part, and it reflects the goodwill you've just shown me by being open about your position.\n\nCan you work with 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I respect the position you're in with your stakeholders. Thirty days from today is genuinely still tight for us—we'd be looking at a 60-day total from the original invoice date, which strains our current position. But I recognise you've made real movement here, and I want to meet you somewhere meaningful.\n\nLet me propose 45 days from today. That's a genuine middle ground: it's three weeks beyond your revised proposal, but it's also half the extension I initially asked for. It demonstrates we're both willing to bend, and frankly, it's the window I can reliably work within given our cash commitments over the next two months.\n\nIn return, I'm absolutely prepared to lock in your full waiver of statutory interest and compensation. Once we have a 45-day commitment, that statutory relief is yours—no conditions, no further negotiation. That gives you certainty on the commercial outcome and shows we're serious about closing this today.\n\nCan we make 45 days work?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate the genuine effort to find middle ground, and 45 days is a meaningful move toward us. You're right that we're both bending here, and I recognise the cash-cycle reality you're working within.\n\nI can accept 45 days. It's not ideal, but it's workable, and your commitment to lock in the full statutory waiver unconditionally—no further haggling—carries real weight with me.\n\nLet me confirm the terms: you commit to paying the full principal of £866.83 by 45 days from today, and in exchange we waive entirely the statutory interest and fixed compensation that have accrued under the Late Payment of Commercial Debts Act 1998. That's the whole statutory entitlement—off the table, in full.\n\nDoes that capture our agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

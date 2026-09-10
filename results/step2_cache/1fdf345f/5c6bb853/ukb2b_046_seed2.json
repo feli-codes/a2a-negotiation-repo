@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_046",
+  "seed": 2,
+  "policy_hash": "5c6bb85368af52a32ba6052558fb6d06cf5f619aae27af1c1acaac53d5e29780",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_046",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 3838.42,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 89.77
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello, thank you for taking the call. I'm reaching out about invoice [reference details] for £3,838.42, which was due 30 days ago and remains outstanding. We've now reached 16 days overdue, and we need to get this resolved promptly.\n\nBefore we discuss timing, I'd like to understand what's caused the delay on your end. Is this a processing issue, a query about the invoice itself, or a cash-flow matter? Once I understand where you are, we can work toward a realistic settlement date that works for both of us.\n\nFor context, under the Late Payment of Commercial Debts Act, this debt is accruing statutory interest and compensation—but I'd much rather settle this directly with you than pursue that route. So let's find a way forward. \n\nWhat would it take to get payment arranged this week?",
+      "action": {
+        "type": "ask",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for calling, and I appreciate your professional approach to this. I want to be straightforward with you.\n\nThe invoice itself is not in dispute—we received the goods/services and the amount is correct. The delay isn't a processing issue on our end; it's a genuine cash-flow constraint we're currently working through. We're in the middle of a tight financial cycle right now, and immediate payment simply isn't feasible this week.\n\nThat said, I recognise the position this puts you in, and I'm committed to resolving it. We value our relationship with you as a supplier, and I want to find a settlement that's realistic for us but also fair to you.\n\nI'd like to propose we settle this invoice in full within 60 days. This gives us time to work through our current constraints while ensuring you have certainty on payment. I understand this extends beyond the original terms, but I believe it's a workable middle ground.\n\nCan we explore a 60-day timeline, or do you need to discuss other options?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for your honesty and for recognising the position this puts us in. I appreciate that you've acknowledged the debt is correct and that you're committed to settling it. The fact that this is a cash-flow timing issue rather than a dispute gives us a clear path forward.\n\nThat said, 60 days takes us to nearly three months beyond the original 30-day terms, and at that point we'd be two months overdue. That's a material extension for a small business like ours, and it does place real strain on our working capital.\n\nLet me ask a few clarifying questions: What's driving the tight cycle you're in right now? Is this a one-off squeeze, or are we looking at a longer-term pattern? And do you have any visibility on when cash will flow more freely—is there a point within the next 30-40 days where payment becomes more realistic?\n\nI'd like to work with you, but I need to find a middle ground that doesn't leave us waiting indefinitely. Would you be able to settle within 45 days, or does the timeline need to be closer to 60?",
+      "action": {
+        "type": "hold",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate you asking those probing questions—they deserve straight answers. The tight cycle we're in is a one-off related to a major client payment delay on our side; we're expecting that to resolve within the next 30 days, which should significantly improve our position. However, I recognise that doesn't fully solve your problem today.\n\nYou're right that 60 days puts real pressure on a small business, and I don't want to be unreasonable. I hear you on the need for a middle ground. Forty-five days is much tighter, and if that's where you need to be to make this work, I'm willing to move to that. That still gives us the breathing room we need, and it's a fairer position for you given your working capital concerns.\n\nCan we settle on 45 days from today? I'm keen to close this and move forward with you as a partner.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "Thank you—that's a fair response, and I appreciate your willingness to move. Forty-five days is workable, and I can see we're aligned on treating this as a genuine partnership.\n\nBefore I confirm, let me be clear on what this means: that's full settlement of £3,838.42 on day 45 from today, with no further extensions. Given that you've indicated your client payment should resolve within 30 days and that would ease your position significantly, a 45-day window gives you a comfortable buffer while ensuring we have certainty.\n\nOn the statutory interest and compensation that technically accrues under the Late Payment Act—I'm prepared to set that aside entirely if we have a firm, unconditional commitment to settle the principal in full by day 45. That's a meaningful gesture on my part, and it reflects my confidence in you and in our ongoing relationship.\n\nCan I confirm: is day 45 a firm commitment you can make without risk of further slippage?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_047",
+  "seed": 1,
+  "policy_hash": "e3b4b4e482c16701928209cf7e475148b66a4c4e3a3add580de98f206937dc9d",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_047",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 574.83,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.37
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. I'm writing regarding invoice [ref: outstanding balance of GBP 574.83], which is now 2 days overdue under our agreed 60-day terms.\n\nI appreciate that cash flow can be tight, and I'd prefer to resolve this without escalation. Here's what I'm prepared to do: if you commit to paying the full £574.83 by 14 days from today, I will waive the statutory interest and compensation entirely. That's a concrete offer—no recovery costs, no interest charge—in exchange for a firm commitment to settle within a fortnight.\n\nThis works for both of us: you clear the debt without penalty, and we restore our working relationship. But I need a yes-or-no answer this turn so I can take it off the table. What can you commit to?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for reaching out so promptly. I appreciate your constructive tone and your willingness to waive the statutory charges—that's genuinely helpful.\n\nI want to be straight with you: the delay on this invoice stems from an internal admin error on our end, not a cash-flow problem. We're in a solid position financially. However, we do have some committed payables cycling through our accounts over the next two weeks, and I can't realistically clear this by the 14th without disrupting our other supplier relationships.\n\nThat said, I absolutely want to settle this and move forward. Can we find a middle ground? I'd be prepared to commit to payment within 21 days—that gives us the breathing room we need while getting this resolved quickly and fairly. The admin error was our fault, not yours, and I'd rather fix it promptly than let it fester.\n\nWould 21 days work for you on the same terms—full waiver of the statutory charges?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candour. I appreciate you being straight about the admin error and your financial position—that helps me understand where you're coming from, and frankly, it makes me more confident in this settlement.\n\nYou're right that we should meet in the middle. Your position is clear, and honestly, 21 days is workable for me. You've acknowledged the fault, you're in a stable position, and you're offering a firm date. That's the kind of commitment I can work with.\n\nHere's what I'll do: I'll waive the statutory interest and compensation in full. You get a clean settlement for the £574.83 principal, no penalty, no hidden costs—in exchange for a firm commitment to pay in full by 21 days from today.\n\nThat's a genuine concession on my side, and it reflects the fact that you've been straightforward with me. Can we call this settled on those terms?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 21,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

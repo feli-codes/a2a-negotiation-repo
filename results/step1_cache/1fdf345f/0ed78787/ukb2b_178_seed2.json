@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_178",
+  "seed": 2,
+  "policy_hash": "0ed787879ed9d9608e011dde795c18ee6af07168123997d653b900f00fa5508e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_178",
+    "creditor_sme_size": "medium",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 24576.66,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 242.41
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out regarding invoice [details on file] for GBP 24,576.66, which was due 30 days from delivery and is now 18 days overdue.\n\nBefore we discuss next steps, I'd like to understand what's behind the delay. Is this a cash-flow timing issue, a query about the goods or services, or something else we need to address together?\n\nIn any case, we need to get this settled. I'm proposing payment in full within 14 days from today. That gives you a reasonable window while keeping us both moving forward. Can you work with that timeline, or do you need a different arrangement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate you taking a direct approach. Let me be straightforward with you: we are currently experiencing a significant cash-flow squeeze. A combination of extended payment cycles from our own customers and some timing misalignments in our working capital have created real pressure on our liquidity right now. This is temporary, but it is genuine.\n\nThe goods and services themselves are not in dispute—we received them as agreed and we absolutely intend to pay in full. This is purely a timing issue on our end.\n\nFourteen days is unfortunately too tight for us to meet comfortably given our current position. I would risk creating a situation where we either miss the deadline or compromise our ability to meet our other critical obligations. I'd like to propose a more realistic timeline: 60 days from today. That gives us breathing room to work through our cash position while still demonstrating good faith and moving toward resolution. It also avoids the need for either of us to escalate this further, which would benefit you as much as it would us.\n\nCan we work toward a 60-day settlement?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour, and I understand that cash flow can be genuinely tight for larger organisations with extended payment cycles. That transparency is helpful.\n\nHowever, I need to be equally direct: the invoice is now 18 days overdue, and under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus fixed compensation. Those costs are running daily and will be recoverable from you as reasonable costs of recovery.\n\nSixty days takes us to nearly three months past your original 30-day commitment. That's a material extension, and the statutory interest and compensation clock will have accumulated significantly by then. At that point, the amount you owe will have grown substantially beyond the principal.\n\nI recognise your cash position is tight, but I need to see a more realistic pathway that reflects the urgency of this debt and the costs accruing to you. I'm prepared to work with genuine constraints, but not at a level that leaves my business waiting nearly a quarter-year for payment while statutory charges stack up.\n\nI'm willing to move to 30 days from today—that's a reasonable extension and still demonstrates good faith on both sides. That gets you through your immediate squeeze without letting this drift further. Can we settle on 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I appreciate that you're being fair about the statutory costs running against us. You're right—letting this drift further only makes it worse for both of us, and I don't want to force you down a collection path that nobody benefits from.\n\nThirty days is genuinely tight, but I can commit to working toward that. Between now and then, I can free up cash from customer invoicing and operational adjustments. I want to settle this cleanly, and I recognize the costs you're facing.\n\nI can accept 30 days from today. Let's move this forward on that basis.",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 30,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

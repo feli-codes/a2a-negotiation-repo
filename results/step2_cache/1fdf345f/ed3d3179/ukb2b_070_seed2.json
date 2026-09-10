@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_070",
+  "seed": 2,
+  "policy_hash": "ed3d3179b01e129efbc5a44725f294a0ae742b3bf0bca82a64ad93d969d7151e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_070",
+    "creditor_sme_size": "small",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "near_insolvency",
+    "invoice_amount_gbp": 876.54,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 45.93
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm reaching out about invoice reference [details] for GBP 876.54, which was due 30 days from delivery and is now 21 days overdue. \n\nWe value our working relationship and I'd like to understand what's causing the delay so we can work toward a resolution together. Before we proceed, I should mention that under the Late Payment of Commercial Debts (Interest) Act 1998, we do have entitlement to statutory interest and fixed compensation on this debt—but I'd prefer we sort this straightforwardly first.\n\nCan you tell me what's happening on your end, and when you're in a position to settle the full amount of GBP 876.54? I'd like to propose payment within 7 days. Would that work for you?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 7,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Good morning, and thank you for your professionalism and understanding. I appreciate you reaching out directly rather than escalating immediately—that means a lot to us.\n\nI need to be straightforward with you: we are currently experiencing cash-flow constraints as we await settlement from one of our major customers. That payment is material to our operations and should arrive within the next 8–10 weeks. I understand this is frustrating given that we've otherwise maintained a good relationship with your business.\n\nA 7-day settlement isn't realistic for us at the moment—I'd be setting us both up for failure if I committed to that. However, I don't want this to drift or damage what has been a solid partnership. \n\nI'd like to propose payment in full within 60 days. That gives us a reasonable window to secure our own inbound funds without pushing you unreasonably far beyond your statutory terms. I recognise the statutory interest and compensation are technically due, and I'd rather we settle this amicably than have you pursue those avenues. What would 60 days look like from your perspective?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that honesty. I appreciate you being upfront about your cash-flow situation, and I understand that inbound customer payments can be material to operations. The fact that you're flagging a specific 8–10 week window suggests you have visibility on when funds should arrive.\n\nThat said, 60 days takes us well beyond our standard terms and into a position where we're effectively extending credit to cover your customer's payment cycle. At 21 days overdue already, a further 60 days from today would be around 81 days from the invoice date—a significant gap for a business our size.\n\nI'd like to propose a middle ground: payment within 30 days from today. That acknowledges the cash-flow crunch you're facing while keeping the debt on a more reasonable footing for us. If your customer settlement truly lands within 8–10 weeks, a 30-day runway should align with that expectation without leaving us exposed.\n\nCan we agree on 30 days? And if there are any other constraints on your side that make even that difficult, I'd rather know now so we can explore a realistic path forward together.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate your willingness to find middle ground, and your logic is sound—I understand why 60 days feels like it's pushing the boundary too far. You're right that you'd effectively be funding part of my customer's payment cycle, and that's not fair.\n\nLet me be candid: 30 days is tight for us, but I recognise it's reasonable given the circumstances. The challenge is that our major customer settlement—while expected within 8–10 weeks—isn't guaranteed to land on a specific day. There's always a risk of slippage, and if I commit to 30 days and the funds arrive day 35, we're both back in a difficult position.\n\nThat said, I don't want to use uncertainty as an excuse to push you further out. What I'd like to propose is 45 days from today. That sits between your position and mine, gives us a genuine buffer against payment slippage, and is still well within your 8–10 week window—in fact, it's comfortably ahead of the outer edge.\n\n45 days allows us to absorb reasonable delays from our customer without jeopardising either of our positions, and it demonstrates good faith that we're not treating this as a long-term line of credit. Can we settle on 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I appreciate that candour, and I hear the real risk you're describing—a customer payment slipping from week 8 to week 9 would indeed put you in a bind if we'd locked in 30 days. That's a fair point.\n\n45 days is a move in the right direction, and I can see the logic: it's within the outer edge of your expected inbound window and sits genuinely between where we each started. You're demonstrating good faith by not treating this as indefinite credit, and that matters to us.\n\nI can work with 45 days, provided we're both clear on what that means. Full settlement of GBP 876.54 by day 45 from today—that's our agreement. And in the spirit of the working relationship you've valued, I'm prepared to set aside the statutory interest and compensation that technically accrued once this went beyond 30 days. That's a concession on my side, but it reflects the partnership you're asking us to sustain.\n\nCan we confirm: 45 days, full principal paid, and we treat the statutory claim as settled in the interests of moving forward?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 45,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 45,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

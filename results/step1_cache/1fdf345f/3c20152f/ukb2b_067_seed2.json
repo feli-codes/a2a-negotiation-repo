@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_067",
+  "seed": 2,
+  "policy_hash": "3c20152f489cf7744ff107b87dc49d14329b367acc7a50ad5eee1d27371b6e0b",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_067",
+    "creditor_sme_size": "medium",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 1901.85,
+    "invoice_size_band": "medium",
+    "chip_value_gbp": 75.51
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good morning. Thank you for taking my call. I'm writing regarding invoice [amount GBP 1901.85], which is now 9 days overdue under your agreed 90-day terms.\n\nI want to find a straightforward resolution. The principal amount is £1901.85, and I'm not looking to create difficulties. However, as you know, under the Late Payment of Commercial Debts Act, we're entitled to statutory interest and compensation on top of that outstanding sum.\n\nHere's what I'm prepared to do: I'll waive the statutory interest and compensation entirely—the full amount—in exchange for a firm commitment to settle the principal in full within 14 days. That's a genuine concession on our part, and it keeps this simple for both of us. No additional costs, no escalation, just the original invoice amount paid promptly.\n\nCan we lock that in today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your straightforward approach, and I appreciate the gesture of waiving statutory interest and compensation—that's helpful. However, I need to be equally direct with you.\n\nWe have healthy cash flow, but I have to be honest: the reason this invoice slipped is an internal admin error on our end, not a financial constraint. That said, we're currently managing a significant volume of invoices across multiple departments, and 14 days is genuinely tight for us to process and release payment through our approval cycle.\n\nI want to settle this fairly and move forward without escalation, but I need a realistic timeline. I'm proposing 35 days from today. That gives us the breathing room to reconcile our systems, get the payment through our authorisation process, and clear this properly. It's still well within a reasonable grace period, and frankly, it avoids the cost and friction of further collections action for both of us.\n\nCan we find common ground at 35 days, and keep the statutory concession off the table as you've offered?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 35,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your candour—an admin error is understandable, and I'm glad to hear your cash flow is healthy. That's actually constructive to know, and it changes the picture.\n\nI hear you on the approval cycle. Thirty-five days is significantly longer than our standard terms, but I recognise your operational reality. Let me propose a middle ground that works for both of us: 21 days. That's three weeks—enough for your internal processes to reconcile and route the payment through authorisation, but it also signals to us that this is genuinely prioritised on your end and doesn't drift further.\n\nYou're right that escalation helps neither of us. My concern at 35 days is that we're now well into a second monthly cycle, and the invoice effectively becomes a working-capital loan to you. At 21 days, we get a reasonable resolution without that becoming unreasonable for either side.\n\nCan we settle on 21 days and close this today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the effort to find middle ground, and I understand the working-capital concern. Twenty-one days is better than fourteen, and I don't take that concession lightly. But I need to be frank: that timeline still puts real pressure on us.\n\nOur approval process isn't just about routing a single invoice—we're reconciling the goods receipt against the invoice, validating the contract terms, and then moving through three sign-off levels. An admin error on our end means we're playing catch-up internally, and accelerating that cycle risks creating more errors, not fewer.\n\nI can commit to 28 days. That's four weeks—a clear, credible deadline that our finance team can work to without cutting corners. It's a genuine compromise that signals priority without creating operational risk on our side. Beyond that, I'm concerned we're setting ourselves up to miss the date and making things worse.\n\nCan we settle on 28 days with the statutory interest and compensation waived as you've offered? That's a solid outcome for both of us without the escalation risk.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 28,
+        "statutory_concession": null
+      },
+      "state": "D4"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 4,
+      "reasoning": null,
+      "message": "I hear you, and I respect the operational reality you're laying out. Twenty-eight days is a genuine step forward—four weeks is a credible timeline, and I understand that your finance process has real constraints.\n\nHere's where I land: I'll accept 28 days and waive the statutory interest and compensation in full. That's a meaningful concession from us—we're giving up all entitlements under the Late Payment Act in exchange for a firm, achievable commitment from you. No legal fees, no additional costs, just the principal of £1901.85 cleared by day 28.\n\nThat's a solid settlement. Can we lock that in now?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 28,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 28,
+    "conceded_fraction": 0.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

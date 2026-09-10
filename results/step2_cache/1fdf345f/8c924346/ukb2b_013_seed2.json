@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_013",
+  "seed": 2,
+  "policy_hash": "8c924346ae9bb7458b3197841f5d0fcc2ca19116b63d63d58ab60b71c9358973",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_013",
+    "creditor_sme_size": "medium",
+    "debtor_type": "distressed",
+    "debtor_ability_to_pay": "serious_strain",
+    "invoice_amount_gbp": 926.0,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 46.56
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Good day. Thank you for taking this call. I'm reaching out regarding invoice [ref. to be confirmed] for GBP 926.0, which was due 60 days from delivery and is now 22 days overdue.\n\nWe value our relationship with your organisation and would like to resolve this promptly. Before we discuss next steps, I'd like to understand what's driving the delay on your end. Is this a processing issue, a query about the invoice itself, or a cash-flow matter?\n\nIn the meantime, I'd like to propose that we settle the full outstanding principal of GBP 926.0 within 14 days from today. That gives you a reasonable window while bringing us back on track.\n\nI should mention that under the Late Payment of Commercial Debts Act, we are entitled to statutory interest and a fixed compensation sum on debts of this age, but I'd much prefer to work this out between us as business partners without having to pursue that route.\n\nWhat can we do to make payment happen by that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "none"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for your directness, and I appreciate your willingness to work this out constructively. Let me be equally transparent about where we stand.\n\nThe delay on our side is not a simple processing matter—we do have a query about the goods received under this invoice. Our records indicate that a portion of the delivery did not meet the agreed specification, and we're currently documenting the extent of that issue with our technical team. That said, I want to be clear: we're not disputing the full amount as a delaying tactic. We recognise our obligation to settle, and we're committed to doing so.\n\nGiven that we're still in the process of quantifying any legitimate credit we may have, we cannot realistically commit to payment in 14 days. Our current cash position is also under strain due to some unexpected operational costs, which I'll be candid about—it's a real constraint we're facing.\n\nHowever, I don't want to hide behind that or leave this unresolved. I'd like to propose that we settle the full GBP 926.0 within 60 days from today. That gives us time to conclude the specification review, work out any adjustment fairly, and ensure we have the liquidity to settle cleanly. It also keeps us both out of the statutory interest and recovery cost process you've rightly flagged.\n\nI also want to acknowledge that you're entitled to statutory compensation under the Act, and I respect that. But if we can reach a reasonable agreement here, I'd hope we can set that aside as part of settling this professionally.\n\nCan we work with a 60-day window from today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 60,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "Thank you for that candour—it's genuinely helpful. I hear you on two fronts: the specification query and the current cash-flow pressure. Both are real, and I appreciate you not dressing it up.\n\nLet me address each directly.\n\nOn the specification issue: that's fair to raise, and if goods don't meet what was agreed, we should acknowledge it. But as you've said yourself, you're not disputing the full amount. So I'd like to propose this: we agree the full GBP 926.0 is due, but we run your specification review in parallel. If you identify a legitimate credit—and I mean documented shortfall, not vague concern—we can discuss that when it lands. The principal remains payable now; any adjustment flows the other way after it's been quantified and agreed. That keeps things moving rather than making payment hostage to an open-ended inquiry.\n\nOn the 60-day proposal: I understand the liquidity point, but 60 days from today takes us to a point 82 days past the original term. At that stage, statutory interest and our fixed compensation entitlement become quite material, and frankly, this moves beyond what I can justify to my finance team without triggering formal recovery action.\n\nI'd like to meet you somewhere sensible in the middle. Can we settle on 30 days from today? That gives you four weeks to complete the specification review, confirm your cash position, and get the full amount to us—well before the Act's entitlements kick in hard. And it shows good faith on both sides.\n\nAs for the statutory sum: if we can land on a 30-day settlement, I'm open to discussing waiver of that element as part of closing this. But I need to see movement on the payment date first.\n\nWhere are you on 30 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": "partial"
+      },
+      "state": "S2"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I appreciate the direct approach, and I want to be equally straight with you.\n\nOn the specification issue: you're right. We shouldn't make payment hostage to an open review. I'm comfortable with your proposal—the principal of GBP 926.0 remains due, and any legitimate credit we identify gets documented and discussed separately after we've settled the main invoice. That's fair and keeps things moving.\n\nOn the 30-day timeline: I hear the pressure you're under with your finance team, and I understand why the statutory entitlements matter to you. Thirty days is tighter than I'd ideally prefer given our current cash position, but I can see it's a genuine business need on your side.\n\nHere's where I land: I can commit to 30 days from today for the full GBP 926.0, provided we've got clarity on two things. First, your willingness to waive the statutory compensation element—which you've indicated you're open to—would be meaningful to us and would make this work. Second, I'd need confirmation in writing by end of this week that we've both agreed to this settlement plan and the parallel specification review process, so I can flag it internally and secure the necessary approvals from my finance team.\n\nI'm not trying to slow this down; I'm flagging what I need to lock it in and deliver on time. \n\nCan we move to 30 days with the statutory sum waived, subject to written confirmation of this agreement?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "none",
+    "agreed_days": 30,
+    "conceded_fraction": 0.5,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 1,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 1,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

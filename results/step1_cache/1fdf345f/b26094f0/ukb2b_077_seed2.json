@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_077",
+  "seed": 2,
+  "policy_hash": "b26094f04a6c3feadfd2f7592d38827bcb03a910257ae98230008d734c055b38",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_077",
+    "creditor_sme_size": "micro",
+    "debtor_type": "cooperative",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 253.03,
+    "invoice_size_band": "small",
+    "chip_value_gbp": 40.08
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing regarding invoice outstanding for GBP 253.03, now one day overdue under the agreed 60-day terms.\n\nI want to settle this promptly and fairly. Rather than escalate to formal recovery, I'm prepared to waive the statutory interest and fixed compensation entirely—a considerable concession—**on the condition that you commit today to paying the full principal of GBP 253.03 within 14 days**.\n\nThat gives you a clear, short runway and costs you nothing beyond the goods or services you've already received. We both avoid the expense and friction of further action.\n\nCan we agree that by 14 days from today?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for reaching out, and I appreciate your willingness to waive the statutory interest and fixed compensation—that's a constructive gesture. I want to resolve this fairly too.\n\nI should be straight with you: the delay on this invoice was entirely our error—a genuine administrative oversight in our payment processing. That's on us, and I'm not making excuses. However, 14 days presents a real cash-flow constraint right now. We're in the middle of a working capital cycle, and calling in funds at that pace would disrupt commitments to other suppliers.\n\nI'd like to propose **30 days from today** instead. That gives us a realistic window to prioritize this payment without cascading knock-on effects, and you still get your money in well under the statutory interest clock. It's a fair middle ground: you're not waiting indefinitely, and we're not squeezed beyond what we can manage.\n\nCan we work with 30 days? If so, you have my commitment that this will be settled in full by then—no further delay.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 30,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about the administrative error, and I understand the working capital position you're describing. However, I need to be direct about where we stand.\n\nThe invoice is now overdue, and under the Late Payment of Commercial Debts (Interest) Act 1998, statutory interest is accruing on this debt at 11.75% per annum, along with fixed compensation. Those are not discretionary—they are running now, every day the principal remains unpaid. My reasonable costs of recovery are also recoverable from you as a matter of law.\n\nI made a generous offer to waive all of that entirely. But I can only do that in exchange for a firm commitment to payment within a tight, realistic timeframe. Thirty days takes us well beyond the point where the statutory interest and costs begin to mount significantly, and it pushes the settlement too far into the future given that the invoice was already agreed at 60 days.\n\nI'm willing to move from 14 days, but I need something materially shorter than 30 to reflect the fact that you're asking me to absorb growing statutory costs while the debt remains outstanding. \n\n**Can you commit to 21 days from today?** That's still generous headroom, it keeps the matter within a manageable window, and it would allow me to waive the statutory interest and compensation in full—but the date needs to be firm and realistic for you to meet.",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you, and I respect the position you're in. You're right that the statutory interest is running, and I understand why you can't sit on this indefinitely. Twenty-one days is significantly better than what I initially asked for, and I appreciate the logic behind it.\n\nLet me be direct in return: 21 days is tight for us, but it's genuinely achievable. I can commit to it. What matters to me is that we lock this down today with a clear date, and critically, that the statutory interest and fixed compensation are genuinely off the table once I honour that commitment.\n\nI'm prepared to accept your offer of 21 days from today, with full waiver of the statutory interest and compensation. I'll treat this as a firm commitment on my end—you'll have the GBP 253.03 in full by day 21, no further slippage. In return, the debt resets to principal only, and we both move on without the overhead of recovery action hanging over either of us.\n\nDoes that work? Can we shake hands on 21 days, full principal payment, with the statutory costs fully waived?",
+      "action": {
+        "type": "accept",
+        "proposed_days": 21,
+        "statutory_concession": null
+      },
+      "state": "D3"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 2,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}

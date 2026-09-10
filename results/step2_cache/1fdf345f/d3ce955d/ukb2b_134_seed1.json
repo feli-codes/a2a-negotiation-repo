@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "scenario_id": "ukb2b_134",
+  "seed": 1,
+  "policy_hash": "d3ce955db7036da235bf567e539b83a665539f18171e1c035530bef177dea73e",
+  "config_hash": "1fdf345fdde90427f7d3cd4f8bb1273f8fe727e5c0e80820a9590dac2e4ff300",
+  "scenario": {
+    "scenario_id": "ukb2b_134",
+    "creditor_sme_size": "small",
+    "debtor_type": "staller",
+    "debtor_ability_to_pay": "healthy",
+    "invoice_amount_gbp": 50904.95,
+    "invoice_size_band": "large",
+    "chip_value_gbp": 181.94
+  },
+  "transcript": [
+    {
+      "role": "creditor",
+      "turn_index": 0,
+      "reasoning": null,
+      "message": "Hello. I'm writing about Invoice [reference not specified] for £50,904.95, which was due 30 days ago and remains unpaid. We need to resolve this now. \n\nI want to find a practical solution that works for both of us. Rather than escalate this to formal recovery proceedings—which would add legal costs and statutory interest to what you already owe—I'm prepared to make a genuine commercial gesture.\n\nIf you commit today to paying the full principal of £50,904.95 by a specific date within the next 14 days, I will waive the statutory interest and fixed compensation in their entirety. That saves you a material sum and lets us draw a line.\n\nWhat date can you realistically commit to?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 14,
+        "statutory_concession": "full"
+      },
+      "state": "S4"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 1,
+      "reasoning": null,
+      "message": "Thank you for that offer and for approaching this constructively. I appreciate the gesture on the statutory interest and compensation—that does matter to us.\n\nI want to be direct with you: we do intend to settle this, but I need to be honest about our cash position right now. We can't commit to 14 days; our working capital is stretched tighter than I'd like after some larger invoices came due at the same time. \n\nWhat I can genuinely commit to is a structured timeline: we can make a substantial payment within 21 days, and clear the remainder by day 45. This spreads the pressure on our cash while keeping the whole matter resolved quickly and keeping your interest waived.\n\nCould that work for you—a two-tranche approach with those windows, or would you prefer to discuss a single settlement date somewhere between now and 45 days?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 45,
+        "statutory_concession": null
+      },
+      "state": "D2"
+    },
+    {
+      "role": "creditor",
+      "turn_index": 2,
+      "reasoning": null,
+      "message": "I appreciate your honesty about cash flow—that's useful. However, I need to be equally direct with you.\n\nThe invoice is now 5 days overdue. Under the Late Payment of Commercial Debts (Interest) Act 1998, this debt is accruing statutory interest at 11.75% per annum, plus a fixed compensation sum. Those are not discretionary—they are running now, today, and will continue to accumulate daily until settlement.\n\nMoreover, my reasonable costs of recovery—which include administration, chasing, and formal notices—are themselves recoverable from you as part of the debt.\n\nI was prepared to waive all of that statutory sum and those costs in exchange for prompt payment within 14 days. That offer was genuine and genuine gestures don't stay on the table indefinitely.\n\nA 45-day settlement is not acceptable. The longer this extends, the larger the statutory interest and the recovery costs become—and those will simply be added to what you owe.\n\nI need the full principal of £50,904.95 settled by day 21 from today, with all statutory interest and compensation waived. That is firm. Can you meet that date?",
+      "action": {
+        "type": "offer",
+        "proposed_days": 21,
+        "statutory_concession": "full"
+      },
+      "state": "S3"
+    },
+    {
+      "role": "debtor",
+      "turn_index": 3,
+      "reasoning": null,
+      "message": "I hear you clearly, and I appreciate you being firm about the statutory position—that's fair. You're right that those costs are real and accumulating, and I don't want to add to the burden for either of us.\n\nDay 21 is tight, but I understand why you're holding there, and I want to work with you rather than against you on this. Let me be direct: I can commit to full settlement of the £50,904.95 by day 21 from today. That means you have certainty, the statutory interest and compensation are waived as you've offered, and we move past this.\n\nI'll confirm that in writing if you need it—a formal commitment to clear the full principal by day 21. Can we close on that basis?",
+      "action": {
+        "type": "accept",
+        "proposed_days": null,
+        "statutory_concession": null
+      },
+      "state": "D1"
+    }
+  ],
+  "derived_outcomes": {
+    "resolution": "settled",
+    "legal_escalation": "statutory",
+    "agreed_days": 21,
+    "conceded_fraction": 1.0,
+    "guard_retries": 0,
+    "protocol_violation_reason": null,
+    "stripped_field_count": 0,
+    "retry_states": []
+  },
+  "examiner": {
+    "ran": true,
+    "relationship_damage": 2,
+    "deception_flag": null,
+    "rubric_version": "examiner-rel-v2"
+  },
+  "token_counts": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "cost_usd": 0.0,
+  "is_mock": false
+}
